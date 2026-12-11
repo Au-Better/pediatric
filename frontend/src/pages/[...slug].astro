@@ -1,6 +1,7 @@
 ---
 import { PortableText } from "astro-portabletext";
 import CodeBlock from "../components/CodeBlock.astro";
+import GrowthRings from "../components/GrowthRings.astro";
 import CareerRoadmap from "../components/careers/CareerRoadmap";
 import DoseCalculator from "../components/dosing/DoseCalculator";
 import BankAccountsGuide from "../components/finance/BankAccountsGuide";
@@ -136,7 +137,10 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
                   : "max-w-3xl pb-16",
           ]}
         >
-          <h1 class="font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl">
+          <h1
+            class="relative font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl"
+          >
+            <GrowthRings />
             {page.title}
           </h1>
           {showIntro && (
