@@ -117,19 +117,47 @@ const visualEditingEnabled =
       rel="stylesheet"
     />
 
+    <!--
+      Page changes: moving to another page on the site fades the old page into the new one, while
+      the header (logo and menu) stays put. Browsers that can't do this (and visits typed into the
+      address bar or opened from a bookmark) load the page as usual. People who ask their device
+      for less motion get the new page at once, with no fade.
+    -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      .site-header {
+        view-transition-name: site-header;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+
     <title>{title}</title>
   </head>
   <body>
     <VisualEditing enabled={visualEditingEnabled} />
     <div class="flex min-h-dvh flex-col">
-      <header class="flex items-center justify-between gap-4 px-5 py-4">
+      <!-- relative z-50: the header, and the menu panel that drops down from it, stay above
+           everything on the page below it, including the growth rings behind page headings. -->
+      <header class="site-header relative z-50 flex items-center justify-between gap-4 px-5 py-4">
         <a href="/" class="inline-flex items-center gap-3 text-brand-red no-underline">
           <img src="/logo.png" alt="" width="480" height="561" class="h-16 w-auto" />
           <span class="font-display text-2xl font-bold">Au Better</span>
         </a>
         <SiteMenu />
       </header>
-      <main class="flex-1">
+      <!-- isolate: decoration placed behind the page (the growth rings behind headings) sits
+           under all of the page's text, buttons and tools, and never above them.
+           overflow-x-clip: such decoration that runs past the screen's side edges is cut off there
+           instead of making the page scroll sideways. -->
+      <main class="isolate flex-1 overflow-x-clip">
         <slot />
       </main>
       <footer class="flex justify-end px-5 py-6">
