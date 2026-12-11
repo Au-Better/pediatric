@@ -3,6 +3,8 @@
 // then a fade before it starts again (a 2.8 second loop). It is decoration only, so screen
 // readers skip it. People who ask their device for less motion see the finished logo, still.
 // The styles are scoped to .ab-loader and the #ab-* ids, so they don't touch the rest of the page.
+// The viewBox leaves room for the full width of the pen line on every side, so no stroke is
+// clipped at the edges (the strokes reach x 18.5 to 461 and y 17.5 to 542.5).
 interface Props {
   class?: string;
 }
@@ -12,7 +14,7 @@ const { class: className } = Astro.props;
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="14 14 440 532"
+  viewBox="14 13 452 534"
   class:list={["ab-loader", className]}
   aria-hidden="true"
   focusable="false"

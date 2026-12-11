@@ -40,16 +40,20 @@ const introParts = intro.split(/(better)/);
         )
       }
     </p>
+    <!--
+      Side by side, the two buttons stretch to the same height, so a shorter label is centered
+      top to bottom inside its button (items-center) instead of sitting at the top.
+    -->
     <div class="mt-10 flex w-full max-w-xl flex-col gap-4 sm:flex-row">
       <a
         href="/medical-professionals"
-        class="flex-1 rounded-full bg-brand-red px-8 py-5 font-display text-2xl font-semibold text-cream no-underline transition-colors hover:bg-brand-red-dark"
+        class="flex flex-1 items-center justify-center rounded-full bg-brand-red px-8 py-5 font-display text-2xl font-semibold text-cream no-underline transition-colors hover:bg-brand-red-dark"
       >
         {medicalLabel}
       </a>
       <a
         href="/families"
-        class="flex-1 rounded-full bg-brand-yellow px-8 py-5 font-display text-2xl font-semibold text-ink no-underline transition-colors hover:bg-brand-red hover:text-cream"
+        class="flex flex-1 items-center justify-center rounded-full bg-brand-yellow px-8 py-5 font-display text-2xl font-semibold text-ink no-underline transition-colors hover:bg-brand-red hover:text-cream"
       >
         {familyLabel}
       </a>
