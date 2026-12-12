@@ -7,7 +7,7 @@
 // page was last published. WHEN YOU CHANGE A TOOL'S FACTS OR WORDING, SET ITS DATE HERE TOO.
 
 import { sources as careersSources } from "./careers/sources";
-import { DOSING_SOURCES } from "./dosing";
+import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -52,7 +52,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
     audience: "families",
     category: "EducationalApplication",
-    contentUpdated: "2026-11-10",
+    contentUpdated: "2026-12-12",
     onToolsPage: true,
     citations: () =>
       Object.values(careersSources).map((s) => ({
@@ -69,9 +69,10 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-11-13",
+    contentUpdated: "2026-12-12",
     onToolsPage: true,
-    citations: () => DOSING_SOURCES.map((s) => ({ name: s.title, url: s.url })),
+    citations: () =>
+      [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
   },
   paycheckBreakdown: {
     kind: "app",
@@ -100,7 +101,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-11-15",
+    contentUpdated: "2026-12-12",
     onToolsPage: true,
   },
   bankAccountsGuide: {
@@ -110,8 +111,8 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Checking, savings, high-yield savings accounts and CDs side by side: how their interest is taxed, how deposit insurance works, and what interest is worth after tax.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-11-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-12",
+    onToolsPage: true,
   },
   retirementGuide: {
     kind: "guide",
@@ -120,8 +121,8 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "The retirement accounts doctors usually have (403(b) or 401(k), 457(b), traditional and Roth IRAs, the backdoor Roth IRA and HSAs), choosing Roth or traditional, and this year's and next year's contribution limits.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-11-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-12",
+    onToolsPage: true,
   },
 };
 
@@ -132,4 +133,6 @@ export const TOOLS_PAGE_ORDER: ToolId[] = [
   "paycheckBreakdown",
   "billTracker",
   "creditCardGuide",
+  "bankAccountsGuide",
+  "retirementGuide",
 ];

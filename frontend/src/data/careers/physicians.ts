@@ -49,8 +49,8 @@ const beforeResidency: readonly Step[] = [
     kind: "exam",
     title: "Take the MCAT",
     detail:
-      "The Medical College Admission Test is a standardized, multiple-choice exam that every US medical school requires. Students take it before applying, through AMCAS for MD schools or AACOMAS for DO schools.",
-    sources: ["aamcMCAT", "fsmbPathway"],
+      "The Medical College Admission Test is a standardized, multiple-choice exam that nearly every US medical school requires; a few early-assurance programs waive it. Students take it before applying, through AMCAS for MD schools or AACOMAS for DO schools.",
+    sources: ["aamcMCAT", "icahnFlexMed", "fsmbPathway"],
   },
   {
     kind: "school",

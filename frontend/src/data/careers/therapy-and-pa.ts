@@ -13,8 +13,8 @@ export const physicianAssociate: Career = {
     "PAs examine, diagnose and treat patients, working on teams with physicians, surgeons and other health care workers.",
   aboutSources: ["blsPA"],
   note: {
-    text: "In 2021 the American Academy of Physician Associates voted to change the title from physician assistant to physician associate. As of April 2026, four states (Oregon, Maine, New Hampshire and Iowa) had made the change in law; most state laws still say physician assistant, and the credential is still PA-C.",
-    sources: ["aapaTitleVote", "aapaTitleIowa", "nccpaBecome"],
+    text: "In 2021 the American Academy of Physician Associates voted to change the title from physician assistant to physician associate. As of October 2026, AAPA lists six states that have made the change in law (Oregon, Maine, New Hampshire, Iowa, Delaware and Alaska); most state laws still say physician assistant, and the credential is still PA-C.",
+    sources: ["aapaTitleVote", "aapaTitleChange", "aapaTitleIowa", "aapaTitleAlaska", "nccpaBecome"],
   },
   steps: [
     {
@@ -42,8 +42,8 @@ export const physicianAssociate: Career = {
       years: [2, 2.25],
       lengthLabel: "23–27 months",
       detail:
-        "Most students apply through one central application, CASPA. PA school mixes classroom science with at least 2,000 hours of clinical rotations, including family medicine, emergency medicine, internal medicine, surgery, pediatrics, women's health and behavioral health.",
-      sources: ["nccpaHighSchool", "arcpaStandards"],
+        "Most students apply through one central application, CASPA. PA school mixes classroom science with clinical rotations, AAPA says more than 2,000 hours, that must include family medicine, emergency medicine, internal medicine, surgery, pediatrics, women's health and behavioral health.",
+      sources: ["nccpaHighSchool", "aapaBecome", "arcpaStandards"],
     },
     {
       kind: "exam",
@@ -210,7 +210,7 @@ export const speechLanguagePathologist: Career = {
       kind: "milestone",
       title: "Keep certified",
       detail:
-        "Certified SLPs complete 30 hours of professional development every three years, including at least one hour on ethics.",
+        "Certified SLPs complete 30 hours of professional development every three years, including at least one hour on ethics and at least two hours on cultural competence, cultural humility, culturally responsive practice or diversity, equity and inclusion.",
       sources: ["ashaPDH", "ashaEthics"],
     },
   ],
