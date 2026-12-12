@@ -1,0 +1,168 @@
+---
+// Marks one of Jake's devices so its visits are counted apart from everyone else's.
+// See src/utils/ownVisits.ts for how the one-time links and the device cookie work.
+//
+// Opening a link only shows a button. Pressing the button (a POST from this page) is
+// what uses up the link, so a chat app's link preview can't use it by opening it.
+// After a press the browser is sent back to /own-visits with no key in the address.
+import Layout from "../layouts/Layout.astro";
+import { visitsDb } from "../utils/d1";
+import {
+  asSecret,
+  forgetDevice,
+  isOwnDevice,
+  linkIsUsable,
+  OWN_COOKIE,
+  OWN_COOKIE_MAX_AGE,
+  OWN_VISITS_PATH,
+  useLink,
+} from "../utils/ownVisits";
+import { siteDay } from "../utils/siteTime";
+import { deviceHeaders, visitDevice } from "../utils/visitDevice";
+
+// Never cache this page, never list it, and never send its address (which can hold
+// a key) to another site.
+Astro.response.headers.set("Cache-Control", "no-store");
+Astro.response.headers.set("Referrer-Policy", "no-referrer");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+
+const db = visitsDb();
+const today = siteDay();
+const cookieOptions = {
+  path: "/",
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax" as const,
+};
+
+/** What happened, shown once after a press. */
+type Notice = "marked" | "used" | "forgotten" | "unavailable" | null;
+let notice: Notice = null;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const action = form.get("action");
+  let next = "";
+  try {
+    if (!db) {
+      next = "unavailable";
+    } else if (action === "mark") {
+      const key = asSecret(String(form.get("key") ?? ""));
+      const { device, system, browser } = visitDevice(deviceHeaders(Astro.request));
+      const token = key
+        ? await useLink(db, key, `${device} · ${system} · ${browser}`, today)
+        : null;
+      if (token) {
+        Astro.cookies.set(OWN_COOKIE, token, {
+          ...cookieOptions,
+          maxAge: OWN_COOKIE_MAX_AGE,
+        });
+        next = "marked";
+      } else {
+        next = "used";
+      }
+    } else if (action === "forget") {
+      const token = asSecret(Astro.cookies.get(OWN_COOKIE)?.value);
+      if (token) await forgetDevice(db, token);
+      Astro.cookies.delete(OWN_COOKIE, cookieOptions);
+      next = "forgotten";
+    }
+  } catch (error) {
+    console.error("Own visits page failed", error);
+    next = "unavailable";
+  }
+  return Astro.redirect(next ? `${OWN_VISITS_PATH}?done=${next}` : OWN_VISITS_PATH, 303);
+}
+
+const done = Astro.url.searchParams.get("done");
+if (done === "marked" || done === "used" || done === "forgotten" || done === "unavailable")
+  notice = done;
+
+// A key in the address: can it still mark this device?
+const key = asSecret(Astro.url.searchParams.get("key"));
+let keyState: "usable" | "used" | null = null;
+// Is this device already marked?
+let thisDevice: { addedDay: string; label: string } | null = null;
+try {
+  if (db && key) keyState = (await linkIsUsable(db, key, today)) ? "usable" : "used";
+  const token = asSecret(Astro.cookies.get(OWN_COOKIE)?.value);
+  if (db && token) thisDevice = await isOwnDevice(db, token);
+} catch (error) {
+  console.error("Own visits page failed", error);
+  notice = "unavailable";
+}
+
+function longDate(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+const button =
+  "rounded-full bg-brand-red px-6 py-3 font-display text-lg font-semibold text-cream transition-colors hover:bg-brand-red-dark";
+const quietButton =
+  "rounded-full border-2 border-brand-red px-6 py-3 font-display text-lg font-semibold text-brand-red transition-colors hover:bg-brand-red hover:text-cream";
+---
+
+<Layout title="Your own visits — Au Better" hideFromSearchEngines>
+  <section class="mx-auto flex max-w-3xl flex-col items-start gap-5 px-5 pt-12 pb-16">
+    <h1 class="font-display text-5xl font-bold leading-tight text-brand-red">Your own visits</h1>
+
+    {notice === "marked" && (
+      <p class="text-xl leading-relaxed">
+        Done. This device's visits are now counted as yours, apart from everyone else's.
+      </p>
+    )}
+    {notice === "forgotten" && (
+      <p class="text-xl leading-relaxed">
+        Done. This device's visits are counted like anyone else's again.
+      </p>
+    )}
+    {notice === "used" && (
+      <p class="text-xl leading-relaxed">
+        That link has already been used or has expired, so it didn't mark this device.
+      </p>
+    )}
+    {notice === "unavailable" && (
+      <p class="text-xl leading-relaxed">
+        The visitor counter couldn't be reached just now. Nothing was changed.
+      </p>
+    )}
+
+    {thisDevice ? (
+      <>
+        <p class="text-xl leading-relaxed text-ink/80">
+          This device ({thisDevice.label}) has been marked as yours since {longDate(thisDevice.addedDay)}.
+          Its visits are counted separately from the daily visitor numbers.
+        </p>
+        <form method="post" action={OWN_VISITS_PATH}>
+          <input type="hidden" name="action" value="forget" />
+          <button type="submit" class={quietButton}>Stop marking this device</button>
+        </form>
+      </>
+    ) : keyState === "usable" ? (
+      <>
+        <p class="text-xl leading-relaxed text-ink/80">
+          This link marks this device as yours, so its visits are counted separately from the
+          daily visitor numbers. It works once, on one device.
+        </p>
+        <form method="post" action={OWN_VISITS_PATH}>
+          <input type="hidden" name="action" value="mark" />
+          <input type="hidden" name="key" value={key} />
+          <button type="submit" class={button}>Mark this device</button>
+        </form>
+      </>
+    ) : keyState === "used" ? (
+      <p class="text-xl leading-relaxed text-ink/80">
+        This link has already been used or has expired.
+      </p>
+    ) : (
+      notice !== "unavailable" && (
+        <p class="text-xl leading-relaxed text-ink/80">This device isn't marked as yours.</p>
+      )
+    )}
+  </section>
+</Layout>

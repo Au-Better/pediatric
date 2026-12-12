@@ -6,42 +6,26 @@
 // salt and hashes are deleted when the day ends, so nobody can be followed from
 // one day to the next. Only the daily totals, per-page counts, per-place counts
 // (country, state or region, city, from Cloudflare's own lookup) and per-source
-// counts (Google, Bing, another site, direct ...; see visitSources.ts) are kept.
+// counts (Google, Bing, another site, direct ...; see visitSources.ts) are kept,
+// plus visit details: the hour (Albuquerque time), place, device kind, operating
+// system and browser (see visitDevice.ts), with no version numbers or models.
+//
+// Jake's own devices, once marked with a one-time link, are counted apart from
+// everyone else in "own_daily" (see ownVisits.ts). Nobody else gets a cookie.
 //
 // Crawlers and scripts are left out of those counts. Their page views are tallied
 // separately in the "skipped" table, by reason and network, so it's easy to see
 // what was left out and to check that no real people were.
-import { env } from "cloudflare:workers";
+import { randomHex, sha256Hex, visitsDb, type D1Database } from "./d1";
 import { isDataCenter } from "./dataCenters";
+import { countOwnVisit, OWN_VISITS_PATH } from "./ownVisits";
+import { siteDay, siteTime } from "./siteTime";
+import { deviceHeaders, visitDevice, type VisitDevice } from "./visitDevice";
 import { UNKNOWN_SOURCE, visitSource, type VisitSource } from "./visitSources";
-
-interface D1Result {
-  results: Record<string, unknown>[];
-}
-interface D1PreparedStatement {
-  bind(...values: unknown[]): D1PreparedStatement;
-}
-interface D1Database {
-  prepare(sql: string): D1PreparedStatement;
-  batch(statements: D1PreparedStatement[]): Promise<D1Result[]>;
-}
-
-/** Days start and end in Albuquerque time. */
-const SITE_TIME_ZONE = "America/Denver";
 
 /** Crawlers, link previews, monitors and scripts: not people. */
 const NOT_A_PERSON =
   /bot|crawl|spider|slurp|archiver|scan|monitor|uptime|headless|lighthouse|pagespeed|preview|curl|wget|python|httpclient|okhttp|go-http|java\/|node-fetch|undici|axios|facebookexternalhit|embedly|whatsapp|discord|slack|telegram|vercel|cloudflare/i;
-
-/** Today's date in the site's time zone, as YYYY-MM-DD. */
-export function siteDay(date: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: SITE_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(date);
-}
 
 /** Why a page view was left out of the counts. */
 export type SkipReason =
@@ -73,6 +57,9 @@ export function visitKind(
   if (url.searchParams.has("sanity-preview-perspective")) return null;
   const referrer = request.headers.get("referer") ?? "";
   if (/\.sanity\.studio|sanity\.io/i.test(referrer)) return null;
+
+  // The page that marks Jake's devices isn't part of the site's content.
+  if (cleanPath(url.pathname) === OWN_VISITS_PATH) return null;
 
   const userAgent = request.headers.get("user-agent") ?? "";
   if (!userAgent || NOT_A_PERSON.test(userAgent)) return "named_bot";
@@ -152,27 +139,39 @@ export function visitPlace(request: Request): VisitPlace {
   };
 }
 
-function randomHex(bytes: number): string {
-  const values = crypto.getRandomValues(new Uint8Array(bytes));
-  return Array.from(values, (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function sha256Hex(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(text),
-  );
-  return Array.from(new Uint8Array(digest), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
+/**
+ * Counts one page view. A view from one of Jake's marked devices (a valid own-visit
+ * token) goes into his own count only. Every other view, and any view whose token
+ * isn't a marked device, is counted exactly as before: as a visit, or as skipped.
+ */
+export async function countPageView(
+  request: Request,
+  url: URL,
+  kind: "person" | SkipReason,
+  ownToken: string | null,
+): Promise<void> {
+  if (ownToken) {
+    const db = visitsDb();
+    if (db) {
+      try {
+        if (await countOwnVisit(db, ownToken, siteDay())) return;
+      } catch (error) {
+        // If the own count can't be reached, count the view like anyone's.
+        console.error("Own visit counter failed", error);
+      }
+    }
+  }
+  if (kind === "person") await countVisit(request, url);
+  else await countSkipped(request, kind);
 }
 
 /** Adds one page view (and the visitor, if new today) to today's totals. */
 export async function countVisit(request: Request, url: URL): Promise<void> {
-  const db = env.VISITS as D1Database | undefined;
+  const db = visitsDb();
   if (!db) return;
 
-  const day = siteDay();
+  // The day and hour come from the same moment, so they always agree.
+  const { day, hour } = siteTime();
   const [, saltResult] = await db.batch([
     db
       .prepare(
@@ -211,9 +210,11 @@ export async function countVisit(request: Request, url: URL): Promise<void> {
     db.prepare("DELETE FROM salts WHERE day < ?1").bind(day),
   ]);
 
+  const place = visitPlace(request);
+
   // Places are counted separately, so a problem here never loses the totals above.
   try {
-    await countPlace(db, day, hash, visitPlace(request));
+    await countPlace(db, day, hash, place);
   } catch (error) {
     console.error("Visitor place counter failed", error);
   }
@@ -229,6 +230,75 @@ export async function countVisit(request: Request, url: URL): Promise<void> {
   } catch (error) {
     console.error("Visitor source counter failed", error);
   }
+
+  // Details too, so a problem here never loses anything above.
+  try {
+    await countDetails(
+      db,
+      day,
+      hour,
+      hash,
+      place,
+      visitDevice(deviceHeaders(request)),
+    );
+  } catch (error) {
+    console.error("Visitor detail counter failed", error);
+  }
+}
+
+/**
+ * Adds one page view to the visit details for this hour, place, device and browser.
+ * A visitor counts there once a day per place: in the hour of their first page view
+ * from that place. So for any place, the visitors across all hours add up to that
+ * place's visitors in the "locations" table.
+ *
+ * The visitor check comes before the visitor is noted, in one batch, which D1 runs
+ * as a single transaction, so two page views at once can't both count as new.
+ */
+async function countDetails(
+  db: D1Database,
+  day: string,
+  hour: number,
+  hash: string,
+  place: VisitPlace,
+  device: VisitDevice,
+): Promise<void> {
+  const { country, region, city } = place;
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO visit_details
+           (day, hour, country, region, city, device, system, browser, visitors, page_views)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8,
+           CASE WHEN EXISTS (
+             SELECT 1 FROM detail_visitors
+             WHERE day = ?1 AND hash = ?9 AND country = ?3 AND region = ?4 AND city = ?5
+           ) THEN 0 ELSE 1 END,
+           1)
+         ON CONFLICT(day, hour, country, region, city, device, system, browser) DO UPDATE SET
+           visitors = visitors + excluded.visitors,
+           page_views = page_views + 1`,
+      )
+      .bind(
+        day,
+        hour,
+        country,
+        region,
+        city,
+        device.device,
+        device.system,
+        device.browser,
+        hash,
+      ),
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO detail_visitors (day, hash, country, region, city)
+         VALUES (?1, ?2, ?3, ?4, ?5)`,
+      )
+      .bind(day, hash, country, region, city),
+    // Yesterday's detail hashes are no longer needed: forget them.
+    db.prepare("DELETE FROM detail_visitors WHERE day < ?1").bind(day),
+  ]);
 }
 
 /** Adds one page view (and the visitor, if new to this place today) to the place's totals. */
@@ -321,7 +391,7 @@ export async function countSkipped(
   request: Request,
   reason: SkipReason,
 ): Promise<void> {
-  const db = env.VISITS as D1Database | undefined;
+  const db = visitsDb();
   if (!db) return;
 
   await db.batch([
