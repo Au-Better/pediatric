@@ -60,16 +60,16 @@ const FROM_1Y: AgeId[] = ["y1to5", "y6up"];
 
 /** Call 911 for any of these. Shown first, above everything else. */
 export const CALL_911: Line[] = [
-  { text: "Is unresponsive, or you can't wake them up." },
+  { text: "Won't wake up or respond to you." },
   {
-    text: "Is struggling to breathe, can't speak or cry because of it, or their lips or face look blue or gray.",
+    text: "Is struggling to breathe, or their lips or face look blue or gray.",
     src: ["chopDistress", "aapCroup"],
   },
   {
-    text: "Has a seizure that lasts more than 5 minutes, has never had a seizure before, or has trouble breathing or waking up after one.",
+    text: "Has a seizure longer than 5 minutes, their first seizure, or trouble breathing after one.",
     src: ["cdcSeizure"],
   },
-  { text: "Is in immediate danger, or you believe they are." },
+  { text: "Is in danger right now." },
 ];
 
 /** Shown under each age choice once it's picked: what changes at this age. */

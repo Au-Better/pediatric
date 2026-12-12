@@ -164,27 +164,36 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
 
   return `
 <div class="sk-guide" data-sick-guide>
+  <div class="sk-stage sk-stage-emergency" id="emergency">
+    <section class="sk-911" aria-labelledby="sk-911-title">
+      <h2 id="sk-911-title">Call 911 if your child:</h2>
+      ${list(content.CALL_911)}
+    </section>
+
+    <section class="sk-other" aria-labelledby="sk-other-title">
+      <h2 id="sk-other-title">Or if it's one of these:</h2>
+      <div class="sk-emergencies">${otherEmergencies}</div>
+    </section>
+
+    <ul class="sk-lines">
+      <li>Swallowed something harmful: Poison Help, <a href="tel:18002221222">1-800-222-1222</a>${cites(["poisonHelp"])}</li>
+      <li>Crisis or talk of suicide: call or text <a href="tel:988">988</a>${cites(["lifeline988"])}</li>
+    </ul>
+
+    <a class="sk-continue" href="#what-to-do">Not an emergency</a>
+  </div>
+
+  <div class="sk-stage sk-stage-help" id="what-to-do">
+  <a class="sk-back" href="#emergency">Emergency signs</a>
+
   <p class="sk-disclaimer">This page helps you decide what to do next. It doesn't replace your child's doctor, and it can't examine your child.${
     termsLink ? ` Please read ${termsLink} too.` : ""
   }</p>
-
-  <section class="sk-911" aria-labelledby="sk-911-title">
-    <h2 id="sk-911-title">Call 911 now if your child:</h2>
-    ${list(content.CALL_911)}
-    <p class="sk-911-also">If you think your child swallowed something harmful, like medicine, a cleaning product or a button battery, call <strong>Poison Help at <a href="tel:18002221222">1-800-222-1222</a></strong>. It's free, confidential and open 24 hours, with interpreters.${cites(["poisonHelp"])}</p>
-    <p class="sk-911-also">If your child or teen talks about suicide or is in crisis, call or text <strong><a href="tel:988">988</a></strong>, any time.${cites(["lifeline988"])}</p>
-  </section>
 
   <p class="sk-tools">
     <button type="button" class="sk-print" data-print hidden>Print this page</button>
     <span class="sk-print-note" data-print hidden>Prints what you've picked below. To print everything, choose "Show all ages" and pick no symptoms.</span>
   </p>
-
-  <section class="sk-other" aria-labelledby="sk-other-title">
-    <h2 id="sk-other-title">Other emergencies</h2>
-    <p class="sk-hint">Tap one to see what to do right now.</p>
-    <div class="sk-emergencies">${otherEmergencies}</div>
-  </section>
 
   <section class="sk-step" aria-labelledby="sk-age-title">
     <h2 id="sk-age-title"><span class="sk-num">1</span> How old is your child?</h2>
@@ -244,5 +253,6 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     <h2 id="sk-src-title">Sources</h2>
     <ol>${sources}</ol>
   </section>
+  </div>
 </div>`;
 }

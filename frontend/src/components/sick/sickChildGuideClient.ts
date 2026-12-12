@@ -3,6 +3,26 @@
 
 export function setUpSickChildGuide(root: HTMLElement): void {
   root.classList.add("sk-js");
+
+  // Two screens: the emergencies first, then everything else once the parent taps
+  // "Not an emergency". The address ends in #what-to-do on the second screen, so the browser's
+  // back button returns to the emergencies. Without this script both show, one after the other.
+  const showStage = (scroll: boolean) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    // A link to anything on the second screen (such as a source) opens that screen too.
+    const help = id === "what-to-do" || Boolean(target?.closest(".sk-stage-help"));
+    root.dataset.stage = help ? "help" : "emergency";
+    if (!scroll) return;
+    if (id === "what-to-do" || id === "emergency" || id === "") {
+      root.scrollIntoView({ block: "start" });
+    } else if (target) {
+      // The browser tried to scroll before this screen was shown, so scroll again.
+      target.scrollIntoView({ block: "start" });
+    }
+  };
+  window.addEventListener("hashchange", () => showStage(true));
+  showStage(false);
   const ageInputs = Array.from(
     root.querySelectorAll<HTMLInputElement>('[data-age-picker] input[type="radio"]'),
   );
