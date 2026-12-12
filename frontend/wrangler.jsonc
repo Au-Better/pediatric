@@ -19,6 +19,21 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Settings for pull request previews (Cloudflare runs `wrangler preview` on branches).
+  // Astro's Cloudflare adapter gives every build a SESSION storage binding. Live deploys
+  // create its storage automatically, but previews don't, so without the ID below every
+  // preview build fails with "binding SESSION ... must have a namespace_id specified".
+  // The site doesn't use sessions, so previews share the live site's empty session storage.
+  // There is no VISITS database here on purpose, so preview page views aren't counted with
+  // the real visitors (src/utils/visits.ts handles a missing database).
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "38b84e7395e14798a90530d6f2f534b5"
+      }
+    ]
+  },
   "observability": {
     "logs": {
       "enabled": true,

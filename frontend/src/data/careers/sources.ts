@@ -58,6 +58,12 @@ export const sources = {
     url: "https://students-residents.aamc.org/medical-school-admission-requirements/admission-requirements",
     accessed: READ,
   },
+  icahnFlexMed: {
+    publisher: "Icahn School of Medicine at Mount Sinai",
+    title: "FlexMed Early Assurance Program requirements",
+    url: "https://icahn.mssm.edu/education/admissions/application/flexmed/requirements",
+    accessed: "2026-12-12",
+  },
   aamcMCAT: {
     publisher: "Association of American Medical Colleges (AAMC)",
     title: "About the MCAT Exam",
@@ -327,6 +333,18 @@ export const sources = {
     title: "AAPA House of Delegates Votes to Change Profession Title to Physician Associate",
     url: "https://www.aapa.org/news-central/2021/05/aapa-house-of-delegates-votes-to-change-profession-title-to-physician-associate/",
     accessed: READ,
+  },
+  aapaTitleChange: {
+    publisher: "American Academy of Physician Associates (AAPA)",
+    title: "Title Change",
+    url: "https://www.aapa.org/advocacy-central/title-change/",
+    accessed: "2026-12-12",
+  },
+  aapaTitleAlaska: {
+    publisher: "American Academy of Physician Associates (AAPA)",
+    title: "Three Landmark Bills to Modernize PA Practice and Expand Access to Care Become Law in Alaska",
+    url: "https://www.aapa.org/news-central/2026/06/three-landmark-bills-to-modernize-pa-practice-and-expand-access-to-care-become-law-in-alaska/",
+    accessed: "2026-12-12",
   },
   aapaTitleIowa: {
     publisher: "American Academy of Physician Associates (AAPA)",
