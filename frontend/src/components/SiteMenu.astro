@@ -7,6 +7,12 @@ const links = [
   { label: "Opinion", href: "/opinion" },
 ];
 
+interface Props {
+  /** True on a page with the site's colours turned around (red page, cream text): see Layout. */
+  inverted?: boolean;
+}
+const { inverted = false } = Astro.props;
+
 // Marks the link to the page being viewed, so screen readers announce "current page".
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
@@ -14,7 +20,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 <div class="site-menu relative" data-site-menu>
   <button
     type="button"
-    class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-brand-red transition-colors hover:bg-red-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+    class:list={[
+      "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+      inverted
+        ? "text-cream hover:bg-cream/15 focus-visible:outline-cream"
+        : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
+    ]}
     aria-label="Menu"
     aria-expanded="false"
     aria-controls="site-menu-panel"
@@ -39,7 +50,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
   <nav
     id="site-menu-panel"
-    class="absolute top-full right-0 z-50 mt-2 min-w-48 rounded-3xl border-2 border-brand-red bg-cream p-2 shadow-lg"
+    class:list={[
+      "absolute top-full right-0 z-50 mt-2 min-w-48 rounded-3xl border-2 p-2 shadow-lg",
+      inverted ? "border-cream bg-brand-red-dark" : "border-brand-red bg-cream",
+    ]}
     aria-label="Site menu"
     hidden
     data-site-menu-panel
@@ -50,7 +64,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
           <li>
             <a
               href={link.href}
-              class="block rounded-2xl px-5 py-3 font-display text-xl font-semibold whitespace-nowrap text-brand-red no-underline transition-colors hover:bg-brand-red hover:text-cream focus-visible:bg-brand-red focus-visible:text-cream focus-visible:outline-none"
+              class:list={[
+                "block rounded-2xl px-5 py-3 font-display text-xl font-semibold whitespace-nowrap no-underline transition-colors focus-visible:outline-none",
+                inverted
+                  ? "text-cream hover:bg-cream hover:text-brand-red-dark focus-visible:bg-cream focus-visible:text-brand-red-dark"
+                  : "text-brand-red hover:bg-brand-red hover:text-cream focus-visible:bg-brand-red focus-visible:text-cream",
+              ]}
               aria-current={currentPath === link.href ? "page" : undefined}
             >
               {link.label}

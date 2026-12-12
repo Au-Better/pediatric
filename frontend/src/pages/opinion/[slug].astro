@@ -2,7 +2,8 @@
 // One opinion piece, at /opinion/<slug>: its title, author and date, the summary, the main image,
 // the body, a short note that it is an opinion and not medical advice, and links to the site
 // pages picked in its "Related pages" field. A slug with no published piece shows the
-// "Page not found" page.
+// "Page not found" page. Like the rest of the Opinion section, it shows the site's colours turned
+// around (cream text on a red page): see "inverted" in Layout.astro.
 import { PortableText } from "astro-portabletext";
 import CodeBlock from "../../components/CodeBlock.astro";
 import GrowthRings from "../../components/GrowthRings.astro";
@@ -55,6 +56,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
   description={seoDescription}
   image={ogImage}
   imageAlt={ogImageAlt}
+  inverted
   page={{
     name: title,
     kind: "WebPage",
@@ -76,19 +78,19 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
   <article class="mx-auto max-w-3xl px-5 pt-10 pb-16">
     <a
       href="/opinion"
-      class="text-sm font-bold tracking-widest text-brand-red-dark uppercase no-underline hover:underline"
+      class="text-sm font-bold tracking-widest text-brand-yellow uppercase no-underline hover:underline"
     >
       Opinion
     </a>
     <h1
-      class="relative mt-3 font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl"
+      class="relative mt-3 font-display text-5xl font-bold leading-tight text-cream md:text-6xl"
     >
-      <GrowthRings />
+      <GrowthRings tone="inverted" />
       {title}
     </h1>
     {
       (opinion.author || date) && (
-        <p class="mt-4 text-base font-bold text-ink/70">
+        <p class="mt-4 text-base font-bold text-cream/90">
           {opinion.author && <span>By {opinion.author}</span>}
           {opinion.author && date && <span aria-hidden="true"> · </span>}
           {date && <time datetime={opinion.publishedAt}>{date}</time>}
@@ -97,7 +99,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
     }
     {
       showSummary && (
-        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-cream/90 md:text-2xl">
           {opinion.summary}
         </p>
       )
@@ -117,13 +119,13 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
 
     {
       opinion.body && (
-        <div class="prose prose-lg mt-10 max-w-none prose-a:text-brand-red">
+        <div class="prose prose-lg prose-inverted mt-10 max-w-none">
           <PortableText value={opinion.body} components={{ type: { code: CodeBlock } }} />
         </div>
       )
     }
 
-    <p class="mt-10 rounded-3xl border-2 border-line bg-cream-light px-6 py-4 text-base leading-relaxed text-ink/80">
+    <p class="mt-10 rounded-3xl border-2 border-cream/40 bg-black/10 px-6 py-4 text-base leading-relaxed text-cream">
       This is an opinion piece. It shares the author's own views and isn't medical advice for your
       child. For your child's care, talk with their doctor.
     </p>
@@ -131,7 +133,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
     {
       relatedPages.length > 0 && (
         <nav class="mt-10" aria-labelledby="related-pages-heading">
-          <h2 id="related-pages-heading" class="font-display text-2xl font-bold text-brand-red">
+          <h2 id="related-pages-heading" class="font-display text-2xl font-bold text-cream">
             Related pages
           </h2>
           <ul class="mt-4 flex list-none flex-col gap-3 p-0">
@@ -139,7 +141,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
               <li>
                 <a
                   href={page.href}
-                  class="block rounded-full border-2 border-brand-red bg-cream px-6 py-3 font-display text-xl font-bold text-brand-red no-underline transition-colors hover:bg-brand-red hover:text-cream focus-visible:bg-brand-red focus-visible:text-cream"
+                  class="block rounded-full border-2 border-cream px-6 py-3 font-display text-xl font-bold text-cream no-underline transition-colors hover:bg-cream hover:text-brand-red-dark focus-visible:bg-cream focus-visible:text-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
                 >
                   {page.title}
                 </a>
@@ -152,7 +154,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
 
     <a
       href="/opinion"
-      class="mt-10 inline-block rounded-full bg-brand-red px-6 py-3 font-display text-xl font-bold text-cream no-underline transition-colors hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+      class="mt-10 inline-block rounded-full bg-cream px-6 py-3 font-display text-xl font-bold text-brand-red-dark no-underline transition-colors hover:bg-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
     >
       ← All opinion pieces
     </a>
