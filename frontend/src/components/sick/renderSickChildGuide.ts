@@ -12,6 +12,7 @@ export interface GuideContent {
   CALL_911: Line[];
   AGE_NOTES: Record<AgeId, Line[]>;
   ALWAYS_CALL: Line[];
+  OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[];
   SYMPTOMS: Symptom[];
   DEHYDRATION: { level: "ok" | "today" | "er"; title: string; lines: Line[] }[];
   WHERE_TO_GO: { title: string; text: string }[];
@@ -151,6 +152,14 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
       </li>`,
   ).join("");
 
+  const otherEmergencies = content.OTHER_EMERGENCIES.map(
+    (e) => `
+      <details class="sk-emergency" id="sk-em-${e.id}">
+        <summary>${esc(e.title)}</summary>
+        ${list(e.lines)}
+      </details>`,
+  ).join("");
+
   const termsLink = pageLink("terms", "Before we begin");
 
   return `
@@ -164,6 +173,17 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     ${list(content.CALL_911)}
     <p class="sk-911-also">If you think your child swallowed something harmful, like medicine, a cleaning product or a button battery, call <strong>Poison Help at <a href="tel:18002221222">1-800-222-1222</a></strong>. It's free, confidential and open 24 hours, with interpreters.${cites(["poisonHelp"])}</p>
     <p class="sk-911-also">If your child or teen talks about suicide or is in crisis, call or text <strong><a href="tel:988">988</a></strong>, any time.${cites(["lifeline988"])}</p>
+  </section>
+
+  <p class="sk-tools">
+    <button type="button" class="sk-print" data-print hidden>Print this page</button>
+    <span class="sk-print-note" data-print hidden>Prints what you've picked below. To print everything, choose "Show all ages" and pick no symptoms.</span>
+  </p>
+
+  <section class="sk-other" aria-labelledby="sk-other-title">
+    <h2 id="sk-other-title">Other emergencies</h2>
+    <p class="sk-hint">Tap one to see what to do right now.</p>
+    <div class="sk-emergencies">${otherEmergencies}</div>
   </section>
 
   <section class="sk-step" aria-labelledby="sk-age-title">

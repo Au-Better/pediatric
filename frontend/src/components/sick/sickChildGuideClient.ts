@@ -43,6 +43,20 @@ export function setUpSickChildGuide(root: HTMLElement): void {
     }
   };
 
+  // Printing: open every "Other emergencies" item so it prints in full.
+  const openAll = () =>
+    root.querySelectorAll<HTMLDetailsElement>("details").forEach((d) => (d.open = true));
+  root.querySelectorAll<HTMLElement>("[data-print]").forEach((el) => {
+    el.hidden = false;
+    if (el instanceof HTMLButtonElement) {
+      el.addEventListener("click", () => {
+        openAll();
+        window.print();
+      });
+    }
+  });
+  window.addEventListener("beforeprint", openAll);
+
   ageInputs.forEach((i) => i.addEventListener("change", apply));
   symptomInputs.forEach((i) => i.addEventListener("change", apply));
   apply();

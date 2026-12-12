@@ -130,6 +130,10 @@ export const AGE_NOTES: Record<AgeId, Line[]> = {
       text: "Cough and cold medicines are allowed at this age, but studies show they help little. If you use one, check that it doesn't also contain acetaminophen you're already giving.",
       src: ["aapCoughCold", "smith2014", "dart2009"],
     },
+    {
+      text: "For teens: private (confidential) care is part of good health care, and the American Academy of Pediatrics supports it. Your teen can ask their doctor what stays between them.",
+      src: ["chung2024"],
+    },
   ],
 };
 
@@ -510,8 +514,20 @@ export const SYMPTOMS: Symptom[] = [
         text: "Repeated vomiting with a fever.",
         src: ["aapWhenToCall"],
       },
+      {
+        text: "Your child has diabetes. Treat vomiting as a sign of low insulin until proven otherwise: check ketones, call the diabetes team now, and don't stop insulin.",
+        src: ["phelan2022"],
+      },
     ],
     erNow: [
+      {
+        text: "Your child has diabetes and vomiting lasts more than 2 hours, ketones stay high, breathing is deep and fast, the breath smells fruity, or they seem confused or worn out.",
+        src: ["phelan2022"],
+      },
+      {
+        text: "In a boy, pain or swelling in the testicle or scrotum. It can start as belly pain and vomiting, and every hour counts.",
+        src: ["aapTorsion"],
+      },
       {
         text: "Vomit is green (bile) or has blood in it.",
         src: ["nice84"],
@@ -743,6 +759,160 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Rash with a stiff neck, or very sleepy and hard to wake.",
         src: ["nice143"],
+      },
+    ],
+  },
+];
+
+/**
+ * Emergencies that aren't an illness, shown under the 911 box as items that open. Each is a
+ * line or two: what to do right now, and when to call 911 or go in.
+ */
+export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] = [
+  {
+    id: "choking",
+    title: "Choking",
+    lines: [
+      {
+        text: "If your child can't cough, cry, talk or breathe, have someone call 911 while you act.",
+      },
+      {
+        text: "Baby under 1: give 5 back blows with the heel of your hand, then 5 chest thrusts. Repeat until the object comes out. Don't do belly (abdominal) thrusts on a baby.",
+        src: ["aha2025"],
+      },
+      {
+        text: "Child 1 and older: give 5 back blows, then 5 abdominal thrusts (the Heimlich). Repeat until the object comes out.",
+        src: ["aha2025"],
+      },
+      {
+        text: "If your child stops responding, call 911 and start CPR. An infant and child CPR class is worth taking before you ever need it.",
+        src: ["aha2025"],
+      },
+    ],
+  },
+  {
+    id: "allergy",
+    title: "Serious allergic reaction",
+    lines: [
+      {
+        text: "Signs come on fast: trouble breathing or swallowing, wheezing, a tight throat or hoarse voice, swollen lips or tongue, hives with vomiting, or fainting. Babies may get fussy, drool suddenly or turn sleepy.",
+        src: ["aapAnaphylaxis"],
+      },
+      {
+        text: "If your child has an epinephrine auto-injector (like an EpiPen), use it right away in the outer thigh, then call 911. Note the time you gave it.",
+        src: ["aapAnaphylaxis", "sicherer2017"],
+      },
+      {
+        text: "Keep your child lying down, on their side if they vomit or struggle to breathe. Give a second dose if they aren't better in 5 minutes or get worse.",
+        src: ["aapAnaphylaxis"],
+      },
+    ],
+  },
+  {
+    id: "head",
+    title: "Head injury",
+    lines: [
+      {
+        text: "Call 911 if your child was knocked out, has a seizure, is hard to wake, is confused or slurring words, walks unsteadily, has a weak arm or leg, or may have hurt their neck (keep the neck still).",
+        src: ["aapHeadInjury", "schmittHead"],
+      },
+      {
+        text: "Go to the emergency room now for vomiting 2 or more times, a headache that's bad or getting worse, crying that won't stop, clear fluid or blood from the nose or ears, pupils of different sizes, neck pain, or an injury at high speed, like a car crash.",
+        src: ["aapHeadInjury", "schmittHead"],
+      },
+      {
+        text: "For anything more than a light bump, call the doctor.",
+        src: ["aapHeadInjury"],
+      },
+    ],
+  },
+  {
+    id: "battery",
+    title: "Swallowed a button battery or magnets",
+    lines: [
+      {
+        text: "Go to the emergency room now, even if your child seems fine. A battery stuck in the throat can be life-threatening. Don't make your child vomit.",
+        src: ["ncpcBattery"],
+      },
+      {
+        text: "On the way, if your child is 1 or older, can swallow, and swallowed it within the last 12 hours, give 2 teaspoons (10 mL) of honey every 10 minutes, up to 6 times. Honey doesn't replace getting to the ER.",
+        src: ["ncpcBattery", "anfang2019"],
+      },
+      {
+        text: "Magnets: get care right away. Two or more can pull together through the intestines and tear them.",
+        src: ["aapMagnets"],
+      },
+      {
+        text: "Poison Help can guide you on the way: 1-800-222-1222.",
+        src: ["poisonHelp"],
+      },
+    ],
+  },
+  {
+    id: "burn",
+    title: "Burns",
+    lines: [
+      {
+        text: "Soak the burn in cool water right away. Take off clothing over the burn unless it's stuck to the skin. Cover it with clean gauze or a clean, dry cloth.",
+        src: ["aapBurns"],
+      },
+      {
+        text: "Don't use ice, butter, grease or powder, and don't rub the burn.",
+        src: ["aapBurns"],
+      },
+      {
+        text: "Get care right away for any electrical burn, a burn on the face, hands, feet, genitals or a joint, a burn that goes all the way around an arm or leg, or a burn that covers a large area.",
+        src: ["aapBurns"],
+      },
+      {
+        text: "Chemical burn: rinse it off with lots of water, then call Poison Help at 1-800-222-1222.",
+        src: ["aapBurns", "poisonHelp"],
+      },
+    ],
+  },
+  {
+    id: "co",
+    title: "Carbon monoxide",
+    lines: [
+      {
+        text: "If your carbon monoxide alarm goes off, get everyone out of the house now, then call 911.",
+        src: ["aapCO"],
+      },
+      {
+        text: "It can feel like the flu: headache, dizziness, weakness, an upset stomach, vomiting or confusion. People who are asleep can be poisoned before they notice anything, and babies are at higher risk.",
+        src: ["cdcCO"],
+      },
+    ],
+  },
+  {
+    id: "testicle",
+    title: "Sudden testicle pain",
+    lines: [
+      {
+        text: "Go to the emergency room now. A twisted testicle can be saved in more than 9 of 10 boys treated within 6 hours, but fewer than 1 in 10 after 24 hours.",
+        src: ["aapTorsion"],
+      },
+      {
+        text: "It may come with swelling or redness of the scrotum, belly pain, or vomiting. Don't wait to see if it goes away.",
+        src: ["aapTorsion"],
+      },
+    ],
+  },
+  {
+    id: "safety",
+    title: "Worried someone is hurting your child",
+    lines: [
+      {
+        text: "If your child is in danger right now, call 911.",
+        src: ["childhelp"],
+      },
+      {
+        text: "In New Mexico, report abuse or neglect to CYFD at 1-855-333-SAFE (7233), or #SAFE from a cell phone. You can also text Reach NM at 505-591-9444, 24 hours a day.",
+        src: ["cyfdReport"],
+      },
+      {
+        text: "Anywhere in the US, the Childhelp hotline talks it through with you 24 hours a day: call or text 1-800-422-4453. It isn't a way to file a report.",
+        src: ["childhelp"],
       },
     ],
   },
@@ -1122,6 +1292,128 @@ export const SOURCES: Source[] = [
     title: "Signs of respiratory distress in children",
     date: "No date given on the page (read December 2026)",
     url: "https://www.chop.edu/conditions-diseases/signs-respiratory-distress-children",
+  },
+  {
+    id: "aha2025",
+    cite: "Joyner BL, et al. American Heart Association and American Academy of Pediatrics guideline. Circulation.",
+    title: "Part 6: Pediatric basic life support: 2025 guidelines for cardiopulmonary resuscitation and emergency cardiovascular care",
+    date: "October 21, 2025",
+    pmid: "41122891",
+    doi: "10.1161/CIR.0000000000001370",
+    url: "https://doi.org/10.1161/CIR.0000000000001370",
+  },
+  {
+    id: "sicherer2017",
+    cite: "Sicherer SH, Simons FER. American Academy of Pediatrics clinical report. Pediatrics.",
+    title: "Epinephrine for first-aid management of anaphylaxis",
+    date: "March 2017",
+    pmid: "28193791",
+    doi: "10.1542/peds.2016-4006",
+    url: "https://doi.org/10.1542/peds.2016-4006",
+  },
+  {
+    id: "anfang2019",
+    cite: "Anfang RR, et al. Laryngoscope.",
+    title: "pH-neutralizing esophageal irrigations as a novel mitigation strategy for button battery injury",
+    date: "January 2019",
+    pmid: "29889306",
+    doi: "10.1002/lary.27312",
+    url: "https://doi.org/10.1002/lary.27312",
+  },
+  {
+    id: "phelan2022",
+    cite: "Phelan H, et al. International Society for Pediatric and Adolescent Diabetes (ISPAD) guideline. Pediatric Diabetes.",
+    title: "Sick day management in children and adolescents with diabetes",
+    date: "November 2022",
+    pmid: "36093857",
+    doi: "10.1111/pedi.13415",
+    url: "https://doi.org/10.1111/pedi.13415",
+  },
+  {
+    id: "chung2024",
+    cite: "Chung RJ, et al. American Academy of Pediatrics policy statement. Pediatrics.",
+    title: "Confidentiality in the care of adolescents",
+    date: "May 2024",
+    pmid: "38646690",
+    doi: "10.1542/peds.2024-066326",
+    url: "https://doi.org/10.1542/peds.2024-066326",
+  },
+  {
+    id: "aapAnaphylaxis",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Anaphylaxis",
+    date: "Last updated October 8, 2026",
+    url: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Anaphylaxis.aspx",
+  },
+  {
+    id: "aapHeadInjury",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Head injury in children: how to know if it's minor or serious",
+    date: "Last updated December 10, 2024",
+    url: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/head-injury.aspx",
+  },
+  {
+    id: "schmittHead",
+    cite: "Schmitt BD. HealthyChildren.org symptom checker.",
+    title: "Head injury",
+    date: "No review date given on the page (read December 2026)",
+    url: "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Head+Injury",
+  },
+  {
+    id: "ncpcBattery",
+    cite: "National Capital Poison Center.",
+    title: "Button battery ingestion triage and treatment guideline",
+    date: "Revised June 2018",
+    url: "https://www.poison.org/battery/guideline",
+  },
+  {
+    id: "aapMagnets",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Dangers of magnetic toys and fake piercings",
+    date: "Last updated July 26, 2023",
+    url: "https://www.healthychildren.org/English/safety-prevention/at-home/pages/Dangers-of-Magnetic-Toys-and-Fake-Piercings.aspx",
+  },
+  {
+    id: "aapBurns",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Treating and preventing burns",
+    date: "Last updated July 26, 2023",
+    url: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/pages/Treating-and-Preventing-Burns.aspx",
+  },
+  {
+    id: "aapCO",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "How to prevent carbon monoxide poisoning",
+    date: "Last updated December 5, 2022",
+    url: "https://www.healthychildren.org/English/safety-prevention/all-around/pages/How-to-Prevent-Carbon-Monoxide-Poisoning.aspx",
+  },
+  {
+    id: "cdcCO",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "Carbon monoxide poisoning basics",
+    date: "Last updated October 26, 2026",
+    url: "https://www.cdc.gov/carbon-monoxide/about/index.html",
+  },
+  {
+    id: "aapTorsion",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Testicular torsion",
+    date: "Last updated November 17, 2025",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/genitourinary-tract/Pages/testicular-torsion.aspx",
+  },
+  {
+    id: "cyfdReport",
+    cite: "New Mexico Children, Youth and Families Department.",
+    title: "Report abuse and neglect",
+    date: "No date given on the page (read December 2026)",
+    url: "https://www.cyfd.nm.gov/report-abuse-and-neglect/",
+  },
+  {
+    id: "childhelp",
+    cite: "Childhelp National Child Abuse Hotline.",
+    title: "How it works",
+    date: "No date given on the page (read December 2026)",
+    url: "https://www.childhelphotline.org/how-it-works/",
   },
   {
     id: "lifeline988",

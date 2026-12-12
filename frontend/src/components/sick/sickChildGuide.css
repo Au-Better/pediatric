@@ -61,6 +61,25 @@
 .sk-911-also { margin-top: 0.75rem !important; font-size: 0.95rem; }
 .sk-911 a { color: var(--sk-red-dark); }
 
+/* Print button and "Other emergencies" */
+.sk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: -1rem 0 1.5rem !important; }
+.sk-print {
+  font: inherit; font-weight: 700; cursor: pointer; padding: 0.45rem 1rem; border-radius: 999px;
+  background: #fff; color: var(--sk-red-dark); border: 2px solid var(--sk-red);
+}
+.sk-print:hover { background: var(--sk-red); color: #fff; }
+.sk-print-note { font-size: 0.85rem; opacity: 0.75; }
+.sk-emergencies { display: grid; gap: 0.5rem; margin-top: 0.85rem; }
+.sk-emergency { background: #fff; border: 1px solid var(--sk-line); border-radius: 0.9rem; padding: 0.7rem 1rem; }
+.sk-emergency summary {
+  cursor: pointer; font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
+  font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between;
+}
+.sk-emergency summary::-webkit-details-marker { display: none; }
+.sk-emergency summary::after { content: "+"; color: var(--sk-red); font-weight: 700; }
+.sk-emergency[open] summary::after { content: "\2212"; }
+.sk-emergency[open] { border-color: var(--sk-red); }
+
 /* Steps */
 .sk-step { margin-top: 2.25rem; }
 .sk-num {
@@ -142,6 +161,9 @@
 [hidden] { display: none !important; }
 
 @media print {
-  .sk-chips, .sk-hint, .sk-filter-note { display: none !important; }
+  .sk-chips, .sk-hint, .sk-filter-note, .sk-tools { display: none !important; }
+  .sk-guide { font-size: 11pt; }
+  .sk-emergency summary::after { content: none; }
+  .sk-cite a, .sk-sources a { color: inherit; }
   .sk-card, .sk-dry, .sk-911 { break-inside: avoid; }
 }
