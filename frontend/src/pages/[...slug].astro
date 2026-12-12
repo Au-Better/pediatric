@@ -11,14 +11,19 @@ import MoneyFlow from "../components/finance/MoneyFlow.astro";
 import PaycheckBreakdown from "../components/finance/PaycheckBreakdown";
 import RetirementGuide from "../components/finance/RetirementGuide";
 import UnderDevelopment from "../components/UnderDevelopment.astro";
+import { TOOLS } from "../data/tools";
 import Layout from "../layouts/Layout.astro";
 import { urlFor } from "../utils/image";
 import { getPages, isRealText, isUnderDevelopment, pagePath } from "../utils/sanity";
 import {
   SITE_DESCRIPTION,
   breadcrumbsFor,
+  formatDay,
   pageDescription,
+  pageHasOwnContent,
+  pageUpdatedDay,
   withSiteName,
+  type PageAudience,
   type PageKind,
 } from "../utils/seo";
 
@@ -65,6 +70,20 @@ const pageKind: PageKind =
       : "WebPage";
 // Placeholder intros ("Placeholder: …") aren't shown, so visitors and search engines don't see them.
 const showIntro = isRealText(page.intro);
+
+// A page with content of its own (a tool, text or an image, not only buttons to the pages below
+// it) shows the day it last changed at its foot, and tells search engines and AI tools the same
+// day, so they can tell how current it is. The day is the later of when the page was last
+// published in the Studio and when its tool's facts last changed in the code (data/tools.ts).
+const updatedDay = pageHasOwnContent(page, pages) ? pageUpdatedDay(page) : undefined;
+// Who the page is written for, from the section it sits in.
+const audience: PageAudience | undefined = pagePathname.startsWith("/families")
+  ? "families"
+  : pagePathname.startsWith("/medical-professionals")
+    ? "medicalProfessionals"
+    : undefined;
+// The page's interactive tool, and the sources it lists when that list is the same for everyone.
+const toolInfo = page.tool && !underDevelopment ? TOOLS[page.tool] : undefined;
 const ogImageSource = page.seo?.ogImage ?? page.mainImage;
 const ogImageAlt = page.seo?.ogImage?.alt || page.mainImage?.alt || undefined;
 const ogImage = ogImageSource
@@ -118,6 +137,17 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
     name: page.title || "Au Better",
     kind: pageKind,
     breadcrumbs: breadcrumbsFor(page, pages),
+    dateModified: updatedDay,
+    audience,
+    tool:
+      toolInfo?.kind === "app"
+        ? {
+            name: page.title || toolInfo.fallbackTitle,
+            description: toolInfo.description,
+            category: toolInfo.category,
+          }
+        : undefined,
+    citations: toolInfo?.citations?.(),
   }}
 >
   {
@@ -206,6 +236,17 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
         {page.tool === "creditCardGuide" && <CardGuide client:load />}
         {page.tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
         {page.tool === "retirementGuide" && <RetirementGuide />}
+
+        {updatedDay && (
+          <p
+            class:list={[
+              "mx-auto -mt-10 px-5 pb-16 text-sm text-ink/60",
+              showsCareersRoadmap ? "max-w-6xl" : showsDoseCalculator ? "max-w-xl" : "max-w-3xl",
+            ]}
+          >
+            Last updated <time datetime={updatedDay}>{formatDay(updatedDay)}</time>
+          </p>
+        )}
       </>
     )
   }

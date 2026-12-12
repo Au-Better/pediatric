@@ -1,0 +1,135 @@
+// What each interactive tool is, in one place, for the Interactive Tools page, each tool page's
+// description in search results and link previews, /llms.txt, /llms-full.txt and the structured
+// data that search engines and AI tools read.
+//
+// contentUpdated: the day the tool's facts or wording in the code last changed (its data and
+// component files). A tool page's "Last updated" date is the later of this and the day its Studio
+// page was last published. WHEN YOU CHANGE A TOOL'S FACTS OR WORDING, SET ITS DATE HERE TOO.
+
+import { sources as careersSources } from "./careers/sources";
+import { DOSING_SOURCES } from "./dosing";
+import type { PageSummary } from "../utils/sanity";
+
+export type ToolId = NonNullable<PageSummary["tool"]>;
+
+/** A page or document a tool's facts come from, as the tool lists it. */
+export interface ToolCitation {
+  name: string;
+  url: string;
+  publisher?: string;
+}
+
+export interface ToolInfo {
+  /** The tool's name when its Studio page has no title. */
+  fallbackTitle: string;
+  /** One or two plain sentences on what the tool does. */
+  description: string;
+  /** Who the tool is written for. */
+  audience: "families" | "medicalProfessionals";
+  /**
+   * "app" for a tool that works things out from what the visitor enters; "guide" for a page of
+   * reference information (it may have a small calculator). Search engines and AI tools are told
+   * an app is a web application.
+   */
+  kind: "app" | "guide";
+  /** The schema.org application category (https://schema.org/applicationCategory). */
+  category: "HealthApplication" | "FinanceApplication" | "EducationalApplication";
+  /** Medical information for families, marked as a medical page for search engines and AI tools. */
+  medical?: boolean;
+  /** YYYY-MM-DD: the day the tool's facts or wording in the code last changed. See the note above. */
+  contentUpdated: string;
+  /** Listed on the Interactive Tools page. */
+  onToolsPage: boolean;
+  /** The sources the tool lists on its page, when that list is the same for every visitor. */
+  citations?: () => ToolCitation[];
+}
+
+export const TOOLS: Record<ToolId, ToolInfo> = {
+  careersRoadmap: {
+    kind: "app",
+    fallbackTitle: "Careers in medicine",
+    description:
+      "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
+    audience: "families",
+    category: "EducationalApplication",
+    contentUpdated: "2026-11-10",
+    onToolsPage: true,
+    citations: () =>
+      Object.values(careersSources).map((s) => ({
+        name: s.title,
+        url: s.url,
+        publisher: s.publisher,
+      })),
+  },
+  doseCalculator: {
+    kind: "app",
+    fallbackTitle: "Children's dose calculator",
+    description:
+      "Answer a few questions to find a dose of liquid Tylenol, Motrin or Advil for your child by weight.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-11-13",
+    onToolsPage: true,
+    citations: () => DOSING_SOURCES.map((s) => ({ name: s.title, url: s.url })),
+  },
+  paycheckBreakdown: {
+    kind: "app",
+    fallbackTitle: "Where a doctor's paycheck goes",
+    description:
+      "See a resident's or attending's monthly pay, what comes out for taxes, retirement and insurance, and what's left to spend.",
+    audience: "medicalProfessionals",
+    category: "FinanceApplication",
+    contentUpdated: "2026-11-15",
+    onToolsPage: true,
+  },
+  billTracker: {
+    kind: "app",
+    fallbackTitle: "Bills and loans tracker",
+    description:
+      "Keep track of loans, credit cards, rent or a mortgage: what's due next and how long each debt will take to pay off. Saved only in your browser.",
+    audience: "medicalProfessionals",
+    category: "FinanceApplication",
+    contentUpdated: "2026-11-15",
+    onToolsPage: true,
+  },
+  creditCardGuide: {
+    kind: "app",
+    fallbackTitle: "Credit cards for doctors",
+    description:
+      "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
+    audience: "medicalProfessionals",
+    category: "FinanceApplication",
+    contentUpdated: "2026-11-15",
+    onToolsPage: true,
+  },
+  bankAccountsGuide: {
+    kind: "guide",
+    fallbackTitle: "Checking, savings, HYSAs and CDs",
+    description:
+      "Checking, savings, high-yield savings accounts and CDs side by side: how their interest is taxed, how deposit insurance works, and what interest is worth after tax.",
+    audience: "medicalProfessionals",
+    category: "FinanceApplication",
+    contentUpdated: "2026-11-15",
+    onToolsPage: false,
+  },
+  retirementGuide: {
+    kind: "guide",
+    fallbackTitle: "Retirement accounts",
+    description:
+      "The retirement accounts doctors usually have (403(b) or 401(k), 457(b), traditional and Roth IRAs, the backdoor Roth IRA and HSAs), choosing Roth or traditional, and this year's and next year's contribution limits.",
+    audience: "medicalProfessionals",
+    category: "FinanceApplication",
+    contentUpdated: "2026-11-15",
+    onToolsPage: false,
+  },
+};
+
+/** The tools in the order the Interactive Tools page shows them. */
+export const TOOLS_PAGE_ORDER: ToolId[] = [
+  "careersRoadmap",
+  "doseCalculator",
+  "paycheckBreakdown",
+  "billTracker",
+  "creditCardGuide",
+];

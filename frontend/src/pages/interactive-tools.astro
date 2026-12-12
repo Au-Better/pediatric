@@ -4,51 +4,17 @@
 // set to it, so the cards follow those pages if they are moved or renamed in the Studio. A tool
 // with no published page gets no card.
 import Layout from "../layouts/Layout.astro";
-import { getPages, pagePath, type PageSummary } from "../utils/sanity";
+import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
+import { getPages, pagePath } from "../utils/sanity";
 import { canonicalUrl } from "../utils/seo";
 
 const pages = await getPages();
 
-// The tools in the order they are shown, each with a one-line description for its card.
+// The tools in the order they are shown, each with a one-line description for its card. The
+// descriptions live in data/tools.ts, which the site's search and AI descriptions also use.
 // A card shows its Studio page's title, or the fallback name if that page has no title.
-const tools: {
-  tool: NonNullable<PageSummary["tool"]>;
-  fallbackTitle: string;
-  description: string;
-}[] = [
-  {
-    tool: "careersRoadmap",
-    fallbackTitle: "Careers in medicine",
-    description:
-      "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
-  },
-  {
-    tool: "doseCalculator",
-    fallbackTitle: "Children's dose calculator",
-    description:
-      "Answer a few questions to find a dose of liquid Tylenol, Motrin or Advil for your child by weight.",
-  },
-  {
-    tool: "paycheckBreakdown",
-    fallbackTitle: "Where a doctor's paycheck goes",
-    description:
-      "See a resident's or attending's monthly pay, what comes out for taxes, retirement and insurance, and what's left to spend.",
-  },
-  {
-    tool: "billTracker",
-    fallbackTitle: "Bills and loans tracker",
-    description:
-      "Keep track of loans, credit cards, rent or a mortgage: what's due next and how long each debt will take to pay off. Saved only in your browser.",
-  },
-  {
-    tool: "creditCardGuide",
-    fallbackTitle: "Credit cards for doctors",
-    description:
-      "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
-  },
-];
-
-const cards = tools.flatMap(({ tool, fallbackTitle, description }) => {
+const cards = TOOLS_PAGE_ORDER.flatMap((tool) => {
+  const { fallbackTitle, description } = TOOLS[tool];
   const page = pages.find((p) => p.tool === tool);
   return page
     ? [{ title: page.title || fallbackTitle, href: pagePath(page, pages), description }]
@@ -62,6 +28,12 @@ const cards = tools.flatMap(({ tool, fallbackTitle, description }) => {
   page={{
     name: "Interactive Tools",
     kind: "CollectionPage",
+    // The tools, in the order shown, for the structured data that search engines and AI tools read.
+    items: cards.map((card) => ({
+      name: card.title,
+      url: canonicalUrl(card.href),
+      description: card.description,
+    })),
     breadcrumbs: [
       { name: "Home", url: canonicalUrl("/") },
       { name: "Interactive Tools", url: canonicalUrl("/interactive-tools") },
