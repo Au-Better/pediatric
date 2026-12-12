@@ -19,6 +19,10 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Pull request builds run `wrangler preview`, which needs this block to exist.
+  // It is empty on purpose: previews get no VISITS database, so preview page views
+  // are not counted with the real visitors (src/utils/visits.ts handles a missing database).
+  "previews": {},
   "observability": {
     "logs": {
       "enabled": true,
