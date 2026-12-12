@@ -21,9 +21,15 @@ interface Props {
   size?: number;
   /** Where the rings' centre sits from the top of the heading, in ems: the middle of the first line. */
   top?: number;
+  /**
+   * "inverted" for a heading in cream on the red page of the Opinion section (see Layout): the
+   * rings are then yellow and cream. Cream heading text stays at least 3.8:1 against the darker
+   * red behind a yellow ring, and 4.7:1 behind a cream one.
+   */
+  tone?: "standard" | "inverted";
 }
 
-const { align = "start", size = 3.6, top = 0.625 } = Astro.props;
+const { align = "start", size = 3.6, top = 0.625, tone = "standard" } = Astro.props;
 
 // Inner ring first. Each is one pen loop that runs a little past where it started.
 const RINGS = [
@@ -33,8 +39,11 @@ const RINGS = [
   "M19.4 58.3C22.9 53.9 32.4 38.8 40.8 31.5C49.1 24.2 59.2 18.2 69.4 14.5C79.5 10.8 91.0 8.8 101.6 9.2C112.2 9.6 123.5 12.5 133.0 17.0C142.6 21.6 151.7 28.7 159.0 36.5C166.3 44.3 172.4 54.0 176.9 63.9C181.3 73.8 184.6 84.9 185.7 95.9C186.8 107.0 186.5 119.3 183.5 130.1C180.6 140.9 175.1 152.4 168.0 160.9C160.9 169.5 150.7 176.8 140.9 181.2C131.1 185.5 119.5 187.1 109.1 187.2C98.7 187.3 88.2 184.9 78.6 181.7C68.9 178.4 59.6 173.8 51.3 167.8C43.0 161.8 34.7 154.4 28.7 145.7C22.7 136.9 17.5 126.1 15.3 115.4C13.0 104.7 13.1 92.3 15.4 81.6C17.7 70.9 22.9 60.0 29.0 51.1C35.1 42.3 48.2 32.3 52.1 28.5"
 ];
 // Yellow and red take turns, starting from the inside. Red stays faint (see Contrast above).
-const STROKES = ["#FDDD5D", "#ED1D27", "#FDDD5D", "#ED1D27"];
-const OPACITIES = [0.75, 0.12, 0.75, 0.12];
+const STROKES =
+  tone === "inverted"
+    ? ["#FDDD5D", "#F5EEE1", "#FDDD5D", "#F5EEE1"]
+    : ["#FDDD5D", "#ED1D27", "#FDDD5D", "#ED1D27"];
+const OPACITIES = tone === "inverted" ? [0.3, 0.15, 0.3, 0.15] : [0.75, 0.12, 0.75, 0.12];
 ---
 
 <span

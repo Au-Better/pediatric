@@ -7,6 +7,7 @@ import {
   isRealText,
   isUnderDevelopment,
   pagePath,
+  type Opinion,
   type PageSummary,
 } from "./sanity";
 
@@ -88,6 +89,24 @@ export function pageDescription(page: PageSummary): string | undefined {
   }
   if (isRealText(page.intro)) return shortDescription(page.intro!);
   const body = plainText(page.body);
+  return body ? shortDescription(body) : undefined;
+}
+
+/** About how many minutes the Studio body content takes to read, at 200 words a minute. */
+export function readingMinutes(blocks: PortableTextBlock[] | undefined): number | undefined {
+  const words = plainText(blocks).split(/\s+/).filter(Boolean).length;
+  return words > 0 ? Math.max(1, Math.round(words / 200)) : undefined;
+}
+
+/**
+ * An opinion piece's description for search results, from the first of these that has real text:
+ * the SEO field's meta description, the summary, the body. Undefined when none has.
+ */
+export function opinionDescription(opinion: Opinion): string | undefined {
+  if (isRealText(opinion.seo?.metaDescription))
+    return shortDescription(opinion.seo!.metaDescription!);
+  if (isRealText(opinion.summary)) return shortDescription(opinion.summary!);
+  const body = plainText(opinion.body);
   return body ? shortDescription(body) : undefined;
 }
 
@@ -213,6 +232,21 @@ export interface PageInfo {
   citations?: ToolCitation[];
   /** For a page that lists other pages (such as Interactive Tools): those pages, in order. */
   items?: { name: string; url: string; description?: string }[];
+  /** For a page that is one signed piece of writing, such as an opinion piece. */
+  article?: ArticleInfo;
+}
+
+/** A signed piece of writing on a page, for search engines and AI tools. */
+export interface ArticleInfo {
+  headline: string;
+  /** The section it belongs to, such as "Opinion". */
+  section: string;
+  authorName?: string;
+  /** The date shown on the piece, as YYYY-MM-DD. */
+  datePublished?: string;
+  /** When it was last changed, as a full date and time. */
+  dateModified?: string;
+  image?: string;
 }
 
 /**
@@ -307,6 +341,33 @@ export function structuredData(page: PageInfo): Record<string, unknown> {
         url: item.url,
         ...(item.description ? { description: item.description } : {}),
       })),
+    });
+  }
+
+  if (page.article) {
+    const { headline, section, authorName, datePublished, dateModified, image } = page.article;
+    graph.push({
+      "@type": "Article",
+      "@id": `${page.url}#article`,
+      headline,
+      articleSection: section,
+      // Pieces by Jake point to the same Person entry as the site's founder.
+      ...(authorName
+        ? {
+            author:
+              authorName.trim() === FOUNDER.name
+                ? { "@id": FOUNDER_ID }
+                : { "@type": "Person", name: authorName },
+          }
+        : {}),
+      ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
+      ...(image ? { image } : {}),
+      ...(page.description ? { description: page.description } : {}),
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntityOfPage: { "@id": pageId },
+      isPartOf: { "@id": WEBSITE_ID },
+      inLanguage: "en-US",
     });
   }
 

@@ -40,3 +40,91 @@ body {
     transparent 3px 7px
   );
 }
+
+/*
+ * Inverted pages (the Opinion section): the site's colours turned around, with cream text on a
+ * red page instead of red on cream. Layout.astro adds "tone-inverted" to <html> for them.
+ * The page is the darker brand red, because cream text on it is 5.7:1 (passes WCAG AA for body
+ * text), while cream on the brighter brand red is only 3.79:1. Yellow on it is 4.9:1.
+ */
+html.tone-inverted {
+  background-color: var(--color-brand-red-dark);
+  /* A faint paper grain over the red, so the page reads like printed stock rather than a flat
+     screen colour. It only darkens the red a little, so the text contrast stays the same or
+     better. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  color: var(--color-cream);
+}
+html.tone-inverted ::selection {
+  background-color: var(--color-cream);
+  color: var(--color-brand-red-dark);
+}
+
+/* The logo in cream: the red logo file used as a stencil, filled with cream. */
+.logo-cream {
+  display: inline-block;
+  aspect-ratio: 480 / 561;
+  background-color: var(--color-cream);
+  -webkit-mask: url("/logo.png") center / contain no-repeat;
+  mask: url("/logo.png") center / contain no-repeat;
+}
+
+/* The looping logo on an inverted page's "Under development" screen is drawn in cream. */
+html.tone-inverted .ab-loader .ab-ink {
+  stroke: var(--color-cream);
+}
+
+/* Studio body text on an inverted page: cream text, yellow links. */
+.prose-inverted {
+  --tw-prose-body: var(--color-cream);
+  --tw-prose-headings: var(--color-cream);
+  --tw-prose-lead: var(--color-cream);
+  --tw-prose-links: var(--color-brand-yellow);
+  --tw-prose-bold: var(--color-cream);
+  --tw-prose-counters: var(--color-cream);
+  --tw-prose-bullets: var(--color-cream);
+  --tw-prose-hr: rgb(245 238 225 / 0.4);
+  --tw-prose-quotes: var(--color-cream);
+  --tw-prose-quote-borders: var(--color-brand-yellow);
+  --tw-prose-captions: var(--color-cream);
+  --tw-prose-code: var(--color-cream);
+  --tw-prose-th-borders: rgb(245 238 225 / 0.5);
+  --tw-prose-td-borders: rgb(245 238 225 / 0.3);
+}
+
+/* Opinion pieces: the first paragraph opens with a big yellow drop cap, and pull quotes get a
+   large yellow quotation mark instead of a side rule. Yellow on the dark red is 4.9:1. */
+.prose-inverted > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 4.2em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--color-brand-yellow);
+}
+.prose-inverted blockquote {
+  position: relative;
+  margin-block: 2em;
+  border-inline-start: 0;
+  padding-inline-start: 2.6em;
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.prose-inverted blockquote::before {
+  content: "\201C";
+  position: absolute;
+  inset-inline-start: 0;
+  top: -0.15em;
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand-yellow);
+}
+.prose-inverted blockquote p:first-of-type::before,
+.prose-inverted blockquote p:last-of-type::after {
+  content: none;
+}

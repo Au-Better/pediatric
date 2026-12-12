@@ -12,7 +12,14 @@ import type { APIRoute } from "astro";
 import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
 import { portableTextToMarkdown } from "../utils/markdown";
-import { getPages, getSiteSettings, isRealText, pagePath, type PageSummary } from "../utils/sanity";
+import {
+  getOpinions,
+  getPages,
+  getSiteSettings,
+  isRealText,
+  pagePath,
+  type PageSummary,
+} from "../utils/sanity";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -20,8 +27,10 @@ import {
   formatDay,
   isListedInSearchEngines,
   listedPages,
+  opinionDescription,
   pageHasOwnContent,
   pageUpdatedDay,
+  siteDay,
 } from "../utils/seo";
 
 /** Square brackets taken out, so a title can't break a Markdown link. */
@@ -35,7 +44,11 @@ export const GET: APIRoute = async ({ url }) => {
     });
   }
 
-  const [pages, settings] = await Promise.all([getPages(), getSiteSettings()]);
+  const [pages, settings, opinions] = await Promise.all([
+    getPages(),
+    getSiteSettings(),
+    getOpinions(),
+  ]);
   const { sections, standalone } = siteOutline(pages);
   // Built pages only: a page still under development is left out, as in the sitemap.
   const listedIds = new Set(listedPages(pages).map((p) => p._id));
@@ -121,6 +134,35 @@ export const GET: APIRoute = async ({ url }) => {
         : [];
     }),
     "",
+    // The Opinion section, once it has a published piece: each piece with its author and dates.
+    ...(opinions.length > 0
+      ? [
+          "## Opinion",
+          "",
+          `Address: ${canonicalUrl("/opinion")}`,
+          "",
+          "Signed pieces that share the author's own views. They are opinions, not medical advice for anyone's child.",
+          "",
+          ...opinions.flatMap((opinion) => {
+            const parts = [
+              `### ${opinion.title || "Opinion"}`,
+              "",
+              `Address: ${canonicalUrl(`/opinion/${opinion.slug}`)}`,
+            ];
+            if (isRealText(opinion.author)) parts.push(`Author: ${opinion.author!.trim()}`);
+            if (opinion.publishedAt) parts.push(`Published: ${formatDay(opinion.publishedAt)}`);
+            const updated = opinion._updatedAt ? siteDay(opinion._updatedAt) : undefined;
+            if (updated) parts.push(`Last updated: ${formatDay(updated)}`);
+            const summary = isRealText(opinion.summary)
+              ? opinion.summary!.trim()
+              : opinionDescription(opinion);
+            if (summary) parts.push("", summary);
+            const body = portableTextToMarkdown(opinion.body, 2);
+            if (body) parts.push("", body);
+            return [...parts, ""];
+          }),
+        ]
+      : []),
     ...standalone.flatMap((p) => [pageText(p), ""]),
   ].join("\n");
 

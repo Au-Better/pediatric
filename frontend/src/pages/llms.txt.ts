@@ -5,12 +5,13 @@
 // /llms-full.txt has the full text of the same pages.
 import type { APIRoute } from "astro";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
-import { getPages, pagePath, type PageSummary } from "../utils/sanity";
+import { getOpinions, getPages, pagePath, type PageSummary } from "../utils/sanity";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
   canonicalUrl,
   isListedInSearchEngines,
+  opinionDescription,
   pageDescription,
 } from "../utils/seo";
 
@@ -27,6 +28,7 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   const pages = await getPages();
+  const opinions = await getOpinions();
   const { sections, standalone } = siteOutline(pages);
   const pageLine = (page: PageSummary) =>
     line(page.title || SITE_NAME, pagePath(page, pages), pageDescription(page));
@@ -49,6 +51,23 @@ export const GET: APIRoute = async ({ url }) => {
       ...below.map(pageLine),
       "",
     ]),
+    ...(opinions.length > 0
+      ? [
+          "## Opinion",
+          "",
+          "Signed pieces that share the author's own views. They are opinions, not medical advice.",
+          "",
+          line("Opinion", "/opinion", "All of Au Better's opinion pieces, newest first."),
+          ...opinions.map((opinion) =>
+            line(
+              opinion.title || "Opinion",
+              `/opinion/${opinion.slug}`,
+              opinionDescription(opinion),
+            ),
+          ),
+          "",
+        ]
+      : []),
     "## More from Au Better",
     "",
     line(
