@@ -12,9 +12,11 @@ interface Props {
   backHref: string;
   /** The back button's label: "Go back" or "Back to home". */
   backLabel: string;
+  /** True on a page with the site's colours turned around (red page, cream text): see Layout. */
+  inverted?: boolean;
 }
 
-const { pageTitle, backHref, backLabel } = Astro.props;
+const { pageTitle, backHref, backLabel, inverted = false } = Astro.props;
 ---
 
 <section
@@ -25,26 +27,44 @@ const { pageTitle, backHref, backLabel } = Astro.props;
 
   {
     pageTitle && (
-      <p class="mt-8 text-sm font-bold tracking-widest text-ink/60 uppercase">{pageTitle}</p>
+      <p
+        class:list={[
+          "mt-8 text-sm font-bold tracking-widest uppercase",
+          inverted ? "text-cream/90" : "text-ink/60",
+        ]}
+      >
+        {pageTitle}
+      </p>
     )
   }
 
   <h1
     id="under-development-heading"
     class:list={[
-      "font-display text-4xl leading-tight font-bold text-balance text-brand-red md:text-5xl",
+      "font-display text-4xl leading-tight font-bold text-balance md:text-5xl",
+      inverted ? "text-cream" : "text-brand-red",
       pageTitle ? "mt-3" : "mt-8",
     ]}
   >
     Under development… check back soon.
   </h1>
-  <p class="mt-4 max-w-xl text-xl leading-relaxed text-balance text-ink/80">
+  <p
+    class:list={[
+      "mt-4 max-w-xl text-xl leading-relaxed text-balance",
+      inverted ? "text-cream/90" : "text-ink/80",
+    ]}
+  >
     This page is still in the waiting room. The doctor will see it shortly.
   </p>
 
   <a
     href={backHref}
-    class="mt-8 rounded-full bg-brand-red px-6 py-3 font-display text-lg font-semibold text-cream no-underline transition-colors hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+    class:list={[
+      "mt-8 rounded-full px-6 py-3 font-display text-lg font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+      inverted
+        ? "bg-cream text-brand-red-dark hover:bg-brand-yellow focus-visible:outline-cream"
+        : "bg-brand-red text-cream hover:bg-brand-red-dark focus-visible:outline-brand-red",
+    ]}
   >
     ← {backLabel}
   </a>

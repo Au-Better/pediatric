@@ -3,7 +3,7 @@
 // Pages still under development are left out, and the list is empty while "Show the site in
 // search engines" is off in the Studio's Site settings (or on any address but the main one).
 import type { APIRoute } from "astro";
-import { getPages, getSiteSettings, pagePath } from "../utils/sanity";
+import { getOpinions, getPages, getSiteSettings, pagePath } from "../utils/sanity";
 import {
   canonicalUrl,
   isListedInSearchEngines,
@@ -42,6 +42,17 @@ export const GET: APIRoute = async ({ url }) => {
         loc: canonicalUrl(pagePath(page, pages)),
         lastmod: pageUpdatedDay(page),
       });
+    }
+    // The Opinion section is listed once it has at least one published piece.
+    const opinions = await getOpinions();
+    if (opinions.length > 0) {
+      entries.push({ loc: canonicalUrl("/opinion") });
+      for (const opinion of opinions) {
+        entries.push({
+          loc: canonicalUrl(`/opinion/${opinion.slug}`),
+          lastmod: opinion._updatedAt ? siteDay(opinion._updatedAt) : undefined,
+        });
+      }
     }
   }
 
