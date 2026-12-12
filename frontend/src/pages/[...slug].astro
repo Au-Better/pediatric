@@ -143,9 +143,13 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
           ]}
         >
           <h1
-            class="relative font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl"
+            class:list={[
+              "relative font-display text-5xl font-bold leading-tight md:text-6xl",
+              // The sick child guide keeps to cream, ink and one red, and saves the red for emergencies.
+              showsSickChildGuide ? "text-ink" : "text-brand-red",
+            ]}
           >
-            <GrowthRings />
+            {!showsSickChildGuide && <GrowthRings />}
             {page.title}
           </h1>
           {showIntro && (

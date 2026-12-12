@@ -1,17 +1,20 @@
 /* Styles for the "My kid is sick. What do I do?" guide (renderSickChildGuide.ts).
-   Plain CSS with sk- class names, using the site's theme colors, so a standalone preview can use
-   the same file. The fallbacks after each var() are the theme's own values. */
+   Plain CSS with sk- class names, so a standalone preview can use the same file.
+
+   Three colors only: the site's cream ground, ink, and one red. Red means "emergency" and is
+   used for nothing else: the 911 panel and the "go to the emergency room" parts. Everything
+   else is ink on cream, told apart by weight, size, borders and shapes rather than color.
+   The red is the theme's darker brand red, because cream or white text on the lighter brand
+   red is below WCAG AA for normal-size text (3.8:1); on the darker red it is 5.7:1 or more.
+   The fallbacks after each var() are the theme's own values. */
 
 .sk-guide {
   --sk-ink: var(--color-ink, #1f1f1f);
-  --sk-red: var(--color-brand-red, #ed1d27);
-  --sk-red-dark: var(--color-brand-red-dark, #ba121b);
-  --sk-yellow: var(--color-brand-yellow, #fddd5d);
-  --sk-cream-light: var(--color-cream-light, #faf6ee);
-  --sk-line: var(--color-line, #e6dfd2);
-  --sk-red-tint: var(--color-red-tint, #fbe6e4);
-  --sk-warn: var(--color-warn, #fff6d6);
-  --sk-warn-line: var(--color-warn-line, #f0d36a);
+  --sk-cream: var(--color-cream, #f5eee1);
+  --sk-red: var(--color-brand-red-dark, #ba121b);
+  /* Lines and soft fills are the ink itself at low strength, so they add no new color. */
+  --sk-line: rgb(31 31 31 / 0.16);
+  --sk-soft: rgb(31 31 31 / 0.05);
   color: var(--sk-ink);
   line-height: 1.55;
   text-align: left;
@@ -20,162 +23,165 @@
 .sk-guide h3,
 .sk-guide h4 {
   font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0;
 }
-.sk-guide h2 { font-size: 1.45rem; font-weight: 600; }
+.sk-guide h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
 .sk-guide h3 { font-size: 1.15rem; font-weight: 600; }
-.sk-guide h4 { font-size: 0.95rem; font-weight: 600; }
+.sk-guide h4 { font-size: 0.95rem; font-weight: 700; }
 .sk-guide p { margin: 0; }
 .sk-sr {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+.sk-guide a:focus-visible, .sk-guide button:focus-visible, .sk-guide summary:focus-visible {
+  outline: 3px solid var(--sk-ink); outline-offset: 3px; border-radius: 0.25rem;
+}
 
-.sk-disclaimer { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.25rem !important; }
+.sk-disclaimer { font-size: 0.9rem; opacity: 0.75; margin-bottom: 1.25rem !important; }
 
 .sk-list { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
-.sk-list li::marker { color: var(--sk-red); }
 .sk-cite { font-size: 0.68em; margin-left: 0.15em; white-space: nowrap; }
-.sk-cite a { color: inherit; opacity: 0.65; text-decoration: none; }
+.sk-cite a { color: inherit; opacity: 0.75; text-decoration: none; }
 .sk-cite a:hover { opacity: 1; text-decoration: underline; }
 .sk-agetag {
-  display: inline-block; font-size: 0.75rem; font-weight: 700;
-  background: var(--sk-cream-light); border: 1px solid var(--sk-line);
-  border-radius: 999px; padding: 0 0.5rem; margin-right: 0.25rem; vertical-align: 0.1em;
+  display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 0 0.5rem;
+  margin-right: 0.3rem; vertical-align: 0.12em;
 }
 .sk-guide[data-age] .sk-agetag { display: none; }
-.sk-link { color: var(--sk-red-dark); font-weight: 700; text-underline-offset: 2px; }
+.sk-link { color: inherit; font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .sk-more { font-size: 0.92em; white-space: nowrap; }
-.sk-more .sk-link::before { content: "→ "; }
-.sk-link-pending { color: #8a8378; font-weight: 600; text-decoration: underline dashed; }
+.sk-more .sk-link::before { content: "\2192  "; }
+.sk-link-pending { color: inherit; opacity: 0.7; font-weight: 600; text-decoration: underline dashed; }
 .sk-link-pending small { font-weight: 400; }
 
-/* First screen: emergencies only, in ink and one red, with one button */
+/* First screen: emergencies only. The 911 signs sit on one solid red panel; the rest is ink. */
 .sk-js[data-stage="emergency"] .sk-stage-help,
 .sk-js[data-stage="help"] .sk-stage-emergency { display: none; }
-.sk-911 h2, .sk-other h2 { color: var(--sk-red); }
-.sk-911 > .sk-list { font-size: 1.15rem; font-weight: 700; gap: 0.55rem; }
-.sk-other { margin-top: 2rem; }
+.sk-911 {
+  background: var(--sk-red); color: var(--sk-cream);
+  border-radius: 1.5rem; padding: 1.6rem 1.5rem 1.75rem;
+}
+.sk-911 h2 { font-size: 2rem; }
+.sk-911 > .sk-list { font-size: 1.2rem; font-weight: 700; gap: 0.6rem; margin-top: 0.9rem; }
+.sk-911 a:focus-visible { outline-color: var(--sk-cream); }
+.sk-911 .sk-cite a { opacity: 0.95; }
+.sk-other { margin-top: 2.25rem; }
 .sk-lines { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.3rem; font-size: 0.95rem; }
-.sk-lines a { color: inherit; font-weight: 700; }
-.sk-stage-emergency .sk-cite { opacity: 0.6; }
+.sk-lines a { color: inherit; font-weight: 800; }
 .sk-continue {
   display: block; margin-top: 2.25rem; padding: 1.05rem 1.5rem; border-radius: 999px; text-align: center;
-  background: var(--sk-red); color: #fff; text-decoration: none;
+  background: var(--sk-ink); color: var(--sk-cream); text-decoration: none;
   font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-size: 1.35rem; font-weight: 600;
 }
-.sk-continue:hover { background: var(--sk-red-dark); }
-.sk-continue:focus-visible, .sk-back:focus-visible { outline: 3px solid var(--sk-yellow); outline-offset: 3px; }
+.sk-continue::after { content: "  \2192"; }
+.sk-continue:hover { opacity: 0.88; }
 .sk-stage-help { margin-top: 2.5rem; }
 .sk-js .sk-stage-help { margin-top: 0; }
-.sk-back { display: inline-block; color: var(--sk-red-dark); font-weight: 700; margin-bottom: 1.25rem; text-underline-offset: 2px; }
+.sk-back { display: inline-block; color: inherit; font-weight: 800; margin-bottom: 1.25rem; text-underline-offset: 3px; }
 .sk-back::before { content: "\2190  "; }
 
 /* Print button and "Other emergencies" */
 .sk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.5rem !important; }
 .sk-print {
-  font: inherit; font-weight: 700; cursor: pointer; padding: 0.45rem 1rem; border-radius: 999px;
-  background: #fff; color: var(--sk-red-dark); border: 2px solid var(--sk-red);
+  font: inherit; font-weight: 800; cursor: pointer; padding: 0.4rem 1rem; border-radius: 999px;
+  background: transparent; color: var(--sk-ink); border: 2px solid var(--sk-ink);
 }
-.sk-print:hover { background: var(--sk-red); color: #fff; }
-.sk-print-note { font-size: 0.85rem; opacity: 0.75; }
-.sk-emergencies { margin-top: 0.6rem; border-top: 1px solid var(--sk-line); }
-.sk-emergency { border-bottom: 1px solid var(--sk-line); padding: 0.7rem 0.15rem; }
+.sk-print:hover { background: var(--sk-ink); color: var(--sk-cream); }
+.sk-print-note { font-size: 0.85rem; opacity: 0.7; }
+.sk-emergencies { margin-top: 0.75rem; border-top: 2px solid var(--sk-ink); }
+.sk-emergency { border-bottom: 1px solid var(--sk-line); padding: 0.75rem 0.15rem; }
 .sk-emergency summary {
   cursor: pointer; font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
-  font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between;
+  font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
 }
 .sk-emergency summary::-webkit-details-marker { display: none; }
-.sk-emergency summary::after { content: "+"; color: var(--sk-red); font-weight: 700; }
+.sk-emergency summary::after { content: "+"; font-weight: 700; }
 .sk-emergency[open] summary::after { content: "\2212"; }
 .sk-emergency .sk-list { margin-bottom: 0.4rem; }
 
 /* Steps */
-.sk-step { margin-top: 2.25rem; }
+.sk-step { margin-top: 2.75rem; }
 .sk-num {
-  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem;
-  border-radius: 999px; background: var(--sk-red); color: #fff;
-  font-size: 1rem; margin-right: 0.35rem; vertical-align: 0.15em;
+  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
+  border-radius: 999px; background: var(--sk-ink); color: var(--sk-cream);
+  font-size: 1rem; margin-right: 0.4rem; vertical-align: 0.15em;
 }
-.sk-hint { margin-top: 0.35rem !important; opacity: 0.85; }
+.sk-hint { margin-top: 0.35rem !important; opacity: 0.8; }
 
 .sk-chips { border: 0; padding: 0; margin: 0.85rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .sk-chip { cursor: pointer; }
 .sk-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .sk-chip span {
   display: inline-block; padding: 0.45rem 0.95rem; border-radius: 999px;
-  background: #fff; border: 2px solid var(--sk-line); font-weight: 700; font-size: 0.95rem;
+  border: 2px solid var(--sk-line); font-weight: 700; font-size: 0.95rem;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.sk-chip:hover span { border-color: var(--sk-red); }
-.sk-chip input:checked + span { background: var(--sk-red); border-color: var(--sk-red); color: #fff; }
-.sk-chip input:focus-visible + span { outline: 3px solid var(--sk-yellow); outline-offset: 2px; }
+.sk-chip:hover span { border-color: var(--sk-ink); }
+.sk-chip input:checked + span { background: var(--sk-ink); border-color: var(--sk-ink); color: var(--sk-cream); }
+.sk-chip input:focus-visible + span { outline: 3px solid var(--sk-ink); outline-offset: 2px; }
 
 .sk-agenotes { display: grid; gap: 0.75rem; margin-top: 1rem; }
-.sk-agenote, .sk-always {
-  background: #fff; border: 1px solid var(--sk-line); border-radius: 1rem; padding: 0.9rem 1.1rem;
-}
-.sk-always { margin-top: 0.75rem; background: var(--sk-warn); border-color: var(--sk-warn-line); }
+.sk-agenote, .sk-always { border: 1px solid var(--sk-line); border-radius: 1rem; padding: 0.9rem 1.1rem; }
+.sk-always { margin-top: 0.75rem; border: 2px solid var(--sk-ink); }
 .sk-always h3 { font-size: 1rem; }
 /* With no age picked, the age notes fold away behind the picker. Without the filter script
    (no sk-js class) they all stay in view, since there is no picker to open them. */
 .sk-guide.sk-js:not([data-age]) .sk-agenote { display: none; }
 
-.sk-filter-note { margin-top: 0.75rem !important; font-size: 0.9rem; opacity: 0.8; }
+.sk-filter-note { margin-top: 0.75rem !important; font-size: 0.9rem; opacity: 0.75; }
 
 .sk-cards { display: grid; gap: 1rem; margin-top: 1.1rem; }
 .sk-card {
-  background: #fff; border: 1px solid var(--sk-line); border-radius: 1.1rem; padding: 1.1rem 1.25rem;
+  border: 1px solid var(--sk-line); border-radius: 1.1rem; padding: 1.1rem 1.25rem;
   scroll-margin-top: 1rem;
 }
 .sk-about { margin-top: 0.4rem; display: grid; gap: 0.4rem; }
-.sk-block { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--sk-line); }
+.sk-block { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--sk-line); }
+/* The three levels are told apart by a dot that fills up: empty, half, full. Only the last is red. */
 .sk-block h4::before {
-  content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 999px;
-  margin-right: 0.45rem; vertical-align: 0.05em;
+  content: ""; display: inline-block; box-sizing: border-box; width: 0.75rem; height: 0.75rem;
+  border-radius: 999px; border: 2px solid currentColor; margin-right: 0.5rem; vertical-align: -0.02em;
 }
-.sk-home h4::before { background: #4c9a5b; }
-.sk-today h4::before { background: var(--sk-yellow); border: 1px solid #c9a72a; }
-.sk-er h4::before { background: var(--sk-red); }
-.sk-er h4 { color: var(--sk-red-dark); }
+.sk-today h4::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.sk-er h4 { color: var(--sk-red); }
+.sk-er h4::before { background: currentColor; }
 
-/* Dehydration check */
+/* Dehydration check: same shapes, more border as it gets worse, red only for the ER column. */
 .sk-drygrid { display: grid; gap: 0.75rem; margin-top: 1rem; }
 @media (min-width: 720px) { .sk-drygrid { grid-template-columns: repeat(3, 1fr); } }
-.sk-dry { border-radius: 1rem; padding: 0.9rem 1.1rem; border: 2px solid; }
+.sk-dry { border-radius: 1rem; padding: 0.9rem 1.1rem; border: 1px solid var(--sk-line); }
 .sk-dry h3 { font-size: 1rem; }
-.sk-dry-ok { background: #eef6ef; border-color: #a9d1b0; }
-.sk-dry-today { background: var(--sk-warn); border-color: var(--sk-warn-line); }
-.sk-dry-er { background: var(--sk-red-tint); border-color: var(--sk-red); }
-.sk-dry-er h3 { color: var(--sk-red-dark); }
+.sk-dry-today { border: 2px solid var(--sk-ink); }
+.sk-dry-er { border: 3px solid var(--sk-red); }
+.sk-dry-er h3 { color: var(--sk-red); }
 
 .sk-ladder { margin: 0.75rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; }
-.sk-gut {
-  margin-top: 1rem !important; background: var(--sk-cream-light); border-left: 4px solid var(--sk-yellow);
-  padding: 0.75rem 1rem; border-radius: 0 0.75rem 0.75rem 0;
-}
+.sk-gut { margin-top: 1.25rem !important; border-left: 4px solid var(--sk-ink); padding: 0.2rem 0 0.2rem 1rem; }
 
-.sk-reading { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
-.sk-reading li {
-  background: #fff; border: 1px solid var(--sk-line); border-radius: 0.9rem; padding: 0.7rem 1rem;
-  display: grid; gap: 0.1rem;
-}
-.sk-reading span:not(.sk-link) { font-size: 0.92rem; opacity: 0.85; }
+.sk-reading { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--sk-line); }
+.sk-reading li { border-bottom: 1px solid var(--sk-line); padding: 0.7rem 0.15rem; display: grid; gap: 0.1rem; }
+.sk-reading span:not(.sk-link) { font-size: 0.92rem; opacity: 0.8; }
 
-.sk-sources { margin-top: 2.75rem; font-size: 0.82rem; }
+.sk-sources { margin-top: 3rem; font-size: 0.82rem; }
 .sk-sources h2 { font-size: 1.1rem; }
 .sk-sources ol { margin: 0.6rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
-.sk-sources li:target { background: var(--sk-warn); }
-.sk-sources a { color: var(--sk-red-dark); }
+.sk-sources li:target { background: var(--sk-soft); }
+.sk-sources a { color: inherit; }
 
 [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-chip span { transition: none; }
+}
 
 @media print {
   .sk-chips, .sk-hint, .sk-filter-note, .sk-tools, .sk-continue, .sk-back { display: none !important; }
   .sk-js .sk-stage { display: block !important; }
   .sk-guide { font-size: 11pt; }
+  .sk-911 { background: none; color: var(--sk-ink); border: 3px solid var(--sk-red); }
+  .sk-911 h2 { color: var(--sk-red); }
   .sk-emergency summary::after { content: none; }
-  .sk-cite a, .sk-sources a { color: inherit; }
   .sk-card, .sk-dry, .sk-911 { break-inside: avoid; }
 }
