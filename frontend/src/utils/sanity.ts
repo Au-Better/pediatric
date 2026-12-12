@@ -56,12 +56,14 @@ export interface SiteSettings {
   familyButtonLabel?: string;
   /** Only an explicit true lets search engines list the site; missing or false keeps it hidden. */
   showInSearchEngines?: boolean;
+  /** When the settings were last published, used as the home page's "last changed" date. */
+  _updatedAt?: string;
 }
 
 /** A page as the site needs it. parentId links it to the page above it in the tree. */
 export interface PageSummary {
   _id: string;
-  /** When the page was last published, used as its "last changed" date in the sitemap. */
+  /** When the page was last published, used as its "last changed" date. */
   _updatedAt?: string;
   title?: string;
   slug: string;
@@ -91,7 +93,8 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
       splashIntro,
       medicalButtonLabel,
       familyButtonLabel,
-      showInSearchEngines
+      showInSearchEngines,
+      _updatedAt
     }`,
   );
 }
