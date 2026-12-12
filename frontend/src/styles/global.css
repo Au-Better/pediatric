@@ -49,6 +49,10 @@ body {
  */
 html.tone-inverted {
   background-color: var(--color-brand-red-dark);
+  /* A faint paper grain over the red, so the page reads like printed stock rather than a flat
+     screen colour. It only darkens the red a little, so the text contrast stays the same or
+     better. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   color: var(--color-cream);
 }
 html.tone-inverted ::selection {
@@ -86,4 +90,41 @@ html.tone-inverted .ab-loader .ab-ink {
   --tw-prose-code: var(--color-cream);
   --tw-prose-th-borders: rgb(245 238 225 / 0.5);
   --tw-prose-td-borders: rgb(245 238 225 / 0.3);
+}
+
+/* Opinion pieces: the first paragraph opens with a big yellow drop cap, and pull quotes get a
+   large yellow quotation mark instead of a side rule. Yellow on the dark red is 4.9:1. */
+.prose-inverted > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 4.2em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--color-brand-yellow);
+}
+.prose-inverted blockquote {
+  position: relative;
+  margin-block: 2em;
+  border-inline-start: 0;
+  padding-inline-start: 2.6em;
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.prose-inverted blockquote::before {
+  content: "\201C";
+  position: absolute;
+  inset-inline-start: 0;
+  top: -0.15em;
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand-yellow);
+}
+.prose-inverted blockquote p:first-of-type::before,
+.prose-inverted blockquote p:last-of-type::after {
+  content: none;
 }

@@ -8,13 +8,23 @@
 // The section's colours are the rest of the site's turned around (cream text on a red page), so
 // it looks set apart: see "inverted" in Layout.astro.
 import GrowthRings from "../../components/GrowthRings.astro";
+import OpinionMark from "../../components/OpinionMark.astro";
 import UnderDevelopment from "../../components/UnderDevelopment.astro";
 import Layout from "../../layouts/Layout.astro";
 import { formatDay, getOpinions, isRealText } from "../../utils/sanity";
-import { canonicalUrl } from "../../utils/seo";
+import { canonicalUrl, readingMinutes } from "../../utils/seo";
 
 const opinions = await getOpinions();
 const empty = opinions.length === 0;
+const [latest, ...older] = opinions;
+
+// "Jake Soens · December 12, 2026 · 4 min read", leaving out whatever a piece doesn't have.
+function byline(opinion: (typeof opinions)[number]): string {
+  const minutes = readingMinutes(opinion.body);
+  return [opinion.author, formatDay(opinion.publishedAt), minutes && `${minutes} min read`]
+    .filter(Boolean)
+    .join(" · ");
+}
 
 const description = empty
   ? "This page is under development. Check back soon."
@@ -40,20 +50,49 @@ const description = empty
       <UnderDevelopment pageTitle="Opinion" backHref="/" backLabel="Back to home" inverted />
     ) : (
       <section class="mx-auto max-w-3xl px-5 pt-10 pb-16">
-        <h1 class="relative font-display text-5xl font-bold leading-tight text-cream md:text-6xl">
+        <OpinionMark kind="quote" class="w-20 md:w-24" />
+        <h1 class="relative mt-4 font-display text-5xl font-bold leading-tight text-cream md:text-6xl">
           <GrowthRings tone="inverted" />
           Opinion
         </h1>
-        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-cream/90 md:text-2xl">
+        <OpinionMark kind="squiggle" class="mt-2 h-3 w-40" />
+        <p class="mt-5 max-w-3xl text-xl leading-relaxed text-cream/90 md:text-2xl">
           Signed pieces that share the author's own views. They are opinions, not medical advice
           for your child.
         </p>
 
-        <ul class="mt-10 flex list-none flex-col gap-4 p-0">
-          {opinions.map((opinion) => {
-            const date = formatDay(opinion.publishedAt);
-            const byline = [opinion.author, date].filter(Boolean).join(" · ");
-            return (
+        <!-- The newest piece, larger, on a cream card with a yellow block shadow. -->
+        <a
+          href={`/opinion/${latest.slug}`}
+          class="group mt-10 block rounded-3xl bg-cream px-6 py-7 text-brand-red-dark no-underline shadow-[8px_8px_0_0_var(--color-brand-yellow)] transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[12px_12px_0_0_var(--color-brand-yellow)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-cream motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:px-9 sm:py-9"
+        >
+          <span class="block text-sm font-bold tracking-widest uppercase">Latest</span>
+          <span class="mt-2 flex items-start justify-between gap-4">
+            <span class="font-display text-3xl font-bold leading-tight sm:text-4xl">
+              {latest.title || "Untitled"}
+            </span>
+            <span
+              class="font-display text-4xl font-bold transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </span>
+          {byline(latest) && (
+            <span class="mt-3 block text-sm font-bold tracking-widest text-ink/70 uppercase">
+              {byline(latest)}
+            </span>
+          )}
+          {isRealText(latest.summary) && (
+            <span class="mt-3 block text-lg leading-relaxed text-ink sm:text-xl">
+              {latest.summary}
+            </span>
+          )}
+        </a>
+
+        {older.length > 0 && (
+          <ul class="mt-10 flex list-none flex-col gap-4 p-0">
+            {older.map((opinion) => (
               <li>
                 <a
                   href={`/opinion/${opinion.slug}`}
@@ -64,15 +103,15 @@ const description = empty
                       {opinion.title || "Untitled"}
                     </span>
                     <span
-                      class="font-display text-3xl font-bold text-cream group-hover:text-brand-red-dark group-focus-visible:text-brand-red-dark"
+                      class="font-display text-3xl font-bold text-cream transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-brand-red-dark group-focus-visible:text-brand-red-dark motion-reduce:transition-none"
                       aria-hidden="true"
                     >
                       →
                     </span>
                   </span>
-                  {byline && (
+                  {byline(opinion) && (
                     <span class="mt-2 block text-sm font-bold tracking-widest text-cream/90 uppercase group-hover:text-brand-red-dark group-focus-visible:text-brand-red-dark">
-                      {byline}
+                      {byline(opinion)}
                     </span>
                   )}
                   {isRealText(opinion.summary) && (
@@ -82,9 +121,9 @@ const description = empty
                   )}
                 </a>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        )}
       </section>
     )
   }

@@ -86,6 +86,12 @@ export function pageDescription(page: PageSummary): string | undefined {
  * An opinion piece's description for search results, from the first of these that has real text:
  * the SEO field's meta description, the summary, the body. Undefined when none has.
  */
+/** About how many minutes the Studio body content takes to read, at 200 words a minute. */
+export function readingMinutes(blocks: PortableTextBlock[] | undefined): number | undefined {
+  const words = plainText(blocks).split(/\s+/).filter(Boolean).length;
+  return words > 0 ? Math.max(1, Math.round(words / 200)) : undefined;
+}
+
 export function opinionDescription(opinion: Opinion): string | undefined {
   if (isRealText(opinion.seo?.metaDescription))
     return shortDescription(opinion.seo!.metaDescription!);
