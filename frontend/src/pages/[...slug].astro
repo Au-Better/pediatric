@@ -10,6 +10,7 @@ import CardGuide from "../components/finance/CardGuide";
 import MoneyFlow from "../components/finance/MoneyFlow.astro";
 import PaycheckBreakdown from "../components/finance/PaycheckBreakdown";
 import RetirementGuide from "../components/finance/RetirementGuide";
+import ResearchReviews from "../components/research/ResearchReviews.astro";
 import UnderDevelopment from "../components/UnderDevelopment.astro";
 import { TOOLS } from "../data/tools";
 import Layout from "../layouts/Layout.astro";
@@ -236,6 +237,7 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
         {page.tool === "creditCardGuide" && <CardGuide client:load />}
         {page.tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
         {page.tool === "retirementGuide" && <RetirementGuide />}
+        {page.tool === "researchReviews" && <ResearchReviews />}
 
         {updatedDay && (
           <p
