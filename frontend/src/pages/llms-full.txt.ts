@@ -71,13 +71,15 @@ export const GET: APIRoute = async ({ url }) => {
     if (tool) {
       parts.push(
         "",
-        `This page has an interactive tool that works in the browser. ${tool.description}`,
+        tool.kind === "guide"
+          ? `This page has a reference guide. ${tool.description}`
+          : `This page has an interactive tool that works in the browser. ${tool.description}`,
       );
       const citations = tool.citations?.() ?? [];
       if (citations.length > 0) {
         parts.push(
           "",
-          "Sources the tool lists:",
+          tool.kind === "guide" ? "Sources the guide cites:" : "Sources the tool lists:",
           "",
           ...citations.map(
             (c) => `- ${c.publisher ? `${c.publisher}, ` : ""}[${linkText(c.name)}](${c.url})`,
