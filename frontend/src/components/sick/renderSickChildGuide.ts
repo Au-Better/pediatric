@@ -37,6 +37,9 @@ const esc = (text: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+// A plain printer outline, drawn in the text color.
+const PRINT_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
+
 export function renderSickChildGuide(content: GuideContent, options: RenderOptions): string {
   const { AGES, SOURCES } = content;
   const sourceNumber = new Map(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -184,27 +187,41 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
   </div>
 
   <div class="sk-stage sk-stage-help" id="what-to-do">
-  <a class="sk-back" href="#emergency">Emergency signs</a>
+  <div class="sk-bar">
+    <a class="sk-back" href="#emergency" data-back>Back</a>
+    <button type="button" class="sk-print" data-print hidden aria-label="Print everything on this page" title="Print everything on this page">${PRINT_ICON}</button>
+  </div>
+
+  <section class="sk-q" data-q="age" aria-labelledby="sk-age-title">
+    <h2 id="sk-age-title">How old is your child?</h2>
+    <div class="sk-ages" role="group" aria-labelledby="sk-age-title" data-age-picker>
+      ${AGES.map(
+        (a) => `<button type="button" class="sk-age" data-age-choice="${a.id}">${esc(a.label)}</button>`,
+      ).join("")}
+    </div>
+  </section>
+
+  <section class="sk-q" data-q="symptoms" id="sk-q-symptoms" aria-labelledby="sk-sym-title">
+    <h2 id="sk-sym-title">What's going on?</h2>
+    <fieldset class="sk-chips" data-symptom-picker>
+      <legend class="sk-sr">Symptoms. Pick all that fit.</legend>
+      ${content.SYMPTOMS.map(
+        (s) =>
+          `<label class="sk-chip"><input type="checkbox" value="${s.id}"><span>${esc(s.label)}</span></label>`,
+      ).join("")}
+    </fieldset>
+    <a class="sk-continue" href="#sk-advice">Show what to do</a>
+  </section>
+
+  <div class="sk-advice" id="sk-advice">
+  <p class="sk-answers" data-answers-row hidden><span data-answers></span> <a class="sk-link" href="#what-to-do">Change</a></p>
 
   <p class="sk-disclaimer">This page helps you decide what to do next. It doesn't replace your child's doctor, and it can't examine your child.${
     termsLink ? ` Please read ${termsLink} too.` : ""
   }</p>
 
-  <p class="sk-tools">
-    <button type="button" class="sk-print" data-print hidden>Print this page</button>
-    <span class="sk-print-note" data-print hidden>Prints what you've picked below. To print everything, choose "Show all ages" and pick no symptoms.</span>
-  </p>
-
-  <section class="sk-step" aria-labelledby="sk-age-title">
-    <h2 id="sk-age-title"><span class="sk-num">1</span> How old is your child?</h2>
-    <fieldset class="sk-chips" data-age-picker>
-      <legend class="sk-sr">Age</legend>
-      ${AGES.map(
-        (a) =>
-          `<label class="sk-chip"><input type="radio" name="sk-age" value="${a.id}"><span>${esc(a.label)}</span></label>`,
-      ).join("")}
-      <label class="sk-chip"><input type="radio" name="sk-age" value="" checked><span>Show all ages</span></label>
-    </fieldset>
+  <section class="sk-step sk-first" aria-labelledby="sk-agenotes-title">
+    <h2 id="sk-agenotes-title" class="sk-sr">For your child's age</h2>
     <div class="sk-agenotes">${ageNotes}</div>
     <div class="sk-always">
       <h3>For any fever, call the doctor right away if your child:</h3>
@@ -212,23 +229,14 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     </div>
   </section>
 
-  <section class="sk-step" aria-labelledby="sk-sym-title">
-    <h2 id="sk-sym-title"><span class="sk-num">2</span> What's going on?</h2>
-    <p class="sk-hint">Pick everything that fits. Each one shows what usually helps at home, and when to call or go in.</p>
-    <fieldset class="sk-chips" data-symptom-picker>
-      <legend class="sk-sr">Symptoms</legend>
-      ${content.SYMPTOMS.map(
-        (s) =>
-          `<label class="sk-chip"><input type="checkbox" value="${s.id}"><span>${esc(s.label)}</span></label>`,
-      ).join("")}
-    </fieldset>
-    <p class="sk-filter-note" data-filter-note hidden></p>
+  <section class="sk-step" aria-labelledby="sk-cards-title">
+    <h2 id="sk-cards-title">What to do</h2>
     <div class="sk-cards">${content.SYMPTOMS.map(symptomCard).join("")}</div>
   </section>
 
   <section class="sk-step" id="sk-dehydration" aria-labelledby="sk-dry-title">
-    <h2 id="sk-dry-title"><span class="sk-num">3</span> Is my child getting dehydrated?</h2>
-    <p class="sk-hint">Vomiting, diarrhea and fever all make children lose water. Check these signs, starting from the right.</p>
+    <h2 id="sk-dry-title">Is my child getting dehydrated?</h2>
+    <p class="sk-hint">Vomiting, diarrhea and fever all make children lose water. Check the most serious signs first.</p>
     <div class="sk-drygrid">${dehydration}</div>
   </section>
 
@@ -253,6 +261,7 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     <h2 id="sk-src-title">Sources</h2>
     <ol>${sources}</ol>
   </section>
+  </div>
   </div>
 </div>`;
 }

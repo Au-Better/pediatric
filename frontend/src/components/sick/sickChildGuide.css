@@ -79,17 +79,39 @@
 .sk-continue:hover { opacity: 0.88; }
 .sk-stage-help { margin-top: 2.5rem; }
 .sk-js .sk-stage-help { margin-top: 0; }
-.sk-back { display: inline-block; color: inherit; font-weight: 800; margin-bottom: 1.25rem; text-underline-offset: 3px; }
-.sk-back::before { content: "\2190  "; }
 
-/* Print button and "Other emergencies" */
-.sk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.5rem !important; }
+/* After the emergencies: one question at a time, then the advice.
+   Without the script the questions can't work, so they stay out of sight and all the advice shows. */
+.sk-q { display: none; }
+.sk-js[data-screen="age"] .sk-q[data-q="age"],
+.sk-js[data-screen="symptoms"] .sk-q[data-q="symptoms"] { display: block; }
+.sk-js:not([data-screen="advice"]) .sk-advice { display: none; }
+.sk-q h2 { font-size: 2rem; }
+
+.sk-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; min-height: 2.75rem; }
+.sk-back { color: inherit; font-weight: 800; text-underline-offset: 3px; }
+.sk-back::before { content: "\2190  "; }
 .sk-print {
-  font: inherit; font-weight: 800; cursor: pointer; padding: 0.4rem 1rem; border-radius: 999px;
-  background: transparent; color: var(--sk-ink); border: 2px solid var(--sk-ink);
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
+  background: transparent; color: var(--sk-ink); border: 0; border-radius: 999px;
 }
-.sk-print:hover { background: var(--sk-ink); color: var(--sk-cream); }
-.sk-print-note { font-size: 0.85rem; opacity: 0.7; }
+.sk-print:hover { background: var(--sk-soft); }
+
+.sk-ages { display: grid; margin-top: 1.25rem; border-top: 2px solid var(--sk-ink); }
+.sk-age {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%;
+  padding: 1.05rem 0.15rem; cursor: pointer; text-align: left;
+  background: transparent; color: var(--sk-ink); border: 0; border-bottom: 1px solid var(--sk-line);
+  font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-size: 1.35rem; font-weight: 600;
+}
+.sk-age::after { content: "\2192"; }
+.sk-age:hover { background: var(--sk-soft); }
+.sk-age[aria-pressed="true"] { font-weight: 700; }
+
+.sk-answers { font-weight: 700; margin-bottom: 0.75rem !important; }
+.sk-answers .sk-link { margin-left: 0.4rem; }
+
+/* "Other emergencies" */
 .sk-emergencies { margin-top: 0.75rem; border-top: 2px solid var(--sk-ink); }
 .sk-emergency { border-bottom: 1px solid var(--sk-line); padding: 0.75rem 0.15rem; }
 .sk-emergency summary {
@@ -101,16 +123,12 @@
 .sk-emergency[open] summary::after { content: "\2212"; }
 .sk-emergency .sk-list { margin-bottom: 0.4rem; }
 
-/* Steps */
+/* Advice sections */
 .sk-step { margin-top: 2.75rem; }
-.sk-num {
-  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
-  border-radius: 999px; background: var(--sk-ink); color: var(--sk-cream);
-  font-size: 1rem; margin-right: 0.4rem; vertical-align: 0.15em;
-}
+.sk-step.sk-first { margin-top: 1.25rem; }
 .sk-hint { margin-top: 0.35rem !important; opacity: 0.8; }
 
-.sk-chips { border: 0; padding: 0; margin: 0.85rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sk-chips { border: 0; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .sk-chip { cursor: pointer; }
 .sk-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .sk-chip span {
@@ -129,8 +147,6 @@
 /* With no age picked, the age notes fold away behind the picker. Without the filter script
    (no sk-js class) they all stay in view, since there is no picker to open them. */
 .sk-guide.sk-js:not([data-age]) .sk-agenote { display: none; }
-
-.sk-filter-note { margin-top: 0.75rem !important; font-size: 0.9rem; opacity: 0.75; }
 
 .sk-cards { display: grid; gap: 1rem; margin-top: 1.1rem; }
 .sk-card {
@@ -176,9 +192,11 @@
   .sk-chip span { transition: none; }
 }
 
+/* Printing gives the whole page: every emergency, every age and every symptom, without the
+   questions. The script also clears the age and symptom choices while the page prints. */
 @media print {
-  .sk-chips, .sk-hint, .sk-filter-note, .sk-tools, .sk-continue, .sk-back { display: none !important; }
-  .sk-js .sk-stage { display: block !important; }
+  .sk-q, .sk-bar, .sk-continue, .sk-answers { display: none !important; }
+  .sk-js .sk-stage, .sk-js .sk-advice, .sk-agenote { display: block !important; }
   .sk-guide { font-size: 11pt; }
   .sk-911 { background: none; color: var(--sk-ink); border: 3px solid var(--sk-red); }
   .sk-911 h2 { color: var(--sk-red); }

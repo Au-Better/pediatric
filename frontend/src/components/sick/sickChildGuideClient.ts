@@ -1,38 +1,68 @@
-// The age and symptom filters of the "My kid is sick" guide. Without this script the whole guide
-// shows, with an age tag before each line that is only for some ages.
+// The screens and filters of the "My kid is sick" guide. Without this script the whole guide
+// shows as one long page, with an age tag before each line that is only for some ages.
+//
+// With it, the parent sees one thing at a time:
+//   #emergency      the emergency signs, and one "Not an emergency" button
+//   #what-to-do     "How old is your child?" (tapping an age moves on)
+//   #sk-q-symptoms  "What's going on?" (pick any, then one "Show what to do" button)
+//   #sk-advice      the advice for that age and those symptoms
+// Each screen has its own address, so the browser's back button steps back through them.
+
+type Screen = "emergency" | "age" | "symptoms" | "advice";
 
 export function setUpSickChildGuide(root: HTMLElement): void {
   root.classList.add("sk-js");
 
-  // Two screens: the emergencies first, then everything else once the parent taps
-  // "Not an emergency". The address ends in #what-to-do on the second screen, so the browser's
-  // back button returns to the emergencies. Without this script both show, one after the other.
-  const showStage = (scroll: boolean) => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const target = id ? document.getElementById(id) : null;
-    // A link to anything on the second screen (such as a source) opens that screen too.
-    const help = id === "what-to-do" || Boolean(target?.closest(".sk-stage-help"));
-    root.dataset.stage = help ? "help" : "emergency";
-    if (!scroll) return;
-    if (id === "what-to-do" || id === "emergency" || id === "") {
-      root.scrollIntoView({ block: "start" });
-    } else if (target) {
-      // The browser tried to scroll before this screen was shown, so scroll again.
-      target.scrollIntoView({ block: "start" });
-    }
-  };
-  window.addEventListener("hashchange", () => showStage(true));
-  showStage(false);
-  const ageInputs = Array.from(
-    root.querySelectorAll<HTMLInputElement>('[data-age-picker] input[type="radio"]'),
-  );
+  const ageButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-age-choice]"));
+  let chosenAge = "";
   const symptomInputs = Array.from(
     root.querySelectorAll<HTMLInputElement>('[data-symptom-picker] input[type="checkbox"]'),
   );
-  const note = root.querySelector<HTMLElement>("[data-filter-note]");
+  const back = root.querySelector<HTMLAnchorElement>("[data-back]");
+  const answers = root.querySelector<HTMLElement>("[data-answers]");
+  const answersRow = root.querySelector<HTMLElement>("[data-answers-row]");
 
-  const apply = () => {
-    const age = ageInputs.find((i) => i.checked)?.value ?? "";
+  const labelOf = (input: HTMLInputElement) =>
+    input.closest("label")?.querySelector("span")?.textContent?.trim() ?? "";
+  const ageLabel = () =>
+    ageButtons.find((b) => b.dataset.ageChoice === chosenAge)?.textContent?.trim() ?? "";
+
+  const screenFor = (id: string): Screen => {
+    if (id === "what-to-do") return "age";
+    if (id === "sk-q-symptoms") return "symptoms";
+    if (id === "sk-advice") return "advice";
+    const target = id ? document.getElementById(id) : null;
+    // A link to something inside the advice (such as a source) opens the advice.
+    if (target?.closest(".sk-advice")) return "advice";
+    return "emergency";
+  };
+
+  const backHref: Record<Screen, string> = {
+    emergency: "#emergency",
+    age: "#emergency",
+    symptoms: "#what-to-do",
+    advice: "#sk-q-symptoms",
+  };
+
+  const show = (scroll: boolean) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const screen = screenFor(id);
+    root.dataset.stage = screen === "emergency" ? "emergency" : "help";
+    root.dataset.screen = screen;
+    if (back) back.href = backHref[screen];
+    if (!scroll) return;
+    const target = id ? document.getElementById(id) : null;
+    if (target && !["what-to-do", "sk-q-symptoms", "sk-advice", "emergency"].includes(id)) {
+      // The browser tried to scroll before this screen was shown, so scroll again.
+      target.scrollIntoView({ block: "start" });
+    } else {
+      root.scrollIntoView({ block: "start" });
+    }
+  };
+
+  // Shows only what fits the answers. With all set to true (for printing), shows everything.
+  const apply = (all = false) => {
+    const age = all ? "" : chosenAge;
     if (age) root.dataset.age = age;
     else delete root.dataset.age;
 
@@ -48,38 +78,57 @@ export function setUpSickChildGuide(root: HTMLElement): void {
       block.hidden = visible === 0;
     });
 
-    // Symptom cards: all of them while none is picked.
-    const picked = symptomInputs.filter((i) => i.checked).map((i) => i.value);
+    // Symptom cards: all of them when none is picked.
+    const picked = all ? [] : symptomInputs.filter((i) => i.checked);
+    const pickedIds = picked.map((i) => i.value);
     root.querySelectorAll<HTMLElement>("[data-symptom]").forEach((card) => {
-      card.hidden = picked.length > 0 && !picked.includes(card.dataset.symptom ?? "");
+      card.hidden = pickedIds.length > 0 && !pickedIds.includes(card.dataset.symptom ?? "");
     });
 
-    if (note) {
-      note.hidden = picked.length === 0;
-      note.textContent =
-        picked.length === 0
-          ? ""
-          : `Showing ${picked.length} of ${symptomInputs.length}. Untick them all to see every symptom.`;
+    // One short line above the advice that repeats the answers, with a way to change them.
+    if (answers && answersRow) {
+      const parts = [chosenAge ? ageLabel() : "", picked.map(labelOf).join(", ")].filter(Boolean);
+      answers.textContent = parts.join(" · ");
+      answersRow.hidden = all || parts.length === 0;
     }
   };
 
-  // Printing: open every "Other emergencies" item so it prints in full.
-  const openAll = () =>
-    root.querySelectorAll<HTMLDetailsElement>("details").forEach((d) => (d.open = true));
-  root.querySelectorAll<HTMLElement>("[data-print]").forEach((el) => {
-    el.hidden = false;
-    if (el instanceof HTMLButtonElement) {
-      el.addEventListener("click", () => {
-        openAll();
-        window.print();
-      });
-    }
-  });
-  window.addEventListener("beforeprint", openAll);
+  // Tapping an age moves straight on to the symptoms.
+  ageButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      chosenAge = button.dataset.ageChoice ?? "";
+      ageButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      apply();
+      location.hash = "sk-q-symptoms";
+    }),
+  );
+  symptomInputs.forEach((i) => i.addEventListener("change", () => apply()));
 
-  ageInputs.forEach((i) => i.addEventListener("change", apply));
-  symptomInputs.forEach((i) => i.addEventListener("change", apply));
+  // The print icon prints everything on the page (every age, every symptom, every emergency),
+  // whatever has been picked, then puts the page back as it was.
+  const details = Array.from(root.querySelectorAll<HTMLDetailsElement>("details"));
+  let openBefore: boolean[] = [];
+  const beforePrint = () => {
+    openBefore = details.map((d) => d.open);
+    details.forEach((d) => (d.open = true));
+    root.classList.add("sk-printing");
+    apply(true);
+  };
+  const afterPrint = () => {
+    details.forEach((d, n) => (d.open = openBefore[n] ?? d.open));
+    root.classList.remove("sk-printing");
+    apply();
+  };
+  window.addEventListener("beforeprint", beforePrint);
+  window.addEventListener("afterprint", afterPrint);
+  root.querySelectorAll<HTMLButtonElement>("button[data-print]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => window.print());
+  });
+
+  window.addEventListener("hashchange", () => show(true));
   apply();
+  show(false);
 }
 
 export function setUpAllSickChildGuides(): void {
