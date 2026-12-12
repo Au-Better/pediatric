@@ -77,7 +77,8 @@ export interface PageSummary {
     | "paycheckBreakdown"
     | "creditCardGuide"
     | "bankAccountsGuide"
-    | "retirementGuide";
+    | "retirementGuide"
+    | "researchReviews";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
