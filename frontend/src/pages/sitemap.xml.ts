@@ -3,8 +3,15 @@
 // Pages still under development are left out, and the list is empty while "Show the site in
 // search engines" is off in the Studio's Site settings (or on any address but the main one).
 import type { APIRoute } from "astro";
-import { getPages, pagePath } from "../utils/sanity";
-import { canonicalUrl, isListedInSearchEngines, listedPages } from "../utils/seo";
+import { getPages, getSiteSettings, pagePath } from "../utils/sanity";
+import {
+  canonicalUrl,
+  isListedInSearchEngines,
+  latestDay,
+  listedPages,
+  pageUpdatedDay,
+  siteDay,
+} from "../utils/seo";
 
 const escapeXml = (text: string) =>
   text.replace(
@@ -16,12 +23,24 @@ export const GET: APIRoute = async ({ url }) => {
   const entries: { loc: string; lastmod?: string }[] = [];
 
   if (await isListedInSearchEngines(url)) {
-    const pages = await getPages();
-    entries.push({ loc: canonicalUrl("/") }, { loc: canonicalUrl("/interactive-tools") });
-    for (const page of listedPages(pages)) {
+    const [pages, settings] = await Promise.all([getPages(), getSiteSettings()]);
+    const listed = listedPages(pages);
+    // The home page's words come from the Studio's Site settings; the Interactive Tools page
+    // changes when any tool's page does. A Studio page's day is the one pageUpdatedDay gives.
+    entries.push(
+      {
+        loc: canonicalUrl("/"),
+        lastmod: settings?._updatedAt ? siteDay(settings._updatedAt) : undefined,
+      },
+      {
+        loc: canonicalUrl("/interactive-tools"),
+        lastmod: latestDay(listed.filter((p) => p.tool).map(pageUpdatedDay)),
+      },
+    );
+    for (const page of listed) {
       entries.push({
         loc: canonicalUrl(pagePath(page, pages)),
-        lastmod: page._updatedAt?.slice(0, 10),
+        lastmod: pageUpdatedDay(page),
       });
     }
   }

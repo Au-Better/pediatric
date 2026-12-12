@@ -28,7 +28,8 @@ interface Props {
   notFound?: boolean;
   /**
    * What the page is, for the structured data that search engines and AI tools read: its name
-   * without the site's name, its kind and its breadcrumb trail. Leave out for a plain web page.
+   * without the site's name, its kind, its breadcrumb trail, and where known the day it last
+   * changed, who it's for, its tool and its sources. Leave out for a plain web page.
    */
   page?: Omit<PageInfo, "url" | "description">;
 }
@@ -59,9 +60,8 @@ const shareImage = image ?? `${SITE_URL}/og-image.png`;
 const shareImageAlt = image ? imageAlt : "The Au Better logo and name in red on cream";
 
 const jsonLd = structuredData({
+  ...page,
   name: page?.name ?? title,
-  kind: page?.kind,
-  breadcrumbs: page?.breadcrumbs,
   description,
   url: canonicalURL,
 });

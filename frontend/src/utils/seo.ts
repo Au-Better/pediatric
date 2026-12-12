@@ -1,6 +1,7 @@
 // Helpers that tell search engines and AI tools what the site is and which pages to list.
 // Layout.astro uses them for every page's <head>, and so do /sitemap.xml and /llms.txt.
 import type { PortableTextBlock } from "@portabletext/types";
+import { TOOLS, type ToolCitation } from "../data/tools";
 import {
   getSiteSettings,
   isRealText,
@@ -71,14 +72,76 @@ export function shortDescription(text: string, maxLength = 160): string {
 
 /**
  * A Studio page's description for search results, from the first of these that has real text
- * (placeholder text is skipped): the SEO field's meta description, the intro, the body.
+ * (placeholder text is skipped): the SEO field's meta description, the intro, the body. A page
+ * with an interactive tool uses the tool's own description in data/tools.ts in place of an intro
+ * that is missing or only a few words long.
  * Returns undefined when none has, so the caller can fall back to the site's description.
  */
 export function pageDescription(page: PageSummary): string | undefined {
   if (isRealText(page.seo?.metaDescription)) return shortDescription(page.seo!.metaDescription!);
+  const tool = page.tool ? TOOLS[page.tool] : undefined;
+  // A tool page whose intro is only a few words (such as "For liquid Tylenol, Motrin, or Advil.")
+  // says too little on its own in search results and AI answers, so it uses the tool's fuller
+  // description instead.
+  if (tool && (!isRealText(page.intro) || page.intro!.trim().length < SHORT_INTRO)) {
+    return shortDescription(tool.description);
+  }
   if (isRealText(page.intro)) return shortDescription(page.intro!);
   const body = plainText(page.body);
   return body ? shortDescription(body) : undefined;
+}
+
+/** An intro shorter than this many characters is too short to describe a tool page by itself. */
+const SHORT_INTRO = 80;
+
+/** Dates on the site are the day in New Mexico, where Au Better is run. */
+const SITE_TIME_ZONE = "America/Denver";
+
+/** The day a moment fell on in New Mexico, as YYYY-MM-DD, such as "2026-11-13". */
+export function siteDay(isoDateTime: string): string | undefined {
+  const date = new Date(isoDateTime);
+  if (Number.isNaN(date.getTime())) return undefined;
+  // en-CA writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: SITE_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+/** A YYYY-MM-DD day written out, such as "November 13, 2026". */
+export function formatDay(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** The latest of some YYYY-MM-DD days, or undefined if there are none. */
+export function latestDay(days: (string | undefined)[]): string | undefined {
+  return days.filter((day): day is string => !!day).sort().pop();
+}
+
+/**
+ * True when a built Studio page has content of its own (a tool, text or an image), not only
+ * buttons to the pages below it. Such a page shows the day it last changed at its foot.
+ */
+export function pageHasOwnContent(page: PageSummary, pages: PageSummary[]): boolean {
+  if (isUnderDevelopment(page, pages)) return false;
+  return !!(page.tool || isRealText(page.intro) || plainText(page.body) || page.mainImage);
+}
+
+/**
+ * The day a Studio page last changed, as YYYY-MM-DD: the later of the day it was last published
+ * in the Studio and, for a page with an interactive tool, the day the tool's facts or wording in
+ * the code last changed (contentUpdated in data/tools.ts).
+ */
+export function pageUpdatedDay(page: PageSummary): string | undefined {
+  const tool = page.tool ? TOOLS[page.tool] : undefined;
+  return latestDay([page._updatedAt ? siteDay(page._updatedAt) : undefined, tool?.contentUpdated]);
 }
 
 /** The Studio pages that search engines and AI tools should know about: every built page. */
@@ -102,6 +165,31 @@ export function pageTrail(page: PageSummary, pages: PageSummary[]): PageSummary[
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const FOUNDER_ID = `${SITE_URL}/about#founder`;
+
+/**
+ * Au Better's founder, as the About page describes the founder. Search engines and AI tools use this to
+ * judge who stands behind the site's health information. Everything here is stated on the About
+ * page; if that page changes (a new role or title), change this to match.
+ */
+const FOUNDER = {
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: "Jake Soens",
+  honorificSuffix: "MD",
+  jobTitle: "Pediatric resident",
+  url: `${SITE_URL}/about`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
+};
+
+/** Who a page is written for, in schema.org terms (https://schema.org/audience). */
+export type PageAudience = "families" | "medicalProfessionals";
+
+const AUDIENCES: Record<PageAudience, Record<string, string>> = {
+  families: { "@type": "PeopleAudience", audienceType: "Parents, family members and patients" },
+  medicalProfessionals: { "@type": "Audience", audienceType: "Medical professionals" },
+};
 
 /** What a page is, in schema.org terms (https://schema.org/WebPage and its kinds). */
 export type PageKind = "WebPage" | "AboutPage" | "CollectionPage" | "MedicalWebPage";
@@ -115,6 +203,16 @@ export interface PageInfo {
   kind?: PageKind;
   /** The pages above this one, top first, then this page: shown as a breadcrumb trail. */
   breadcrumbs?: { name: string; url: string }[];
+  /** YYYY-MM-DD: the day the page last changed, as the page shows it. */
+  dateModified?: string;
+  /** Who the page is written for. */
+  audience?: PageAudience;
+  /** The interactive tool on the page, if any: its name, what it does and its kind. */
+  tool?: { name: string; description: string; category: string };
+  /** The sources the page lists for its facts. */
+  citations?: ToolCitation[];
+  /** For a page that lists other pages (such as Interactive Tools): those pages, in order. */
+  items?: { name: string; url: string; description?: string }[];
 }
 
 /**
@@ -138,8 +236,9 @@ export function structuredData(page: PageInfo): Record<string, unknown> {
       },
       description: SITE_DESCRIPTION,
       foundingDate: "2026",
-      founder: { "@type": "Person", name: "Jake Soens" },
+      founder: { "@id": FOUNDER_ID },
     },
+    FOUNDER,
     {
       "@type": "WebSite",
       "@id": WEBSITE_ID,
@@ -158,11 +257,58 @@ export function structuredData(page: PageInfo): Record<string, unknown> {
       isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORGANIZATION_ID },
       inLanguage: "en-US",
+      ...(page.dateModified
+        ? { dateModified: page.dateModified, author: { "@id": ORGANIZATION_ID } }
+        : {}),
+      ...(page.audience ? { audience: AUDIENCES[page.audience] } : {}),
+      ...(page.kind === "AboutPage" ? { mainEntity: { "@id": ORGANIZATION_ID } } : {}),
+      ...(page.tool ? { mainEntity: { "@id": `${page.url}#tool` } } : {}),
+      ...(page.items && page.items.length > 0 ? { mainEntity: { "@id": `${page.url}#list` } } : {}),
+      ...(page.citations && page.citations.length > 0
+        ? {
+            citation: page.citations.map((c) => ({
+              "@type": "CreativeWork",
+              name: c.name,
+              url: c.url,
+              ...(c.publisher ? { publisher: { "@type": "Organization", name: c.publisher } } : {}),
+            })),
+          }
+        : {}),
       ...(page.breadcrumbs && page.breadcrumbs.length > 1
         ? { breadcrumb: { "@id": `${page.url}#breadcrumb` } }
         : {}),
     },
   ];
+
+  if (page.tool) {
+    graph.push({
+      "@type": "WebApplication",
+      "@id": `${page.url}#tool`,
+      name: page.tool.name,
+      description: page.tool.description,
+      url: page.url,
+      applicationCategory: page.tool.category,
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      inLanguage: "en-US",
+      publisher: { "@id": ORGANIZATION_ID },
+      ...(page.audience ? { audience: AUDIENCES[page.audience] } : {}),
+    });
+  }
+
+  if (page.items && page.items.length > 0) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${page.url}#list`,
+      itemListElement: page.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+        ...(item.description ? { description: item.description } : {}),
+      })),
+    });
+  }
 
   if (page.breadcrumbs && page.breadcrumbs.length > 1) {
     graph.push({
