@@ -8,6 +8,7 @@
 
 import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES } from "./dosing";
+import { REVIEW_REFERENCES } from "./research/reviews";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -122,6 +123,22 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "FinanceApplication",
     contentUpdated: "2026-11-15",
     onToolsPage: false,
+  },
+  researchReviews: {
+    kind: "guide",
+    fallbackTitle: "Research",
+    description:
+      "Five referenced reviews of Pediatrics research from October to December 2026 for clinicians: UTI and antibiotic stewardship, RSV, flu and COVID-19 immunization, child injury and mortality, teen mental health and nicotine, and the newborn, each with its bottom line, the evidence and open questions.",
+    audience: "medicalProfessionals",
+    category: "EducationalApplication",
+    contentUpdated: "2026-12-12",
+    onToolsPage: false,
+    citations: () =>
+      REVIEW_REFERENCES.map((r) => ({
+        name: r.title,
+        url: `https://doi.org/${r.doi}`,
+        publisher: r.journal,
+      })),
   },
 };
 

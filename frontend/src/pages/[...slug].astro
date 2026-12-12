@@ -1,9 +1,11 @@
 ---
 // Every page made in the Studio, found by its web address (such as /families/learn/vaccines).
 // A page with an interactive tool opens in the tools' own layout (components/tools/ToolPage.astro);
-// every other page opens in the site's main layout (components/ContentPage.astro).
+// every other page, and a reading page listed in components/tools/shellTools.ts, opens in the
+// site's main layout (components/ContentPage.astro).
 import ContentPage from "../components/ContentPage.astro";
 import ToolPage from "../components/tools/ToolPage.astro";
+import { opensInToolShell } from "../components/tools/shellTools";
 import { getPages, pagePath } from "../utils/sanity";
 
 const pages = await getPages();
@@ -13,11 +15,12 @@ const page = pages.find((p) => pagePath(p, pages) === path);
 if (!page) {
   return Astro.rewrite("/404");
 }
+const tool = page.tool;
 ---
 
 {
-  page.tool ? (
-    <ToolPage page={page} tool={page.tool} pages={pages} />
+  opensInToolShell(tool) ? (
+    <ToolPage page={page} tool={tool} pages={pages} />
   ) : (
     <ContentPage page={page} pages={pages} />
   )

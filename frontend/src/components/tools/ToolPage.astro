@@ -5,7 +5,9 @@
 //
 // TO ADD A TOOL: add it to the Studio's "Interactive tool" list (studio/.../documents/page.ts),
 // to PageSummary["tool"] in utils/sanity.ts and to TOOLS in data/tools.ts, then give it a width
-// in WIDTHS and its component in the list at the foot of this file.
+// in WIDTHS and its component in the list at the foot of this file. A reading page that only
+// uses the field to show a guide in the site's main layout (the Research page's reviews) is
+// listed in MAIN_LAYOUT_TOOLS instead, and drawn by ContentPage.astro.
 import CareerRoadmap from "../careers/CareerRoadmap";
 import DoseCalculator from "../dosing/DoseCalculator";
 import BankAccountsGuide from "../finance/BankAccountsGuide";
@@ -15,7 +17,7 @@ import PaycheckBreakdown from "../finance/PaycheckBreakdown";
 import RetirementGuide from "../finance/RetirementGuide";
 import PageBody from "../PageBody.astro";
 import PageMenu from "../PageMenu.astro";
-import type { ToolId } from "../../data/tools";
+import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
 import { pagePath, type PageSummary } from "../../utils/sanity";
@@ -25,7 +27,7 @@ interface Props {
   /** A Studio page whose "Interactive tool" field is set. */
   page: PageSummary;
   /** The page's tool (its "Interactive tool" field). */
-  tool: ToolId;
+  tool: ShellToolId;
   pages: PageSummary[];
 }
 
@@ -33,7 +35,7 @@ const { page, tool, pages } = Astro.props;
 
 // How wide each tool is. Each tool's component sets its own width to match (its outer
 // "mx-auto max-w-… px-5" box); the title above it lines up with the same width.
-const WIDTHS: Record<ToolId, string> = {
+const WIDTHS: Record<ShellToolId, string> = {
   // The careers roadmap is a wide timeline.
   careersRoadmap: "max-w-6xl",
   // The dose calculator is one narrow column.
