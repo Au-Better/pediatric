@@ -636,7 +636,7 @@ function Waterfall({
       amount={money(gross)}
       strong
     >
-      <Bar left={0} width={100} color="#1f1f1f" muted />
+      <Bar left={0} width={100} color="var(--ts-fill, var(--color-ink))" muted />
     </Row>,
   );
   for (const s of slices) {
@@ -693,7 +693,7 @@ function Waterfall({
         amount={afterBills < 0 ? `− ${money(-afterBills)}` : money(afterBills)}
         strong
       >
-        <Bar left={0} width={scale(Math.max(0, afterBills))} color="#1f1f1f" />
+        <Bar left={0} width={scale(Math.max(0, afterBills))} color="var(--ts-fill, var(--color-ink))" />
       </Row>,
     );
   }

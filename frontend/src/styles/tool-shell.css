@@ -1,8 +1,11 @@
 /*
  * The interactive tools' shell (layouts/ToolLayout.astro): the shared design rules for the part of
- * the site where the tools live. Phone first, with as few colours as possible: the site's cream
- * ground, near-black ink, and red, which stays in the logo and is otherwise left to the tools
- * (where red means "pay attention"). Soft tints of those same colours give the background depth.
+ * the site where the tools live. Phone first, with as few colours as possible and no stark black:
+ * the site's cream ground, a warm cocoa brown for text in place of the site's near-black ink, a
+ * lighter walnut brown for filled buttons, one honey line under each title, and red, which stays
+ * in the logo and is otherwise left to the tools (where red means "pay attention"). Soft tints of
+ * those same colours give the background depth. Every text colour keeps at least WCAG AA
+ * contrast (4.5 to 1) on the cream ground and on the tools' white panels.
  *
  * Motion: the background drifts and breathes slowly, each tap sends out a soft ring from the
  * finger, buttons press in, and the page rises into place when it opens. People who ask their
@@ -10,19 +13,30 @@
  *
  * Class names start with "ts-" (tool shell) so they never clash with a tool's own classes.
  * Rules that reach inside the tools sit in the "components" layer, so any style a tool sets
- * itself (its Tailwind classes, in the later "utilities" layer) always wins over them.
+ * itself (its Tailwind classes, in the later "utilities" layer) always wins over them. The one
+ * exception is the palette just below, which on purpose recolours the tools' ink in this shell.
  */
 
 .tool-shell {
+  /* The tools' palette. Their Tailwind classes ask for the theme's "ink" (text-ink, bg-ink and so
+     on); here that ink becomes a warm cocoa brown instead of near-black, so a tool page has no
+     stark black on it. Cocoa on cream is 8.9 to 1, and cocoa at 80% strength still 5.2 to 1. The
+     rest of the site keeps its own ink (styles/global.css). */
+  --color-ink: #4a3f37;
+  /* Filled buttons and dark marks: a lighter walnut brown, still 5.9 to 1 under white text. */
+  --ts-fill: #75614f;
+  /* One warm accent: the honey line under each title, and the colour of selected text. */
+  --ts-honey: #e2b04a;
+  --ts-honey-light: #f6e3b4;
   /* The fallbacks after each var() are the theme's own values (styles/global.css). */
-  --ts-ink: var(--color-ink, #1f1f1f);
+  --ts-ink: var(--color-ink);
   --ts-cream: var(--color-cream, #f5eee1);
   --ts-red: var(--color-brand-red-dark, #ba121b);
   --ts-red-tint: var(--color-red-tint, #fbe6e4);
   --ts-cream-light: var(--color-cream-light, #faf6ee);
-  /* Lines and soft fills are the ink itself at low strength, so they add no new colour. */
-  --ts-line: rgb(31 31 31 / 0.1);
-  --ts-soft: rgb(31 31 31 / 0.05);
+  /* Lines and soft fills are the cocoa itself at low strength, so they add no new colour. */
+  --ts-line: rgb(74 63 55 / 0.12);
+  --ts-soft: rgb(74 63 55 / 0.06);
   /* A comfortable fingertip: every control in the shell is at least this tall and wide. */
   --ts-tap: 2.9rem;
   --ts-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -34,14 +48,28 @@
 }
 
 .tool-shell ::selection {
-  background: var(--ts-ink);
-  color: var(--ts-cream);
+  background: var(--ts-honey-light);
+  color: var(--ts-ink);
+}
+
+/* Inside the tools, filled buttons and solid marks (bg-ink, and the border-ink that edges them)
+   take the lighter walnut, so a chosen option reads as warm, not black. These sit outside the
+   layers on purpose, so they win over the tools' own classes. Text at 60% strength (text-ink/60)
+   is raised to 75%, which keeps it above 4.5 to 1 now that the ink is lighter. */
+.tool-shell .bg-ink {
+  background-color: var(--ts-fill);
+}
+.tool-shell .border-ink {
+  border-color: var(--ts-fill);
+}
+.tool-shell .text-ink\/60 {
+  color: rgb(74 63 55 / 0.75);
 }
 
 /* ---------------------------------------------------------------------------------------------
  * The moving background: two soft glows that drift, and the Au Better growth rings spreading out
  * from behind the logo, breathing slowly. It sits behind everything and takes no taps. It is
- * faint on purpose: ink lines at 5% and pale tints, so text over it keeps its full contrast.
+ * faint on purpose: cocoa lines at 7% and pale tints, so text over it keeps its full contrast.
  * ------------------------------------------------------------------------------------------- */
 .ts-backdrop {
   position: fixed;
@@ -101,7 +129,7 @@
 .ts-rings path {
   fill: none;
   stroke: var(--ts-ink);
-  stroke-opacity: 0.055;
+  stroke-opacity: 0.07;
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -232,7 +260,7 @@
   max-width: 40rem;
   font-size: 1.15rem;
   line-height: 1.55;
-  color: rgb(31 31 31 / 0.72);
+  color: rgb(74 63 55 / 0.82);
   text-wrap: pretty;
 }
 @media (min-width: 768px) {
@@ -240,14 +268,14 @@
     font-size: 1.3rem;
   }
 }
-/* A short ink line under the title block, drawn in from the left as the page opens. */
+/* A short honey line under the title block, drawn in from the left as the page opens. */
 .ts-rule {
   display: block;
   width: 3rem;
   height: 3px;
   margin-top: 1.5rem;
   border-radius: 999px;
-  background: var(--ts-ink);
+  background: var(--ts-honey);
   transform-origin: left;
   animation: ts-draw 0.7s 0.25s var(--ts-ease) backwards;
 }
@@ -261,7 +289,7 @@
   margin-top: -2.5rem;
   padding-bottom: 4rem;
   font-size: 0.875rem;
-  color: rgb(31 31 31 / 0.6);
+  color: rgb(74 63 55 / 0.75);
 }
 
 /* The page rises into place when it opens: the title first, then the tool. */
@@ -299,8 +327,8 @@
   height: 4.5rem;
   margin: -2.25rem 0 0 -2.25rem;
   border-radius: 50%;
-  border: 2px solid rgb(31 31 31 / 0.28);
-  background: rgb(31 31 31 / 0.06);
+  border: 2px solid rgb(117 97 79 / 0.32);
+  background: rgb(226 176 74 / 0.12);
   animation: ts-tap 0.5s var(--ts-ease) forwards;
 }
 @keyframes ts-tap {
