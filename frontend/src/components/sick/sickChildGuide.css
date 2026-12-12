@@ -1,0 +1,147 @@
+/* Styles for the "My kid is sick. What do I do?" guide (renderSickChildGuide.ts).
+   Plain CSS with sk- class names, using the site's theme colors, so a standalone preview can use
+   the same file. The fallbacks after each var() are the theme's own values. */
+
+.sk-guide {
+  --sk-ink: var(--color-ink, #1f1f1f);
+  --sk-red: var(--color-brand-red, #ed1d27);
+  --sk-red-dark: var(--color-brand-red-dark, #ba121b);
+  --sk-yellow: var(--color-brand-yellow, #fddd5d);
+  --sk-cream-light: var(--color-cream-light, #faf6ee);
+  --sk-line: var(--color-line, #e6dfd2);
+  --sk-red-tint: var(--color-red-tint, #fbe6e4);
+  --sk-warn: var(--color-warn, #fff6d6);
+  --sk-warn-line: var(--color-warn-line, #f0d36a);
+  color: var(--sk-ink);
+  line-height: 1.55;
+  text-align: left;
+}
+.sk-guide h2,
+.sk-guide h3,
+.sk-guide h4 {
+  font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
+  line-height: 1.25;
+  margin: 0;
+}
+.sk-guide h2 { font-size: 1.45rem; font-weight: 600; }
+.sk-guide h3 { font-size: 1.15rem; font-weight: 600; }
+.sk-guide h4 { font-size: 0.95rem; font-weight: 600; }
+.sk-guide p { margin: 0; }
+.sk-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.sk-disclaimer { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.25rem !important; }
+
+.sk-list { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.sk-list li::marker { color: var(--sk-red); }
+.sk-cite { font-size: 0.68em; margin-left: 0.15em; white-space: nowrap; }
+.sk-cite a { color: inherit; opacity: 0.65; text-decoration: none; }
+.sk-cite a:hover { opacity: 1; text-decoration: underline; }
+.sk-agetag {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  background: var(--sk-cream-light); border: 1px solid var(--sk-line);
+  border-radius: 999px; padding: 0 0.5rem; margin-right: 0.25rem; vertical-align: 0.1em;
+}
+.sk-guide[data-age] .sk-agetag { display: none; }
+.sk-link { color: var(--sk-red-dark); font-weight: 700; text-underline-offset: 2px; }
+.sk-more { font-size: 0.92em; white-space: nowrap; }
+.sk-more .sk-link::before { content: "→ "; }
+.sk-link-pending { color: #8a8378; font-weight: 600; text-decoration: underline dashed; }
+.sk-link-pending small { font-weight: 400; }
+
+/* The 911 box */
+.sk-911 {
+  background: var(--sk-red-tint); border: 2px solid var(--sk-red);
+  border-radius: 1rem; padding: 1.1rem 1.25rem; margin-bottom: 2rem;
+}
+.sk-911 h2 { color: var(--sk-red-dark); }
+.sk-911 > .sk-list { font-weight: 700; }
+.sk-911-also { margin-top: 0.75rem !important; font-size: 0.95rem; }
+.sk-911 a { color: var(--sk-red-dark); }
+
+/* Steps */
+.sk-step { margin-top: 2.25rem; }
+.sk-num {
+  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem;
+  border-radius: 999px; background: var(--sk-red); color: #fff;
+  font-size: 1rem; margin-right: 0.35rem; vertical-align: 0.15em;
+}
+.sk-hint { margin-top: 0.35rem !important; opacity: 0.85; }
+
+.sk-chips { border: 0; padding: 0; margin: 0.85rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sk-chip { cursor: pointer; }
+.sk-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.sk-chip span {
+  display: inline-block; padding: 0.45rem 0.95rem; border-radius: 999px;
+  background: #fff; border: 2px solid var(--sk-line); font-weight: 700; font-size: 0.95rem;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.sk-chip:hover span { border-color: var(--sk-red); }
+.sk-chip input:checked + span { background: var(--sk-red); border-color: var(--sk-red); color: #fff; }
+.sk-chip input:focus-visible + span { outline: 3px solid var(--sk-yellow); outline-offset: 2px; }
+
+.sk-agenotes { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.sk-agenote, .sk-always {
+  background: #fff; border: 1px solid var(--sk-line); border-radius: 1rem; padding: 0.9rem 1.1rem;
+}
+.sk-always { margin-top: 0.75rem; background: var(--sk-warn); border-color: var(--sk-warn-line); }
+.sk-always h3 { font-size: 1rem; }
+/* With no age picked, the age notes fold away behind the picker. Without the filter script
+   (no sk-js class) they all stay in view, since there is no picker to open them. */
+.sk-guide.sk-js:not([data-age]) .sk-agenote { display: none; }
+
+.sk-filter-note { margin-top: 0.75rem !important; font-size: 0.9rem; opacity: 0.8; }
+
+.sk-cards { display: grid; gap: 1rem; margin-top: 1.1rem; }
+.sk-card {
+  background: #fff; border: 1px solid var(--sk-line); border-radius: 1.1rem; padding: 1.1rem 1.25rem;
+  scroll-margin-top: 1rem;
+}
+.sk-about { margin-top: 0.4rem; display: grid; gap: 0.4rem; }
+.sk-block { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--sk-line); }
+.sk-block h4::before {
+  content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 999px;
+  margin-right: 0.45rem; vertical-align: 0.05em;
+}
+.sk-home h4::before { background: #4c9a5b; }
+.sk-today h4::before { background: var(--sk-yellow); border: 1px solid #c9a72a; }
+.sk-er h4::before { background: var(--sk-red); }
+.sk-er h4 { color: var(--sk-red-dark); }
+
+/* Dehydration check */
+.sk-drygrid { display: grid; gap: 0.75rem; margin-top: 1rem; }
+@media (min-width: 720px) { .sk-drygrid { grid-template-columns: repeat(3, 1fr); } }
+.sk-dry { border-radius: 1rem; padding: 0.9rem 1.1rem; border: 2px solid; }
+.sk-dry h3 { font-size: 1rem; }
+.sk-dry-ok { background: #eef6ef; border-color: #a9d1b0; }
+.sk-dry-today { background: var(--sk-warn); border-color: var(--sk-warn-line); }
+.sk-dry-er { background: var(--sk-red-tint); border-color: var(--sk-red); }
+.sk-dry-er h3 { color: var(--sk-red-dark); }
+
+.sk-ladder { margin: 0.75rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; }
+.sk-gut {
+  margin-top: 1rem !important; background: var(--sk-cream-light); border-left: 4px solid var(--sk-yellow);
+  padding: 0.75rem 1rem; border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.sk-reading { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.sk-reading li {
+  background: #fff; border: 1px solid var(--sk-line); border-radius: 0.9rem; padding: 0.7rem 1rem;
+  display: grid; gap: 0.1rem;
+}
+.sk-reading span:not(.sk-link) { font-size: 0.92rem; opacity: 0.85; }
+
+.sk-sources { margin-top: 2.75rem; font-size: 0.82rem; }
+.sk-sources h2 { font-size: 1.1rem; }
+.sk-sources ol { margin: 0.6rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
+.sk-sources li:target { background: var(--sk-warn); }
+.sk-sources a { color: var(--sk-red-dark); }
+
+[hidden] { display: none !important; }
+
+@media print {
+  .sk-chips, .sk-hint, .sk-filter-note { display: none !important; }
+  .sk-card, .sk-dry, .sk-911 { break-inside: avoid; }
+}

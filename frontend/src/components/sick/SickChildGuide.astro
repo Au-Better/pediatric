@@ -1,0 +1,39 @@
+---
+// The "My kid is sick. What do I do?" guide, shown on a Studio page whose "Interactive tool" is
+// set to "Sick child guide". The content lives in src/data/sickChild.ts.
+//
+// Links to other pages are found by their Studio page, so they follow a page if it moves. A link
+// to a page that isn't published with real content yet is left out, and appears by itself once
+// that page is built and published.
+import * as content from "../../data/sickChild";
+import type { LinkKey } from "../../data/sickChild";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+import { renderSickChildGuide } from "./renderSickChildGuide";
+import "./sickChildGuide.css";
+
+const pages = await getPages();
+
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+
+const bySlug = (slug: string) => pages.find((p) => p.slug === slug);
+
+const links: Record<LinkKey, string | null> = {
+  doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
+  medicineCabinet: hrefOf(bySlug("medicine-cabinet")),
+  fluSeason: hrefOf(bySlug("flu-season")),
+  vaccines: hrefOf(bySlug("vaccines")),
+  vaccinesByAge: hrefOf(bySlug("vaccines-by-age")),
+  learn: hrefOf(pages.find((p) => p.slug === "learn" && p.parentId === "page-families")),
+  terms: hrefOf(bySlug("terms-of-use")),
+};
+
+const html = renderSickChildGuide(content, { links, pendingLinks: "hide" });
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setUpAllSickChildGuides } from "./sickChildGuideClient";
+  setUpAllSickChildGuides();
+</script>

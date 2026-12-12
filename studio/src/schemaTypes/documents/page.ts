@@ -55,6 +55,7 @@ export default defineType({
           {title: 'Finance: credit card guide', value: 'creditCardGuide'},
           {title: 'Finance: checking, savings, HYSAs and CDs', value: 'bankAccountsGuide'},
           {title: 'Finance: retirement accounts guide', value: 'retirementGuide'},
+          {title: 'Sick child guide ("My kid is sick. What do I do?")', value: 'sickChild'},
         ],
       },
     }),

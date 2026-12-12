@@ -10,6 +10,7 @@ import CardGuide from "../components/finance/CardGuide";
 import MoneyFlow from "../components/finance/MoneyFlow.astro";
 import PaycheckBreakdown from "../components/finance/PaycheckBreakdown";
 import RetirementGuide from "../components/finance/RetirementGuide";
+import SickChildGuide from "../components/sick/SickChildGuide.astro";
 import UnderDevelopment from "../components/UnderDevelopment.astro";
 import Layout from "../layouts/Layout.astro";
 import { urlFor } from "../utils/image";
@@ -53,11 +54,13 @@ const seoTitle = page.seo?.metaTitle || withSiteName(page.title);
 const seoDescription = underDevelopment
   ? "This page is under development. Check back soon."
   : pageDescription(page) || SITE_DESCRIPTION;
-// Health pages for families (the dose calculator, and topic pages under "I want to learn more
-// about" that have no tool) are marked as medical pages; the About page as an about page.
+// Health pages for families (the dose calculator, the sick child guide, and topic pages under
+// "I want to learn more about" that have no tool) are marked as medical pages; the About page as
+// an about page.
 const pagePathname = pagePath(page, pages);
 const pageKind: PageKind =
   page.tool === "doseCalculator" ||
+  page.tool === "sickChild" ||
   (!page.tool && children.length === 0 && pagePathname.startsWith("/families/learn/"))
     ? "MedicalWebPage"
     : page.slug === "about" && !page.parentId
@@ -85,6 +88,8 @@ const financeTool = [
   "bankAccountsGuide",
   "retirementGuide",
 ].includes(page.tool ?? "");
+// The sick child guide ("My kid is sick. What do I do?") is as wide as a regular page.
+const showsSickChildGuide = page.tool === "sickChild";
 // The paycheck breakdown links to the bills tracker's page, wherever it is in the Studio.
 const billTrackerPage = pages.find((p) => p.tool === "billTracker");
 const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : undefined;
@@ -132,7 +137,7 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
               ? "max-w-6xl pb-8"
               : showsDoseCalculator
                 ? "max-w-xl pb-8"
-                : financeTool
+                : financeTool || showsSickChildGuide
                   ? "max-w-3xl pb-8"
                   : "max-w-3xl pb-16",
           ]}
@@ -206,6 +211,11 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
         {page.tool === "creditCardGuide" && <CardGuide client:load />}
         {page.tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
         {page.tool === "retirementGuide" && <RetirementGuide />}
+        {showsSickChildGuide && (
+          <section class="mx-auto max-w-3xl px-5 pb-16">
+            <SickChildGuide />
+          </section>
+        )}
       </>
     )
   }

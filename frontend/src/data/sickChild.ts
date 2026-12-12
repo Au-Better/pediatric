@@ -1,0 +1,1140 @@
+// Content for the families' "My kid is sick. What do I do?" guide.
+//
+// Every medical statement here comes from a source in SOURCES below, named by its id in the
+// line's `src` list. Before changing a threshold (a temperature, an age, a number of days),
+// check it against that source. The guide is shown by components/sick/SickChildGuide.astro.
+
+/** The age groups a parent picks from. Each changes which home-care lines and warnings show. */
+export type AgeId = "u3m" | "m3to5" | "m6to11" | "y1to5" | "y6up";
+
+/**
+ * Other pages of the site this guide links to, found by their Studio page (by tool or by slug),
+ * so links follow a page if it is moved. A link shows only once its page is published with real
+ * content; until then its words show as plain text.
+ */
+export type LinkKey =
+  | "doseCalculator"
+  | "medicineCabinet"
+  | "fluSeason"
+  | "vaccines"
+  | "vaccinesByAge"
+  | "learn"
+  | "terms";
+
+export interface Line {
+  text: string;
+  /** Ages this line is about. Leave out when it applies to every age. */
+  ages?: AgeId[];
+  /** The tag shown before the line while no age is picked, when the ages' own names don't fit. */
+  ageLabel?: string;
+  /** Ids from SOURCES. */
+  src?: string[];
+  /** A link to another page of the site, put after the text. */
+  link?: { to: LinkKey; text: string };
+}
+
+export interface Symptom {
+  id: string;
+  label: string;
+  /** What it usually is, in a sentence or two. */
+  about: Line[];
+  home: Line[];
+  /** Call the child's doctor today (or the after-hours line). */
+  callToday: Line[];
+  /** Go to the emergency room now (911 if the 911 box applies). */
+  erNow: Line[];
+}
+
+export const AGES: { id: AgeId; label: string; short: string }[] = [
+  { id: "u3m", label: "Younger than 3 months", short: "Under 3 months" },
+  { id: "m3to5", label: "3 to 5 months", short: "3 to 5 months" },
+  { id: "m6to11", label: "6 to 11 months", short: "6 to 11 months" },
+  { id: "y1to5", label: "1 to 5 years", short: "1 to 5 years" },
+  { id: "y6up", label: "6 years and older", short: "6 and older" },
+];
+
+const NOT_U3M: AgeId[] = ["m3to5", "m6to11", "y1to5", "y6up"];
+const UNDER_6M: AgeId[] = ["u3m", "m3to5"];
+const FROM_6M: AgeId[] = ["m6to11", "y1to5", "y6up"];
+const FROM_1Y: AgeId[] = ["y1to5", "y6up"];
+
+/** Call 911 for any of these. Shown first, above everything else. */
+export const CALL_911: Line[] = [
+  { text: "Is unresponsive, or you can't wake them up." },
+  {
+    text: "Is struggling to breathe, can't speak or cry because of it, or their lips or face look blue or gray.",
+    src: ["chopDistress", "aapCroup"],
+  },
+  {
+    text: "Has a seizure that lasts more than 5 minutes, has never had a seizure before, or has trouble breathing or waking up after one.",
+    src: ["cdcSeizure"],
+  },
+  { text: "Is in immediate danger, or you believe they are." },
+];
+
+/** Shown under each age choice once it's picked: what changes at this age. */
+export const AGE_NOTES: Record<AgeId, Line[]> = {
+  u3m: [
+    {
+      text: "A temperature of 100.4°F (38°C) or higher is a reason to call the doctor now, day or night, even if your baby seems fine. If you can't reach anyone, go to the emergency room.",
+      src: ["aapWhenToCall", "aapFebrileInfant", "nice143"],
+    },
+    {
+      text: "Take the temperature in the bottom (rectal). It's the most accurate way at this age. Don't use an ear thermometer before 6 months.",
+      src: ["aapFeverBaby"],
+    },
+    {
+      text: "Don't give fever medicine before you talk to the doctor.",
+      link: { to: "doseCalculator", text: "Why the dose calculator starts at 6 months" },
+    },
+  ],
+  m3to5: [
+    {
+      text: "Call the doctor for a temperature of 101°F (38.3°C) or higher.",
+      src: ["aapFeverBaby"],
+    },
+    {
+      text: "Ask the doctor before giving any fever or pain medicine at this age.",
+      link: { to: "doseCalculator", text: "Why the dose calculator starts at 6 months" },
+    },
+  ],
+  m6to11: [
+    {
+      text: "Acetaminophen (Tylenol) or ibuprofen (Motrin, Advil) can help your baby feel better. Dose by weight.",
+      src: ["aapFever2011"],
+      link: { to: "doseCalculator", text: "Find the dose" },
+    },
+    {
+      text: "No honey before 1 year. It can cause infant botulism.",
+      src: ["aapCoughCold"],
+    },
+  ],
+  y1to5: [
+    {
+      text: "Acetaminophen or ibuprofen can help your child feel better. Dose by weight, not age.",
+      src: ["aapFever2011"],
+      link: { to: "doseCalculator", text: "Find the dose" },
+    },
+    {
+      text: "Skip cough and cold medicines. They aren't recommended under 4, and from 4 to 6 only if the doctor says so.",
+      src: ["aapCoughCold", "dart2009"],
+    },
+  ],
+  y6up: [
+    {
+      text: "Acetaminophen or ibuprofen can help. Dose by weight until your child is big enough for the adult dose on the label.",
+      src: ["aapFever2011"],
+      link: { to: "doseCalculator", text: "Find the dose" },
+    },
+    {
+      text: "Cough and cold medicines are allowed at this age, but studies show they help little. If you use one, check that it doesn't also contain acetaminophen you're already giving.",
+      src: ["aapCoughCold", "smith2014", "dart2009"],
+    },
+  ],
+};
+
+/** For a fever with any of these, call the doctor right away, at any age. */
+export const ALWAYS_CALL: Line[] = [
+  {
+    text: "Has sickle cell disease, cancer, or another immune problem, takes steroids or other medicines that weaken the immune system, or has a heart condition.",
+    src: ["aapWhenToCall"],
+  },
+];
+
+export const SYMPTOMS: Symptom[] = [
+  {
+    id: "fever",
+    label: "Fever",
+    about: [
+      {
+        text: "Fever is the body fighting an infection, most often a virus. It isn't harmful by itself, and the number on the thermometer doesn't tell you how sick your child is. How your child acts tells you more.",
+        src: ["aapFever2011"],
+      },
+    ],
+    home: [
+      {
+        text: "Treat for comfort, not to get to a normal number. Offer fluids often.",
+        src: ["aapFever2011"],
+      },
+      {
+        text: "If they perk up and play once the fever comes down, that's a good sign.",
+        ages: NOT_U3M,
+        src: ["aapWhenToCall"],
+      },
+      {
+        text: "Acetaminophen (Tylenol) and ibuprofen (Motrin, Advil) both work. Dose by weight.",
+        ages: FROM_6M,
+        src: ["aapFever2011"],
+        link: { to: "doseCalculator", text: "Children's dose calculator" },
+      },
+    ],
+    callToday: [
+      {
+        text: "Your baby is under 3 months with a temperature of 100.4°F (38°C) or higher. Call now, day or night.",
+        ages: ["u3m"],
+        src: ["aapWhenToCall", "aapFebrileInfant"],
+      },
+      {
+        text: "Temperature 101°F (38.3°C) or higher.",
+        ages: ["m3to5"],
+        src: ["aapFeverBaby"],
+      },
+      {
+        text: "Fever has lasted more than 24 hours in a child under 2, or more than 3 days (72 hours) in a child 2 or older.",
+        ages: NOT_U3M,
+        src: ["aapWhenToCall"],
+      },
+      {
+        text: "Fever of 5 days or more, even if your child seems better. Some illnesses, like Kawasaki disease, start this way.",
+        ages: NOT_U3M,
+        src: ["nice143", "mccrindle2017"],
+      },
+      {
+        text: "Temperature goes above 104°F (40°C) again and again.",
+        src: ["aapWhenToCall"],
+      },
+      {
+        text: "Still acts sick once the fever comes down, or seems to be getting worse.",
+        src: ["aapWhenToCall"],
+      },
+      {
+        text: "Fever with severe ear pain, a bad sore throat, repeated vomiting or diarrhea, or a rash you can't explain.",
+        src: ["aapWhenToCall"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Under 3 months with a fever and you can't reach the doctor.",
+        ages: ["u3m"],
+        src: ["aapWhenToCall", "nice143"],
+      },
+      {
+        text: "Very sleepy and hard to wake, doesn't stay awake, or doesn't respond to you like usual.",
+        src: ["nice143"],
+      },
+      {
+        text: "Stiff neck, or a severe headache.",
+        src: ["nice143", "aapWhenToCall"],
+      },
+      {
+        text: "A rash of small red or purple spots that don't fade when you press a clear glass on them.",
+        src: ["nice143"],
+      },
+      {
+        text: "The soft spot on a baby's head bulges out.",
+        ages: ["u3m", "m3to5", "m6to11", "y1to5"],
+        ageLabel: "Babies and toddlers",
+        src: ["nice143"],
+      },
+      {
+        text: "Skin that looks pale, blotchy, gray or blue, or a weak, high-pitched cry that won't stop.",
+        src: ["nice143"],
+      },
+      {
+        text: "Got hot in an overheated place, like a closed car. Call 911.",
+        src: ["aapWhenToCall", "aapFeverBaby"],
+      },
+    ],
+  },
+  {
+    id: "nose",
+    label: "Stuffy or runny nose",
+    about: [
+      {
+        text: "Almost always a cold, which is a virus. Colds last longer than most people expect: in 9 of 10 children, symptoms are gone by about 15 days.",
+        src: ["thompson2013"],
+      },
+      {
+        text: "Thick yellow or green mucus is common with a cold. Antibiotics don't help colds, even with colored mucus, and they can cause side effects.",
+        src: ["kenealy2025"],
+      },
+    ],
+    home: [
+      {
+        text: "Put 2 to 3 drops of salt water (saline) in each nostril, then suction or have your child blow. Do this whenever they can't breathe through their nose.",
+        src: ["aapCoughCold"],
+        link: { to: "medicineCabinet", text: "What's in my medicine cabinet" },
+      },
+      {
+        text: "Clearing the nose before feeds and sleep can help a baby eat and rest.",
+        ages: ["u3m", "m3to5", "m6to11"],
+      },
+      {
+        text: "If the air at home is dry, a humidifier helps keep mucus from drying out.",
+        src: ["aapCoughCold"],
+      },
+      {
+        text: "Offer plenty to drink. Fluids thin the mucus.",
+        src: ["aapCoughCold"],
+      },
+      {
+        text: "Skip cough and cold medicines at this age.",
+        ages: ["u3m", "m3to5", "m6to11", "y1to5"],
+        src: ["aapCoughCold", "dart2009"],
+      },
+    ],
+    callToday: [
+      {
+        text: "Runny nose or daytime cough lasting more than 10 days without getting better.",
+        ages: FROM_1Y,
+        src: ["wald2013"],
+      },
+      {
+        text: "Getting better, then suddenly worse again, or a new fever after the first days.",
+        ages: FROM_1Y,
+        src: ["wald2013"],
+      },
+      {
+        text: "Fever of 102.2°F (39°C) or higher with thick nasal mucus for 3 days in a row.",
+        ages: FROM_1Y,
+        src: ["wald2013"],
+      },
+      {
+        text: "Can't feed well because of the stuffy nose, even after saline and suction.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["nice143"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Breathing fast or hard, or the skin pulls in between the ribs with each breath. See \"Breathing fast, hard or noisy\".",
+        src: ["chopDistress", "nice143"],
+      },
+    ],
+  },
+  {
+    id: "cough",
+    label: "Cough",
+    about: [
+      {
+        text: "Most coughs come with colds and are the body clearing mucus. A cough can last 3 to 4 weeks: in 9 of 10 children it's gone by about 25 days.",
+        src: ["thompson2013"],
+      },
+      {
+        text: "A barky, seal-like cough, often at night, is usually croup.",
+        src: ["aapCroup"],
+      },
+    ],
+    home: [
+      {
+        text: "Honey, 2 to 5 mL (½ to 1 teaspoon), helps cough and sleep. Corn syrup works if you have no honey.",
+        ages: FROM_1Y,
+        src: ["aapCoughCold", "oduwole2018", "paul2007"],
+      },
+      {
+        text: "No honey before 1 year. It can cause infant botulism.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["aapCoughCold"],
+      },
+      {
+        text: "For children 2 and older, a mentholated rub (like Vicks VapoRub) on the chest and neck can ease night cough. Keep it away from the nose and mouth.",
+        ages: FROM_1Y,
+        src: ["aapCoughCold", "paul2010"],
+      },
+      {
+        text: "Croup: keep your child calm. Crying makes the cough and breathing worse.",
+        src: ["aapCroup"],
+      },
+    ],
+    callToday: [
+      {
+        text: "Coughing fits, a \"whoop\" when breathing in after coughing, or vomiting after coughing fits. These can be whooping cough.",
+        src: ["cdcPertussis"],
+        link: { to: "vaccinesByAge", text: "Vaccines by age" },
+      },
+      {
+        text: "Cough with fever and fast breathing.",
+        src: ["nice143"],
+      },
+      {
+        text: "Daytime cough lasting more than 10 days without getting better.",
+        ages: FROM_1Y,
+        src: ["wald2013"],
+      },
+    ],
+    erNow: [
+      {
+        text: "A baby who stops breathing for a moment, turns blue or struggles to breathe with coughing fits. Call 911.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["cdcPertussis"],
+      },
+      {
+        text: "Harsh, noisy breathing in (stridor) while resting, or a whistling sound that gets louder with each breath.",
+        src: ["aapCroup"],
+      },
+      {
+        text: "Drooling, or great trouble swallowing their own spit.",
+        src: ["aapCroup"],
+      },
+    ],
+  },
+  {
+    id: "throat",
+    label: "Sore throat",
+    about: [
+      {
+        text: "Usually a virus that gets better on its own, in 2 to 7 days for most children.",
+        src: ["thompson2013"],
+      },
+      {
+        text: "Strep throat is more likely in school-age children. It's uncommon under 3, and doctors usually don't test for it at that age.",
+        ages: ["y1to5", "y6up"],
+        src: ["shulman2012"],
+      },
+    ],
+    home: [
+      {
+        text: "Plenty to drink, and soft or cold foods if swallowing hurts.",
+      },
+      {
+        text: "Acetaminophen or ibuprofen for pain.",
+        ages: FROM_6M,
+        src: ["aapFever2011"],
+        link: { to: "doseCalculator", text: "Find the dose" },
+      },
+    ],
+    callToday: [
+      {
+        text: "Sore throat and fever without a cough or runny nose. This is when a strep test makes the most sense.",
+        ages: ["y1to5", "y6up"],
+        src: ["shulman2012"],
+      },
+      {
+        text: "Severe sore throat with a fever.",
+        src: ["aapWhenToCall"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Drooling, can't swallow their own spit, or trouble breathing.",
+        src: ["aapCroup"],
+      },
+      {
+        text: "Stiff neck.",
+        src: ["nice143", "aapWhenToCall"],
+      },
+    ],
+  },
+  {
+    id: "ear",
+    label: "Ear pain",
+    about: [
+      {
+        text: "Often an ear infection or fluid behind the eardrum after a cold. Many get better on their own, and earache is gone by 7 to 8 days in 9 of 10 children.",
+        src: ["thompson2013", "lieberthal2013"],
+      },
+    ],
+    home: [
+      {
+        text: "Treat the pain. Acetaminophen or ibuprofen helps, whether or not antibiotics are needed.",
+        ages: FROM_6M,
+        src: ["lieberthal2013"],
+        link: { to: "doseCalculator", text: "Find the dose" },
+      },
+      {
+        text: "For a mild ear infection in a child 2 or older, or in one ear at 6 to 23 months, doctors may suggest waiting 2 to 3 days before antibiotics.",
+        ages: ["m6to11", "y1to5", "y6up"],
+        src: ["lieberthal2013"],
+      },
+    ],
+    callToday: [
+      {
+        text: "Your baby is younger than 6 months.",
+        ages: UNDER_6M,
+        src: ["lieberthal2013"],
+      },
+      {
+        text: "Pain is severe, or has lasted 48 hours or more.",
+        src: ["lieberthal2013", "aapWhenToCall"],
+      },
+      {
+        text: "Temperature 102.2°F (39°C) or higher.",
+        src: ["lieberthal2013"],
+      },
+      {
+        text: "Fluid or pus draining from the ear.",
+        src: ["lieberthal2013"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Stiff neck, or very sleepy and hard to wake.",
+        src: ["nice143"],
+      },
+    ],
+  },
+  {
+    id: "vomiting",
+    label: "Vomiting",
+    about: [
+      {
+        text: "Most often a stomach virus. Vomiting usually lasts 1 to 2 days and stops within 3 days. The main job is keeping your child from drying out.",
+        src: ["nice84"],
+      },
+    ],
+    home: [
+      {
+        text: "Give small sips: 1 teaspoon (5 mL) of an oral rehydration solution (like Pedialyte) every 5 minutes, with a spoon or syringe. Slowly give more as it stays down.",
+        src: ["king2003"],
+        link: { to: "medicineCabinet", text: "What's in my medicine cabinet" },
+      },
+      {
+        text: "Keep breastfeeding or formula feeding.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["king2003", "aapElectrolyte"],
+      },
+      {
+        text: "Offer usual foods once they want to eat. There's no need to hold back food for more than 24 hours.",
+        ages: FROM_6M,
+        src: ["king2003", "aapElectrolyte"],
+      },
+      {
+        text: "Skip soda and fruit juice while they're losing a lot of fluid.",
+        src: ["nice84"],
+      },
+    ],
+    callToday: [
+      {
+        text: "Signs of getting dry. Use the dehydration check below.",
+        src: ["aapDehydration", "nice84"],
+      },
+      {
+        text: "Refuses the rehydration drink, or keeps vomiting it up.",
+        src: ["nice84"],
+      },
+      {
+        text: "Vomiting lasts more than 3 days.",
+        src: ["nice84"],
+      },
+      {
+        text: "Repeated vomiting with a fever.",
+        src: ["aapWhenToCall"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Vomit is green (bile) or has blood in it.",
+        src: ["nice84"],
+      },
+      {
+        text: "Belly pain that's severe or stays in one spot, or a swollen, hard belly.",
+        src: ["nice84"],
+      },
+      {
+        text: "Any sign of severe dehydration in the check below, or very sleepy and hard to wake.",
+        src: ["nice84", "aapDehydration"],
+      },
+      {
+        text: "Stiff neck, a bulging soft spot, or a rash that doesn't fade under a glass.",
+        src: ["nice84"],
+      },
+    ],
+  },
+  {
+    id: "diarrhea",
+    label: "Diarrhea",
+    about: [
+      {
+        text: "Usually a stomach virus. Diarrhea usually lasts 5 to 7 days and stops within 2 weeks.",
+        src: ["nice84"],
+      },
+    ],
+    home: [
+      {
+        text: "Keep up fluids. Oral rehydration solution replaces the salt and water lost with each watery stool.",
+        src: ["king2003", "aapElectrolyte"],
+        link: { to: "medicineCabinet", text: "What's in my medicine cabinet" },
+      },
+      {
+        text: "For a child 6 months to 5 years who is only mildly sick and still drinking, half-strength apple juice (half juice, half water) and their usual drinks did as well as electrolyte drinks in a large trial.",
+        ages: ["m6to11", "y1to5"],
+        ageLabel: "6 months to 5 years",
+        src: ["freedman2016"],
+      },
+      {
+        text: "Keep breastfeeding or formula feeding.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["king2003"],
+      },
+      {
+        text: "Keep feeding their usual foods.",
+        ages: FROM_6M,
+        src: ["king2003", "aapElectrolyte"],
+      },
+      {
+        text: "Don't give anti-diarrhea medicines (like Imodium) unless the doctor says to.",
+        src: ["nice84"],
+        link: { to: "medicineCabinet", text: "What's not in my medicine cabinet" },
+      },
+    ],
+    callToday: [
+      {
+        text: "Signs of getting dry. Use the dehydration check below.",
+        src: ["aapDehydration", "nice84"],
+      },
+      {
+        text: "Blood or mucus in the stool.",
+        src: ["nice84"],
+      },
+      {
+        text: "Diarrhea lasts more than 7 days.",
+        src: ["nice84"],
+      },
+      {
+        text: "Repeated diarrhea with a fever.",
+        src: ["aapWhenToCall"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Any sign of severe dehydration in the check below, or very sleepy and hard to wake.",
+        src: ["nice84", "aapDehydration"],
+      },
+      {
+        text: "Severe belly pain or a swollen belly.",
+        src: ["nice84"],
+      },
+    ],
+  },
+  {
+    id: "drinking",
+    label: "Not drinking or peeing less",
+    about: [
+      {
+        text: "Children dry out faster than adults, especially with vomiting, diarrhea or fever. The dehydration check below shows what to watch for and when to get help.",
+        src: ["aapDehydration", "king2003"],
+      },
+    ],
+    home: [
+      {
+        text: "Small amounts often work better than big gulps: 1 teaspoon (5 mL) every 5 minutes, then more as it stays down.",
+        src: ["king2003"],
+      },
+      {
+        text: "A stuffy nose can make feeding hard. Clear it with saline and suction before feeds.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["aapCoughCold"],
+      },
+      {
+        text: "A sore throat can make drinking hurt. Pain medicine before drinks can help.",
+        ages: FROM_6M,
+        src: ["aapFever2011"],
+        link: { to: "doseCalculator", text: "Find the dose" },
+      },
+    ],
+    callToday: [
+      {
+        text: "Fewer than 6 wet diapers a day, or peeing much less than usual.",
+        src: ["aapDehydration"],
+      },
+      {
+        text: "Feeding poorly.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["nice143"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Peeing only once or twice a day, or any other sign of severe dehydration in the check below.",
+        src: ["aapDehydration"],
+      },
+    ],
+  },
+  {
+    id: "breathing",
+    label: "Breathing fast, hard or noisy",
+    about: [
+      {
+        text: "Colds can turn into bronchiolitis in babies and toddlers under 2: cough, wheeze and fast breathing. It's caused by viruses like RSV, so antibiotics don't help, and inhalers and steroids usually don't either.",
+        ages: ["u3m", "m3to5", "m6to11", "y1to5"],
+        ageLabel: "Under 2 years",
+        src: ["ralston2014"],
+      },
+      {
+        text: "Children with asthma should follow their asthma action plan.",
+        ages: FROM_1Y,
+      },
+    ],
+    home: [
+      {
+        text: "Count breaths for a full minute while your child is calm or asleep. Write the number down so you can tell the doctor.",
+      },
+      {
+        text: "Clear the nose with saline and suction. Babies breathe and feed better with a clear nose.",
+        ages: ["u3m", "m3to5", "m6to11"],
+        src: ["aapCoughCold", "ralston2014"],
+      },
+    ],
+    callToday: [
+      {
+        text: "Nostrils flare out with each breath.",
+        src: ["nice143", "chopDistress"],
+      },
+      {
+        text: "More than 50 breaths a minute.",
+        ages: ["m6to11"],
+        src: ["nice143"],
+      },
+      {
+        text: "More than 40 breaths a minute.",
+        ages: FROM_1Y,
+        src: ["nice143"],
+      },
+      {
+        text: "A new wheeze (whistling when breathing out).",
+        src: ["chopDistress"],
+      },
+    ],
+    erNow: [
+      {
+        text: "More than 60 breaths a minute.",
+        src: ["nice143"],
+      },
+      {
+        text: "Skin pulls in between the ribs, below the breastbone or at the neck with each breath.",
+        src: ["chopDistress", "nice143"],
+      },
+      {
+        text: "Grunting with each breath out.",
+        src: ["chopDistress", "nice143"],
+      },
+      {
+        text: "Too out of breath to drink, speak or cry. Call 911.",
+        src: ["aapCroup"],
+      },
+      {
+        text: "Pauses in breathing, or blue or gray lips. Call 911.",
+        src: ["ralston2014", "chopDistress"],
+      },
+    ],
+  },
+  {
+    id: "rash",
+    label: "Rash",
+    about: [
+      {
+        text: "Many viruses cause a harmless rash. The glass test helps sort out the rare serious one: press a clear glass on the spots. If they fade, that's reassuring. If they don't fade and your child has a fever, go now.",
+        src: ["nice143"],
+      },
+    ],
+    home: [
+      {
+        text: "If your child might have measles (fever and rash, and not vaccinated or near someone with measles), call the doctor or hospital before you go in, so they can keep other patients safe.",
+        src: ["cdcMeasles"],
+        link: { to: "vaccinesByAge", text: "Vaccines by age" },
+      },
+    ],
+    callToday: [
+      {
+        text: "Rash with a fever that you can't explain.",
+        src: ["aapWhenToCall"],
+      },
+      {
+        text: "Fever for 5 days or more, especially with a rash, red eyes, red cracked lips, or swollen hands and feet.",
+        ages: NOT_U3M,
+        src: ["mccrindle2017", "nice143"],
+      },
+    ],
+    erNow: [
+      {
+        text: "Small red or purple spots or bruises that don't fade under a glass, with a fever.",
+        src: ["nice143"],
+      },
+      {
+        text: "Rash with a stiff neck, or very sleepy and hard to wake.",
+        src: ["nice143"],
+      },
+    ],
+  },
+];
+
+/** The dehydration check: three columns from "probably fine" to "go now". */
+export const DEHYDRATION: { level: "ok" | "today" | "er"; title: string; lines: Line[] }[] = [
+  {
+    level: "ok",
+    title: "Probably fine: keep fluids going",
+    lines: [
+      { text: "Peeing close to usual (6 or more wet diapers a day for a baby).", src: ["aapDehydration"] },
+      { text: "Wet mouth and tears when crying.", src: ["aapDehydration", "friedman2004"] },
+      { text: "Plays and acts like themselves between bouts.", src: ["aapDehydration"] },
+    ],
+  },
+  {
+    level: "today",
+    title: "Getting dry: call the doctor today",
+    lines: [
+      { text: "Fewer than 6 wet diapers a day, or peeing less than usual.", src: ["aapDehydration"] },
+      { text: "Dry, sticky mouth.", src: ["aapDehydration", "gorelick1997"] },
+      { text: "Fewer tears when crying.", src: ["aapDehydration", "friedman2004"] },
+      { text: "Plays less than usual.", src: ["aapDehydration"] },
+      {
+        text: "Soft spot on the head looks sunken.",
+        ages: ["u3m", "m3to5", "m6to11", "y1to5"],
+        ageLabel: "Babies and toddlers",
+        src: ["aapDehydration"],
+      },
+      {
+        text: "Fingernail test: press a fingernail until it turns white, then let go. The pink should come back within 2 seconds. Slower than that, especially with other signs here, means your child needs to be seen today.",
+        src: ["gorelick1997", "steiner2004"],
+      },
+    ],
+  },
+  {
+    level: "er",
+    title: "Severely dry: go to the emergency room now",
+    lines: [
+      { text: "Very sleepy, hard to wake, or very fussy and can't be calmed.", src: ["aapDehydration", "nice84"] },
+      { text: "Sunken eyes, or no tears at all.", src: ["aapDehydration", "nice84", "friedman2004"] },
+      { text: "Peeing only once or twice a day.", src: ["aapDehydration"] },
+      { text: "Cool, pale or blotchy hands and feet.", src: ["aapDehydration", "nice143"] },
+      {
+        text: "Skin stays tented when gently pinched (on the belly), or looks wrinkled.",
+        src: ["aapDehydration", "nice84", "steiner2004"],
+      },
+      { text: "Fast breathing.", src: ["nice84", "steiner2004"] },
+    ],
+  },
+];
+
+/** The ladder of where to get care, from most to least urgent. */
+export const WHERE_TO_GO: { title: string; text: string }[] = [
+  {
+    title: "Call 911",
+    text: "For anything in the red box at the top of this page.",
+  },
+  {
+    title: "Emergency room now",
+    text: "For anything under \"Go to the emergency room now\" above. If a children's emergency room is close, it's the best place for a baby or a very sick child.",
+  },
+  {
+    title: "Call the doctor now, day or night",
+    text: "Most pediatric offices have a nurse who answers after hours. The number is usually on the office's phone message.",
+  },
+  {
+    title: "Call the doctor today",
+    text: "For anything under \"Call the doctor today\". They can tell you whether your child needs to be seen and where. Not every urgent care sees babies, so call ahead.",
+  },
+  {
+    title: "Care at home",
+    text: "Most colds and stomach bugs get better at home. Keep watching, and look at this page again if something changes.",
+  },
+];
+
+/** "Keep reading": links to other pages for parents. */
+export const KEEP_READING: { to: LinkKey; text: string; about: string }[] = [
+  {
+    to: "doseCalculator",
+    text: "Children's dose calculator",
+    about: "The right amount of liquid Tylenol, Motrin or Advil for your child's weight.",
+  },
+  {
+    to: "medicineCabinet",
+    text: "What's in my medicine cabinet?",
+    about: "What to keep at home for colds, fever and stomach bugs, and what to leave on the shelf.",
+  },
+  {
+    to: "fluSeason",
+    text: "How to stay healthy this flu season",
+    about: "Keeping the whole family well through winter.",
+  },
+  {
+    to: "vaccinesByAge",
+    text: "Vaccines by age",
+    about: "Which shots protect against which illnesses, visit by visit.",
+  },
+  {
+    to: "vaccines",
+    text: "Pros and cons to vaccines",
+    about: "Common questions parents ask about vaccines.",
+  },
+  {
+    to: "learn",
+    text: "I want to learn more about",
+    about: "All of Au Better's topics for families.",
+  },
+];
+
+export interface Source {
+  id: string;
+  /** How it's cited, such as "Thompson M, et al. BMJ." */
+  cite: string;
+  title: string;
+  /** Publication date, or the date the page was last updated or reviewed. */
+  date: string;
+  pmid?: string;
+  doi?: string;
+  url: string;
+}
+
+export const SOURCES: Source[] = [
+  {
+    id: "aapFebrileInfant",
+    cite: "Pantell RH, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
+    title: "Evaluation and management of well-appearing febrile infants 8 to 60 days old",
+    date: "August 2021",
+    pmid: "34281996",
+    doi: "10.1542/peds.2021-052228",
+    url: "https://doi.org/10.1542/peds.2021-052228",
+  },
+  {
+    id: "aapFever2011",
+    cite: "Sullivan JE, Farrar HC. American Academy of Pediatrics clinical report. Pediatrics.",
+    title: "Fever and antipyretic use in children",
+    date: "March 2011",
+    pmid: "21357332",
+    doi: "10.1542/peds.2010-3852",
+    url: "https://doi.org/10.1542/peds.2010-3852",
+  },
+  {
+    id: "thompson2013",
+    cite: "Thompson M, et al. BMJ.",
+    title: "Duration of symptoms of respiratory tract infections in children: systematic review",
+    date: "December 11, 2013",
+    pmid: "24335668",
+    doi: "10.1136/bmj.f7027",
+    url: "https://doi.org/10.1136/bmj.f7027",
+  },
+  {
+    id: "kenealy2025",
+    cite: "Kenealy T, Arroll B. Cochrane Database of Systematic Reviews.",
+    title: "Antibiotics for the common cold and acute purulent rhinitis",
+    date: "November 24, 2025",
+    pmid: "41277585",
+    doi: "10.1002/14651858.CD000247.pub4",
+    url: "https://doi.org/10.1002/14651858.CD000247.pub4",
+  },
+  {
+    id: "oduwole2018",
+    cite: "Oduwole O, et al. Cochrane Database of Systematic Reviews.",
+    title: "Honey for acute cough in children",
+    date: "April 10, 2018",
+    pmid: "29633783",
+    doi: "10.1002/14651858.CD007094.pub5",
+    url: "https://doi.org/10.1002/14651858.CD007094.pub5",
+  },
+  {
+    id: "paul2007",
+    cite: "Paul IM, et al. Archives of Pediatrics & Adolescent Medicine.",
+    title:
+      "Effect of honey, dextromethorphan, and no treatment on nocturnal cough and sleep quality for coughing children and their parents",
+    date: "December 2007",
+    pmid: "18056558",
+    doi: "10.1001/archpedi.161.12.1140",
+    url: "https://doi.org/10.1001/archpedi.161.12.1140",
+  },
+  {
+    id: "paul2010",
+    cite: "Paul IM, et al. Pediatrics.",
+    title: "Vapor rub, petrolatum, and no treatment for children with nocturnal cough and cold symptoms",
+    date: "December 2010",
+    pmid: "21059712",
+    doi: "10.1542/peds.2010-1601",
+    url: "https://doi.org/10.1542/peds.2010-1601",
+  },
+  {
+    id: "smith2014",
+    cite: "Smith SM, et al. Cochrane Database of Systematic Reviews.",
+    title: "Over-the-counter (OTC) medications for acute cough in children and adults in community settings",
+    date: "November 24, 2014",
+    pmid: "25420096",
+    doi: "10.1002/14651858.CD001831.pub5",
+    url: "https://doi.org/10.1002/14651858.CD001831.pub5",
+  },
+  {
+    id: "dart2009",
+    cite: "Dart RC, et al. Annals of Emergency Medicine.",
+    title: "Pediatric fatalities associated with over the counter (nonprescription) cough and cold medications",
+    date: "April 2009",
+    pmid: "19101060",
+    doi: "10.1016/j.annemergmed.2008.09.015",
+    url: "https://doi.org/10.1016/j.annemergmed.2008.09.015",
+  },
+  {
+    id: "wald2013",
+    cite: "Wald ER, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
+    title: "Diagnosis and management of acute bacterial sinusitis in children aged 1 to 18 years",
+    date: "July 2013",
+    pmid: "23796742",
+    doi: "10.1542/peds.2013-1071",
+    url: "https://doi.org/10.1542/peds.2013-1071",
+  },
+  {
+    id: "lieberthal2013",
+    cite: "Lieberthal AS, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
+    title: "The diagnosis and management of acute otitis media",
+    date: "March 2013",
+    pmid: "23439909",
+    doi: "10.1542/peds.2012-3488",
+    url: "https://doi.org/10.1542/peds.2012-3488",
+  },
+  {
+    id: "shulman2012",
+    cite: "Shulman ST, et al. Infectious Diseases Society of America guideline. Clinical Infectious Diseases.",
+    title: "Diagnosis and management of group A streptococcal pharyngitis: 2012 update",
+    date: "November 15, 2012",
+    pmid: "22965026",
+    doi: "10.1093/cid/cis629",
+    url: "https://doi.org/10.1093/cid/cis629",
+  },
+  {
+    id: "ralston2014",
+    cite: "Ralston SL, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
+    title: "The diagnosis, management, and prevention of bronchiolitis",
+    date: "November 2014",
+    pmid: "25349312",
+    doi: "10.1542/peds.2014-2742",
+    url: "https://doi.org/10.1542/peds.2014-2742",
+  },
+  {
+    id: "mccrindle2017",
+    cite: "McCrindle BW, et al. American Heart Association scientific statement. Circulation.",
+    title: "Diagnosis, treatment, and long-term management of Kawasaki disease",
+    date: "April 25, 2017",
+    pmid: "28356445",
+    doi: "10.1161/CIR.0000000000000484",
+    url: "https://doi.org/10.1161/CIR.0000000000000484",
+  },
+  {
+    id: "gorelick1997",
+    cite: "Gorelick MH, et al. Pediatrics.",
+    title: "Validity and reliability of clinical signs in the diagnosis of dehydration in children",
+    date: "May 1997",
+    pmid: "9113963",
+    doi: "10.1542/peds.99.5.e6",
+    url: "https://doi.org/10.1542/peds.99.5.e6",
+  },
+  {
+    id: "steiner2004",
+    cite: "Steiner MJ, et al. JAMA.",
+    title: "Is this child dehydrated?",
+    date: "June 9, 2004",
+    pmid: "15187057",
+    doi: "10.1001/jama.291.22.2746",
+    url: "https://doi.org/10.1001/jama.291.22.2746",
+  },
+  {
+    id: "friedman2004",
+    cite: "Friedman JN, et al. Journal of Pediatrics.",
+    title: "Development of a clinical dehydration scale for use in children between 1 and 36 months of age",
+    date: "August 2004",
+    pmid: "15289767",
+    doi: "10.1016/j.jpeds.2004.05.035",
+    url: "https://doi.org/10.1016/j.jpeds.2004.05.035",
+  },
+  {
+    id: "king2003",
+    cite: "King CK, et al. CDC. MMWR Recommendations and Reports.",
+    title: "Managing acute gastroenteritis among children: oral rehydration, maintenance, and nutritional therapy",
+    date: "November 21, 2003",
+    pmid: "14627948",
+    url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5216a1.htm",
+  },
+  {
+    id: "freedman2016",
+    cite: "Freedman SB, et al. JAMA.",
+    title:
+      "Effect of dilute apple juice and preferred fluids vs electrolyte maintenance solution on treatment failure among children with mild gastroenteritis",
+    date: "May 10, 2016",
+    pmid: "27131100",
+    doi: "10.1001/jama.2016.5352",
+    url: "https://doi.org/10.1001/jama.2016.5352",
+  },
+  {
+    id: "nice143",
+    cite: "National Institute for Health and Care Excellence (NICE) guideline NG143.",
+    title: "Fever in under 5s: assessment and initial management",
+    date: "Published November 7, 2019; updated November 26, 2021",
+    url: "https://www.nice.org.uk/guidance/ng143",
+  },
+  {
+    id: "nice84",
+    cite: "National Institute for Health and Care Excellence (NICE) guideline CG84.",
+    title: "Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management",
+    date: "Published April 22, 2009",
+    url: "https://www.nice.org.uk/guidance/cg84",
+  },
+  {
+    id: "aapWhenToCall",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "When to call the pediatrician (fever)",
+    date: "Last updated December 2, 2022",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+  },
+  {
+    id: "aapFeverBaby",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Fever and your baby",
+    date: "Last updated September 23, 2025",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-And-Your-Baby.aspx",
+  },
+  {
+    id: "aapCoughCold",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Coughs and colds: medicines or home remedies?",
+    date: "Last updated December 2, 2022",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+  },
+  {
+    id: "aapCroup",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Croup treatment",
+    date: "Last updated May 10, 2024",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Croup-Treatment.aspx",
+  },
+  {
+    id: "aapDehydration",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Dehydration",
+    date: "Last updated September 24, 2019",
+    url: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/dehydration.aspx",
+  },
+  {
+    id: "aapElectrolyte",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Treating dehydration with electrolyte solution",
+    date: "Last updated February 6, 2023",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/Treating-Dehydration-with-Electrolyte-Solution.aspx",
+  },
+  {
+    id: "cdcSeizure",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "First aid for seizures",
+    date: "Last reviewed February 8, 2024",
+    url: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+  },
+  {
+    id: "cdcPertussis",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "Whooping cough (pertussis): signs and symptoms",
+    date: "Last updated December 2, 2025",
+    url: "https://www.cdc.gov/pertussis/signs-symptoms/index.html",
+  },
+  {
+    id: "cdcMeasles",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "Measles: what to do if you get sick or exposed",
+    date: "Last updated December 9, 2026",
+    url: "https://www.cdc.gov/measles/if-sick-exposed/index.html",
+  },
+  {
+    id: "chopDistress",
+    cite: "Children's Hospital of Philadelphia.",
+    title: "Signs of respiratory distress in children",
+    date: "No date given on the page (read December 2026)",
+    url: "https://www.chop.edu/conditions-diseases/signs-respiratory-distress-children",
+  },
+  {
+    id: "lifeline988",
+    cite: "988 Suicide & Crisis Lifeline.",
+    title: "988 Lifeline home page",
+    date: "No date given on the page (read December 2026)",
+    url: "https://988lifeline.org/",
+  },
+  {
+    id: "poisonHelp",
+    cite: "Health Resources and Services Administration (HRSA).",
+    title: "The Poison Help line",
+    date: "No date given on the page (read December 2026)",
+    url: "https://poisonhelp.hrsa.gov/the-poison-help-line/index.html",
+  },
+];
