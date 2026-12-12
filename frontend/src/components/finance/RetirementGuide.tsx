@@ -105,7 +105,9 @@ export default function RetirementGuide() {
             </Account>
             <Account title="Health savings account (HSA)">
               <p>
-                Only with a high-deductible health plan. Money goes in before
+                Only with HSA-eligible coverage: a high-deductible health plan,
+                or, starting in 2026, a bronze or catastrophic plan. Some direct
+                primary care arrangements also qualify. Money goes in before
                 tax (through payroll it also skips Social Security and Medicare
                 tax), grows tax-free, and comes out tax-free for medical costs.
                 Unused money rolls over every year and the account is yours if
@@ -268,7 +270,7 @@ export default function RetirementGuide() {
               Enough in the 403(b) or 401(k) to get the full employer match.
             </li>
             <li>Pay off high-interest debt, such as credit card balances.</li>
-            <li>An HSA, if you have a high-deductible health plan.</li>
+            <li>An HSA, if your health plan makes you eligible for one.</li>
             <li>More in the 403(b) or 401(k), up to the limit.</li>
             <li>
               A governmental 457(b), or a non-governmental one after reading its
@@ -293,6 +295,7 @@ export default function RetirementGuide() {
             "irsP5036",
             "irsI8606",
             "irsTc424",
+            "irsHsaObbba",
           ]}
         />
       </div>

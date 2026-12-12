@@ -46,6 +46,18 @@ const tools: {
     description:
       "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
   },
+  {
+    tool: "bankAccountsGuide",
+    fallbackTitle: "Bank accounts",
+    description:
+      "Compare checking, savings, high-yield savings and CDs, see how interest is taxed and insured, and work out what a year of interest is worth after tax.",
+  },
+  {
+    tool: "retirementGuide",
+    fallbackTitle: "Retirement accounts",
+    description:
+      "How 403(b)s, 457(b)s, IRAs, the backdoor Roth and HSAs work, with this year's and next year's contribution limits.",
+  },
 ];
 
 const cards = tools.flatMap(({ tool, fallbackTitle, description }) => {

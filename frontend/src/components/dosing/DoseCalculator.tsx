@@ -8,8 +8,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  DOSING_REVIEWED,
   DOSING_SOURCES,
   MEDICINES,
+  SAFETY_RESEARCH,
   PRODUCTS,
   doseFor,
   toPounds,
@@ -112,14 +114,15 @@ export default function DoseCalculator() {
         return (
           <>
             <DoctorBadge />
-            {heading("Your baby should see a doctor first")}
+            {heading("Ask your baby’s doctor first")}
             <p>
-              Babies younger than 6 months with fever or pain need a doctor’s exam before taking any
-              medicine.
+              For babies younger than 6 months, ask their doctor before giving any medicine for fever
+              or pain. Ibuprofen isn’t for babies this young unless their doctor says so.
             </p>
             <Warning>
               <strong>Under 3 months with a temperature of 100.4°F (38°C) or higher?</strong> Call
-              the doctor now. If you can’t reach one, go to the emergency room.
+              the doctor now. If you can’t reach one, go to the emergency room. Take the temperature
+              in the bottom (rectally), which gives the most accurate reading at this age.
             </Warning>
             {startOverButton}
           </>
@@ -291,8 +294,10 @@ export default function DoseCalculator() {
         <Summary className="text-ink/80">Where these doses come from</Summary>
         <div className="grid gap-3 px-4 pb-4 text-[0.95rem] text-ink/80">
           <p>
-            Doses follow standard U.S. weight-based dosing charts for liquid acetaminophen and
-            ibuprofen, the same ranges printed on product labels.
+            Doses follow Children’s Hospital Colorado’s weight-based dosing charts for liquid
+            acetaminophen and ibuprofen. U.S. product labels give the same doses but cover fewer
+            weights. Children’s liquid labels start at 24 lb, and the Infants’ drops label stops at
+            23 lb. For other weights, the calculator says to check with your child’s doctor.
           </p>
           <ul className="grid list-disc gap-1 pl-5">
             {DOSING_SOURCES.map((s) => (
@@ -303,6 +308,17 @@ export default function DoseCalculator() {
               </li>
             ))}
           </ul>
+          <p>Research behind the safety tips:</p>
+          <ul className="grid list-disc gap-1 pl-5">
+            {SAFETY_RESEARCH.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} className="text-ink underline underline-offset-2">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>Last reviewed {DOSING_REVIEWED}.</p>
         </div>
       </details>
     </div>
@@ -344,19 +360,38 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
     product === "infantDrops" ? "childrensLiquid" : product === "childrensLiquid" ? "infantDrops" : null;
 
   const tips = [
-    "Measure with the syringe or cup that came with the medicine.",
-    "Call your child’s doctor if the fever lasts more than 3 days, or anytime you’re worried.",
+    "Measure with an oral syringe. It’s more accurate than a cup, especially for small doses. If your bottle came with a cup, ask a pharmacist for a syringe.",
+    `Check the labels of any other medicines you give. Many cold and flu medicines also contain ${medicine.name}, so your child could get a double dose. For children under 6, avoid medicines with more than one active ingredient.`,
+    "Don’t switch back and forth between acetaminophen and ibuprofen unless your child’s doctor tells you to. It makes dosing mistakes more likely.",
   ];
+  if (details.medicine === "ibuprofen") {
+    tips.push(
+      "Ask your child’s doctor before giving ibuprofen if your child is vomiting, has diarrhea, or isn’t drinking. Ibuprofen can harm the kidneys when a child is low on fluids.",
+      "If your child has chickenpox, ask their doctor before giving ibuprofen.",
+    );
+  }
   if (result?.status === "ok") {
     tips.push(
       `This dose is for children who weigh ${
-        result.highLb ? `${result.lowLb} to ${result.highLb} lb.` : `${result.lowLb} lb or more.`
+        result.belowLb ? `${result.lowLb} lb up to, but not including, ${result.belowLb} lb.` : `${result.lowLb} lb or more.`
       }`,
     );
   }
   if (product === "tylenolLiquid") {
     tips.push("Infants’ and Children’s Tylenol liquids are the same strength, so this dose works for either one.");
   }
+  tips.push(
+    "If you think your child got too much, call Poison Help at 1-800-222-1222, even if your child seems fine.",
+  );
+
+  const callDoctor = [
+    "Looks very sick, is unusually sleepy, or is very fussy",
+    "Has a stiff neck, a bad headache, trouble breathing, a rash you can’t explain, or keeps vomiting",
+    "Has had a seizure",
+    "Has a temperature that keeps going above 104°F (40°C)",
+    "Has a fever for more than 24 hours and is under 2 years old, or for more than 3 days and is 2 or older",
+    "Seems sick even after the fever comes down, or is getting worse",
+  ];
 
   return (
     <>
@@ -439,8 +474,21 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
             </p>
             <p className="text-ink/80">
               That’s {result.mg} mg of {medicine.name}. Use the mL amount when measuring. It’s the
-              easiest number to read on a dosing cup or syringe.
+              number printed on the syringe.
             </p>
+            {result.offLabel && (
+              <Warning>
+                <strong>Check this dose with your child’s doctor or a pharmacist first.</strong> The
+                label on this bottle doesn’t list a dose for this weight.
+                {product === "tylenolLiquid" && result.lowLb < 24 && (
+                  <>
+                    {" "}
+                    For acetaminophen, the American Academy of Pediatrics advises a doctor’s guidance
+                    for children under 2 years old.
+                  </>
+                )}
+              </Warning>
+            )}
             <dl className="grid grid-cols-2 gap-2">
               <Fact label="How often">{medicine.every}</Fact>
               <Fact label="Limit">{medicine.limit}</Fact>
@@ -448,6 +496,14 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
             <More summary="Tips for giving it safely">
               <ul className="grid list-disc gap-1 pl-5">
                 {tips.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </More>
+            <More summary="When to call the doctor right away">
+              <p>Call your child’s doctor right away if your child has a fever and:</p>
+              <ul className="grid list-disc gap-1 pl-5">
+                {callDoctor.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>

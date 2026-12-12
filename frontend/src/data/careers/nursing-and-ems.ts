@@ -20,7 +20,7 @@ export const registeredNurse: Career = {
       detail:
         "Most RNs earn a bachelor of science in nursing (BSN) or an associate degree in nursing (ADN). Every program includes supervised clinical experience with patients.",
       varies:
-        "A BSN typically takes 4 years. AACN describes the ADN as a 3-year community college degree, while BLS says ADN programs also typically take 4 years to complete. Diploma programs, usually run by hospitals, take 2 to 3 years. If you already have a bachelor's degree in another field, an accelerated BSN takes 12 to 18 months. Some employers, especially hospitals, may require a BSN, and RNs with an ADN can finish one later in an RN-to-BSN program.",
+        "A BSN typically takes 4 years. An ADN is usually earned at a community college; AACN describes it as a 3-year degree. Diploma programs, usually run by hospitals, take 2 to 3 years. If you already have a bachelor's degree in another field, an accelerated BSN takes 12 to 18 months. Some employers, especially hospitals, may require a BSN, and RNs with an ADN can finish one later in an RN-to-BSN program.",
       sources: ["blsRN", "aacnEducationImpact", "aacnAccelerated", "aacnDegreeCompletion"],
     },
     {
@@ -144,7 +144,7 @@ export const emt: Career = {
       title: "Get a state license",
       detail:
         "Every state licenses EMTs. Most states require National Registry certification; others give their own exam. States may also require a background check.",
-      varies: "The National Registry has no minimum age, but states may set one.",
+      varies: "The National Registry voted in 2019 to drop its own minimum age, but states and EMT courses may set one.",
       sources: ["blsEMT", "nremtAge"],
     },
     {
