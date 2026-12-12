@@ -11,7 +11,6 @@ import OpinionMark from "../../components/OpinionMark.astro";
 import Layout from "../../layouts/Layout.astro";
 import { urlFor } from "../../utils/image";
 import {
-  formatDay,
   getOpinions,
   getPages,
   isRealText,
@@ -21,8 +20,10 @@ import {
 import {
   SITE_DESCRIPTION,
   canonicalUrl,
+  formatDay,
   opinionDescription,
   readingMinutes,
+  siteDay,
   withSiteName,
 } from "../../utils/seo";
 
@@ -36,7 +37,7 @@ if (!opinion) {
 
 const pages = await getPages();
 const title = opinion.title || "Opinion";
-const date = formatDay(opinion.publishedAt);
+const date = opinion.publishedAt ? formatDay(opinion.publishedAt) : undefined;
 const showSummary = isRealText(opinion.summary);
 const minutes = readingMinutes(opinion.body);
 
@@ -68,6 +69,7 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
   page={{
     name: title,
     kind: "WebPage",
+    dateModified: opinion._updatedAt ? siteDay(opinion._updatedAt) : undefined,
     breadcrumbs: [
       { name: "Home", url: canonicalUrl("/") },
       { name: "Opinion", url: canonicalUrl("/opinion") },
