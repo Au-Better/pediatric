@@ -1,0 +1,123 @@
+---
+// The interactive tools' own layout: the "tool shell". Every Studio page with an interactive tool
+// opens in it (see components/tools/ToolPage.astro), apart from the rest of the site's layout
+// (Layout.astro). It is built for phones first and kept to as little as possible: a back arrow
+// and the Au Better logo in the top middle, a slowly moving background, and the tool. Its design
+// rules are in styles/tool-shell.css.
+//
+// The <head> is the same SiteHead as every other page, so search engines, AI tools and link
+// previews see a tool page exactly as they did before it moved into this layout.
+import { VisualEditing } from "@sanity/astro/visual-editing";
+import SiteHead from "../components/SiteHead.astro";
+import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
+import type { HeadProps } from "../utils/pageHead";
+import "../styles/tool-shell.css";
+
+interface Props extends HeadProps {
+  /** Where the back arrow goes: the page above the tool, or home. */
+  backHref: string;
+  /** What the back arrow says to screen readers, such as "Back to Finances". */
+  backLabel: string;
+}
+
+const { backHref, backLabel, ...head } = Astro.props;
+
+// Enable visual editing overlays when the env variable is set to "true"
+const visualEditingEnabled =
+  import.meta.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
+---
+
+<!doctype html>
+<html lang="en" class="tool-shell">
+  <head>
+    <SiteHead {...head} />
+
+    <!--
+      Page changes, as on the rest of the site (see Layout.astro): the old page fades into the new
+      one. The logo shares its name with the logo in the site's header, so opening a tool glides
+      the logo from the top left into the top middle, and going back glides it home. People who
+      ask their device for less motion get the new page at once.
+    -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      .au-logo {
+        view-transition-name: au-logo;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="m-0">
+    <VisualEditing enabled={visualEditingEnabled} />
+    <ToolBackdrop />
+    <div class="ts-page">
+      <header class="ts-bar">
+        <a href={backHref} class="ts-icon ts-back" aria-label={backLabel} title={backLabel}>
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg
+          >
+        </a>
+        <a href="/" class="ts-logo" aria-label="Au Better home">
+          <img src="/logo.png" alt="" width="480" height="561" class="au-logo" />
+        </a>
+        <span aria-hidden="true"></span>
+      </header>
+      <!-- overflow-x-clip: nothing in a tool can make the page scroll sideways on a phone. -->
+      <main class="flex-1 overflow-x-clip">
+        <slot />
+      </main>
+    </div>
+
+    <script>
+      // The header frosts over once the page has scrolled under it.
+      const root = document.documentElement;
+      const markScrolled = () => root.classList.toggle("ts-scrolled", window.scrollY > 4);
+      markScrolled();
+      window.addEventListener("scroll", markScrolled, { passive: true });
+
+      // A soft ring spreads from wherever a finger or pointer presses something that does
+      // something: a button, a link, an open-and-close row or a choice. The rings are drawn on
+      // their own layer over the page, never inside a tool, and are left out entirely for people
+      // who ask their device for less motion.
+      const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const taps = document.createElement("div");
+      taps.className = "ts-taps";
+      taps.setAttribute("aria-hidden", "true");
+      document.body.append(taps);
+      const pressable =
+        "a[href], button:not(:disabled), summary, label, select, [role='button'], input[type='checkbox'], input[type='radio']";
+      document.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (lessMotion.matches || event.button !== 0) return;
+          if (!(event.target instanceof Element) || !event.target.closest(pressable)) return;
+          const ring = document.createElement("span");
+          ring.className = "ts-tap";
+          ring.style.left = `${event.clientX}px`;
+          ring.style.top = `${event.clientY}px`;
+          ring.addEventListener("animationend", () => ring.remove());
+          taps.append(ring);
+        },
+        // Listen before a tool does, so a tool that stops a press from going further still gets
+        // its ring. Listening never changes what the press does.
+        { passive: true, capture: true },
+      );
+    </script>
+  </body>
+</html>

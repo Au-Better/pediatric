@@ -1,0 +1,38 @@
+---
+// A Studio page with pages under it works as a menu: each page below it is linked as a large
+// button. The Studio's "Menu button style" picks solid red buttons in one column (the default) or
+// red-outlined cream buttons in a two-column grid.
+import { pagePath, type PageSummary } from "../utils/sanity";
+
+interface Props {
+  page: PageSummary;
+  pages: PageSummary[];
+}
+
+const { page, pages } = Astro.props;
+const children = pages.filter((p) => p.parentId === page._id);
+const menuIsGrid = page.menuStyle === "grid";
+---
+
+{
+  children.length > 0 && (
+    <nav
+      class:list={["mt-10 gap-4", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}
+      aria-label={`${page.title} sections`}
+    >
+      {children.map((child) => (
+        <a
+          href={pagePath(child, pages)}
+          class:list={[
+            "rounded-full py-5 text-center font-display no-underline transition-colors",
+            menuIsGrid
+              ? "flex items-center justify-center border-2 border-brand-red bg-cream px-3 text-xl leading-tight font-bold text-brand-red hover:bg-brand-red hover:text-cream sm:px-8 sm:text-2xl"
+              : "bg-brand-red px-8 text-2xl font-semibold text-cream hover:bg-brand-red-dark",
+          ]}
+        >
+          {child.title}
+        </a>
+      ))}
+    </nav>
+  )
+}
