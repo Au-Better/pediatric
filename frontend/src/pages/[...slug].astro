@@ -144,9 +144,10 @@ const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
         >
           <h1
             class:list={[
-              "relative font-display text-5xl font-bold leading-tight md:text-6xl",
+              "relative font-display font-bold leading-tight md:text-6xl",
               // The sick child guide keeps to cream, ink and one red, and saves the red for emergencies.
-              showsSickChildGuide ? "text-ink" : "text-brand-red",
+              // It is mostly read on phones, so its title is smaller there to leave the screen to the guide.
+              showsSickChildGuide ? "text-4xl tracking-tight text-ink" : "text-5xl text-brand-red",
             ]}
           >
             {!showsSickChildGuide && <GrowthRings />}

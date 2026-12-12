@@ -71,52 +71,114 @@
 .sk-lines { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.3rem; font-size: 0.95rem; }
 .sk-lines a { color: inherit; font-weight: 800; }
 .sk-continue {
-  display: block; margin-top: 2.25rem; padding: 1.05rem 1.5rem; border-radius: 999px; text-align: center;
+  display: block; margin-top: 2.25rem; padding: 1.15rem 1.5rem; min-height: 3.6rem; box-sizing: border-box; border-radius: 999px; text-align: center;
   background: var(--sk-ink); color: var(--sk-cream); text-decoration: none;
   font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-size: 1.35rem; font-weight: 600;
 }
 .sk-continue::after { content: "  \2192"; }
-.sk-continue:hover { opacity: 0.88; }
+.sk-continue:hover { opacity: 0.9; }
+.sk-continue:active { transform: scale(0.98); }
 .sk-stage-help { margin-top: 2.5rem; }
 .sk-js .sk-stage-help { margin-top: 0; }
 
-/* After the emergencies: one question at a time, then the advice.
+/* After the emergencies: one question at a time, then the advice. Built for phones first.
    Without the script the questions can't work, so they stay out of sight and all the advice shows. */
 .sk-q { display: none; }
 .sk-js[data-screen="age"] .sk-q[data-q="age"],
 .sk-js[data-screen="symptoms"] .sk-q[data-q="symptoms"] { display: block; }
 .sk-js:not([data-screen="advice"]) .sk-advice { display: none; }
-.sk-q h2 { font-size: 2rem; }
+.sk-q h2 { font-size: clamp(2rem, 8vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
 
-.sk-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; min-height: 2.75rem; }
-.sk-back { color: inherit; font-weight: 800; text-underline-offset: 3px; }
-.sk-back::before { content: "\2190  "; }
-.sk-print {
-  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
-  background: transparent; color: var(--sk-ink); border: 0; border-radius: 999px;
+/* Each screen slides up a little as it appears. */
+@keyframes sk-in { from { opacity: 0; transform: translateY(0.9rem); } }
+.sk-js .sk-q, .sk-js .sk-advice, .sk-js .sk-stage-emergency { animation: sk-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.sk-guide button, .sk-guide label, .sk-guide a { -webkit-tap-highlight-color: transparent; }
+
+/* Top bar: a back arrow, three small dots for where you are, and the print icon. */
+.sk-bar { display: flex; justify-content: space-between; align-items: center; margin: 0 -0.5rem 1.25rem; }
+.sk-icon {
+  display: inline-grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; cursor: pointer;
+  background: transparent; color: var(--sk-ink); border: 0; border-radius: 999px; text-decoration: none;
+  transition: background 0.15s;
 }
-.sk-print:hover { background: var(--sk-soft); }
+.sk-icon:hover, .sk-icon:active { background: var(--sk-soft); }
+.sk-dots { display: flex; gap: 0.4rem; }
+.sk-dots i { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--sk-line); transition: width 0.25s, background 0.25s; }
+.sk-js[data-screen="age"] [data-dot="age"],
+.sk-js[data-screen="symptoms"] [data-dot="symptoms"],
+.sk-js[data-screen="advice"] [data-dot="advice"] { width: 1.4rem; background: var(--sk-ink); }
 
-.sk-ages { display: grid; margin-top: 1.25rem; border-top: 2px solid var(--sk-ink); }
+/* Ages: big full-width cards, one tap each. */
+.sk-ages { display: grid; gap: 0.7rem; margin-top: 1.75rem; }
 .sk-age {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%;
-  padding: 1.05rem 0.15rem; cursor: pointer; text-align: left;
-  background: transparent; color: var(--sk-ink); border: 0; border-bottom: 1px solid var(--sk-line);
-  font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-size: 1.35rem; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 4.5rem;
+  padding: 1rem 1rem 1rem 1.35rem; cursor: pointer; text-align: left;
+  background: transparent; color: var(--sk-ink); border: 1.5px solid var(--sk-line); border-radius: 1.25rem;
+  font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-size: 1.4rem; font-weight: 600;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s, color 0.15s;
 }
-.sk-age::after { content: "\2192"; }
-.sk-age:hover { background: var(--sk-soft); }
-.sk-age[aria-pressed="true"] { font-weight: 700; }
+.sk-age::after {
+  content: "\2192"; flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border-radius: 999px; background: var(--sk-soft); font-size: 1.2rem;
+}
+.sk-age:hover { border-color: var(--sk-ink); }
+.sk-age:active { transform: scale(0.98); }
+.sk-age[aria-pressed="true"] { background: var(--sk-ink); border-color: var(--sk-ink); color: var(--sk-cream); }
+.sk-age[aria-pressed="true"]::after { background: rgb(245 238 225 / 0.16); }
 
-.sk-answers { font-weight: 700; margin-bottom: 0.75rem !important; }
-.sk-answers .sk-link { margin-left: 0.4rem; }
+/* Symptoms: two columns of large tiles with a tick that fills in. */
+.sk-chips {
+  border: 0; padding: 0; margin: 1.75rem 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem;
+}
+.sk-chip { cursor: pointer; display: flex; position: relative; }
+.sk-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.sk-chip span {
+  position: relative; flex: 1; display: flex; align-items: flex-end; min-height: 5.75rem; box-sizing: border-box;
+  padding: 2.4rem 1rem 0.95rem; border-radius: 1.25rem; border: 1.5px solid var(--sk-line);
+  font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-weight: 600; font-size: 1.15rem; line-height: 1.2;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s, color 0.15s;
+}
+.sk-tick {
+  position: absolute; top: 0.85rem; right: 0.85rem; width: 1.5rem; height: 1.5rem; box-sizing: border-box;
+  border-radius: 999px; border: 1.5px solid var(--sk-line);
+}
+.sk-chip:hover span { border-color: var(--sk-ink); }
+.sk-chip:active span { transform: scale(0.97); }
+.sk-chip input:checked + span { background: var(--sk-ink); border-color: var(--sk-ink); color: var(--sk-cream); }
+.sk-chip input:checked + span .sk-tick { border-color: var(--sk-cream); background: var(--sk-cream); }
+.sk-chip input:checked + span .sk-tick::after {
+  content: ""; position: absolute; left: 0.47rem; top: 0.22rem; width: 0.34rem; height: 0.68rem;
+  border: solid var(--sk-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.sk-chip input:focus-visible + span { outline: 3px solid var(--sk-ink); outline-offset: 3px; }
+@media (min-width: 640px) { .sk-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The one button stays in reach at the bottom of the screen while the parent picks. */
+.sk-q .sk-continue { position: sticky; bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 0.6rem 1.6rem rgb(31 31 31 / 0.18); }
+
+.sk-answers {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem;
+  font-family: var(--font-display, "Fredoka", system-ui, sans-serif); font-weight: 600; font-size: 1.1rem;
+  padding-bottom: 0.9rem; margin-bottom: 1rem !important; border-bottom: 1px solid var(--sk-line);
+}
+.sk-answers .sk-link { font-family: var(--font-body, "Nunito", system-ui, sans-serif); font-size: 0.95rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-js .sk-q, .sk-js .sk-advice, .sk-js .sk-stage-emergency { animation: none; }
+  .sk-age, .sk-chip span, .sk-icon, .sk-dots i { transition: none; }
+  .sk-age:active, .sk-chip:active span { transform: none; }
+}
 
 /* "Other emergencies" */
 .sk-emergencies { margin-top: 0.75rem; border-top: 2px solid var(--sk-ink); }
-.sk-emergency { border-bottom: 1px solid var(--sk-line); padding: 0.75rem 0.15rem; }
+.sk-emergency { border-bottom: 1px solid var(--sk-line); padding: 0; }
+.sk-emergency summary { padding: 1rem 0.15rem; }
+.sk-emergency[open] { padding-bottom: 0.75rem; }
 .sk-emergency summary {
   cursor: pointer; font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
-  font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem;
+  font-weight: 600; font-size: 1.2rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
 }
 .sk-emergency summary::-webkit-details-marker { display: none; }
 .sk-emergency summary::after { content: "+"; font-weight: 700; }
@@ -128,18 +190,6 @@
 .sk-step.sk-first { margin-top: 1.25rem; }
 .sk-hint { margin-top: 0.35rem !important; opacity: 0.8; }
 
-.sk-chips { border: 0; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.sk-chip { cursor: pointer; }
-.sk-chip input { position: absolute; opacity: 0; pointer-events: none; }
-.sk-chip span {
-  display: inline-block; padding: 0.45rem 0.95rem; border-radius: 999px;
-  border: 2px solid var(--sk-line); font-weight: 700; font-size: 0.95rem;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.sk-chip:hover span { border-color: var(--sk-ink); }
-.sk-chip input:checked + span { background: var(--sk-ink); border-color: var(--sk-ink); color: var(--sk-cream); }
-.sk-chip input:focus-visible + span { outline: 3px solid var(--sk-ink); outline-offset: 2px; }
-
 .sk-agenotes { display: grid; gap: 0.75rem; margin-top: 1rem; }
 .sk-agenote, .sk-always { border: 1px solid var(--sk-line); border-radius: 1rem; padding: 0.9rem 1.1rem; }
 .sk-always { margin-top: 0.75rem; border: 2px solid var(--sk-ink); }
@@ -150,7 +200,7 @@
 
 .sk-cards { display: grid; gap: 1rem; margin-top: 1.1rem; }
 .sk-card {
-  border: 1px solid var(--sk-line); border-radius: 1.1rem; padding: 1.1rem 1.25rem;
+  border: 1.5px solid var(--sk-line); border-radius: 1.25rem; padding: 1.25rem 1.25rem 1.35rem;
   scroll-margin-top: 1rem;
 }
 .sk-about { margin-top: 0.4rem; display: grid; gap: 0.4rem; }
@@ -188,9 +238,6 @@
 
 [hidden] { display: none !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  .sk-chip span { transition: none; }
-}
 
 /* Printing gives the whole page: every emergency, every age and every symptom, without the
    questions. The script also clears the age and symptom choices while the page prints. */

@@ -37,7 +37,8 @@ const esc = (text: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-// A plain printer outline, drawn in the text color.
+// Plain line icons, drawn in the text color.
+const BACK_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`;
 const PRINT_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
 
 export function renderSickChildGuide(content: GuideContent, options: RenderOptions): string {
@@ -188,8 +189,9 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
 
   <div class="sk-stage sk-stage-help" id="what-to-do">
   <div class="sk-bar">
-    <a class="sk-back" href="#emergency" data-back>Back</a>
-    <button type="button" class="sk-print" data-print hidden aria-label="Print everything on this page" title="Print everything on this page">${PRINT_ICON}</button>
+    <a class="sk-icon sk-back" href="#emergency" data-back aria-label="Back">${BACK_ICON}</a>
+    <span class="sk-dots" aria-hidden="true"><i data-dot="age"></i><i data-dot="symptoms"></i><i data-dot="advice"></i></span>
+    <button type="button" class="sk-icon sk-print" data-print hidden aria-label="Print everything on this page" title="Print everything on this page">${PRINT_ICON}</button>
   </div>
 
   <section class="sk-q" data-q="age" aria-labelledby="sk-age-title">
@@ -207,7 +209,7 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
       <legend class="sk-sr">Symptoms. Pick all that fit.</legend>
       ${content.SYMPTOMS.map(
         (s) =>
-          `<label class="sk-chip"><input type="checkbox" value="${s.id}"><span>${esc(s.label)}</span></label>`,
+          `<label class="sk-chip"><input type="checkbox" value="${s.id}"><span>${esc(s.label)}<i class="sk-tick" aria-hidden="true"></i></span></label>`,
       ).join("")}
     </fieldset>
     <a class="sk-continue" href="#sk-advice">Show what to do</a>
