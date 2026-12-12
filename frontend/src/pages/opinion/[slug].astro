@@ -1,0 +1,160 @@
+---
+// One opinion piece, at /opinion/<slug>: its title, author and date, the summary, the main image,
+// the body, a short note that it is an opinion and not medical advice, and links to the site
+// pages picked in its "Related pages" field. A slug with no published piece shows the
+// "Page not found" page.
+import { PortableText } from "astro-portabletext";
+import CodeBlock from "../../components/CodeBlock.astro";
+import GrowthRings from "../../components/GrowthRings.astro";
+import Layout from "../../layouts/Layout.astro";
+import { urlFor } from "../../utils/image";
+import {
+  formatDay,
+  getOpinions,
+  getPages,
+  isRealText,
+  isUnderDevelopment,
+  pagePath,
+} from "../../utils/sanity";
+import { SITE_DESCRIPTION, canonicalUrl, opinionDescription, withSiteName } from "../../utils/seo";
+
+const slug = Astro.params.slug;
+const opinions = await getOpinions();
+const opinion = opinions.find((o) => o.slug === slug);
+
+if (!opinion) {
+  return Astro.rewrite("/404");
+}
+
+const pages = await getPages();
+const title = opinion.title || "Opinion";
+const date = formatDay(opinion.publishedAt);
+const showSummary = isRealText(opinion.summary);
+
+// Related pages, in the order the Studio lists them. A page that isn't published, or is still
+// under development, is left out so the piece never links to an empty page.
+const relatedPages = (opinion.relatedPageIds ?? []).flatMap((id) => {
+  const page = pages.find((p) => p._id === id);
+  return page && !isUnderDevelopment(page, pages)
+    ? [{ title: page.title || "Au Better", href: pagePath(page, pages) }]
+    : [];
+});
+
+const seoTitle = opinion.seo?.metaTitle || withSiteName(title);
+const seoDescription = opinionDescription(opinion) || SITE_DESCRIPTION;
+const ogImageSource = opinion.seo?.ogImage ?? opinion.mainImage;
+const ogImageAlt = opinion.seo?.ogImage?.alt || opinion.mainImage?.alt || undefined;
+const ogImage = ogImageSource
+  ? urlFor(ogImageSource).width(1200).height(630).fit("crop").auto("format").quality(80).url()
+  : undefined;
+const url = canonicalUrl(`/opinion/${opinion.slug}`);
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDescription}
+  image={ogImage}
+  imageAlt={ogImageAlt}
+  page={{
+    name: title,
+    kind: "WebPage",
+    breadcrumbs: [
+      { name: "Home", url: canonicalUrl("/") },
+      { name: "Opinion", url: canonicalUrl("/opinion") },
+      { name: title, url },
+    ],
+    article: {
+      headline: title,
+      section: "Opinion",
+      authorName: opinion.author,
+      datePublished: opinion.publishedAt,
+      dateModified: opinion._updatedAt,
+      image: ogImage,
+    },
+  }}
+>
+  <article class="mx-auto max-w-3xl px-5 pt-10 pb-16">
+    <a
+      href="/opinion"
+      class="text-sm font-bold tracking-widest text-brand-red-dark uppercase no-underline hover:underline"
+    >
+      Opinion
+    </a>
+    <h1
+      class="relative mt-3 font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl"
+    >
+      <GrowthRings />
+      {title}
+    </h1>
+    {
+      (opinion.author || date) && (
+        <p class="mt-4 text-base font-bold text-ink/70">
+          {opinion.author && <span>By {opinion.author}</span>}
+          {opinion.author && date && <span aria-hidden="true"> · </span>}
+          {date && <time datetime={opinion.publishedAt}>{date}</time>}
+        </p>
+      )
+    }
+    {
+      showSummary && (
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
+          {opinion.summary}
+        </p>
+      )
+    }
+
+    {
+      opinion.mainImage && (
+        <img
+          class="mt-8 w-full rounded-3xl object-cover"
+          src={urlFor(opinion.mainImage).width(1200).auto("format").quality(85).url()}
+          width={opinion.mainImage.width}
+          height={opinion.mainImage.height}
+          alt={opinion.mainImage.alt || ""}
+        />
+      )
+    }
+
+    {
+      opinion.body && (
+        <div class="prose prose-lg mt-10 max-w-none prose-a:text-brand-red">
+          <PortableText value={opinion.body} components={{ type: { code: CodeBlock } }} />
+        </div>
+      )
+    }
+
+    <p class="mt-10 rounded-3xl border-2 border-line bg-cream-light px-6 py-4 text-base leading-relaxed text-ink/80">
+      This is an opinion piece. It shares the author's own views and isn't medical advice for your
+      child. For your child's care, talk with their doctor.
+    </p>
+
+    {
+      relatedPages.length > 0 && (
+        <nav class="mt-10" aria-labelledby="related-pages-heading">
+          <h2 id="related-pages-heading" class="font-display text-2xl font-bold text-brand-red">
+            Related pages
+          </h2>
+          <ul class="mt-4 flex list-none flex-col gap-3 p-0">
+            {relatedPages.map((page) => (
+              <li>
+                <a
+                  href={page.href}
+                  class="block rounded-full border-2 border-brand-red bg-cream px-6 py-3 font-display text-xl font-bold text-brand-red no-underline transition-colors hover:bg-brand-red hover:text-cream focus-visible:bg-brand-red focus-visible:text-cream"
+                >
+                  {page.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <a
+      href="/opinion"
+      class="mt-10 inline-block rounded-full bg-brand-red px-6 py-3 font-display text-xl font-bold text-cream no-underline transition-colors hover:bg-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+    >
+      ← All opinion pieces
+    </a>
+  </article>
+</Layout>

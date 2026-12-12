@@ -3,13 +3,14 @@
 // from the Studio on each visit, so new pages appear on their own once published. While "Show
 // the site in search engines" is off in the Studio's Site settings, it isn't served.
 import type { APIRoute } from "astro";
-import { getPages, pagePath, type PageSummary } from "../utils/sanity";
+import { getOpinions, getPages, pagePath, type PageSummary } from "../utils/sanity";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
   canonicalUrl,
   isListedInSearchEngines,
   listedPages,
+  opinionDescription,
   pageDescription,
 } from "../utils/seo";
 
@@ -26,6 +27,7 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   const pages = await getPages();
+  const opinions = await getOpinions();
   const listed = listedPages(pages);
   const listedIds = new Set(listed.map((p) => p._id));
   const pageLine = (page: PageSummary) =>
@@ -55,6 +57,23 @@ export const GET: APIRoute = async ({ url }) => {
       ...descendants(section).map(pageLine),
       "",
     ]),
+    ...(opinions.length > 0
+      ? [
+          "## Opinion",
+          "",
+          "Signed pieces that share the author's own views. They are opinions, not medical advice.",
+          "",
+          line("Opinion", "/opinion", "All of Au Better's opinion pieces, newest first."),
+          ...opinions.map((opinion) =>
+            line(
+              opinion.title || "Opinion",
+              `/opinion/${opinion.slug}`,
+              opinionDescription(opinion),
+            ),
+          ),
+          "",
+        ]
+      : []),
     "## More from Au Better",
     "",
     line(

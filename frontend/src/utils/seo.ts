@@ -6,6 +6,7 @@ import {
   isRealText,
   isUnderDevelopment,
   pagePath,
+  type Opinion,
   type PageSummary,
 } from "./sanity";
 
@@ -81,6 +82,18 @@ export function pageDescription(page: PageSummary): string | undefined {
   return body ? shortDescription(body) : undefined;
 }
 
+/**
+ * An opinion piece's description for search results, from the first of these that has real text:
+ * the SEO field's meta description, the summary, the body. Undefined when none has.
+ */
+export function opinionDescription(opinion: Opinion): string | undefined {
+  if (isRealText(opinion.seo?.metaDescription))
+    return shortDescription(opinion.seo!.metaDescription!);
+  if (isRealText(opinion.summary)) return shortDescription(opinion.summary!);
+  const body = plainText(opinion.body);
+  return body ? shortDescription(body) : undefined;
+}
+
 /** The Studio pages that search engines and AI tools should know about: every built page. */
 export function listedPages(pages: PageSummary[]): PageSummary[] {
   return pages.filter((page) => !isUnderDevelopment(page, pages));
@@ -115,6 +128,21 @@ export interface PageInfo {
   kind?: PageKind;
   /** The pages above this one, top first, then this page: shown as a breadcrumb trail. */
   breadcrumbs?: { name: string; url: string }[];
+  /** For a page that is one signed piece of writing, such as an opinion piece. */
+  article?: ArticleInfo;
+}
+
+/** A signed piece of writing on a page, for search engines and AI tools. */
+export interface ArticleInfo {
+  headline: string;
+  /** The section it belongs to, such as "Opinion". */
+  section: string;
+  authorName?: string;
+  /** The date shown on the piece, as YYYY-MM-DD. */
+  datePublished?: string;
+  /** When it was last changed, as a full date and time. */
+  dateModified?: string;
+  image?: string;
 }
 
 /**
@@ -163,6 +191,25 @@ export function structuredData(page: PageInfo): Record<string, unknown> {
         : {}),
     },
   ];
+
+  if (page.article) {
+    const { headline, section, authorName, datePublished, dateModified, image } = page.article;
+    graph.push({
+      "@type": "Article",
+      "@id": `${page.url}#article`,
+      headline,
+      articleSection: section,
+      ...(authorName ? { author: { "@type": "Person", name: authorName } } : {}),
+      ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
+      ...(image ? { image } : {}),
+      ...(page.description ? { description: page.description } : {}),
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntityOfPage: { "@id": pageId },
+      isPartOf: { "@id": WEBSITE_ID },
+      inLanguage: "en-US",
+    });
+  }
 
   if (page.breadcrumbs && page.breadcrumbs.length > 1) {
     graph.push({

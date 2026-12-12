@@ -1,0 +1,87 @@
+---
+// The Opinion section, linked from the site menu: every published opinion piece from the Studio's
+// "Opinion pieces", newest date first, one card each. A piece shows here as soon as it is
+// published in the Studio, with no change to the code. Until the first piece is published, the
+// section shows the "Under development… check back soon" page and asks search engines not to
+// list it.
+import GrowthRings from "../../components/GrowthRings.astro";
+import UnderDevelopment from "../../components/UnderDevelopment.astro";
+import Layout from "../../layouts/Layout.astro";
+import { formatDay, getOpinions, isRealText } from "../../utils/sanity";
+import { canonicalUrl } from "../../utils/seo";
+
+const opinions = await getOpinions();
+const empty = opinions.length === 0;
+
+const description = empty
+  ? "This page is under development. Check back soon."
+  : "Opinion pieces from Au Better: signed pieces that share the author's own views on children's health and medicine.";
+---
+
+<Layout
+  title="Opinion — Au Better"
+  description={description}
+  hideFromSearchEngines={empty}
+  page={{
+    name: "Opinion",
+    kind: "CollectionPage",
+    breadcrumbs: [
+      { name: "Home", url: canonicalUrl("/") },
+      { name: "Opinion", url: canonicalUrl("/opinion") },
+    ],
+  }}
+>
+  {
+    empty ? (
+      <UnderDevelopment pageTitle="Opinion" backHref="/" backLabel="Back to home" />
+    ) : (
+      <section class="mx-auto max-w-3xl px-5 pt-10 pb-16">
+        <h1 class="relative font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl">
+          <GrowthRings />
+          Opinion
+        </h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
+          Signed pieces that share the author's own views. They are opinions, not medical advice
+          for your child.
+        </p>
+
+        <ul class="mt-10 flex list-none flex-col gap-4 p-0">
+          {opinions.map((opinion) => {
+            const date = formatDay(opinion.publishedAt);
+            const byline = [opinion.author, date].filter(Boolean).join(" · ");
+            return (
+              <li>
+                <a
+                  href={`/opinion/${opinion.slug}`}
+                  class="group block rounded-3xl border-2 border-brand-red bg-cream px-6 py-5 no-underline transition-colors hover:bg-brand-red focus-visible:bg-brand-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark sm:px-8 sm:py-6"
+                >
+                  <span class="flex items-center justify-between gap-4">
+                    <span class="font-display text-2xl font-bold leading-tight text-brand-red group-hover:text-cream group-focus-visible:text-cream sm:text-3xl">
+                      {opinion.title || "Untitled"}
+                    </span>
+                    <span
+                      class="font-display text-3xl font-bold text-brand-red group-hover:text-cream group-focus-visible:text-cream"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </span>
+                  {byline && (
+                    <span class="mt-2 block text-sm font-bold tracking-widest text-ink/70 uppercase group-hover:text-cream group-focus-visible:text-cream">
+                      {byline}
+                    </span>
+                  )}
+                  {isRealText(opinion.summary) && (
+                    <span class="mt-2 block text-lg leading-relaxed text-ink/80 group-hover:text-cream group-focus-visible:text-cream">
+                      {opinion.summary}
+                    </span>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+</Layout>

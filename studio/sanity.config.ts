@@ -30,6 +30,7 @@ export default defineConfig({
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
             S.divider(),
             S.documentTypeListItem('page').title('Pages'),
+            S.documentTypeListItem('opinion').title('Opinion pieces'),
           ]),
     }),
     presentationTool({previewUrl}),

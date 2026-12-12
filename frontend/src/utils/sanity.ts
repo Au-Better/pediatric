@@ -171,3 +171,62 @@ export function isUnderDevelopment(page: PageSummary, pages: PageSummary[]): boo
   }
   return true;
 }
+
+/** An opinion piece from the Studio's "Opinion pieces", shown in the site's Opinion section. */
+export interface Opinion {
+  _id: string;
+  /** When the piece was last published, used as its "last changed" date. */
+  _updatedAt?: string;
+  title?: string;
+  slug: string;
+  author?: string;
+  /** The date shown on the piece, as YYYY-MM-DD. */
+  publishedAt?: string;
+  summary?: string;
+  mainImage?: SanityImage;
+  body?: PortableTextBlock[];
+  /** IDs of the site pages linked at the end of the piece, in the order the Studio lists them. */
+  relatedPageIds?: string[];
+  seo?: Seo;
+}
+
+/**
+ * Every published opinion piece that has a web address, newest date first. Pieces with the same
+ * date keep the order they were first created in, newest first.
+ */
+export async function getOpinions(): Promise<Opinion[]> {
+  return loadQuery<Opinion[]>(
+    groq`*[_type == "opinion" && defined(slug.current)] | order(publishedAt desc, _createdAt desc){
+      _id,
+      _updatedAt,
+      title,
+      "slug": slug.current,
+      author,
+      publishedAt,
+      summary,
+      body,
+      "relatedPageIds": relatedPages[]._ref,
+      mainImage ${imageProjection},
+      seo {
+        ...,
+        ogImage ${imageProjection}
+      }
+    }`,
+  );
+}
+
+/**
+ * A YYYY-MM-DD date as people read it, such as "December 12, 2026". The date is read as a
+ * calendar day, so it shows the same day wherever the page is built.
+ */
+export function formatDay(day: string | undefined): string | undefined {
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return undefined;
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return undefined;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
