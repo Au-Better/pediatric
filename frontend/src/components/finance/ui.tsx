@@ -13,7 +13,7 @@ export const focusRing =
 export const panel =
   "rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgb(31_31_31/0.04),0_12px_32px_rgb(31_31_31/0.06)] sm:p-8";
 
-export const inputClass = `h-12 w-full min-w-0 rounded-2xl border-[1.5px] border-line bg-white px-4 font-semibold tabular-nums placeholder:text-[#a39b8d] focus:border-ink ${focusRing}`;
+export const inputClass = `ts-field h-12 w-full min-w-0 px-4 font-semibold tabular-nums placeholder:text-[#a39b8d] ${focusRing}`;
 
 const usd0 = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -94,7 +94,7 @@ export function Summary({
     >
       <span
         aria-hidden="true"
-        className="grid size-6 shrink-0 place-items-center rounded-full bg-white font-display text-lg leading-none font-bold text-brand-red-dark"
+        className="ts-dot size-6 font-display text-lg leading-none font-bold"
       >
         <span className="group-open:hidden">+</span>
         <span className="hidden group-open:inline">−</span>
@@ -134,17 +134,15 @@ export function Button({
   className?: string;
   type?: "button" | "submit";
 }) {
+  // Shapes and colours are the tool shell's (styles/tool-shell.css): the main action glows,
+  // a second choice sits on a soft blush, and a quiet one has no fill until pointed at.
   const look =
-    kind === "primary"
-      ? "bg-brand-red text-white hover:bg-brand-red-dark"
-      : kind === "secondary"
-        ? "border-[1.5px] border-line bg-white text-ink hover:border-brand-red-dark hover:bg-cream-light"
-        : "text-ink/80 hover:bg-cream-light hover:text-ink";
+    kind === "primary" ? "ts-btn-main" : kind === "secondary" ? "" : "ts-btn-quiet";
   return (
     <button
       type={type}
       onClick={onClick}
-      className={`min-h-11 rounded-full px-5 py-2 font-display text-lg font-semibold transition-colors ${look} ${focusRing} ${className}`}
+      className={`ts-btn min-h-11 px-5 py-2 ${look} ${focusRing} ${className}`}
     >
       {children}
     </button>

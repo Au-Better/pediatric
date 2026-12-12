@@ -243,7 +243,7 @@ function InterestCalculator() {
   const after = interest - fedTax - stateTax;
 
   return (
-    <div className="grid gap-4 rounded-[22px] border-[1.5px] border-line p-4 sm:p-5">
+    <div className="ts-card grid gap-4 p-4 sm:p-5">
       <h3 className="font-display text-xl font-semibold">
         What a year of interest is worth after tax
       </h3>

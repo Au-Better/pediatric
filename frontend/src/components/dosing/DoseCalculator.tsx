@@ -91,7 +91,7 @@ export default function DoseCalculator() {
     <button
       type="button"
       onClick={startOver}
-      className={`justify-self-start rounded-full bg-brand-red px-8 py-3.5 font-display text-xl font-semibold text-white transition-colors hover:bg-brand-red-dark ${focusRing}`}
+      className={`ts-btn ts-btn-main justify-self-start px-8 py-3.5 text-xl ${focusRing}`}
     >
       Start over
     </button>
@@ -396,7 +396,7 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
   return (
     <>
       {heading}
-      <span className="justify-self-start rounded-full border border-line bg-cream-light px-3.5 py-1.5 text-[0.92rem] font-bold">
+      <span className="ts-tag justify-self-start px-3.5 py-1.5 text-[0.92rem] font-bold">
         {details.label}
       </span>
       {product === "tylenolLiquid" && (
@@ -419,16 +419,14 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
           value={weight}
           onChange={(e) => onWeight(e.target.value)}
           aria-describedby="dose-weight-conversion"
-          className={`h-19 w-0 min-w-0 flex-[1_1_150px] rounded-[20px] border-[1.5px] border-line bg-white px-5.5 font-display text-[2.4rem] font-semibold tabular-nums placeholder:text-[#c9c1b3] focus:border-ink ${focusRing}`}
+          className={`ts-field ts-tile h-19 w-0 min-w-0 flex-[1_1_150px] px-5.5 font-display text-[2.4rem] font-semibold tabular-nums placeholder:text-[#c9c1b3] ${focusRing}`}
         />
-        <fieldset className="grid flex-[0_0_150px] grid-cols-2 gap-1 rounded-[20px] border-[1.5px] border-line bg-white p-1.25">
+        <fieldset className="ts-seg ts-tile grid flex-[0_0_150px] grid-cols-2 gap-1 p-1.25">
           <legend className="sr-only">Weight unit</legend>
           {(["lb", "kg"] as const).map((u) => (
             <label
               key={u}
-              className={`grid min-h-15.5 cursor-pointer place-items-center rounded-[15px] font-display text-[1.3rem] font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark ${
-                unit === u ? "bg-ink text-white" : "text-ink/80"
-              }`}
+              className="grid min-h-15.5 cursor-pointer place-items-center font-display text-[1.3rem] font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
             >
               <input
                 type="radio"
@@ -534,7 +532,7 @@ function Choice({ title, note, onClick }: { title: string; note?: string; onClic
     <button
       type="button"
       onClick={onClick}
-      className={`group flex min-h-19 w-full items-center justify-between gap-3 rounded-[20px] border-[1.5px] border-line bg-white py-3.5 pr-4.5 pl-5.5 text-left transition-colors hover:border-brand-red-dark hover:bg-cream-light ${focusRing}`}
+      className={`ts-btn ts-tile flex min-h-19 w-full justify-between gap-3 py-3.5 pr-4.5 pl-5.5 text-left font-sans text-base ${focusRing}`}
     >
       <span className="grid gap-px">
         <span className="font-display text-[1.35rem] leading-tight font-semibold">{title}</span>
@@ -542,7 +540,7 @@ function Choice({ title, note, onClick }: { title: string; note?: string; onClic
       </span>
       <span
         aria-hidden="true"
-        className="grid size-8.5 shrink-0 place-items-center rounded-full bg-cream-light text-brand-red-dark transition-colors group-hover:bg-brand-red-dark group-hover:text-white"
+        className="ts-dot size-8.5"
       >
         <svg width="16" height="16" viewBox="0 0 16 16">
           <path
@@ -601,7 +599,7 @@ function Summary({ children, className = "" }: { children: ReactNode; className?
     >
       <span
         aria-hidden="true"
-        className="grid size-6 shrink-0 place-items-center rounded-full bg-white font-display text-lg leading-none font-bold text-brand-red-dark"
+        className="ts-dot size-6 font-display text-lg leading-none font-bold"
       >
         <span className="group-open:hidden">+</span>
         <span className="hidden group-open:inline">−</span>
