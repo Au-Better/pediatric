@@ -367,7 +367,7 @@ export const SYMPTOMS: Symptom[] = [
         src: ["aapCroup"],
       },
       {
-        text: "Drooling, or great trouble swallowing their own spit.",
+        text: "Drooling, or a lot of trouble swallowing their own spit.",
         src: ["aapCroup"],
       },
     ],

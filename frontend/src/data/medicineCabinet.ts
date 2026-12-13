@@ -10,7 +10,7 @@
 // 2026. WHEN YOU CHANGE THESE FACTS, SET contentUpdated FOR medicineCabinet IN data/tools.ts.
 
 export const CABINET_HTML = `
-  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you. Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Control at <span class="call">1-800-222-1222</span>.</p>
+  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you. Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Help at <span class="call">1-800-222-1222</span>.</p>
 
   <section id="in" aria-labelledby="in-h">
     <h2 id="in-h">In my cabinet</h2>
@@ -502,7 +502,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why parents reach for it</span>
           <p>It's the familiar fever and pain reliever many of us grew up with.</p></div>
         <div class="part"><span class="label">Why it's counterproductive</span>
-          <p>In children and teens, aspirin during a viral illness such as the flu or chickenpox is linked to Reye syndrome, a rare but very serious illness that causes swelling of the liver and brain. Pediatricians say not to give aspirin to children or teenagers. Acetaminophen or ibuprofen treat fever and pain without that risk.</p></div>
+          <p>In children and teens, aspirin during a viral illness such as the flu or chickenpox is linked to Reye syndrome, a rare but very serious illness that causes swelling of the liver and brain. Pediatricians say not to give aspirin to children or teenagers. Acetaminophen and ibuprofen both treat fever and pain without that risk.</p></div>
       <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Other NSAIDs, such as ibuprofen or naproxen (Aleve).</li><li>Blood thinners or steroid medicines, which raise the chance of stomach bleeding.</li><li>Diuretics (water pills), or medicines for gout, diabetes or arthritis. Ask a doctor or pharmacist first.</li><li>Alcohol. For adults, 3 or more drinks a day raises the chance of stomach bleeding.</li></ul></div>
         </div>
@@ -566,7 +566,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why parents reach for it</span>
           <p>Older generations kept it to make a child throw up after swallowing something poisonous.</p></div>
         <div class="part"><span class="label">Why it's counterproductive</span>
-          <p>There's no evidence it improves outcomes, and making a child vomit can be unsafe with some poisons. The American Academy of Pediatrics has said since 2003 that it shouldn't be used at home, and it's no longer made. If your child swallows something, call Poison Control at <span class="call">1-800-222-1222</span>.</p></div>
+          <p>There's no evidence it improves outcomes, and making a child vomit can be unsafe with some poisons. The American Academy of Pediatrics has said since 2003 that it shouldn't be used at home, and it's no longer made. If your child swallows something, call Poison Help at <span class="call">1-800-222-1222</span>.</p></div>
       </div>
       <div class="actions"><button class="share" type="button" data-id="syrup-of-ipecac" data-name="Syrup of ipecac">Share</button><span class="sharenote" role="status"></span></div>
     </article>
