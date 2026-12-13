@@ -2,14 +2,16 @@
 // It lists every built page with its description, grouped by the site's sections, and is built
 // from the Studio on each visit, so new pages appear on their own once published. While "Show
 // the site in search engines" is off in the Studio's Site settings, it isn't served.
+// /llms-full.txt has the full text of the same pages.
 import type { APIRoute } from "astro";
-import { getPages, pagePath, type PageSummary } from "../utils/sanity";
+import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
+import { getOpinions, getPages, pagePath, type PageSummary } from "../utils/sanity";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
   canonicalUrl,
   isListedInSearchEngines,
-  listedPages,
+  opinionDescription,
   pageDescription,
 } from "../utils/seo";
 
@@ -26,35 +28,46 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   const pages = await getPages();
-  const listed = listedPages(pages);
-  const listedIds = new Set(listed.map((p) => p._id));
+  const opinions = await getOpinions();
+  const { sections, standalone } = siteOutline(pages);
   const pageLine = (page: PageSummary) =>
     line(page.title || SITE_NAME, pagePath(page, pages), pageDescription(page));
-
-  // A top-level page's built pages below it, in the order the site shows them.
-  const descendants = (parent: PageSummary): PageSummary[] =>
-    listed
-      .filter((p) => p.parentId === parent._id)
-      .flatMap((child) => [child, ...descendants(child)]);
-
-  const topLevel = listed.filter((p) => !p.parentId || !listedIds.has(p.parentId));
-  const sections = topLevel.filter((p) => descendants(p).length > 0);
-  const standalone = topLevel.filter((p) => descendants(p).length === 0);
 
   const text = [
     `# ${SITE_NAME}`,
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
-    "Au Better is written for two audiences: parents, family members and patients, and medical professionals. Its resources are free and educational. They are in no way a replacement for the advice of a licensed medical professional who knows you or your loved one's situation.",
+    AUDIENCE_NOTE,
     "",
-    ...sections.flatMap((section) => [
-      `## ${section.title || SITE_NAME}`,
+    `${FOUNDER_NOTE} ${CURRENCY_NOTE}`,
+    "",
+    `The full text of every page below is in one file: ${canonicalUrl("/llms-full.txt")}`,
+    "",
+    ...sections.flatMap(({ page, below }) => [
+      `## ${page.title || SITE_NAME}`,
       "",
-      pageLine(section),
-      ...descendants(section).map(pageLine),
+      pageLine(page),
+      ...below.map(pageLine),
       "",
     ]),
+    ...(opinions.length > 0
+      ? [
+          "## Opinion",
+          "",
+          "Signed pieces that share the author's own views. They are opinions, not medical advice.",
+          "",
+          line("Opinion", "/opinion", "All of Au Better's opinion pieces, newest first."),
+          ...opinions.map((opinion) =>
+            line(
+              opinion.title || "Opinion",
+              `/opinion/${opinion.slug}`,
+              opinionDescription(opinion),
+            ),
+          ),
+          "",
+        ]
+      : []),
     "## More from Au Better",
     "",
     line(

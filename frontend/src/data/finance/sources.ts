@@ -121,6 +121,13 @@ export const financeSources = {
     url: "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
     accessed: READ,
   },
+  irsHsaObbba: {
+    publisher: "IRS",
+    title:
+      "Treasury, IRS provide guidance on new tax benefits for health savings account participants under the One, Big, Beautiful Bill (IR-2025-119, December 9, 2025)",
+    url: "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
+    accessed: "2026-12-12",
+  },
   irsP969: {
     publisher: "IRS",
     title:
@@ -166,6 +173,12 @@ export const financeSources = {
     title: "Topic no. 403, Interest received",
     url: "https://www.irs.gov/taxtopics/tc403",
     accessed: READ,
+  },
+  irsTc559: {
+    publisher: "IRS",
+    title: "Topic no. 559, Net investment income tax",
+    url: "https://www.irs.gov/taxtopics/tc559",
+    accessed: "2026-12-12",
   },
   irs1099int: {
     publisher: "IRS",

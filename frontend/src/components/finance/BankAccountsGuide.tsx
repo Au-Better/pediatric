@@ -115,6 +115,13 @@ export default function BankAccountsGuide() {
               can withdraw from without penalty, even if you leave it there.
             </li>
             <li>
+              <strong>A higher earner’s extra 3.8%.</strong> Interest also
+              counts toward the net investment income tax. If your modified
+              adjusted gross income is over $200,000 (single or head of
+              household) or $250,000 (married filing jointly), you may owe an
+              extra 3.8% on it.
+            </li>
+            <li>
               <strong>Form 1099-INT.</strong> Your bank sends one if it paid you
               $10 or more in interest. You still have to report all your
               interest, even without a form.
@@ -193,6 +200,7 @@ export default function BankAccountsGuide() {
         <SourceList
           ids={[
             "irsTc403",
+            "irsTc559",
             "irs1099int",
             "irsP550",
             "fdic",

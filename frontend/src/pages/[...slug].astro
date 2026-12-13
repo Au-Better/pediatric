@@ -1,26 +1,12 @@
 ---
-import { PortableText } from "astro-portabletext";
-import CodeBlock from "../components/CodeBlock.astro";
-import GrowthRings from "../components/GrowthRings.astro";
-import CareerRoadmap from "../components/careers/CareerRoadmap";
-import DoseCalculator from "../components/dosing/DoseCalculator";
-import BankAccountsGuide from "../components/finance/BankAccountsGuide";
-import BillTracker from "../components/finance/BillTracker";
-import CardGuide from "../components/finance/CardGuide";
-import MoneyFlow from "../components/finance/MoneyFlow.astro";
-import PaycheckBreakdown from "../components/finance/PaycheckBreakdown";
-import RetirementGuide from "../components/finance/RetirementGuide";
-import UnderDevelopment from "../components/UnderDevelopment.astro";
-import Layout from "../layouts/Layout.astro";
-import { urlFor } from "../utils/image";
-import { getPages, isRealText, isUnderDevelopment, pagePath } from "../utils/sanity";
-import {
-  SITE_DESCRIPTION,
-  breadcrumbsFor,
-  pageDescription,
-  withSiteName,
-  type PageKind,
-} from "../utils/seo";
+// Every page made in the Studio, found by its web address (such as /families/learn/vaccines).
+// A page with an interactive tool opens in the tools' own layout (components/tools/ToolPage.astro);
+// every other page, and a reading page listed in components/tools/shellTools.ts, opens in the
+// site's main layout (components/ContentPage.astro).
+import ContentPage from "../components/ContentPage.astro";
+import ToolPage from "../components/tools/ToolPage.astro";
+import { opensInToolShell } from "../components/tools/shellTools";
+import { getPages, pagePath } from "../utils/sanity";
 
 const pages = await getPages();
 const path = `/${Astro.params.slug ?? ""}`;
@@ -29,184 +15,13 @@ const page = pages.find((p) => pagePath(p, pages) === path);
 if (!page) {
   return Astro.rewrite("/404");
 }
-
-// A page with no real content yet (only placeholder text, see isUnderDevelopment) shows the
-// "Under development… check back soon" page with the looping logo instead, and asks search
-// engines not to list it. Its back button goes to the page above it ("Go back"), or home for
-// a page at the top of the site.
-const underDevelopment = isUnderDevelopment(page, pages);
-const parentPage = page.parentId ? pages.find((p) => p._id === page.parentId) : undefined;
-const backHref = parentPage ? pagePath(parentPage, pages) : "/";
-const backLabel = parentPage ? "Go back" : "Back to home";
-
-// A page with children works as a menu: each child is linked as a large button.
-const children = pages.filter((p) => p.parentId === page._id);
-// The Studio's "Menu button style" picks solid red buttons in one column (the default) or
-// red-outlined cream buttons in a two-column grid.
-const menuIsGrid = page.menuStyle === "grid";
-
-// What search engines, AI tools and link previews show for the page. The Studio's SEO fields
-// win when filled in; otherwise the title gets "— Au Better" after it, and the description comes
-// from the intro or body (placeholder text is skipped), or the site's description if neither
-// has real text yet.
-const seoTitle = page.seo?.metaTitle || withSiteName(page.title);
-const seoDescription = underDevelopment
-  ? "This page is under development. Check back soon."
-  : pageDescription(page) || SITE_DESCRIPTION;
-// Health pages for families (the dose calculator, and topic pages under "I want to learn more
-// about" that have no tool) are marked as medical pages; the About page as an about page.
-const pagePathname = pagePath(page, pages);
-const pageKind: PageKind =
-  page.tool === "doseCalculator" ||
-  (!page.tool && children.length === 0 && pagePathname.startsWith("/families/learn/"))
-    ? "MedicalWebPage"
-    : page.slug === "about" && !page.parentId
-      ? "AboutPage"
-      : "WebPage";
-// Placeholder intros ("Placeholder: …") aren't shown, so visitors and search engines don't see them.
-const showIntro = isRealText(page.intro);
-const ogImageSource = page.seo?.ogImage ?? page.mainImage;
-const ogImageAlt = page.seo?.ogImage?.alt || page.mainImage?.alt || undefined;
-const ogImage = ogImageSource
-  ? urlFor(ogImageSource).width(1200).height(630).fit("crop").auto("format").quality(80).url()
-  : undefined;
-
-// A page can carry an interactive tool, picked in the Studio's "Interactive tool" field.
-// The careers roadmap is wide, so its page header widens to line up with it.
-const showsCareersRoadmap = page.tool === "careersRoadmap";
-// The dose calculator is narrow, so its page header narrows to line up with it.
-const showsDoseCalculator = page.tool === "doseCalculator";
-// A shared link can open the roadmap on a chosen career, for example ?career=nurse-practitioner
-// The clinician finance tools each sit in a panel as wide as a regular page.
-const financeTool = [
-  "billTracker",
-  "paycheckBreakdown",
-  "creditCardGuide",
-  "bankAccountsGuide",
-  "retirementGuide",
-].includes(page.tool ?? "");
-// The paycheck breakdown links to the bills tracker's page, wherever it is in the Studio.
-const billTrackerPage = pages.find((p) => p.tool === "billTracker");
-const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : undefined;
-// A menu page whose buttons include the paycheck tool (the Finances page) also shows the
-// cartoon flow sheet of where pay goes, linking each stop to the tool that explains it.
-const showsMoneyFlow = children.some((p) => p.tool === "paycheckBreakdown");
-const toolHref = (tool: string) => {
-  const found = pages.find((p) => p.tool === tool);
-  return found ? pagePath(found, pages) : undefined;
-};
-const moneyFlowLinks = showsMoneyFlow
-  ? {
-      paycheck: toolHref("paycheckBreakdown"),
-      retirement: toolHref("retirementGuide"),
-      bank: toolHref("bankAccountsGuide"),
-      bills: billTrackerHref,
-      cards: toolHref("creditCardGuide"),
-    }
-  : {};
-const initialCareer = Astro.url.searchParams.get("career") ?? undefined;
-const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
+const tool = page.tool;
 ---
 
-<Layout
-  title={seoTitle}
-  description={seoDescription}
-  image={ogImage}
-  imageAlt={ogImageAlt}
-  hideFromSearchEngines={underDevelopment}
-  page={{
-    name: page.title || "Au Better",
-    kind: pageKind,
-    breadcrumbs: breadcrumbsFor(page, pages),
-  }}
->
-  {
-    underDevelopment ? (
-      <UnderDevelopment pageTitle={page.title} backHref={backHref} backLabel={backLabel} />
-    ) : (
-      <>
-        <section
-          class:list={[
-            "mx-auto px-5 pt-10",
-            showsCareersRoadmap
-              ? "max-w-6xl pb-8"
-              : showsDoseCalculator
-                ? "max-w-xl pb-8"
-                : financeTool
-                  ? "max-w-3xl pb-8"
-                  : "max-w-3xl pb-16",
-          ]}
-        >
-          <h1
-            class="relative font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl"
-          >
-            <GrowthRings />
-            {page.title}
-          </h1>
-          {showIntro && (
-            <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
-              {page.intro}
-            </p>
-          )}
-
-          {page.mainImage && (
-            <img
-              class="mt-8 w-full rounded-3xl object-cover"
-              src={urlFor(page.mainImage).width(1200).auto("format").quality(85).url()}
-              width={page.mainImage.width}
-              height={page.mainImage.height}
-              alt={page.mainImage.alt || ""}
-            />
-          )}
-
-          {children.length > 0 && (
-            <nav
-              class:list={["mt-10 gap-4", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}
-              aria-label={`${page.title} sections`}
-            >
-              {children.map((child) => (
-                <a
-                  href={pagePath(child, pages)}
-                  class:list={[
-                    "rounded-full py-5 text-center font-display no-underline transition-colors",
-                    menuIsGrid
-                      ? "flex items-center justify-center border-2 border-brand-red bg-cream px-3 text-xl leading-tight font-bold text-brand-red hover:bg-brand-red hover:text-cream sm:px-8 sm:text-2xl"
-                      : "bg-brand-red px-8 text-2xl font-semibold text-cream hover:bg-brand-red-dark",
-                  ]}
-                >
-                  {child.title}
-                </a>
-              ))}
-            </nav>
-          )}
-
-          {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
-
-          {page.body && (
-            <div class="prose prose-lg mt-10 max-w-none prose-a:text-brand-red">
-              <PortableText value={page.body} components={{ type: { code: CodeBlock } }} />
-            </div>
-          )}
-        </section>
-
-        {showsCareersRoadmap && (
-          <CareerRoadmap
-            client:load
-            initialCareer={initialCareer}
-            initialCompare={initialCompare}
-          />
-        )}
-
-        {showsDoseCalculator && <DoseCalculator client:load />}
-
-        {page.tool === "billTracker" && <BillTracker client:load />}
-        {page.tool === "paycheckBreakdown" && (
-          <PaycheckBreakdown client:load trackerHref={billTrackerHref} />
-        )}
-        {page.tool === "creditCardGuide" && <CardGuide client:load />}
-        {page.tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
-        {page.tool === "retirementGuide" && <RetirementGuide />}
-      </>
-    )
-  }
-</Layout>
+{
+  opensInToolShell(tool) ? (
+    <ToolPage page={page} tool={tool} pages={pages} />
+  ) : (
+    <ContentPage page={page} pages={pages} />
+  )
+}

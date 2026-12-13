@@ -56,12 +56,14 @@ export interface SiteSettings {
   familyButtonLabel?: string;
   /** Only an explicit true lets search engines list the site; missing or false keeps it hidden. */
   showInSearchEngines?: boolean;
+  /** When the settings were last published, used as the home page's "last changed" date. */
+  _updatedAt?: string;
 }
 
 /** A page as the site needs it. parentId links it to the page above it in the tree. */
 export interface PageSummary {
   _id: string;
-  /** When the page was last published, used as its "last changed" date in the sitemap. */
+  /** When the page was last published, used as its "last changed" date. */
   _updatedAt?: string;
   title?: string;
   slug: string;
@@ -75,7 +77,8 @@ export interface PageSummary {
     | "paycheckBreakdown"
     | "creditCardGuide"
     | "bankAccountsGuide"
-    | "retirementGuide";
+    | "retirementGuide"
+    | "researchReviews";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
@@ -91,7 +94,8 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
       splashIntro,
       medicalButtonLabel,
       familyButtonLabel,
-      showInSearchEngines
+      showInSearchEngines,
+      _updatedAt
     }`,
   );
 }
@@ -170,4 +174,47 @@ export function isUnderDevelopment(page: PageSummary, pages: PageSummary[]): boo
     if (isRealText(text)) return false;
   }
   return true;
+}
+
+/** An opinion piece from the Studio's "Opinion pieces", shown in the site's Opinion section. */
+export interface Opinion {
+  _id: string;
+  /** When the piece was last published, used as its "last changed" date. */
+  _updatedAt?: string;
+  title?: string;
+  slug: string;
+  author?: string;
+  /** The date shown on the piece, as YYYY-MM-DD. */
+  publishedAt?: string;
+  summary?: string;
+  mainImage?: SanityImage;
+  body?: PortableTextBlock[];
+  /** IDs of the site pages linked at the end of the piece, in the order the Studio lists them. */
+  relatedPageIds?: string[];
+  seo?: Seo;
+}
+
+/**
+ * Every published opinion piece that has a web address, newest date first. Pieces with the same
+ * date keep the order they were first created in, newest first.
+ */
+export async function getOpinions(): Promise<Opinion[]> {
+  return loadQuery<Opinion[]>(
+    groq`*[_type == "opinion" && defined(slug.current)] | order(publishedAt desc, _createdAt desc){
+      _id,
+      _updatedAt,
+      title,
+      "slug": slug.current,
+      author,
+      publishedAt,
+      summary,
+      body,
+      "relatedPageIds": relatedPages[]._ref,
+      mainImage ${imageProjection},
+      seo {
+        ...,
+        ogImage ${imageProjection}
+      }
+    }`,
+  );
 }
