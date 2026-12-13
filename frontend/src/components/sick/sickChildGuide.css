@@ -59,7 +59,11 @@
 
 .sk-disclaimer { font-size: 0.9rem; opacity: 0.75; margin-bottom: 1.25rem !important; }
 
-.sk-list { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+/* The site's Tailwind reset takes bullets, numbers and link underlines away, so the guide
+   puts back the ones it uses. */
+.sk-list { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; list-style: disc; }
+.sk-ladder, .sk-sources ol { list-style: decimal; }
+.sk-link, .sk-lines a, .sk-sources a { text-decoration-line: underline; }
 .sk-cite { font-size: 0.68em; margin-left: 0.15em; white-space: nowrap; }
 .sk-cite a { color: inherit; opacity: 0.75; text-decoration: none; }
 .sk-cite a:hover { opacity: 1; text-decoration: underline; }
