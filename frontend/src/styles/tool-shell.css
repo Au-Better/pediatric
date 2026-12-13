@@ -17,6 +17,12 @@
  * exception is the palette just below, which on purpose recolours the tools' ink in this shell.
  */
 
+/* This file loads before the site's Tailwind styles, and the first stylesheet to name a layer
+   sets the layers' order. Naming them all here, in Tailwind's own order, keeps the
+   "components" rules below above Tailwind's base reset (which clears button and field
+   backgrounds) and below the tools' own utility classes. */
+@layer properties, theme, base, components, utilities;
+
 .tool-shell {
   /* The tools' palette. Their Tailwind classes ask for the theme's "ink" (text-ink, bg-ink and so
      on); here that ink becomes a deep oxblood red instead of near-black, so a tool page has no
