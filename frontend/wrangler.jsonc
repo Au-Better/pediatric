@@ -21,6 +21,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  // The contact form (/contact) sends each message to Jake's inbox through Cloudflare's Email
+  // Sending. On the free Workers plan this binding can only send to addresses verified in the
+  // Cloudflare account. The inbox itself is the CONTACT_TO secret, never written here, because
+  // this repository is public. The form stays switched off until that secret and the Turnstile
+  // keys are set. See src/utils/contact.ts.
+  "send_email": [{ "name": "CONTACT_EMAIL" }],
   // Settings for pull request previews (Cloudflare runs `wrangler preview` on branches).
   // Astro's Cloudflare adapter gives every build a SESSION storage binding. Live deploys
   // create its storage automatically, but previews don't, so without the ID below every
