@@ -9,6 +9,7 @@
 import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
+import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -141,12 +142,26 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
         publisher: r.journal,
       })),
   },
+  sickChild: {
+    kind: "guide",
+    fallbackTitle: "My kid is sick. What do I do?",
+    description:
+      "For a sick child: the signs that need 911 or the emergency room come first. Then pick your child's age and symptoms (fever, cold, cough, sore throat, ear pain, vomiting, diarrhea, breathing or rash) to see what to do at home, when to call the doctor and how to check for dehydration.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: true,
+    citations: () =>
+      SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
 };
 
 /** The tools in the order the Interactive Tools page shows them. */
 export const TOOLS_PAGE_ORDER: ToolId[] = [
   "careersRoadmap",
   "doseCalculator",
+  "sickChild",
   "paycheckBreakdown",
   "billTracker",
   "creditCardGuide",

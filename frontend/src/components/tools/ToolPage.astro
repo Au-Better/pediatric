@@ -16,6 +16,7 @@ import CardGuide from "../finance/CardGuide";
 import PaycheckBreakdown from "../finance/PaycheckBreakdown";
 import RetirementGuide from "../finance/RetirementGuide";
 import PageBody from "../PageBody.astro";
+import SickChildGuide from "../sick/SickChildGuide.astro";
 import PageMenu from "../PageMenu.astro";
 import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
@@ -46,6 +47,8 @@ const WIDTHS: Record<ShellToolId, string> = {
   creditCardGuide: "max-w-3xl",
   bankAccountsGuide: "max-w-3xl",
   retirementGuide: "max-w-3xl",
+  // The sick child guide is built for phones: one question at a time in a readable column.
+  sickChild: "max-w-2xl",
 };
 const width = WIDTHS[tool];
 
@@ -91,6 +94,7 @@ const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : und
     {tool === "creditCardGuide" && <CardGuide client:load />}
     {tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
     {tool === "retirementGuide" && <RetirementGuide />}
+    {tool === "sickChild" && <SickChildGuide />}
   </div>
 
   {
