@@ -66,8 +66,8 @@ export const CALL_911: Line[] = [
     src: ["chopDistress", "aapCroup"],
   },
   {
-    text: "Has a seizure longer than 5 minutes, their first seizure, or trouble breathing after one.",
-    src: ["cdcSeizure"],
+    text: "Has their first seizure, a seizure that won't stop, or trouble breathing after one. See \"Seizures\" below.",
+    src: ["cdcSeizure", "aapFeverBaby"],
   },
   { text: "Is in danger right now." },
 ];
@@ -769,6 +769,34 @@ export const SYMPTOMS: Symptom[] = [
  * line or two: what to do right now, and when to call 911 or go in.
  */
 export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] = [
+  {
+    id: "seizure",
+    title: "Seizures",
+    lines: [
+      {
+        text: "If this is your child's first seizure, call 911. Don't wait to see if it stops.",
+        src: ["cdcSeizure"],
+      },
+      {
+        text: "Guidance differs on how long to wait for a seizure to stop. The CDC says to call 911 if a seizure lasts longer than 5 minutes. The AAP says to call 911 if a seizure with fever doesn't stop within 15 minutes. If you're unsure, call sooner.",
+        src: ["cdcSeizure", "aapFeverBaby"],
+      },
+      {
+        text: "Call 911 if your child has trouble breathing during or after a seizure.",
+        src: ["cdcSeizure", "aapFeverBaby"],
+      },
+      {
+        text: "Fever can cause a seizure in children 6 months to 5 years old. Most last less than a minute and cause no lasting harm.",
+        ages: ["m6to11", "y1to5"],
+        ageLabel: "6 months to 5 years",
+        src: ["aapFeverBaby"],
+      },
+      {
+        text: "Even if a seizure stops on its own, tell your child's doctor promptly.",
+        src: ["aapFeverBaby"],
+      },
+    ],
+  },
   {
     id: "choking",
     title: "Choking",
