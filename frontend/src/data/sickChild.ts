@@ -66,7 +66,7 @@ export const CALL_911: Line[] = [
     src: ["chopDistress", "aapCroup"],
   },
   {
-    text: "Has their first seizure, a seizure that won't stop, or trouble breathing after one. See \"Seizures\" below.",
+    text: "Has a seizure that won't stop, or trouble breathing after one. See \"Seizures\" below.",
     src: ["cdcSeizure", "aapFeverBaby"],
   },
   { text: "Is in danger right now." },
@@ -774,8 +774,8 @@ export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] =
     title: "Seizures",
     lines: [
       {
-        text: "If this is your child's first seizure, call 911. Don't wait to see if it stops.",
-        src: ["cdcSeizure"],
+        text: "If this is your child's first seizure, get them seen promptly, whether that means calling 911 or seeing a doctor.",
+        src: ["cdcSeizure", "aapFeverBaby"],
       },
       {
         text: "Guidance differs on how long to wait for a seizure to stop. The CDC says to call 911 if a seizure lasts longer than 5 minutes. The AAP says to call 911 if a seizure with fever doesn't stop within 15 minutes. If you're unsure, call sooner.",
