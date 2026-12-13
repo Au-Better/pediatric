@@ -1,5 +1,6 @@
-// The families' children's dose calculator for liquid Tylenol (acetaminophen) and
-// ibuprofen (Motrin, Advil).
+// The families' children's dose calculator for liquid acetaminophen (Tylenol) and
+// ibuprofen (Motrin, Advil). Medicines are named by their generic name first, with the brand
+// name after, as on the medicine cabinet page.
 //
 // One question per screen: age, then health conditions, then medicine (and which ibuprofen),
 // then weight. Babies under 6 months and children with a long-term condition are sent to a
@@ -169,8 +170,16 @@ export default function DoseCalculator() {
             {heading("Which medicine do you have?")}
             <p className="-mt-2 text-ink/80">This calculator is for liquid medicine only.</p>
             <Choices>
-              <Choice title="Tylenol" note="acetaminophen" onClick={() => go("weight", "tylenolLiquid")} />
-              <Choice title="Motrin or Advil" note="ibuprofen" onClick={() => go("ibuprofenType")} />
+              <Choice
+                title="Acetaminophen"
+                note="Brand name: Tylenol"
+                onClick={() => go("weight", "tylenolLiquid")}
+              />
+              <Choice
+                title="Ibuprofen"
+                note="Brand names: Motrin, Advil"
+                onClick={() => go("ibuprofenType")}
+              />
             </Choices>
             <More summary="Using a store brand?">
               <p>

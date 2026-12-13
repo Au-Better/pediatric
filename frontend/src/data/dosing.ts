@@ -46,7 +46,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
   // Infants' and Children's Tylenol liquids share one strength in the U.S., so one table covers both.
   tylenolLiquid: {
     medicine: "acetaminophen",
-    label: "Tylenol liquid · 160 mg per 5 mL",
+    label: "Acetaminophen (Tylenol) liquid · 160 mg per 5 mL",
     mgPerMl: 32,
     bands: [[12, 2.5], [18, 3.75], [24, 5], [36, 7.5], [48, 10], [60, 12.5], [72, 15], [96, 20]],
     // Children's Tylenol label: under 24 lb (under 2 years) says ask a doctor; chart ends at 72 to 95 lb.

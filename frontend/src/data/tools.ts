@@ -67,11 +67,11 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "app",
     fallbackTitle: "Children's dose calculator",
     description:
-      "Answer a few questions to find a dose of liquid Tylenol, Motrin or Advil for your child by weight.",
+      "Answer a few questions to find a dose of liquid acetaminophen (Tylenol) or ibuprofen (Motrin, Advil) for your child by weight.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-13",
     onToolsPage: true,
     citations: () =>
       [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
@@ -168,11 +168,15 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
   },
 };
 
-/** The tools in the order the Interactive Tools page shows them. */
+/**
+ * The tools in the order the Interactive Tools page shows them. That page splits them by audience
+ * (families first, then medical professionals) and keeps this order within each group, so the
+ * sick child guide stays at the top for parents.
+ */
 export const TOOLS_PAGE_ORDER: ToolId[] = [
-  "careersRoadmap",
-  "doseCalculator",
   "sickChild",
+  "doseCalculator",
+  "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
   "creditCardGuide",

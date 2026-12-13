@@ -4,7 +4,8 @@ import SiteHead from "../components/SiteHead.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import type { HeadProps } from "../utils/pageHead";
-import type { PageSummary } from "../utils/sanity";
+import { pagePath, type PageSummary } from "../utils/sanity";
+import { siteDay } from "../utils/siteTime";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 
 interface Props extends HeadProps {
@@ -28,6 +29,12 @@ const { inverted = false, pages, sickKidButton = true, ...head } = Astro.props;
 
 // The "My kid is sick" button in the bottom right corner, on most pages (utils/sickKidButton.ts).
 const sickKidHref = sickKidButton ? sickKidButtonHref(Astro.url.pathname, pages) : undefined;
+
+// The footer's year, in the site's own time zone, and its link to the terms of use. Pages that
+// load the Studio's page list follow the terms page wherever it is; the others use its address.
+const year = siteDay().slice(0, 4);
+const termsPage = pages?.find((p) => p.slug === "terms-of-use");
+const termsHref = termsPage && pages ? pagePath(termsPage, pages) : "/terms-of-use";
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -105,26 +112,25 @@ const visualEditingEnabled =
       <main class="isolate flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- The footer: the copyright line and a link to the terms of use ("Before we begin..."). -->
       <footer class="flex justify-end px-5 py-6">
         <p
           class:list={[
-            "flex items-center gap-1 text-sm",
+            "flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-sm",
             inverted ? "text-cream/90" : "text-ink/70",
           ]}
         >
-          Made with <svg
-            data-sanity-icon="heart-filled"
-            width="1em"
-            height="1em"
-            viewBox="0 0 25 25"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            ><path
-              d="M17 16C15.8 17.3235 12.5 20.5 12.5 20.5C12.5 20.5 9.2 17.3235 8 16C5.2 12.9118 4.5 11.7059 4.5 9.5C4.5 7.29412 6.1 5.5 8.5 5.5C10.5 5.5 11.7 6.82353 12.5 8.14706C13.3 6.82353 14.5 5.5 16.5 5.5C18.9 5.5 20.5 7.29412 20.5 9.5C20.5 11.7059 19.8 12.9118 17 16Z"
-              fill="currentColor"
-              stroke="currentColor"
-              stroke-width="1.2"></path></svg
-          > at Sanity
+          <span>© {year} Au Better</span>
+          <span aria-hidden="true">·</span>
+          <a
+            href={termsHref}
+            class:list={[
+              "underline underline-offset-2 hover:decoration-2",
+              inverted ? "text-cream/90" : "text-ink/70",
+            ]}
+          >
+            Terms of use
+          </a>
         </p>
       </footer>
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
