@@ -96,7 +96,7 @@ export default function CareerRoadmap({ initialCareer, initialCompare }: Props) 
         </label>
         <select
           id="compare-career"
-          className="min-h-11 rounded-full border-2 border-ink/20 bg-white px-4 py-2 text-base sm:min-w-72"
+          className="ts-field min-h-11 px-4 py-2 text-base sm:min-w-72"
           value={compareId}
           onChange={(e) => chooseCompare(e.target.value)}
         >
@@ -174,12 +174,7 @@ function CareerPicker({ selectedId, onChoose }: { selectedId: string; onChoose: 
                         type="button"
                         aria-pressed={selected}
                         onClick={() => onChoose(c.id)}
-                        className={
-                          "min-h-11 rounded-full border-2 px-4 py-2 text-base font-bold motion-safe:transition-colors " +
-                          (selected
-                            ? "border-brand-red-dark bg-brand-red-dark text-cream"
-                            : "border-ink/15 bg-white text-ink hover:border-brand-red-dark hover:text-brand-red-dark")
-                        }
+                        className="ts-choice min-h-11 px-4 py-2 font-sans text-base font-bold"
                       >
                         {shortLabel(c)}
                       </button>

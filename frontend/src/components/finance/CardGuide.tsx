@@ -94,11 +94,7 @@ export default function CardGuide() {
               {(["all", "travel", "cashBack", "rent"] as const).map((value) => (
                 <label
                   key={value}
-                  className={`flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] px-4.5 font-display text-lg font-semibold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark ${
-                    filter === value
-                      ? "border-ink bg-ink text-white"
-                      : "border-line bg-white hover:border-brand-red-dark hover:bg-cream-light"
-                  }`}
+                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
                 >
                   <input
                     type="radio"
@@ -124,7 +120,7 @@ export default function CardGuide() {
               id={`${id}-sort`}
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className={`h-11 rounded-full border-[1.5px] border-line bg-white px-4 font-semibold ${focusRing}`}
+              className={`ts-field h-11 px-4 font-semibold ${focusRing}`}
             >
               <option value="feeLow">Annual fee, lowest first</option>
               <option value="feeHigh">Annual fee, highest first</option>
@@ -173,7 +169,7 @@ function CardEntry({
 
   return (
     <article
-      className="grid gap-4 rounded-[22px] border-[1.5px] border-line bg-white p-4 sm:p-5"
+      className="ts-card grid gap-4 p-4 sm:p-5"
       aria-labelledby={`${id}-name`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -248,7 +244,7 @@ function CardEntry({
                       type="checkbox"
                       checked={!!used[key]}
                       onChange={() => toggle(key)}
-                      className={`mt-0.5 size-5 shrink-0 accent-brand-red ${focusRing}`}
+                      className={`mt-0.5 size-5 shrink-0 accent-ink ${focusRing}`}
                     />
                     <span className="grid gap-0.5 leading-snug">
                       <span className="font-semibold">

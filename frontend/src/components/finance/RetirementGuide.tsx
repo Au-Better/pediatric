@@ -170,7 +170,7 @@ export default function RetirementGuide() {
           <h2 id="ret-limits" className="font-display text-3xl font-semibold">
             Contribution limits
           </h2>
-          <div className="overflow-x-auto rounded-[18px] border-[1.5px] border-line">
+          <div className="ts-card overflow-x-auto">
             <table className="w-full min-w-[30rem] border-collapse text-left leading-snug">
               <caption className="sr-only">
                 Retirement and HSA contribution limits by year
