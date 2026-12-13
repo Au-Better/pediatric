@@ -1,0 +1,39 @@
+---
+// The "My kid is sick" button, fixed to the bottom right corner of most pages, that opens the
+// sick child guide. Which pages show it, and where it goes, is decided in utils/sickKidButton.ts;
+// both layouts (Layout.astro and ToolLayout.astro) place it. It is a plain link with a small
+// drawn thermometer: no script, no picture file and no extra font, so it adds nothing for a
+// page to download beyond a few lines of HTML. Its look is in styles/global.css (.sick-kid).
+//
+// A layout that shows it also puts an empty <div class="sick-kid-room"> at the foot of the page,
+// so the page's last lines can scroll up clear of the button.
+interface Props {
+  /** The sick child guide's address. */
+  href: string;
+  /**
+   * Its colours: "main" for the site's cream pages, "inverted" for the red Opinion pages, and
+   * "shell" for the interactive tools' own layout.
+   */
+  tone: "main" | "inverted" | "shell";
+}
+
+const { href, tone } = Astro.props;
+---
+
+<a href={href} class={`sick-kid sick-kid-${tone}`}>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+    ><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path><path
+      d="M11.5 17.5v-7"></path></svg
+  >
+  <span>My kid is sick</span>
+</a>

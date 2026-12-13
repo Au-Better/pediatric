@@ -49,7 +49,7 @@ const moneyFlowLinks = showsMoneyFlow
   : {};
 ---
 
-<Layout {...pageHeadProps(page, pages)}>
+<Layout {...pageHeadProps(page, pages)} pages={pages}>
   {
     underDevelopment ? (
       <UnderDevelopment

@@ -1,8 +1,11 @@
 ---
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SickKidButton from "../components/SickKidButton.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import type { HeadProps } from "../utils/pageHead";
+import type { PageSummary } from "../utils/sanity";
+import { sickKidButtonHref } from "../utils/sickKidButton";
 
 interface Props extends HeadProps {
   /**
@@ -10,11 +13,21 @@ interface Props extends HeadProps {
    * instead of red on cream. The Opinion section uses it so it looks set apart from the rest.
    */
   inverted?: boolean;
+  /**
+   * The Studio's page list, when the page has loaded it, so the "My kid is sick" button follows
+   * the sick child guide wherever it is in the Studio (see utils/sickKidButton.ts).
+   */
+  pages?: PageSummary[];
+  /** False leaves the "My kid is sick" button off this page. */
+  sickKidButton?: boolean;
 }
 
 // The <head> (title, search and link-preview tags, structured data, fonts) is SiteHead, which the
 // interactive tools' layout (ToolLayout.astro) shares.
-const { inverted = false, ...head } = Astro.props;
+const { inverted = false, pages, sickKidButton = true, ...head } = Astro.props;
+
+// The "My kid is sick" button in the bottom right corner, on most pages (utils/sickKidButton.ts).
+const sickKidHref = sickKidButton ? sickKidButtonHref(Astro.url.pathname, pages) : undefined;
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -43,6 +56,11 @@ const visualEditingEnabled =
          so opening a tool glides the logo from the top left to the top middle, and back. */
       .au-logo {
         view-transition-name: au-logo;
+      }
+      /* The "My kid is sick" button stays still from page to page, in this layout and the
+         tools' layout alike. */
+      .sick-kid {
+        view-transition-name: sick-kid;
       }
       @media (prefers-reduced-motion: reduce) {
         ::view-transition-group(*),
@@ -79,6 +97,7 @@ const visualEditingEnabled =
         </a>
         <SiteMenu inverted={inverted} />
       </header>
+      {sickKidHref && <SickKidButton href={sickKidHref} tone={inverted ? "inverted" : "main"} />}
       <!-- isolate: decoration placed behind the page (the growth rings behind headings) sits
            under all of the page's text, buttons and tools, and never above them.
            overflow-x-clip: such decoration that runs past the screen's side edges is cut off there
@@ -108,6 +127,7 @@ const visualEditingEnabled =
           > at Sanity
         </p>
       </footer>
+      {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
     </div>
   </body>
 </html>

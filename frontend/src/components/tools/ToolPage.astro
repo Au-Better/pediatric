@@ -66,7 +66,12 @@ const billTrackerPage = pages.find((p) => p.tool === "billTracker");
 const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : undefined;
 ---
 
-<ToolLayout {...pageHeadProps(page, pages)} backHref={back.href} backLabel={backLabel}>
+<ToolLayout
+  {...pageHeadProps(page, pages)}
+  backHref={back.href}
+  backLabel={backLabel}
+  pages={pages}
+>
   <div class:list={["mx-auto px-5 pt-4 pb-8", width]}>
     <div class="ts-rise">
       <h1 class="ts-title">{page.title}</h1>
