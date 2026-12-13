@@ -78,7 +78,8 @@ export interface PageSummary {
     | "creditCardGuide"
     | "bankAccountsGuide"
     | "retirementGuide"
-    | "researchReviews";
+    | "researchReviews"
+    | "sickChild";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;

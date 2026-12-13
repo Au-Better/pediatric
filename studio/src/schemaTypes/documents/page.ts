@@ -56,6 +56,7 @@ export default defineType({
           {title: 'Finance: checking, savings, HYSAs and CDs', value: 'bankAccountsGuide'},
           {title: 'Finance: retirement accounts guide', value: 'retirementGuide'},
           {title: 'Research reviews (Pediatrics, Oct to Dec 2026)', value: 'researchReviews'},
+          {title: 'Sick child guide ("My kid is sick. What do I do?")', value: 'sickChild'},
         ],
       },
     }),
