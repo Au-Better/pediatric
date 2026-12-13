@@ -155,6 +155,17 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     citations: () =>
       SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
+  medicineCabinet: {
+    kind: "guide",
+    fallbackTitle: "What's in my medicine cabinet",
+    description:
+      "The short list of medicines and supplies a pediatrician keeps at home for kids, why the plain store-brand version is enough, side effects to look out for, medicines not to mix them with, prices at Costco, Walmart and Amazon, and five common products left out on purpose.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+  },
 };
 
 /** The tools in the order the Interactive Tools page shows them. */

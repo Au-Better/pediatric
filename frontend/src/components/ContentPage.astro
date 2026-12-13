@@ -9,6 +9,7 @@ import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
+import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import Layout from "../layouts/Layout.astro";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
@@ -75,6 +76,7 @@ const moneyFlowLinks = showsMoneyFlow
         </section>
 
         {page.tool === "researchReviews" && <ResearchReviews />}
+        {page.tool === "medicineCabinet" && <MedicineCabinet />}
 
         {updatedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

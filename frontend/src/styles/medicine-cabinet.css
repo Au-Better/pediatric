@@ -1,0 +1,119 @@
+/*
+ * "What's in my medicine cabinet" (components/medicine/MedicineCabinet.astro): a deck of trading
+ * cards. Tap a card to turn it over in place; it widens to the full row. Everything is scoped under
+ * .mc, because the cards' HTML comes from data/medicineCabinet.ts rather than from Tailwind classes.
+ * Colours and fonts are the site palette (styles/global.css), written out because Tailwind only
+ * emits the theme variables its own classes use.
+ */
+.mc {
+  --card: #ffffff;
+  --soft: #faf6ee;
+  --fg: #1f1f1f;
+  --muted: #4c4c4c;
+  --line: #e6dfd2;
+  --red: #ed1d27;
+  --red-dark: #ba121b;
+  --shadow: 0 1px 2px rgb(31 31 31 / 0.04), 0 12px 32px rgb(31 31 31 / 0.06);
+  --display: "Fredoka", "Nunito", sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.mc *, .mc *::before, .mc *::after { box-sizing: border-box; }
+.mc h2 {
+  font-family: var(--display); font-weight: 700; line-height: 1.15; text-wrap: balance;
+  margin: 0; color: var(--red); font-size: 2rem;
+}
+.mc p { margin: 0; }
+.mc .disclaimer {
+  background: var(--soft); border: 1.5px solid var(--line); color: var(--muted);
+  border-radius: 22px; padding: 16px 20px; font-size: 0.92rem;
+}
+.mc section { display: flex; flex-direction: column; gap: 20px; }
+.mc .dated { font-size: 0.88rem; color: var(--muted); }
+
+/* Name widths were measured in Fredoka Bold so the longest word ("Acetaminophen") always fits on one line. */
+.mc .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.mc .card {
+  --fill: var(--card); --on: var(--fg); --sub: var(--muted);
+  background: var(--fill); color: var(--on); border: 2px solid transparent;
+  border-radius: 24px; box-shadow: var(--shadow); min-width: 0; overflow: clip;
+  display: flex; flex-direction: column;
+  scroll-margin-top: 16px;
+}
+.mc .card.open { grid-column: 1 / -1; }
+.mc .face {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 18px 8px; min-height: var(--face-h, 13rem); width: 100%; color: var(--on); font-family: var(--body);
+}
+.mc .card.open .face { min-height: 0; }
+.mc .face:focus-visible { outline: 3px solid var(--on); outline-offset: -6px; border-radius: 20px; }
+.mc .title {
+  font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.1;
+  text-wrap: balance; color: var(--red); overflow-wrap: break-word;
+}
+.mc .also { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; line-height: 1.4; color: var(--sub); }
+.mc .brand { font-weight: 800; color: var(--fg); }
+.mc .foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mc .stat { font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.mc .hint { font-size: 0.76rem; font-weight: 700; color: var(--red-dark); }
+.mc .stop .stat { color: var(--red-dark); }
+.mc .card.open .hint { font-size: 0; }
+.mc .card.open .hint::before { content: "Tap to close"; font-size: 0.76rem; }
+
+.mc .back { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 6px; background: var(--card); color: var(--fg); }
+.mc .part { display: flex; flex-direction: column; gap: 4px; }
+.mc .label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-dark); }
+.mc ul { margin: 0; padding-left: 1.2rem; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
+.mc details { font-size: 0.82rem; color: var(--muted); background: var(--soft); border-radius: 16px; padding: 2px 14px 10px; }
+.mc summary { cursor: pointer; font-weight: 800; color: var(--red-dark); font-size: 0.88rem; padding: 8px 0 4px; width: fit-content; }
+.mc summary:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 2px; border-radius: 4px; }
+.mc .prices { overflow-x: auto; margin-top: 6px; }
+.mc table { border-collapse: collapse; width: 100%; min-width: 30rem; font-variant-numeric: tabular-nums; }
+.mc th, .mc td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mc th { font-weight: 800; color: var(--fg); }
+.mc td.num, .mc th.num { text-align: right; white-space: nowrap; }
+.mc .pnote { margin-top: 6px; }
+
+.mc .actions { display: flex; align-items: center; gap: 10px; padding: 6px 18px 18px; flex-wrap: wrap; }
+.mc .share {
+  font: 700 0.85rem var(--body); color: var(--on); background: transparent;
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 5px 16px; cursor: pointer;
+}
+.mc .share:hover { background: var(--on); color: var(--fill); }
+.mc .share:focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
+.mc .sharenote { font-size: 0.78rem; color: var(--sub); overflow-wrap: anywhere; min-width: 0; }
+
+.mc .call { font-variant-numeric: tabular-nums; font-weight: 800; user-select: all; color: var(--fg); }
+.mc .sources { font-size: 0.88rem; color: var(--muted); gap: 8px; }
+.mc .sources h2 { font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mc .card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+  .mc .card:not(.open):hover { transform: translateY(-4px); border-color: var(--red); }
+  .mc .card.open .back { animation: mc-turn 0.32s ease-out; transform-origin: top center; }
+}
+@keyframes mc-turn {
+  from { opacity: 0.2; transform: perspective(600px) rotateX(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 759px) {
+  .mc .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc .title { font-size: 1.25rem; }
+}
+@media (max-width: 480px) { .mc h2 { font-size: 1.7rem; } }
+@media (max-width: 429px) {
+  .mc .deck { gap: 12px; }
+  .mc .face { padding: 14px 14px 6px; }
+  .mc .back { padding: 14px 14px 6px; }
+  .mc .actions { padding: 6px 14px 14px; }
+  .mc .title { font-size: 1.05rem; }
+  .mc .stat { font-size: 1.15rem; }
+}
+@media (max-width: 359px) { .mc .deck { grid-template-columns: minmax(0, 1fr); } }
+.mc .sources a { color: var(--red-dark); }
+.mc .card.open .actions { background: var(--card); --on: var(--fg); --fill: var(--card); --sub: var(--muted); color: var(--fg); }

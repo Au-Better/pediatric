@@ -1,0 +1,71 @@
+---
+// "What's in my medicine cabinet", shown on the page whose "Interactive tool" is "Medicine
+// cabinet" in the Studio: the disclaimer, then the cards (data/medicineCabinet.ts). Tap a card to
+// turn it over; Share sends a link that opens that card. Every closed card is as tall as the
+// tallest one, so the deck reads as a set.
+import { CABINET_HTML } from "../../data/medicineCabinet";
+import "../../styles/medicine-cabinet.css";
+---
+
+<div class="mc mx-auto max-w-3xl px-5 pb-16" data-medicine-cabinet>
+  <Fragment set:html={CABINET_HTML} />
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-medicine-cabinet]");
+  if (root) {
+    const equalize = () => {
+      root.style.removeProperty("--face-h");
+      let max = 0;
+      root.querySelectorAll<HTMLElement>(".card:not(.open) .face").forEach((f) => {
+        max = Math.max(max, f.offsetHeight);
+      });
+      if (max) root.style.setProperty("--face-h", `${max}px`);
+    };
+    const toggle = (card: HTMLElement, open: boolean) => {
+      const face = card.querySelector(".face");
+      const back = card.querySelector<HTMLElement>(".back");
+      card.classList.toggle("open", open);
+      face?.setAttribute("aria-expanded", String(open));
+      if (back) back.hidden = !open;
+    };
+    root.querySelectorAll<HTMLElement>(".card .face").forEach((f) => {
+      f.addEventListener("click", () => {
+        const card = f.closest<HTMLElement>(".card");
+        if (card) toggle(card, !card.classList.contains("open"));
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>(".share").forEach((b) => {
+      b.addEventListener("click", () => {
+        const note = b.nextElementSibling;
+        const url = `${location.href.split("#")[0]}#${b.dataset.id}`;
+        const title = `${b.dataset.name} | What's in my medicine cabinet`;
+        const show = () => {
+          if (note) note.textContent = url;
+        };
+        if (navigator.share) {
+          navigator.share({ title, url }).catch((e) => {
+            if (e && e.name !== "AbortError") show();
+          });
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => {
+            if (note) note.textContent = "Link copied";
+          }, show);
+        } else show();
+      });
+    });
+    equalize();
+    document.fonts?.ready.then(equalize);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(equalize, 120);
+    });
+    const id = location.hash.slice(1);
+    const card = id ? document.getElementById(id) : null;
+    if (card && card.classList.contains("card") && root.contains(card)) {
+      toggle(card, true);
+      card.scrollIntoView();
+    }
+  }
+</script>
