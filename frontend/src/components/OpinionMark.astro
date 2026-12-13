@@ -1,0 +1,87 @@
+---
+// Hand-drawn pictures for the Opinion section, in the same round-pen style as the logo.
+//   kind "quote":    a big cream opening quotation mark, which draws itself in once when the
+//                    page loads.
+//   kind "squiggle": a short yellow wavy line, used under a heading, which draws in after it.
+// Someone who has asked their device for less motion sees both already drawn. Both are
+// decoration only, so screen readers skip them.
+interface Props {
+  kind?: "quote" | "squiggle";
+  class?: string;
+}
+
+const { kind = "quote", class: className } = Astro.props;
+---
+
+{
+  kind === "quote" ? (
+    <svg
+      class:list={["opinion-mark", className]}
+      viewBox="0 0 140 90"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        pathLength="1"
+        d="M54 14C40 22 26 36 24 58C23 70 29 80 40 80C50 80 56 73 56 65C56 57 50 52 42 52C34 52 28 58 26 64"
+      />
+      <path
+        pathLength="1"
+        class="opinion-mark-late"
+        d="M120 14C106 22 92 36 90 58C89 70 95 80 106 80C116 80 122 73 122 65C122 57 116 52 108 52C100 52 94 58 92 64"
+      />
+    </svg>
+  ) : (
+    <svg
+      class:list={["opinion-squiggle", className]}
+      viewBox="0 0 120 14"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path pathLength="1" d="M4 8C24 3 42 10 62 5C82 0 100 9 116 4" />
+    </svg>
+  )
+}
+
+<style>
+  .opinion-mark,
+  .opinion-squiggle {
+    display: block;
+    overflow: visible;
+  }
+  .opinion-mark path,
+  .opinion-squiggle path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: opinion-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+  }
+  .opinion-mark path {
+    stroke: var(--color-cream);
+    stroke-width: 9;
+  }
+  .opinion-mark .opinion-mark-late {
+    animation-delay: 0.45s;
+  }
+  .opinion-squiggle path {
+    stroke: var(--color-brand-yellow);
+    stroke-width: 4;
+    vector-effect: non-scaling-stroke;
+    animation-delay: 0.5s;
+  }
+  @keyframes opinion-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .opinion-mark path,
+    .opinion-squiggle path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

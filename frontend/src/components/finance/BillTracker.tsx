@@ -229,7 +229,7 @@ export default function BillTracker() {
               {upcoming.map((item) => (
                 <li
                   key={item.bill.id}
-                  className="rounded-[20px] border-[1.5px] border-line bg-white"
+                  className="ts-card"
                 >
                   <DueRow
                     item={item}
@@ -440,7 +440,7 @@ function DueRow({
               {whenLabel(item)}
             </span>
             {item.bill.autopay && (
-              <span className="ml-2 rounded-full bg-cream px-2 py-0.5 text-sm font-bold">
+              <span className="ts-tag ml-2 px-2 py-0.5 text-sm font-bold">
                 Autopay
               </span>
             )}
@@ -706,7 +706,7 @@ function BillForm({
   return (
     <form
       onSubmit={submit}
-      className="grid gap-4 rounded-[22px] border-[1.5px] border-ink/15 bg-white p-4 sm:p-5"
+      className="ts-card grid gap-4 p-4 sm:p-5"
       noValidate
     >
       <h2 className="font-display text-2xl font-semibold">
@@ -842,7 +842,7 @@ function BillForm({
           type="checkbox"
           checked={autopay}
           onChange={(e) => setAutopay(e.target.checked)}
-          className={`size-5 accent-brand-red ${focusRing}`}
+          className={`size-5 accent-ink ${focusRing}`}
         />
         This bill is on autopay
       </label>

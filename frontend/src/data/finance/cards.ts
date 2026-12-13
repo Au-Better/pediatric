@@ -163,7 +163,7 @@ export const CARDS: CreditCard[] = [
         label: "Hotel credit",
         yearly: 600,
         detail:
-          "Up to $300 each half year on prepaid Fine Hotels + Resorts or The Hotel Collection stays",
+          "Up to $300 each half year on prepaid Fine Hotels + Resorts or The Hotel Collection stays; from January 1, 2027, Fine Hotels + Resorts stays need at least 2 nights",
       },
       {
         label: "Resy dining credit",
@@ -194,7 +194,10 @@ export const CARDS: CreditCard[] = [
       { label: "Oura Ring credit", yearly: 200, detail: "Each calendar year" },
       { label: "Walmart+ credit", yearly: 155, detail: "Up to $12.95 a month" },
       { label: "Uber One credit", yearly: 120, detail: "Each year" },
-      TRUSTED_TRAVELER,
+      {
+        ...TRUSTED_TRAVELER,
+        detail: "$120 once every 4 years for Global Entry, or up to $85 for TSA PreCheck",
+      },
     ],
     perks: [
       "Lounge access: Centurion Lounges, Priority Pass, and 10 Delta Sky Club visits a year on Delta flights",
@@ -262,6 +265,7 @@ export const CARDS: CreditCard[] = [
         yearly: 300,
         detail: "Bookings through Capital One Travel, each year",
       },
+      TRUSTED_TRAVELER,
     ],
     perks: [
       "10,000 bonus miles every year, starting at the first anniversary",

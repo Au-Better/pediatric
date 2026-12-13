@@ -1,0 +1,103 @@
+---
+// A Studio page with an interactive tool, in the tools' own layout (layouts/ToolLayout.astro):
+// the page's title and intro, then its tool, then the day the page last changed. This is the one
+// place that knows which component draws which tool and how wide each one is.
+//
+// TO ADD A TOOL: add it to the Studio's "Interactive tool" list (studio/.../documents/page.ts),
+// to PageSummary["tool"] in utils/sanity.ts and to TOOLS in data/tools.ts, then give it a width
+// in WIDTHS and its component in the list at the foot of this file. A reading page that only
+// uses the field to show a guide in the site's main layout (the Research page's reviews) is
+// listed in MAIN_LAYOUT_TOOLS instead, and drawn by ContentPage.astro.
+import CareerRoadmap from "../careers/CareerRoadmap";
+import DoseCalculator from "../dosing/DoseCalculator";
+import BankAccountsGuide from "../finance/BankAccountsGuide";
+import BillTracker from "../finance/BillTracker";
+import CardGuide from "../finance/CardGuide";
+import PaycheckBreakdown from "../finance/PaycheckBreakdown";
+import RetirementGuide from "../finance/RetirementGuide";
+import PageBody from "../PageBody.astro";
+import PageMenu from "../PageMenu.astro";
+import type { ShellToolId } from "./shellTools";
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
+import { pagePath, type PageSummary } from "../../utils/sanity";
+import { formatDay } from "../../utils/seo";
+
+interface Props {
+  /** A Studio page whose "Interactive tool" field is set. */
+  page: PageSummary;
+  /** The page's tool (its "Interactive tool" field). */
+  tool: ShellToolId;
+  pages: PageSummary[];
+}
+
+const { page, tool, pages } = Astro.props;
+
+// How wide each tool is. Each tool's component sets its own width to match (its outer
+// "mx-auto max-w-… px-5" box); the title above it lines up with the same width.
+const WIDTHS: Record<ShellToolId, string> = {
+  // The careers roadmap is a wide timeline.
+  careersRoadmap: "max-w-6xl",
+  // The dose calculator is one narrow column.
+  doseCalculator: "max-w-xl",
+  // The clinician finance tools each sit in a panel as wide as a regular page.
+  paycheckBreakdown: "max-w-3xl",
+  billTracker: "max-w-3xl",
+  creditCardGuide: "max-w-3xl",
+  bankAccountsGuide: "max-w-3xl",
+  retirementGuide: "max-w-3xl",
+};
+const width = WIDTHS[tool];
+
+const back = backLink(page, pages);
+const backLabel = back.parent?.title ? `Back to ${back.parent.title}` : "Back to home";
+const updatedDay = pageUpdated(page, pages);
+
+// A shared link can open the careers roadmap on a chosen career or comparison, for example
+// ?career=nurse-practitioner
+const initialCareer = Astro.url.searchParams.get("career") ?? undefined;
+const initialCompare = Astro.url.searchParams.get("compare") ?? undefined;
+
+// The paycheck breakdown links to the bills tracker's page, wherever it is in the Studio.
+const billTrackerPage = pages.find((p) => p.tool === "billTracker");
+const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : undefined;
+---
+
+<ToolLayout {...pageHeadProps(page, pages)} backHref={back.href} backLabel={backLabel}>
+  <div class:list={["mx-auto px-5 pt-4 pb-8", width]}>
+    <div class="ts-rise">
+      <h1 class="ts-title">{page.title}</h1>
+      {showsIntro(page) && <p class="ts-lede">{page.intro}</p>}
+      <span class="ts-rule" aria-hidden="true"></span>
+    </div>
+    <PageBody page={page} part="image" />
+    <PageMenu page={page} pages={pages} />
+    <PageBody page={page} part="body" />
+  </div>
+
+  <div class="ts-rise ts-rise-2">
+    {
+      tool === "careersRoadmap" && (
+        <CareerRoadmap client:load initialCareer={initialCareer} initialCompare={initialCompare} />
+      )
+    }
+    {tool === "doseCalculator" && <DoseCalculator client:load />}
+    {
+      tool === "paycheckBreakdown" && (
+        <PaycheckBreakdown client:load trackerHref={billTrackerHref} />
+      )
+    }
+    {tool === "billTracker" && <BillTracker client:load />}
+    {tool === "creditCardGuide" && <CardGuide client:load />}
+    {tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
+    {tool === "retirementGuide" && <RetirementGuide />}
+  </div>
+
+  {
+    updatedDay && (
+      <p class:list={["ts-updated mx-auto px-5", width]}>
+        Last updated <time datetime={updatedDay}>{formatDay(updatedDay)}</time>
+      </p>
+    )
+  }
+</ToolLayout>

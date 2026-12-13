@@ -1,0 +1,555 @@
+/*
+ * The interactive tools' shell (layouts/ToolLayout.astro): the shared design rules for the part of
+ * the site where the tools live. Phone first, with as few colours as possible and no stark black:
+ * the site's cream ground, a deep oxblood red, close to black, for text in place of the site's
+ * near-black ink, a softer rosewood red for filled buttons, one honey line under each title, and
+ * the logo's bright red, which is otherwise left to the tools (where bright red means "pay
+ * attention"). Soft tints of those same colours give the background and the buttons depth. Every text colour keeps at least WCAG AA
+ * contrast (4.5 to 1) on the cream ground and on the tools' white panels.
+ *
+ * Motion: the background drifts and breathes slowly, each tap sends out a soft ring from the
+ * finger, buttons press in, and the page rises into place when it opens. People who ask their
+ * device for less motion get none of it: everything below sits still for them.
+ *
+ * Class names start with "ts-" (tool shell) so they never clash with a tool's own classes.
+ * Rules that reach inside the tools sit in the "components" layer, so any style a tool sets
+ * itself (its Tailwind classes, in the later "utilities" layer) always wins over them. The one
+ * exception is the palette just below, which on purpose recolours the tools' ink in this shell.
+ */
+
+.tool-shell {
+  /* The tools' palette. Their Tailwind classes ask for the theme's "ink" (text-ink, bg-ink and so
+     on); here that ink becomes a deep oxblood red instead of near-black, so a tool page has no
+     stark black on it. Oxblood on cream is 14.5 to 1, and at 80% strength still 8.3 to 1. The
+     rest of the site keeps its own ink (styles/global.css). */
+  --color-ink: #3a0f14;
+  /* Filled buttons and dark marks: a softer rosewood red, 10.5 to 1 under white text. */
+  --ts-fill: #74222a;
+  /* One warm accent: the honey line under each title, and the colour of selected text. */
+  --ts-honey: #e2b04a;
+  --ts-honey-light: #f6e3b4;
+  /* The fallbacks after each var() are the theme's own values (styles/global.css). */
+  --ts-ink: var(--color-ink);
+  --ts-cream: var(--color-cream, #f5eee1);
+  --ts-red: var(--color-brand-red-dark, #ba121b);
+  --ts-red-tint: var(--color-red-tint, #fbe6e4);
+  --ts-cream-light: var(--color-cream-light, #faf6ee);
+  /* Lines and soft fills are the oxblood itself at low strength, so they add no new colour. */
+  --ts-line: rgb(58 15 20 / 0.12);
+  --ts-soft: rgb(58 15 20 / 0.06);
+  /* A comfortable fingertip: every control in the shell is at least this tall and wide. */
+  --ts-tap: 2.9rem;
+  --ts-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ts-bar-height: 4.5rem;
+
+  background: var(--ts-cream);
+  color: var(--ts-ink);
+  accent-color: var(--ts-fill);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tool-shell ::selection {
+  background: var(--ts-honey-light);
+  color: var(--ts-ink);
+}
+
+/* Inside the tools, solid marks (bg-ink, and the border-ink that edges them) take the softer
+   rosewood, so they read as warm red, not black. These sit outside the
+   layers on purpose, so they win over the tools' own classes. Text at 60% strength (text-ink/60)
+   is raised to 75%, which keeps it above 4.5 to 1 now that the ink is lighter. */
+.tool-shell .bg-ink {
+  background-color: var(--ts-fill);
+}
+.tool-shell .border-ink {
+  border-color: var(--ts-fill);
+}
+.tool-shell .text-ink\/60 {
+  color: rgb(58 15 20 / 0.75);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The moving background: two soft glows that drift, and the Au Better growth rings spreading out
+ * from behind the logo, breathing slowly. It sits behind everything and takes no taps. It is
+ * faint on purpose: oxblood lines at 7% and pale tints, so text over it keeps its full contrast.
+ * ------------------------------------------------------------------------------------------- */
+.ts-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ts-glow {
+  position: absolute;
+  width: 80vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  will-change: transform;
+}
+.ts-glow-warm {
+  top: -38vmax;
+  right: -30vmax;
+  background: radial-gradient(closest-side, var(--ts-red-tint), rgb(251 230 228 / 0));
+  animation: ts-drift-a 26s ease-in-out infinite alternate;
+}
+.ts-glow-light {
+  bottom: -42vmax;
+  left: -34vmax;
+  background: radial-gradient(closest-side, #fffdf8, rgb(255 253 248 / 0));
+  animation: ts-drift-b 32s ease-in-out infinite alternate;
+}
+@keyframes ts-drift-a {
+  to {
+    transform: translate(-14vmax, 10vmax) scale(1.12);
+  }
+}
+@keyframes ts-drift-b {
+  to {
+    transform: translate(12vmax, -12vmax) scale(1.08);
+  }
+}
+
+/* The rings are centred on the logo in the header, so they seem to grow out of it. */
+.ts-rings {
+  position: absolute;
+  top: calc(var(--ts-bar-height) / 2);
+  left: 50%;
+  width: max(150vmin, 56rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: ts-turn 160s linear infinite;
+}
+.ts-rings svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ts-breathe 10s ease-in-out infinite;
+}
+.ts-rings path {
+  fill: none;
+  stroke: var(--ts-ink);
+  stroke-opacity: 0.07;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* The inner ring leads, so each breath ripples outward, ring by ring. Negative delays start the
+   rings mid-breath, so nothing pops in when the page opens. */
+.ts-rings svg:nth-child(1) {
+  animation-delay: -3.6s;
+}
+.ts-rings svg:nth-child(2) {
+  animation-delay: -2.4s;
+}
+.ts-rings svg:nth-child(3) {
+  animation-delay: -1.2s;
+}
+@keyframes ts-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+@keyframes ts-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Everything else sits above the background. */
+.ts-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The header: a back arrow on the left and the Au Better logo in the top middle. It stays at the
+ * top as the page scrolls, and frosts over once the page has moved under it.
+ * ------------------------------------------------------------------------------------------- */
+.ts-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--ts-bar-height);
+  padding: 0 0.75rem;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    backdrop-filter 0.25s;
+}
+.ts-scrolled .ts-bar {
+  background-color: rgb(245 238 225 / 0.82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 var(--ts-line);
+}
+.ts-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ts-tap);
+  height: var(--ts-tap);
+  border-radius: 999px;
+  color: var(--ts-ink);
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    scale 0.15s var(--ts-ease);
+}
+.ts-icon:hover {
+  background-color: var(--ts-soft);
+}
+.ts-icon:focus-visible,
+.ts-logo:focus-visible {
+  outline: 3px solid var(--ts-ink);
+  outline-offset: 2px;
+}
+.ts-back {
+  justify-self: start;
+}
+/* The back arrow nudges left when pointed at, as if to say "this way". */
+.ts-back svg {
+  transition: translate 0.2s var(--ts-ease);
+}
+.ts-back:hover svg {
+  translate: -0.15rem 0;
+}
+.ts-logo {
+  display: grid;
+  place-items: center;
+  height: var(--ts-tap);
+  padding: 0 0.25rem;
+  border-radius: 1rem;
+  transition: scale 0.2s var(--ts-ease);
+}
+.ts-logo img {
+  display: block;
+  height: 3rem;
+  width: auto;
+}
+.ts-logo:hover {
+  scale: 1.04;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The page's title and intro above the tool.
+ * ------------------------------------------------------------------------------------------- */
+.ts-title {
+  margin: 0;
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: clamp(2.25rem, 9vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ts-lede {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: rgb(58 15 20 / 0.82);
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .ts-lede {
+    font-size: 1.3rem;
+  }
+}
+/* A short honey line under the title block, drawn in from the left as the page opens. */
+.ts-rule {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 1.5rem;
+  border-radius: 999px;
+  background: var(--ts-honey);
+  transform-origin: left;
+  animation: ts-draw 0.7s 0.25s var(--ts-ease) backwards;
+}
+@keyframes ts-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.ts-updated {
+  margin-top: -2.5rem;
+  padding-bottom: 4rem;
+  font-size: 0.875rem;
+  color: rgb(58 15 20 / 0.75);
+}
+
+/* The page rises into place when it opens: the title first, then the tool. */
+.ts-rise {
+  animation: ts-rise 0.6s var(--ts-ease) backwards;
+}
+.ts-rise-2 {
+  animation-delay: 0.08s;
+}
+.ts-rise-3 {
+  animation-delay: 0.16s;
+}
+@keyframes ts-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Taps: a soft ring spreads from wherever a finger or pointer presses a button, link or choice.
+ * The rings are drawn on their own layer above the page (see the script in ToolLayout.astro),
+ * never inside a tool, so they can't upset how a tool works.
+ * ------------------------------------------------------------------------------------------- */
+.ts-taps {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ts-tap {
+  position: absolute;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -2.25rem 0 0 -2.25rem;
+  border-radius: 50%;
+  border: 2px solid rgb(116 34 42 / 0.32);
+  background: rgb(226 176 74 / 0.12);
+  animation: ts-tap 0.5s var(--ts-ease) forwards;
+}
+@keyframes ts-tap {
+  from {
+    transform: scale(0.25);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Inside the tools: buttons, links that look like buttons, open-and-close rows and tick-box or
+   radio choices press in a little while held. Only the size changes, so nothing in the tool moves
+   around it. A tool that sets its own transition keeps it; the press then just doesn't glide. */
+@layer components {
+  /* :where keeps this rule weak, so the controls below can set their own, longer transitions. */
+  .tool-shell :where(button, summary, [role="button"], label:has(> input[type="radio"]), label:has(> input[type="checkbox"])) {
+    transition-property: color, background-color, border-color, box-shadow, border-radius, opacity, scale;
+    transition-duration: 0.15s;
+    transition-timing-function: var(--ts-ease);
+  }
+  .tool-shell :is(button, summary, [role="button"], label:has(> input[type="radio"]), label:has(> input[type="checkbox"])):active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The tools' controls: buttons, choices, fields and cards. No pills and no grey edges. Each
+ * control is a soft, leaf-like tile with one corner tucked in, a shape borrowed from the growth
+ * rings and contour lines behind the page. Pointing at a control, or choosing it, moves the tuck
+ * to the opposite corner, so the tile seems to turn and ripple as you use it. Controls waiting
+ * to be chosen sit on a soft blush of the oxblood. A chosen option and the main button on each
+ * step glow with a deep rosewood-to-oxblood gradient under white text. Every text colour here
+ * stays well above 4.5 to 1 (oxblood on blush is 13 to 1 or more; white on the gradient 8.3 to 1
+ * at its lightest).
+ *
+ * The tools use these classes by name (ts-btn, ts-choice, ts-field, ts-seg, ts-card, ts-dot,
+ * ts-tag). They sit in the "components" layer, so a tool's own Tailwind classes (sizes, spacing,
+ * type) still apply on top.
+ * ------------------------------------------------------------------------------------------- */
+.tool-shell {
+  --ts-shape: 1.25rem 1.25rem 1.25rem 0.45rem;
+  --ts-shape-on: 1.25rem 0.45rem 1.25rem 1.25rem;
+  --ts-shape-lg: 1.6rem 1.6rem 1.6rem 0.55rem;
+  --ts-shape-lg-on: 1.6rem 0.55rem 1.6rem 1.6rem;
+  --ts-blush: rgb(116 34 42 / 0.07);
+  --ts-blush-strong: rgb(116 34 42 / 0.13);
+  --ts-sheen: linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%);
+  --ts-sheen-shadow: 0 0.6rem 1.4rem -0.7rem rgb(78 20 27 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+@layer components {
+  /* Buttons. */
+  .ts-btn,
+  .ts-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--ts-tap);
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: var(--ts-shape);
+    font-family: var(--font-display, "Fredoka", sans-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ts-ink);
+    background: var(--ts-blush);
+    cursor: pointer;
+    transition-property: color, background-color, background-position, box-shadow, border-radius, scale;
+    transition-duration: 0.15s, 0.15s, 0.4s, 0.2s, 0.35s, 0.15s;
+    transition-timing-function: var(--ts-ease);
+  }
+  .ts-btn:hover,
+  .ts-choice:hover {
+    border-radius: var(--ts-shape-on);
+    background-color: var(--ts-blush-strong);
+  }
+
+  /* The one main action on a step, and any chosen option, glow. */
+  .ts-btn-main,
+  .ts-choice[aria-pressed="true"],
+  .ts-choice:has(input:checked) {
+    color: #fff;
+    background: var(--ts-sheen) 0% 0% / 160% 160%;
+    box-shadow: var(--ts-sheen-shadow);
+  }
+  .ts-btn-main:hover,
+  .ts-choice[aria-pressed="true"]:hover,
+  .ts-choice:has(input:checked):hover {
+    background-position: 100% 100%;
+  }
+  .ts-choice[aria-pressed="true"],
+  .ts-choice:has(input:checked) {
+    border-radius: var(--ts-shape-on);
+  }
+  /* A quiet button: no fill until it is pointed at. */
+  .ts-btn-quiet {
+    background: transparent;
+  }
+
+  /* Large tiles, like the dose calculator's answers. */
+  .ts-tile {
+    --ts-shape: var(--ts-shape-lg);
+    --ts-shape-on: var(--ts-shape-lg-on);
+  }
+
+  /* Typed answers and drop-down lists: a blush well with no edge, turning white with an
+     oxblood rim while you type in it. */
+  .ts-field {
+    border: 0;
+    border-radius: var(--ts-shape);
+    background-color: var(--ts-blush);
+    color: var(--ts-ink);
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      border-radius 0.35s var(--ts-ease);
+  }
+  .ts-field:hover {
+    background-color: var(--ts-blush-strong);
+  }
+  .ts-field:focus {
+    border-radius: var(--ts-shape-on);
+    background-color: #fff;
+    box-shadow: inset 0 0 0 2px var(--ts-fill);
+  }
+
+  /* A switch between two or three views: a blush track whose chosen part is a white tile. */
+  .ts-seg {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--ts-shape);
+    background: var(--ts-blush);
+  }
+  .ts-seg > button,
+  .ts-seg > label {
+    border-radius: 1rem 1rem 1rem 0.35rem;
+    color: rgb(58 15 20 / 0.8);
+    transition-property: color, background-color, box-shadow, border-radius, scale;
+    transition-duration: 0.2s, 0.2s, 0.2s, 0.35s, 0.15s;
+    transition-timing-function: var(--ts-ease);
+  }
+  .ts-seg > button:hover,
+  .ts-seg > label:hover {
+    color: var(--ts-ink);
+  }
+  .ts-seg > [aria-pressed="true"],
+  .ts-seg > label:has(input:checked) {
+    border-radius: 1rem 0.35rem 1rem 1rem;
+    color: #fff;
+    background: var(--ts-sheen);
+    box-shadow: var(--ts-sheen-shadow);
+  }
+
+  /* A card that holds a group of facts: a blush tile, not a box with a grey edge. */
+  .ts-card {
+    border: 0;
+    border-radius: var(--ts-shape-lg);
+    background: var(--ts-blush);
+  }
+
+  /* Small marks: the arrow beside an answer, the plus beside a fold-out row, and labels. */
+  .ts-dot {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 0.7rem 0.7rem 0.7rem 0.25rem;
+    background: var(--ts-blush-strong);
+    color: var(--ts-fill);
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-radius 0.35s var(--ts-ease),
+      translate 0.2s var(--ts-ease);
+  }
+  :is(button, summary):hover > .ts-dot {
+    border-radius: 0.7rem 0.25rem 0.7rem 0.7rem;
+    background: var(--ts-fill);
+    color: #fff;
+  }
+  .ts-tag {
+    border-radius: 0.8rem 0.8rem 0.8rem 0.3rem;
+    background: var(--ts-blush);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Less motion, and printing.
+ * ------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ts-glow,
+  .ts-rings,
+  .ts-rings svg,
+  .ts-rise,
+  .ts-rule {
+    animation: none;
+  }
+  .ts-taps {
+    display: none;
+  }
+  .tool-shell :is(.ts-btn, .ts-choice, .ts-field, .ts-seg > *, .ts-dot) {
+    transition-duration: 0s;
+  }
+  .tool-shell :is(button, summary, [role="button"], label):active,
+  .ts-logo:hover,
+  .ts-back:hover svg {
+    scale: none;
+    translate: none;
+  }
+}
+
+@media print {
+  .ts-backdrop,
+  .ts-taps,
+  .ts-bar {
+    display: none;
+  }
+}

@@ -178,11 +178,7 @@ export default function PaycheckBreakdown({
               ).map(([value, label]) => (
                 <label
                   key={value}
-                  className={`flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] px-4.5 font-display text-lg font-semibold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark ${
-                    example === value
-                      ? "border-ink bg-ink text-white"
-                      : "border-line bg-white hover:border-brand-red-dark hover:bg-cream-light"
-                  }`}
+                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
                 >
                   <input
                     type="radio"
@@ -232,7 +228,7 @@ export default function PaycheckBreakdown({
               </p>
             </div>
             <div
-              className="flex rounded-full bg-cream-light p-1"
+              className="ts-seg"
               role="group"
               aria-label="Show amounts"
             >
@@ -242,11 +238,7 @@ export default function PaycheckBreakdown({
                   type="button"
                   aria-pressed={perMonth === m}
                   onClick={() => setPerMonth(m)}
-                  className={`min-h-10 rounded-full px-4 font-bold ${focusRing} ${
-                    perMonth === m
-                      ? "bg-white shadow-sm"
-                      : "text-ink/80 hover:text-ink"
-                  }`}
+                  className={`min-h-10 px-4 font-bold ${focusRing}`}
                 >
                   {m ? "Per month" : "Per year"}
                 </button>
@@ -636,7 +628,7 @@ function Waterfall({
       amount={money(gross)}
       strong
     >
-      <Bar left={0} width={100} color="#1f1f1f" muted />
+      <Bar left={0} width={100} color="var(--ts-fill, var(--color-ink))" muted />
     </Row>,
   );
   for (const s of slices) {
@@ -693,7 +685,7 @@ function Waterfall({
         amount={afterBills < 0 ? `− ${money(-afterBills)}` : money(afterBills)}
         strong
       >
-        <Bar left={0} width={scale(Math.max(0, afterBills))} color="#1f1f1f" />
+        <Bar left={0} width={scale(Math.max(0, afterBills))} color="var(--ts-fill, var(--color-ink))" />
       </Row>,
     );
   }
