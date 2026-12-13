@@ -80,7 +80,8 @@ export interface PageSummary {
     | "retirementGuide"
     | "researchReviews"
     | "sickChild"
-    | "medicineCabinet";
+    | "medicineCabinet"
+    | "respiratoryVaccines";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
