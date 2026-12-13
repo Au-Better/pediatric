@@ -128,3 +128,121 @@ html.tone-inverted .ab-loader .ab-ink {
 .prose-inverted blockquote p:last-of-type::after {
   content: none;
 }
+
+/*
+ * The "My kid is sick" button (components/SickKidButton.astro), fixed to the bottom right corner
+ * of most pages. It is a plain link: no script, picture or extra font. Its shape is the tool
+ * shell's leaf-like tile (styles/tool-shell.css), one corner tucked in, here the corner nearest
+ * the screen's edge, so it reads as the same family as the tools' buttons. These rules sit
+ * outside the style layers on purpose, so no Tailwind class or tool style can change the button.
+ *
+ * Contrast (WCAG AA asks 4.5 to 1): cream text on the main red is 5.1 to 1 at its lightest
+ * (#c8151f) and 5.7 to 1 on the site's dark red; red #ba121b on the cream Opinion button is 5
+ * to 1 at its darkest; white on the tools' rosewood is 8.4 to 1 at its lightest.
+ *
+ * It sits below the header and its menu panel (which are at z-index 50), so an open menu always
+ * covers it, never the other way round. It stays clear of the iPhone's home bar and rounded
+ * corners, and it is left out of printed pages.
+ */
+.sick-kid {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.95rem;
+  /* A clear edge that only shows in high-contrast modes, where backgrounds are removed. */
+  border: 2px solid transparent;
+  border-radius: 1.25rem 1.25rem 0.45rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-position 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.15s;
+}
+.sick-kid svg {
+  flex: none;
+}
+/* Pointing at it moves the tucked corner across, as the tools' buttons do. */
+.sick-kid:hover {
+  border-radius: 1.25rem 0.45rem 1.25rem 1.25rem;
+  background-position: 100% 100%;
+}
+.sick-kid:active {
+  scale: 0.97;
+}
+.sick-kid:focus-visible {
+  outline: 3px solid var(--sick-kid-ring);
+  outline-offset: 3px;
+}
+
+/* The site's cream pages: the brand's red, deepening toward the corner, with cream text. */
+.sick-kid-main {
+  --sick-kid-ring: var(--color-brand-red-dark);
+  color: var(--color-cream);
+  background: linear-gradient(135deg, #c8151f 0%, #ba121b 50%, #9a0e16 100%) 0% 0% / 160% 160%;
+  box-shadow:
+    0 0.7rem 1.5rem -0.6rem rgb(110 10 16 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+/* The red Opinion pages: the colours turned around, cream with red text. */
+.sick-kid-inverted {
+  --sick-kid-ring: var(--color-cream);
+  color: var(--color-brand-red-dark);
+  background: linear-gradient(135deg, #fffaf0 0%, var(--color-cream) 55%, #eadfcb 100%) 0% 0% /
+    160% 160%;
+  box-shadow: 0 0.7rem 1.5rem -0.6rem rgb(40 0 4 / 0.6);
+}
+/* The interactive tools' layout: the same rosewood glow as the tools' main buttons. */
+.sick-kid-shell {
+  --sick-kid-ring: #74222a;
+  color: #fff;
+  background: linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%) 0% 0% / 160% 160%;
+  box-shadow:
+    0 0.6rem 1.4rem -0.7rem rgb(78 20 27 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+/* Room at the foot of a page that shows the button, so its last lines scroll up clear of it. */
+.sick-kid-room {
+  flex: none;
+  height: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* On a phone or tablet, while someone is typing in a box, the button steps aside so it can't
+   sit over the box above the on-screen keyboard. It comes back when they leave the box. */
+@media (pointer: coarse) {
+  :root:has(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"], [type="image"], [type="hidden"]):focus,
+      textarea:focus,
+      [contenteditable]:focus
+    )
+    .sick-kid {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sick-kid {
+    transition: none;
+  }
+  .sick-kid:active {
+    scale: none;
+  }
+}
+
+@media print {
+  .sick-kid,
+  .sick-kid-room {
+    display: none;
+  }
+}
