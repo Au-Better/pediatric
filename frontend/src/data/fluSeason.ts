@@ -22,7 +22,7 @@ export interface FluLine {
 }
 
 export const DISCLAIMER =
-  "This page is general information for families, not medical advice for your child. If you're worried about your child, call their doctor. In an emergency, call 911.";
+  "This page shares general information, not medical advice for your child. If you're worried, call your child's doctor. In an emergency, call 911.";
 
 /** Call 911 for any of these. Matches the 911 box on the "My kid is sick" page. */
 export const CALL_911: FluLine[] = [
@@ -36,16 +36,16 @@ export const SEASON_NOW = {
   asOf: "the week ending December 5, 2026",
   lines: [
     {
-      text: "Flu is spreading across the country, and almost every type A flu virus the CDC has tested is the H1N1 strain.",
+      text: "Flu is spreading across the country. Almost all of the type A flu the CDC has tested is the H1N1 strain.",
       src: ["cdcFluView"],
     },
     {
-      text: "Most flu viruses the CDC has tested so far are a good match for this year's vaccine.",
+      text: "This year's vaccine is a good match for most of the flu viruses the CDC has tested so far.",
       src: ["cdcFluView"],
     },
     { text: "15 children in the US have died of flu so far this season.", src: ["cdcFluView"] },
     {
-      text: "**It isn't too late to vaccinate.** A flu vaccine in December or later still protects while flu is spreading.",
+      text: "**It isn't too late to vaccinate.** A vaccine given in December or later still protects your child while flu is spreading.",
       src: ["cdcMyths"],
     },
   ] satisfies FluLine[],
@@ -54,23 +54,23 @@ export const SEASON_NOW = {
 /** Flu compared with a cold. */
 export const FLU_VS_COLD = {
   flu: [
-    { text: "Comes on **suddenly**.", src: ["cdcSymptoms"] },
+    { text: "Starts **suddenly**.", src: ["cdcSymptoms"] },
     { text: "Fever or chills, body aches, headache and tiredness.", src: ["cdcSymptoms"] },
-    { text: "Cough and sore throat, sometimes a runny nose.", src: ["cdcSymptoms"] },
-    { text: "Children may also vomit or have diarrhea.", src: ["cdcSymptoms"] },
+    { text: "Cough and sore throat, and sometimes a runny nose.", src: ["cdcSymptoms"] },
+    { text: "Some children also vomit or have diarrhea.", src: ["cdcSymptoms"] },
   ] satisfies FluLine[],
   cold: [
-    { text: "Comes on **slowly**.", src: ["cdcSymptoms"] },
+    { text: "Starts **slowly**.", src: ["cdcSymptoms"] },
     { text: "Mostly a runny or stuffy nose and sneezing.", src: ["cdcSymptoms"] },
-    { text: "Fever and aches are uncommon or mild.", src: ["cdcSymptoms"] },
+    { text: "Fever is rare, and aches are mild.", src: ["cdcSymptoms"] },
   ] satisfies FluLine[],
   after: [
     {
-      text: "Fever from flu usually lasts 3 to 4 days. Most children feel better in a few days to 2 weeks.",
+      text: "Flu fever usually lasts 3 to 4 days. Most children recover in a few days to 2 weeks.",
       src: ["cdcSymptoms"],
     },
     {
-      text: "People with flu spread it most in the first 3 days. Young children can spread it for longer.",
+      text: "Flu spreads most easily in the first 3 days of illness, and young children can spread it for longer.",
       src: ["cdcIfSick"],
     },
   ] satisfies FluLine[],
@@ -79,7 +79,7 @@ export const FLU_VS_COLD = {
 /** Who gets sickest from flu. */
 export const HIGH_RISK: { intro: FluLine; groups: FluLine[]; note: FluLine } = {
   intro: {
-    text: "Any child can get very sick from flu. These children are the most likely to:",
+    text: "Any child can get very sick from flu. These children are at the highest risk:",
     src: ["cdcChildren", "cdcHighRisk"],
   },
   groups: [
@@ -104,12 +104,12 @@ export const HIGH_RISK: { intro: FluLine; groups: FluLine[]; note: FluLine } = {
     { text: "Children and teens who take **aspirin every day** for a medical condition.", src: ["cdcHighRisk"] },
     { text: "Teens who are **pregnant**, and for 2 weeks after.", src: ["cdcHighRisk"] },
     {
-      text: "American Indian or Alaska Native, Black, and Hispanic or Latino families are more often hospitalized for flu.",
+      text: "Children and adults who are American Indian or Alaska Native, Black, or Hispanic or Latino are hospitalized for flu more often.",
       src: ["cdcHighRisk"],
     },
   ],
   note: {
-    text: "This list isn't complete. If your child has a health condition, ask their doctor whether it raises their flu risk.",
+    text: "This list doesn't cover everything. If your child has a health condition, ask their doctor whether it raises their risk.",
     src: ["cdcHighRisk"],
   },
 };
@@ -118,11 +118,11 @@ export const HIGH_RISK: { intro: FluLine; groups: FluLine[]; note: FluLine } = {
 export const VACCINE = {
   who: [
     {
-      text: "**Everyone 6 months and older, every year.** The American Academy of Pediatrics (AAP) and the CDC both recommend this for the 2026–27 season.",
+      text: "**Every year, for everyone 6 months and older.** Both the American Academy of Pediatrics (AAP) and the CDC recommend it for the 2026–27 season.",
       src: ["aapFlu2627", "aapHcFlu2627", "cdcVax2627"],
     },
     {
-      text: "Any flu vaccine that's right for your child's age and health works. You don't need to wait for a particular brand.",
+      text: "Any flu vaccine that fits your child's age and health will do. There's no need to wait for a particular brand.",
       src: ["aapFlu2627", "cdcVax2627"],
     },
     {
@@ -132,7 +132,7 @@ export const VACCINE = {
   ] satisfies FluLine[],
   babies: [
     {
-      text: "Babies under 6 months can't get the vaccine, so the people around them are their protection. A flu shot during pregnancy protects the baby after birth too, and it's safe while breastfeeding.",
+      text: "Babies under 6 months are too young for the vaccine, so they rely on the people around them being vaccinated. A flu shot during pregnancy protects the baby after birth too, and it's safe while breastfeeding.",
       src: ["aapHcFlu2627", "cdcHighRisk"],
     },
   ] satisfies FluLine[],
@@ -140,15 +140,15 @@ export const VACCINE = {
   doses: {
     question: "Is your child 6 months to 8 years old?",
     no: { text: "9 or older: **1 dose** every year.", src: ["cdcVax2627"] } satisfies FluLine,
-    yesQuestion: "Has your child had 2 or more flu vaccines in the past, before July 1, 2026?",
+    yesQuestion: "Has your child had 2 or more flu vaccines in total, before July 1, 2026?",
     yesYes: { text: "**1 dose** this season.", src: ["cdcVax2627"] } satisfies FluLine,
     yesNo: {
-      text: "No, or you're not sure: **2 doses**, at least 4 weeks apart. Start as soon as you can.",
+      text: "**2 doses**, at least 4 weeks apart. Start the first one as soon as you can.",
       src: ["cdcVax2627", "aapFlu2627"],
     } satisfies FluLine,
     notes: [
       {
-        text: "The 2 earlier doses don't have to be from the same season. Ask your child's doctor if you're not sure.",
+        text: "The 2 earlier vaccines can be from different seasons. If you're not sure how many your child has had, ask their doctor.",
         src: ["cdcVax2627"],
       },
       {
@@ -159,18 +159,18 @@ export const VACCINE = {
   },
   timing: [
     {
-      text: "Best by the end of October, but **still worth it now**: flu often peaks from December to February and can last into May.",
+      text: "Getting it by the end of October is best, but **it's still worth getting now**. Flu often peaks from December to February and can last into May.",
       src: ["aapHcFlu2627", "cdcSeason", "cdcMyths"],
     },
-    { text: "It takes about 2 weeks after the vaccine for protection to build.", src: ["cdcMyths"] },
+    { text: "Protection builds over about 2 weeks after the vaccine.", src: ["cdcMyths"] },
   ] satisfies FluLine[],
   /** Shot or nasal spray. */
   shot: {
-    text: "**The shot** works for everyone 6 months and older.",
+    text: "**The shot** is for everyone 6 months and older.",
     src: ["cdcVax2627"],
   } satisfies FluLine,
   spray: {
-    text: "**The nasal spray (FluMist)** is for ages 2 to 49. The AAP has no preference between the spray and the shot, so most children can have either.",
+    text: "**The nasal spray (FluMist)** is for ages 2 to 49. The AAP doesn't prefer one over the other, so most children can have either.",
     src: ["cdcVax2627", "aapFlu2627"],
   } satisfies FluLine,
   sprayNot: {
@@ -192,17 +192,17 @@ export const VACCINE = {
       },
       { text: "Has a cochlear implant, or a leak of the fluid around the brain.", src: ["cdcVax2627"] },
       {
-        text: "Took a flu antiviral medicine recently. Tell the doctor or pharmacist, since the spray may not work.",
+        text: "Has taken flu medicine (an antiviral) recently. Tell the doctor or pharmacist, because it can stop the spray from working.",
         src: ["cdcVax2627"],
       },
     ] satisfies FluLine[],
     after: {
-      text: "Children 5 and older with asthma can sometimes have the spray. Ask their doctor.",
+      text: "Children 5 and older with asthma may be able to have the spray. Ask their doctor.",
       src: ["cdcVax2627"],
     } satisfies FluLine,
   },
   home: {
-    text: "Since 2024, the FDA lets a parent give FluMist at home to children 2 to 17, with a prescription through an online pharmacy. Ask your child's doctor whether it's an option for your family.",
+    text: "Since 2024, the FDA has allowed parents to give FluMist at home to children 2 to 17, with a prescription filled through an online pharmacy. Ask your child's doctor whether that's an option for your family.",
     src: ["fdaFluMist"],
   } satisfies FluLine,
 };
@@ -210,10 +210,10 @@ export const VACCINE = {
 /** Common worries about the vaccine, as questions a parent asks. */
 export const WORRIES: { q: string; a: FluLine[] }[] = [
   {
-    q: "Can the vaccine give my child the flu?",
+    q: "Can the vaccine give my child flu?",
     a: [
       {
-        text: "No. The shot has no live virus. The nasal spray has a weakened virus that can't cause flu illness.",
+        text: "No. The shot has no live virus, and the spray's weakened virus can't cause flu illness.",
         src: ["cdcMyths"],
       },
     ],
@@ -222,11 +222,11 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "What side effects are normal?",
     a: [
       {
-        text: "After the shot: a sore, red or swollen arm, and sometimes a low fever, headache or aches for a day or two.",
+        text: "After the shot: a sore, red or swollen arm, and sometimes a low fever, headache or aches that last a day or two.",
         src: ["cdcMyths"],
       },
       {
-        text: "After the spray: a runny nose is common. Some children have a fever, sore throat, cough, headache, aches or wheezing. Fever is most common from 2 to 6 years.",
+        text: "After the spray: a runny nose is common. Some children get a fever, sore throat, cough, headache, aches or wheezing, and fever is most common in children 2 to 6.",
         src: ["cdcMyths", "fdaFluMist"],
       },
     ],
@@ -235,7 +235,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "My child has an egg allergy. Is it safe?",
     a: [
       {
-        text: "Yes. Children with an egg allergy can have any flu vaccine for their age, with no extra steps, however bad the allergy.",
+        text: "Yes. Children with an egg allergy, even a severe one, can have any flu vaccine for their age with no extra steps.",
         src: ["cdcVax2627"],
       },
     ],
@@ -244,7 +244,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Can the shot cause a fever seizure?",
     a: [
       {
-        text: "Rarely. In children 6 months to 4 years, there's a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this year's type of vaccine. The AAP reviewed this and still recommends the vaccine.",
+        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine.",
         src: ["contempPeds2026", "aapFlu2627"],
       },
     ],
@@ -253,11 +253,11 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "My child got the vaccine last year and still got flu. Why bother?",
     a: [
       {
-        text: "Flu viruses change, and protection fades, so it takes a new vaccine each year. A vaccinated child can still get flu, but it's usually milder.",
+        text: "Flu viruses change and protection fades, so a new vaccine is needed each year. A vaccinated child can still catch flu, but it's usually milder.",
         src: ["cdcMyths"],
       },
       {
-        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated. The vaccine lowered a child's risk of dying from flu by about 80%.",
+        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated, and the vaccine cut a child's risk of dying from flu by about 80%.",
         src: ["leonard2026"],
       },
     ],
@@ -266,7 +266,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Isn't it better to just get flu and build immunity?",
     a: [
       {
-        text: "No. The vaccine is the safer way to get protection. Flu can lead to pneumonia, ear and sinus infections and dehydration, and sometimes to swelling of the brain or heart.",
+        text: "No. The vaccine protects without the risks of the illness. Flu can lead to pneumonia, ear and sinus infections and dehydration, and sometimes to swelling of the brain or heart.",
         src: ["cdcMyths", "cdcChildren", "cdcSymptoms"],
       },
     ],
@@ -276,8 +276,8 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
 /** Other ways to keep flu out of the house. */
 export const PREVENT: FluLine[] = [
   { text: "Wash hands often, and teach your kids to cover their coughs.", src: ["cdcChildren"] },
-  { text: "Keep sick family members apart from healthy ones as much as you can, especially from anyone at high risk.", src: ["cdcCaring"] },
-  { text: "Clean surfaces that get touched a lot, and let fresh air in when you can.", src: ["cdcCaring"] },
+  { text: "Keep anyone who's sick apart from the rest of the family as much as you can, especially from anyone at high risk.", src: ["cdcCaring"] },
+  { text: "Clean surfaces people touch often, and let in fresh air when you can.", src: ["cdcCaring"] },
   {
     text: "Holding a sick child? Rest their chin on your shoulder so they don't cough in your face.",
     src: ["cdcCaring"],
@@ -287,25 +287,25 @@ export const PREVENT: FluLine[] = [
 /** Caring for a child with flu at home. */
 export const HOME_CARE: FluLine[] = [
   {
-    text: "**Rest and fluids.** Offer drinks often. If your child is vomiting or has diarrhea, oral rehydration solution replaces what's lost.",
+    text: "**Rest and fluids.** Offer drinks often. If your child is vomiting or has diarrhea, an oral rehydration solution replaces the water and salts they lose.",
     src: ["aapFever2011", "aapDehydration"],
     link: { to: "medicineCabinet", text: "What I keep at home" },
   },
   {
-    text: "**For fever and aches,** acetaminophen, or ibuprofen from 6 months, dosed by weight. Treat for comfort, not to reach a normal number. Ask the doctor before giving any fever medicine to a baby under 6 months.",
+    text: "**For fever and aches,** give acetaminophen, or ibuprofen from 6 months, dosed by weight. The goal is comfort, not a normal temperature. Ask the doctor before giving any fever medicine to a baby under 6 months.",
     src: ["aapFever2011", "aapFeverBaby"],
     link: { to: "doseCalculator", text: "Find the dose" },
   },
   {
-    text: "**Never give aspirin** to a child or teen with flu. That includes medicines with salicylate, like regular Pepto-Bismol. It can cause Reye's syndrome, a rare but very serious illness.",
+    text: "**Never give aspirin** to a child or teen with flu, including medicines with salicylate like regular Pepto-Bismol. It can cause Reye's syndrome, a rare but very serious illness.",
     src: ["cdcIfSick"],
   },
   {
-    text: "**Skip cough and cold medicines.** They aren't recommended under 4, and from 4 to 6 only if the doctor says so.",
+    text: "**Skip cough and cold medicines.** They aren't recommended for children under 4, and for ages 4 to 6 only if the doctor says so.",
     src: ["aapCoughCold"],
   },
   {
-    text: "**For cough from 1 year,** ½ to 1 teaspoon (2 to 5 mL) of honey helps cough and sleep. No honey before 1 year.",
+    text: "**For cough from age 1,** ½ to 1 teaspoon (2 to 5 mL) of honey can ease coughing and help sleep. Never give honey before age 1.",
     src: ["oduwole2018", "aapCoughCold"],
   },
 ];
@@ -313,23 +313,23 @@ export const HOME_CARE: FluLine[] = [
 /** Flu medicine (antivirals). */
 export const ANTIVIRALS: FluLine[] = [
   {
-    text: "Prescription flu medicine can make a child better about a day sooner and lowers the chance of some serious problems from flu.",
+    text: "Prescription flu medicine (an antiviral) can help a child get better about a day sooner and lowers the chance of some serious problems from flu.",
     src: ["cdcAntivirals"],
   },
   {
-    text: "**Call the doctor in the first day or two** if your child is under 5, has a condition on the list above, or seems very sick. The AAP says to offer these children flu medicine as soon as possible.",
+    text: "**Call the doctor in the first day or two** if your child is under 5, has a condition on the high-risk list, or seems very sick. The AAP recommends offering these children flu medicine as soon as possible.",
     src: ["aapFlu2627", "cdcAntivirals"],
   },
   {
-    text: "For other children, the doctor may offer it if it can start within 2 days of the first symptoms.",
+    text: "For other children, the doctor may offer it if they can start it within 2 days of the first symptoms.",
     src: ["aapFlu2627", "cdcAntiviralsHcp"],
   },
   {
-    text: "It helps most when it starts early, but it's still worth starting later for a child at high risk or in the hospital. Doctors don't need to wait for a flu test.",
+    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. The doctor doesn't need to wait for a flu test result.",
     src: ["cdcAntivirals", "cdcAntiviralsHcp", "aapFlu2627"],
   },
   {
-    text: "**Oseltamivir (Tamiflu)** is a liquid or capsule, usually taken for 5 days, and it's recommended from birth. Nausea and vomiting are the most common side effects.",
+    text: "**Oseltamivir (Tamiflu)** comes as a liquid or capsule, is usually taken for 5 days, and is recommended from birth. Nausea and vomiting are the most common side effects.",
     src: ["cdcAntivirals"],
   },
   {
@@ -337,7 +337,7 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["cdcAntivirals", "aapHcFlu2627"],
   },
   {
-    text: "If someone at home is at high risk, the doctor may treat your other children too, or give a preventive dose to a high-risk child who was exposed.",
+    text: "If someone at home is at high risk, the doctor may treat your other children who are sick too, or give a preventive dose to a high-risk child who was exposed.",
     src: ["aapFlu2627", "contempPeds2026"],
   },
 ];
@@ -345,7 +345,7 @@ export const ANTIVIRALS: FluLine[] = [
 /** Going back to school or child care. */
 export const BACK_TO_SCHOOL: FluLine[] = [
   {
-    text: "Your child can go back once both have been true for at least 24 hours: **their symptoms are getting better overall, and they've had no fever without using fever medicine.**",
+    text: "Your child can go back once both of these have been true for at least 24 hours: **their symptoms are getting better overall, and they've had no fever without using fever medicine.**",
     src: ["cdcPrecautions", "cdcSchool"],
   },
   {
@@ -353,7 +353,7 @@ export const BACK_TO_SCHOOL: FluLine[] = [
     src: ["cdcPrecautions"],
   },
   {
-    text: "If the fever comes back or they get worse, keep them home again. Your school or child care may have its own rules too.",
+    text: "If the fever comes back or they get worse, keep them home again. Your school or child care may also have its own rules.",
     src: ["cdcPrecautions", "cdcSchool"],
   },
 ];
@@ -372,9 +372,9 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
         src: ["cdcSymptoms"],
         link: { to: "sickChild", text: "Dehydration check" },
       },
-      { text: "Not alert or not interacting with you when awake.", src: ["cdcSymptoms"] },
+      { text: "Not alert, or not interacting with you while awake.", src: ["cdcSymptoms"] },
       {
-        text: "A seizure. If it's your child's first, get them seen promptly, by calling 911 or seeing a doctor.",
+        text: "A seizure. After a first seizure, get your child seen promptly, by calling 911 or seeing a doctor.",
         src: ["cdcSymptoms", "cdcSeizure"],
       },
       { text: "Fever above 104°F (40°C) that doesn't come down with fever medicine.", src: ["cdcSymptoms"] },
@@ -382,7 +382,7 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
         text: "**Fever or cough that gets better, then comes back or gets worse.** This can mean pneumonia or another infection on top of flu.",
         src: ["cdcSymptoms"],
       },
-      { text: "A long-term condition getting worse, like asthma flaring.", src: ["cdcSymptoms"] },
+      { text: "A long-term condition getting worse, like an asthma flare.", src: ["cdcSymptoms"] },
       {
         text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone.",
         src: ["cdcSymptoms", "aapWhenToCall"],
@@ -394,14 +394,14 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
     title: "Call the doctor today",
     lines: [
       {
-        text: "Flu symptoms in a child under 5, or in any child on the high-risk list, so the doctor can decide on flu medicine.",
+        text: "Flu symptoms in a child under 5 or any child on the high-risk list, so the doctor can decide about flu medicine.",
         src: ["aapFlu2627", "cdcAntivirals"],
       },
       {
         text: "Fever for more than 24 hours in a child under 2, or more than 3 days in a child 2 or older.",
         src: ["aapWhenToCall"],
       },
-      { text: "Still acts sick once the fever comes down, or seems to be getting worse.", src: ["aapWhenToCall"] },
+      { text: "Still acting sick after the fever comes down, or seeming to get worse.", src: ["aapWhenToCall"] },
     ],
   },
 ];

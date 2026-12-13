@@ -167,12 +167,12 @@ export function renderFluSeason(opts: RenderOptions): string {
 </section>
 
 <section aria-labelledby="fs-prevent">
-  ${head("fs-prevent", "hands", "Other ways to keep flu out")}
+  ${head("fs-prevent", "hands", "Other ways to keep flu away")}
   ${list(C.PREVENT)}
 </section>
 
 <section aria-labelledby="fs-home">
-  ${head("fs-home", "cup", "If your child gets flu: care at home")}
+  ${head("fs-home", "cup", "Caring for flu at home")}
   ${list(C.HOME_CARE, "fs-list fs-roomy")}
 </section>
 
@@ -188,7 +188,7 @@ export function renderFluSeason(opts: RenderOptions): string {
 
 <section aria-labelledby="fs-help">
   ${head("fs-help", "bell", "When to get help")}
-  <p>For anything in the red box at the top, call 911.</p>
+  <p>For anything in the red box at the top of this page, call 911.</p>
   ${C.GET_HELP.map(
     (g) => `<div class="fs-level fs-level-${g.level}"><h3>${esc(g.title)}</h3>${list(g.lines)}</div>`,
   ).join("")}
