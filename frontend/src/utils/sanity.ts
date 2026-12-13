@@ -79,7 +79,8 @@ export interface PageSummary {
     | "bankAccountsGuide"
     | "retirementGuide"
     | "researchReviews"
-    | "sickChild";
+    | "sickChild"
+    | "medicineCabinet";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
