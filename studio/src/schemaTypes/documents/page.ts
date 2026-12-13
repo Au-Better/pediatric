@@ -58,6 +58,7 @@ export default defineType({
           {title: 'Research reviews (Pediatrics, Oct to Dec 2026)', value: 'researchReviews'},
           {title: 'Sick child guide ("My kid is sick. What do I do?")', value: 'sickChild'},
           {title: 'Medicine cabinet cards', value: 'medicineCabinet'},
+          {title: 'Vaccine safety (side effects, VAERS and VICP)', value: 'vaccineSafety'},
         ],
       },
     }),

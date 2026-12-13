@@ -10,6 +10,7 @@ import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
+import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -165,6 +166,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     medical: true,
     contentUpdated: "2026-12-13",
     onToolsPage: false,
+  },
+  vaccineSafety: {
+    kind: "guide",
+    fallbackTitle: "Vaccine side effects: what the data show",
+    description:
+      "Vaccine side effects for parents: the common mild reactions and what to do at home, the rare serious ones with how often they happen and what care looks like, what VAERS reports can and cannot show, and the federal Vaccine Injury Compensation Program's numbers and how to file a claim.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () =>
+      VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
 };
 

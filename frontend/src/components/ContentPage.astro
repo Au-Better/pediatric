@@ -1,9 +1,10 @@
 ---
 // A regular Studio page, in the site's main layout: its title, intro, image, the buttons to the
 // pages below it, its body text and, for a reading page listed in tools/shellTools.ts, its guide
-// (the Research page's reviews). A page with no real content yet shows the "Under development…
-// check back soon" page instead (see isUnderDevelopment). Pages with an interactive tool are
-// drawn by tools/ToolPage.astro in their own layout.
+// (the Research page's reviews, the medicine cabinet cards, the families' vaccine page). A page
+// with no real content yet shows the "Under development… check back soon" page instead (see
+// isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
+// own layout.
 import GrowthRings from "./GrowthRings.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
@@ -11,6 +12,7 @@ import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
+import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
@@ -77,6 +79,9 @@ const moneyFlowLinks = showsMoneyFlow
 
         {page.tool === "researchReviews" && <ResearchReviews />}
         {page.tool === "medicineCabinet" && <MedicineCabinet />}
+        {page.tool === "vaccineSafety" && (
+          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
+        )}
 
         {updatedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

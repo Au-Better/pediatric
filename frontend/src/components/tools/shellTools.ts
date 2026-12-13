@@ -1,10 +1,11 @@
 // Which pages with an "Interactive tool" open in the tools' own layout (ToolPage.astro). Every
 // tool does, except the ones listed here: long reading pages that use the field to show a guide
 // and stay in the site's main layout with its menu (ContentPage.astro), such as the Research
-// page's five research reviews and the medicine cabinet cards.
+// page's five research reviews, the medicine cabinet cards and the families' vaccine side effects
+// page.
 import type { ToolId } from "../../data/tools";
 
-export const MAIN_LAYOUT_TOOLS = ["researchReviews", "medicineCabinet"] as const;
+export const MAIN_LAYOUT_TOOLS = ["researchReviews", "medicineCabinet", "vaccineSafety"] as const;
 
 export type ShellToolId = Exclude<ToolId, (typeof MAIN_LAYOUT_TOOLS)[number]>;
 
