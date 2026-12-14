@@ -10,6 +10,7 @@ import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
+import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import type { PageSummary } from "../utils/sanity";
 
@@ -178,6 +179,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     contentUpdated: "2026-12-13",
     onToolsPage: false,
     citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  respiratoryVaccines: {
+    kind: "guide",
+    fallbackTitle: "RSV, flu, COVID-19 and pneumonia shots",
+    description:
+      "Who gets RSV protection, the flu vaccine, the COVID-19 vaccine and the pneumococcal vaccine, and when; what each prevents and how well it works; common and rare side effects; and how to care for a child at home after the shot, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () =>
+      RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
 };
 

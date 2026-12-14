@@ -59,6 +59,7 @@ export default defineType({
           {title: 'Sick child guide ("My kid is sick. What do I do?")', value: 'sickChild'},
           {title: 'Medicine cabinet cards', value: 'medicineCabinet'},
           {title: 'Flu season guide for parents', value: 'fluSeason'},
+          {title: 'Respiratory vaccines (RSV, flu, COVID-19, pneumococcal)', value: 'respiratoryVaccines'},
         ],
       },
     }),

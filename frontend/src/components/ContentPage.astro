@@ -11,6 +11,7 @@ import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
+import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import Layout from "../layouts/Layout.astro";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
@@ -79,6 +80,7 @@ const moneyFlowLinks = showsMoneyFlow
         {page.tool === "researchReviews" && <ResearchReviews />}
         {page.tool === "medicineCabinet" && <MedicineCabinet />}
         {page.tool === "fluSeason" && <FluSeason />}
+        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
 
         {updatedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">
