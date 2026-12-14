@@ -1,0 +1,40 @@
+---
+// The "RSV, flu, COVID-19 and pneumonia shots" page for families, shown on a Studio page whose
+// "Interactive tool" is "Respiratory vaccines". The content lives in src/data/respiratoryVaccines.ts.
+//
+// Links to other pages are found by their Studio page, so they follow a page if it moves. A link
+// to a page that isn't published with real content yet is left out, and appears by itself once
+// that page is built and published.
+import * as content from "../../data/respiratoryVaccines";
+import type { RvLinkKey } from "../../data/respiratoryVaccines";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+import { renderRespiratoryVaccines } from "./renderRespiratoryVaccines";
+import "./respiratoryVaccines.css";
+
+const pages = await getPages();
+
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+
+const bySlug = (slug: string) => pages.find((p) => p.slug === slug);
+
+const links: Record<RvLinkKey, string | null> = {
+  sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
+  doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
+  medicineCabinet: hrefOf(bySlug("medicine-cabinet")),
+  fluSeason: hrefOf(bySlug("flu-season")),
+  vaccinesByAge: hrefOf(bySlug("vaccines-by-age")),
+  vaccines: hrefOf(bySlug("vaccines")),
+};
+
+const html = renderRespiratoryVaccines(content, { links, pendingLinks: "hide" });
+---
+
+<div class="mx-auto max-w-3xl px-5 pb-16">
+  <Fragment set:html={html} />
+</div>
+
+<script>
+  import { setUpAllRespiratoryVaccines } from "./respiratoryVaccinesClient";
+  setUpAllRespiratoryVaccines();
+</script>

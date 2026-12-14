@@ -4,7 +4,7 @@
 // page's five research reviews and the medicine cabinet cards.
 import type { ToolId } from "../../data/tools";
 
-export const MAIN_LAYOUT_TOOLS = ["researchReviews", "medicineCabinet"] as const;
+export const MAIN_LAYOUT_TOOLS = ["researchReviews", "medicineCabinet", "respiratoryVaccines"] as const;
 
 export type ShellToolId = Exclude<ToolId, (typeof MAIN_LAYOUT_TOOLS)[number]>;
 
