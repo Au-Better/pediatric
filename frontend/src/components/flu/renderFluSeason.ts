@@ -3,10 +3,13 @@
 
 import * as C from "../../data/fluSeason";
 import type { FluLine, FluLinkKey } from "../../data/fluSeason";
+import type { SeasonBox } from "./seasonBox";
 
 export interface RenderOptions {
   /** Where each linked page lives, or null while that page isn't live (its link is left out). */
   links: Record<FluLinkKey, string | null>;
+  /** The "This season so far" box, from CDC's newest weekly report. Defaults to SEASON_NOW. */
+  season?: SeasonBox;
 }
 
 const esc = (s: string) =>
@@ -34,10 +37,14 @@ const icon = (name: string) =>
 const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>`;
 
 export function renderFluSeason(opts: RenderOptions): string {
+  const season: SeasonBox = opts.season ?? { asOf: C.SEASON_NOW.asOf, lines: C.SEASON_NOW.lines };
+  // The season box cites the CDC report it was written from.
+  const fluView = season.fluViewSource;
+  const SOURCES = fluView ? C.SOURCES.map((s) => (s.id === fluView.id ? fluView : s)) : C.SOURCES;
   // Sources are numbered in the order the page first cites them.
   const order: string[] = [];
   const num = (id: string) => {
-    if (!C.SOURCES.some((s) => s.id === id)) throw new Error(`fluSeason: unknown source ${id}`);
+    if (!SOURCES.some((s) => s.id === id)) throw new Error(`fluSeason: unknown source ${id}`);
     let i = order.indexOf(id);
     if (i < 0) i = order.push(id) - 1;
     return i + 1;
@@ -98,8 +105,8 @@ export function renderFluSeason(opts: RenderOptions): string {
 
 <section class="fs-season" aria-labelledby="fs-season">
   <h2 id="fs-season"><span class="fs-dot" aria-hidden="true"></span><span>This season so far</span></h2>
-  <p class="fs-asof">From the CDC's report for ${esc(C.SEASON_NOW.asOf)}</p>
-  ${list(C.SEASON_NOW.lines)}
+  <p class="fs-asof">From the CDC's report for ${esc(season.asOf)}</p>
+  ${list(season.lines)}
 </section>
 
 <section aria-labelledby="fs-cold">
@@ -208,7 +215,7 @@ ${(() => {
   // Built after the body, so the numbers follow the order of first citation.
   const sources = order
     .map((id) => {
-      const s = C.SOURCES.find((x) => x.id === id)!;
+      const s = SOURCES.find((x) => x.id === id)!;
       return `<li id="fs-src-${s.id}">${esc(s.cite)} <a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.title)}</a>. ${esc(s.date)}.${s.pmid ? ` PMID ${esc(s.pmid)}.` : ""}${s.doi ? ` DOI ${esc(s.doi)}.` : ""}</li>`;
     })
     .join("");
