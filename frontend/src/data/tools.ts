@@ -9,6 +9,7 @@
 import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
+import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import type { PageSummary } from "../utils/sanity";
@@ -166,6 +167,18 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     medical: true,
     contentUpdated: "2026-12-13",
     onToolsPage: false,
+  },
+  fluSeason: {
+    kind: "guide",
+    fallbackTitle: "How to stay healthy this flu season",
+    description:
+      "A parent's guide to the 2026–27 flu season: flu or a cold, which children get sickest, the flu vaccine (who, how many doses, shot or nasal spray, common worries), care at home, prescription flu medicine, going back to school, and when to call the doctor or 911.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryVaccines: {
     kind: "guide",

@@ -9,6 +9,7 @@ import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
+import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
@@ -78,6 +79,7 @@ const moneyFlowLinks = showsMoneyFlow
 
         {page.tool === "researchReviews" && <ResearchReviews />}
         {page.tool === "medicineCabinet" && <MedicineCabinet />}
+        {page.tool === "fluSeason" && <FluSeason />}
         {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
 
         {updatedDay && (

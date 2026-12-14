@@ -81,6 +81,7 @@ export interface PageSummary {
     | "researchReviews"
     | "sickChild"
     | "medicineCabinet"
+    | "fluSeason"
     | "respiratoryVaccines";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;

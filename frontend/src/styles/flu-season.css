@@ -1,0 +1,152 @@
+/*
+ * "How to stay healthy this flu season" (components/flu/FluSeason.astro). Everything is scoped
+ * under .fs, because the page's HTML comes from renderFluSeason.ts rather than Tailwind classes.
+ * Colours and fonts are the site palette (styles/global.css), written out because Tailwind only
+ * emits the theme variables its own classes use. Built for phones first: one column, short lines,
+ * nothing wider than the screen.
+ */
+.fs {
+  --card: #ffffff;
+  --soft: #faf6ee;
+  --fg: #1f1f1f;
+  --muted: #4c4c4c;
+  --line: #e6dfd2;
+  --red: #ed1d27;
+  --red-dark: #ba121b;
+  --tint: #fbe6e4;
+  --warn: #fff6d6;
+  --warn-line: #f0d36a;
+  --shadow: 0 1px 2px rgb(31 31 31 / 0.04), 0 12px 32px rgb(31 31 31 / 0.06);
+  --display: "Fredoka", "Nunito", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.fs *, .fs *::before, .fs *::after { box-sizing: border-box; }
+.fs p { margin: 0; }
+.fs section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.fs h2 {
+  display: flex; align-items: center; gap: 10px; margin: 0;
+  font-family: var(--display); font-weight: 700; line-height: 1.15; text-wrap: balance;
+  color: var(--red); font-size: 1.85rem;
+}
+.fs h3 {
+  margin: 10px 0 0; font-family: var(--display); font-weight: 600; font-size: 1.2rem;
+  line-height: 1.25; color: var(--red-dark);
+}
+.fs .fs-icon { flex: none; width: 1.15em; height: 1.15em; }
+.fs strong { font-weight: 800; }
+.fs a { color: inherit; }
+.fs .fs-link { font-weight: 800; color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+.fs ul { margin: 0; padding-left: 1.2rem; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
+.fs li::marker { color: var(--red); }
+.fs .fs-roomy { gap: 12px; }
+.fs .fs-small { font-size: 0.92rem; color: var(--muted); }
+.fs .fs-note { font-size: 0.92rem; color: var(--muted); }
+
+.fs .fs-cite { font-size: 0.66em; margin-left: 0.15em; white-space: nowrap; }
+.fs .fs-cite a { color: inherit; opacity: 0.7; text-decoration: none; }
+.fs .fs-cite a:hover { opacity: 1; text-decoration: underline; }
+
+.fs .fs-disclaimer {
+  background: var(--soft); border: 1.5px solid var(--line); color: var(--muted);
+  border-radius: 22px; padding: 14px 18px; font-size: 0.9rem;
+}
+
+/* The 911 box, like the one on the "My kid is sick" page. */
+.fs .fs-911 {
+  background: var(--red-dark); color: #fff; border-radius: 24px; padding: 20px 22px; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.fs .fs-911 h2 { color: #fff; font-size: 1.45rem; }
+.fs .fs-911 li::marker { color: #fff; }
+.fs .fs-911 .fs-cite a { opacity: 0.9; }
+.fs .fs-911-more { font-size: 0.95rem; }
+.fs .fs-911 .fs-link { color: #fff; white-space: normal; }
+
+/* Jump links: a row of soft chips that wraps on a phone. */
+.fs .fs-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs .fs-jump a {
+  text-decoration: none; font-weight: 700; font-size: 0.88rem; color: var(--red-dark);
+  background: var(--card); border-radius: 999px; padding: 6px 13px; box-shadow: var(--shadow);
+}
+.fs .fs-jump a:hover, .fs .fs-jump a:focus-visible { background: var(--tint); }
+
+/* This season so far: a dated card with a small pulsing dot. */
+.fs .fs-season { background: var(--card); border-radius: 24px; padding: 20px 22px; box-shadow: var(--shadow); gap: 8px; }
+.fs .fs-season h2 { font-size: 1.4rem; }
+.fs .fs-asof { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.fs .fs-dot {
+  flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--red);
+  box-shadow: 0 0 0 0 rgb(237 29 39 / 0.45); animation: fs-pulse 2.4s ease-out infinite;
+}
+@keyframes fs-pulse {
+  70% { box-shadow: 0 0 0 10px rgb(237 29 39 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(237 29 39 / 0); }
+}
+@media (prefers-reduced-motion: reduce) { .fs .fs-dot { animation: none; } }
+
+/* Two cards side by side (flu and cold, shot and spray); stacked on narrow phones. */
+.fs .fs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 460px) { .fs .fs-pair { grid-template-columns: 1fr; } }
+.fs .fs-col { background: var(--card); border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+.fs .fs-col h3 { margin: 0; }
+.fs .fs-col-flu { border: 2px solid var(--red); }
+
+.fs .fs-callout { background: var(--tint); border-radius: 20px; padding: 14px 18px; }
+
+/* The two-dose question as a small flow. */
+.fs .fs-flow { background: var(--card); border-radius: 22px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+.fs .fs-step { font-family: var(--display); font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
+.fs .fs-step-small { font-size: 1rem; }
+.fs .fs-branches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+@media (max-width: 460px) { .fs .fs-branches { grid-template-columns: 1fr; } }
+.fs .fs-branch { display: flex; flex-direction: column; gap: 8px; background: var(--soft); border-radius: 16px; padding: 12px; }
+.fs .fs-branch > .fs-tag { align-self: flex-start; }
+.fs .fs-arrow { color: var(--red); width: 22px; height: 22px; }
+.fs .fs-arrow svg { width: 100%; height: 100%; }
+.fs .fs-sub { display: flex; flex-direction: column; gap: 8px; }
+.fs .fs-answer { background: var(--card); border-radius: 12px; padding: 8px 12px; }
+.fs .fs-answer-two { border: 2px solid var(--red); }
+.fs .fs-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #fff; background: var(--red-dark); border-radius: 999px; padding: 2px 9px; vertical-align: 0.1em;
+}
+
+/* Questions parents ask: tap to open. */
+.fs .fs-qa { display: flex; flex-direction: column; gap: 10px; }
+.fs details { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 0 18px; }
+.fs details[open] { padding-bottom: 14px; }
+.fs details p + p { margin-top: 8px; }
+.fs summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 0; font-weight: 800;
+}
+.fs summary::-webkit-details-marker { display: none; }
+.fs summary::after {
+  content: "+"; flex: none; font-family: var(--display); font-size: 1.4rem; line-height: 1; color: var(--red);
+  transition: transform 0.2s ease;
+}
+.fs details[open] summary::after { transform: rotate(45deg); }
+.fs summary:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 2px; border-radius: 6px; }
+
+/* When to get help: most urgent first. */
+.fs .fs-level { border-radius: 20px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.fs .fs-level h3 { margin: 0; }
+.fs .fs-level-now { background: var(--tint); border: 2px solid var(--red); }
+.fs .fs-level-today { background: var(--warn); border: 2px solid var(--warn-line); }
+
+.fs .fs-more { list-style: none; padding: 0; gap: 10px; }
+.fs .fs-more li { background: var(--card); border-radius: 18px; padding: 12px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.fs .fs-more li span { font-size: 0.9rem; color: var(--muted); }
+.fs .fs-more .fs-link { white-space: normal; }
+
+.fs .fs-sources { font-size: 0.8rem; gap: 8px; }
+.fs .fs-sources h2 { font-size: 1.1rem; color: var(--fg); }
+.fs .fs-sources ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 5px; overflow-wrap: anywhere; }
+.fs .fs-sources a { text-decoration: underline; }
+.fs .fs-sources li:target { background: var(--warn); }
