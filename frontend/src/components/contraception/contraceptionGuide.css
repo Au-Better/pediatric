@@ -1,0 +1,721 @@
+/* Styles for the "Compare birth control" tool (renderContraceptionGuide.ts).
+   Plain CSS with bc- class names, so a standalone preview can use the same file.
+
+   It lives in the tools' own layout (styles/tool-shell.css) and takes its look: oxblood ink on
+   cream, soft leaf-shaped blush tiles with no grey edges and no pills, the rosewood sheen for
+   anything chosen, and one honey accent. The opening numbers borrow from year-in-review story
+   cards: three bold color blocks, each with one oversized number and a field of 100 dots. The
+   method list and the comparison borrow from product comparison pages: one clean column per
+   thing, with the same facts on the same rows. The --ts- values come from the shell; the
+   fallbacks after them keep the tool whole anywhere else. */
+
+.bc-guide {
+  --bc-ink: var(--color-ink, #3a0f14);
+  --bc-fill: var(--ts-fill, #74222a);
+  --bc-honey: var(--ts-honey, #e2b04a);
+  --bc-honey-light: var(--ts-honey-light, #f6e3b4);
+  --bc-blush: var(--ts-blush, rgb(116 34 42 / 0.07));
+  --bc-blush-strong: var(--ts-blush-strong, rgb(116 34 42 / 0.13));
+  --bc-sheen: var(--ts-sheen, linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%));
+  --bc-shape: var(--ts-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
+  --bc-shape-on: var(--ts-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem);
+  --bc-shape-lg: var(--ts-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --bc-shape-lg-on: var(--ts-shape-lg-on, 1.6rem 0.55rem 1.6rem 1.6rem);
+  --bc-ease: var(--ts-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  --bc-display: var(--font-display, "Fredoka", system-ui, sans-serif);
+  color: var(--bc-ink);
+  line-height: 1.55;
+}
+.bc-guide,
+.bc-guide [id] {
+  scroll-margin-top: calc(var(--ts-bar-height, 0rem) + env(safe-area-inset-top, 0rem) + 0.75rem);
+}
+.bc-guide h2,
+.bc-guide h3,
+.bc-guide h4 {
+  margin: 0;
+  font-family: var(--bc-display);
+  line-height: 1.2;
+}
+.bc-guide h2 {
+  font-size: clamp(1.55rem, 5.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.bc-guide h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.bc-guide p {
+  margin: 0;
+}
+.bc-guide a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.bc-guide :is(a, button, summary, select, input):focus-visible {
+  outline: 3px solid var(--bc-fill);
+  outline-offset: 3px;
+}
+.bc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.bc-cite {
+  margin-left: 0.1em;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 0;
+  white-space: nowrap;
+}
+.bc-cite a {
+  color: rgb(58 15 20 / 0.65);
+  text-decoration: none;
+}
+.bc-cite a:hover {
+  color: var(--bc-fill);
+  text-decoration: underline;
+}
+.bc-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.bc-list li + li {
+  margin-top: 0.4rem;
+}
+.bc-list li::marker {
+  color: var(--bc-honey);
+}
+
+/* Typical or perfect use: only the numbers for the chosen one show. */
+.bc-guide[data-use="typical"] [data-use="perfect"],
+.bc-guide[data-use="perfect"] [data-use="typical"] {
+  display: none;
+}
+
+.bc-intro {
+  font-size: 1.15rem;
+  color: rgb(58 15 20 / 0.85);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The opening numbers: three story cards, swiped through on a phone, side by side when wide.
+ * ------------------------------------------------------------------------------------------- */
+.bc-stories {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80%, 17rem);
+  gap: 0.9rem;
+  margin: 1.5rem -1.25rem 0;
+  padding: 0.5rem 1.25rem 1.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1.25rem;
+  scrollbar-width: none;
+}
+.bc-stories::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .bc-stories {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+.bc-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 21rem;
+  padding: 1.35rem 1.3rem 1.3rem;
+  border-radius: var(--bc-shape-lg);
+  scroll-snap-align: start;
+  overflow: hidden;
+  animation: bc-pop 0.7s calc(0.15s + var(--i) * 0.12s) var(--bc-ease) backwards;
+}
+.bc-story:nth-child(2) {
+  border-radius: var(--bc-shape-lg-on);
+}
+@keyframes bc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem) rotate(-1.5deg) scale(0.96);
+  }
+}
+.bc-story-deep {
+  color: #fff;
+  background: var(--bc-sheen);
+}
+.bc-story-warm {
+  color: #fff;
+  background: linear-gradient(150deg, #b04a4f 0%, #8c2b35 70%);
+}
+.bc-story-honey {
+  color: var(--bc-ink);
+  background: linear-gradient(150deg, #f6e3b4 0%, #e9c46d 100%);
+}
+.bc-story-title {
+  font-family: var(--bc-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0.92;
+}
+.bc-story-num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.4rem !important;
+  font-family: var(--bc-display);
+}
+.bc-story-num b {
+  font-size: clamp(4.25rem, 20vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.bc-story-num span {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.bc-story-text {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bc-story .bc-dots {
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 100 dots, ten by ten.
+ * ------------------------------------------------------------------------------------------- */
+.bc-dots {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: var(--bc-gap, 3px);
+  width: var(--bc-size, 6rem);
+  flex-shrink: 0;
+}
+.bc-d {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(58 15 20 / 0.12);
+}
+.bc-d.on {
+  background: var(--bc-fill);
+}
+.bc-d.maybe {
+  background: rgb(116 34 42 / 0.42);
+}
+.bc-dots-story {
+  --bc-size: 100%;
+  --bc-gap: 5px;
+}
+.bc-story :is(.bc-d) {
+  background: rgb(255 255 255 / 0.2);
+}
+.bc-story .bc-d.on {
+  background: #fff;
+}
+.bc-story-honey .bc-d {
+  background: rgb(58 15 20 / 0.13);
+}
+.bc-story-honey .bc-d.on {
+  background: var(--bc-fill);
+}
+.bc-dots-lg {
+  --bc-size: 8.5rem;
+  --bc-gap: 4px;
+}
+.bc-dots-sm {
+  --bc-size: 4.75rem;
+  --bc-gap: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bc-d {
+    transition: background-color 0.3s var(--bc-ease);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Controls: typical or perfect, and what matters to you.
+ * ------------------------------------------------------------------------------------------- */
+.bc-controls {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.5rem;
+}
+.bc-label {
+  margin-bottom: 0.55rem !important;
+  padding: 0;
+  font-family: var(--bc-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.bc-label small {
+  margin-left: 0.35rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.bc-seg > button {
+  flex: 1;
+  min-height: var(--ts-tap, 2.9rem);
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--bc-display);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bc-wishes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bc-wishlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bc-wish {
+  position: relative;
+  padding: 0.45rem 1rem;
+  font-size: 1rem;
+}
+.bc-wish:has(input:focus-visible) {
+  outline: 3px solid var(--bc-fill);
+  outline-offset: 3px;
+}
+.bc-count {
+  min-height: 1.5em;
+  margin-top: 0.65rem !important;
+  font-weight: 700;
+}
+.bc-count:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The methods: grouped tiles that open into a card of facts.
+ * ------------------------------------------------------------------------------------------- */
+.bc-groups {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.bc-group header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.bc-group header h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.bc-group header p {
+  font-size: 0.95rem;
+  opacity: 0.72;
+}
+.bc-group-dim header {
+  opacity: 0.4;
+}
+.bc-methods {
+  display: grid;
+  gap: 0.55rem;
+}
+.bc-method {
+  border-radius: var(--bc-shape-lg);
+  background: var(--bc-blush);
+  transition:
+    background-color 0.2s,
+    border-radius 0.35s var(--bc-ease),
+    opacity 0.3s,
+    filter 0.3s;
+}
+.bc-method:hover {
+  background: var(--bc-blush-strong);
+}
+.bc-method[open] {
+  border-radius: var(--bc-shape-lg-on);
+  background: rgb(255 255 255 / 0.72);
+  box-shadow: 0 0.8rem 2rem -1.4rem rgb(78 20 27 / 0.55);
+}
+.bc-dim {
+  opacity: 0.38;
+  filter: saturate(0.4);
+}
+.bc-method summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.25rem;
+  padding: 0.7rem 0.75rem 0.7rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.bc-method summary::-webkit-details-marker {
+  display: none;
+}
+.bc-name {
+  display: grid;
+  min-width: 0;
+}
+.bc-name strong {
+  font-family: var(--bc-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.bc-name small {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.bc-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--bc-display);
+  white-space: nowrap;
+}
+.bc-num b {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.bc-num span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.bc-num-tile b {
+  font-size: 1.65rem;
+}
+.bc-open {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.bc-open svg {
+  transition: rotate 0.3s var(--bc-ease);
+}
+.bc-method[open] .bc-open svg {
+  rotate: 180deg;
+}
+.bc-method summary:hover > .bc-open {
+  border-radius: 0.7rem 0.25rem 0.7rem 0.7rem;
+  background: var(--bc-fill);
+  color: #fff;
+}
+.bc-detail {
+  padding: 0.1rem 1.1rem 1.2rem;
+  animation: bc-open 0.4s var(--bc-ease);
+}
+@keyframes bc-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+.bc-brands {
+  margin-bottom: 0.9rem !important;
+  font-size: 0.92rem;
+  opacity: 0.75;
+}
+.bc-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1rem;
+  border-radius: var(--bc-shape);
+  background: var(--bc-blush);
+}
+.bc-rates {
+  display: grid;
+  gap: 0.55rem;
+  flex: 1 1 11rem;
+  margin: 0;
+}
+.bc-rates dt {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.bc-rates dd {
+  margin: 0;
+}
+.bc-rates b {
+  font-family: var(--bc-display);
+  font-size: 1.2rem;
+}
+.bc-ratenote dd {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.bc-facts {
+  display: grid;
+  margin: 1rem 0 0;
+}
+.bc-row {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+}
+.bc-row + .bc-row {
+  border-top: 1px solid rgb(58 15 20 / 0.09);
+}
+.bc-row dt {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.bc-row dd {
+  margin: 0;
+}
+@media (min-width: 40rem) {
+  .bc-row {
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+  }
+  .bc-row dt {
+    padding-top: 0.2rem;
+  }
+}
+.bc-add {
+  margin-top: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Sections below the list.
+ * ------------------------------------------------------------------------------------------- */
+.bc-section {
+  margin-top: 3.25rem;
+}
+.bc-section > h2 {
+  margin-bottom: 1rem;
+}
+.bc-lede {
+  margin-bottom: 1rem !important;
+  font-size: 1.05rem;
+}
+
+/* Compare side by side: one column per method, the same facts on the same rows. Two columns on
+   a phone, three when there's room. */
+.bc-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.bc-pickers[hidden] {
+  display: none;
+}
+.bc-pick select {
+  width: 100%;
+  min-height: var(--ts-tap, 2.9rem);
+  padding: 0.5rem 0.75rem;
+  font: 600 1rem var(--bc-display);
+}
+.bc-pick[data-pick="2"] {
+  display: none;
+}
+.bc-cmp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(9, auto);
+  gap: 0 0.6rem;
+}
+.bc-col {
+  display: none;
+  padding: 1rem 0.85rem 0.6rem;
+  border-radius: var(--bc-shape-lg);
+  background: var(--bc-blush);
+}
+.bc-col[data-slot] {
+  display: grid;
+  grid-row: 1 / span 9;
+  grid-template-rows: subgrid;
+}
+.bc-col[data-slot="0"] {
+  grid-column: 1;
+}
+.bc-col[data-slot="1"] {
+  grid-column: 2;
+}
+.bc-col[data-slot="2"] {
+  display: none;
+}
+.bc-col:nth-of-type(even)[data-slot] {
+  border-radius: var(--bc-shape-lg-on);
+}
+@media (min-width: 40rem) {
+  .bc-pickers,
+  .bc-cmp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bc-pick[data-pick="2"] {
+    display: block;
+  }
+  .bc-col[data-slot="2"] {
+    display: grid;
+    grid-column: 3;
+  }
+}
+.bc-col h4 {
+  font-family: var(--bc-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.bc-cell {
+  padding: 0.6rem 0;
+  font-size: 0.93rem;
+  border-top: 1px solid rgb(58 15 20 / 0.09);
+}
+.bc-col h4 + .bc-cell {
+  border-top: 0;
+}
+.bc-clabel {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+.bc-cnum {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.bc-num-cmp b {
+  font-size: 1.6rem;
+}
+
+/* Emergency contraception. */
+.bc-ecs {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .bc-ecs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.bc-ec {
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: var(--bc-shape-lg);
+  background: linear-gradient(160deg, rgb(246 227 180 / 0.85), rgb(246 227 180 / 0.45));
+}
+.bc-ec:nth-child(2) {
+  border-radius: var(--bc-shape-lg-on);
+}
+.bc-ec-when {
+  display: grid;
+  margin: 0.4rem 0 0.75rem !important;
+}
+.bc-ec-when b {
+  font-family: var(--bc-display);
+  font-size: 1.05rem;
+}
+.bc-ec-when span {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.bc-ec .bc-list {
+  font-size: 0.95rem;
+}
+
+/* Getting it, and talking about it. */
+.bc-talks {
+  display: grid;
+  gap: 0.7rem;
+}
+.bc-talk {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: var(--bc-shape-lg);
+  background: var(--bc-blush);
+}
+.bc-talk h3 {
+  margin-bottom: 0.5rem;
+}
+
+.bc-limits .bc-list li + li {
+  margin-top: 0.65rem;
+}
+.bc-disclaimer {
+  margin-top: 2.5rem !important;
+  font-size: 0.92rem;
+  opacity: 0.8;
+}
+.bc-sources {
+  margin-top: 2.25rem;
+  font-size: 0.85rem;
+}
+.bc-sources h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem !important;
+}
+.bc-sources ol {
+  margin: 0;
+  padding-left: 1.6rem;
+}
+.bc-sources li + li {
+  margin-top: 0.35rem;
+}
+.bc-sources li {
+  overflow-wrap: anywhere;
+}
+.bc-sources li:target {
+  background: var(--bc-honey-light);
+  border-radius: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-story,
+  .bc-detail {
+    animation: none;
+  }
+  .bc-method,
+  .bc-open svg {
+    transition: none;
+  }
+}
+
+@media print {
+  .bc-controls,
+  .bc-pickers,
+  .bc-add,
+  .bc-open {
+    display: none !important;
+  }
+  .bc-stories {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+}

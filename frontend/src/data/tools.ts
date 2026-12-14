@@ -12,6 +12,7 @@ import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
+import { SOURCES as CONTRACEPTION_SOURCES } from "./contraception";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -193,6 +194,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
+  contraception: {
+    kind: "app",
+    fallbackTitle: "Compare birth control",
+    description:
+      "Compare 18 birth control methods side by side: how many people get pregnant in a year with real-life and perfect use, what you do and how often, hormones, STI protection, periods, side effects, rare risks and how to get each one, plus emergency contraception and teen privacy, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-14",
+    onToolsPage: true,
+    citations: () =>
+      CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
 };
 
 /**
@@ -203,6 +217,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
 export const TOOLS_PAGE_ORDER: ToolId[] = [
   "sickChild",
   "doseCalculator",
+  "contraception",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
