@@ -10,7 +10,12 @@
 import { SOURCES as SICK_CHILD_SOURCES, type Source } from "./sickChild";
 
 /** Other pages of the site this page links to, found by their Studio page. */
-export type FluLinkKey = "sickChild" | "doseCalculator" | "medicineCabinet" | "vaccines";
+export type FluLinkKey =
+  | "sickChild"
+  | "doseCalculator"
+  | "medicineCabinet"
+  | "respiratoryVaccines"
+  | "vaccines";
 
 export interface FluLine {
   /** Plain text. `**bold**` marks the words a parent should see first. */
@@ -124,6 +129,10 @@ export const VACCINE = {
     {
       text: "Any flu vaccine that fits your child's age and health will do. There's no need to wait for a particular brand.",
       src: ["aapFlu2627", "cdcVax2627"],
+    },
+    {
+      text: "Flu isn't the only shot for this time of year. RSV protection for babies, the COVID-19 vaccine and the pneumococcal vaccine are together on one page.",
+      link: { to: "respiratoryVaccines", text: "RSV, flu, COVID-19 and pneumonia shots" },
     },
     {
       text: "Insurance is expected to cover it, and the Vaccines for Children program covers children who qualify.",
@@ -412,6 +421,11 @@ export const KEEP_READING: { to: FluLinkKey; text: string; about: string }[] = [
     to: "sickChild",
     text: "My kid is sick. What do I do?",
     about: "Pick your child's age and symptoms to see what to do and when to call.",
+  },
+  {
+    to: "respiratoryVaccines",
+    text: "RSV, flu, COVID-19 and pneumonia shots",
+    about: "The four shots that help protect children from winter breathing illnesses, and who should get each.",
   },
   {
     to: "doseCalculator",
