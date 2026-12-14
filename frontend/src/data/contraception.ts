@@ -98,7 +98,14 @@ const CHC_CHECK: Line[] = [
   { text: "You get migraines with aura (seeing flashing lights or zigzags before the headache).", src: ["usmec"] },
   { text: "You have high blood pressure. A clinician checks blood pressure before starting this.", src: ["usmec", "usspr"] },
   { text: "You're 35 or older and smoke.", src: ["usmec"] },
-  { text: "You gave birth less than 3 weeks ago.", src: ["usmec"] },
+  {
+    text: "You gave birth recently. CDC advises no estrogen in the first 3 weeks, and generally not until 6 weeks if you have other clot risks. If you're breastfeeding, the wait is at least 30 days.",
+    src: ["usmec"],
+  },
+  {
+    text: "You take rifampin or rifabutin (used for TB and some other infections) or certain seizure medicines (phenytoin, carbamazepine, barbiturates, primidone, topiramate or oxcarbazepine). They likely make estrogen methods work less well, and St. John's wort might too. If you take lamotrigine alone for seizures, estrogen can lower its level.",
+    src: ["usmec"],
+  },
   { text: "You have or have had breast cancer.", src: ["usmec"] },
 ];
 const CHC_SERIOUS: Line[] = [
@@ -157,7 +164,13 @@ export const METHODS: Method[] = [
         src: ["nexplanon5yr"],
       },
     ],
-    checkFirst: [{ text: "You have or have had breast cancer.", src: ["usmec"] }],
+    checkFirst: [
+      { text: "You have or have had breast cancer.", src: ["usmec"] },
+      {
+        text: "You take rifampin or rifabutin (used for TB and some other infections) or certain seizure medicines (phenytoin, carbamazepine, barbiturates, primidone, topiramate or oxcarbazepine). They may make the implant work less well, though CDC still rates it as generally fine to use.",
+        src: ["usmec"],
+      },
+    ],
     afterStopping: QUICK_RETURN,
     goodToKnow: [
       {
@@ -299,7 +312,7 @@ export const METHODS: Method[] = [
     wishes: ["fewerPeriods", "stopAnytime"],
     howOften: "One pill every day",
     howToGet: {
-      text: "Prescription from a clinic, by video visit, or in many states straight from a pharmacist (some of those states require you to be 18). You can usually get up to a year's supply. No pelvic exam needed.",
+      text: "Prescription from a clinic, by video visit, or in many states straight from a pharmacist (which methods and ages are covered varies by state). You can usually get up to a year's supply. No pelvic exam needed.",
       src: ["aafp2025", "kffPharmacist", "aapNews2025", "usspr"],
     },
     howItWorks: { text: "Estrogen and progestin stop the ovaries from releasing eggs.", src: CDC },
@@ -313,8 +326,8 @@ export const METHODS: Method[] = [
     afterStopping: QUICK_RETURN,
     goodToKnow: [
       {
-        text: "Missed pills are the main reason it fails. Its real-world failure rate varied widely between groups in US surveys, and in one large study, users of the pill, patch or ring under 21 had almost twice the pregnancy rate of older users.",
-        src: ["ct22", "winner2012"],
+        text: "Missed pills are the main reason it fails. In 1995 US survey data its failure rate varied widely between groups, and in one large study, users of the pill, patch or ring under 21 had almost twice the pregnancy rate of older users.",
+        src: ["fu1999", "ct22", "winner2012"],
       },
       CONDOM_TOO,
     ],
@@ -348,12 +361,16 @@ export const METHODS: Method[] = [
     checkFirst: [
       { text: "You have or have had breast cancer.", src: ["fdaOpill", "usmec"] },
       { text: "You already use another hormonal method.", src: ["fdaOpill"] },
+      {
+        text: "You take rifampin or rifabutin (used for TB and some other infections) or certain seizure medicines (phenytoin, carbamazepine, barbiturates, primidone, topiramate or oxcarbazepine). They likely make the pill work less well, and St. John's wort might too.",
+        src: ["usmec"],
+      },
     ],
     afterStopping: QUICK_RETURN,
     goodToKnow: [
       {
-        text: "Timing matters more than with the combined pill. With Opill and other norgestrel or norethindrone pills, a pill more than 3 hours late counts as missed: take one as soon as you can, and use condoms or skip sex until you've taken pills on time for 2 days in a row. If you had sex in that time, ask about emergency contraception (levonorgestrel, not ella). Slynd gives more leeway: one late pill needs no backup.",
-        src: ["usspr"],
+        text: "Timing matters more than with the combined pill. With Opill and other norgestrel or norethindrone pills, a pill more than 3 hours late counts as missed: take one as soon as you can, and use condoms or skip sex until you've taken pills on time for 2 days in a row. If you had sex in that time, ask about emergency contraception; CDC advises a kind other than ella (ulipristal) here. Slynd gives more leeway: one late pill needs no backup.",
+        src: ["cdcPop"],
       },
       { text: "It's often an option for people who shouldn't take estrogen.", src: ["usmec"] },
       CONDOM_TOO,
@@ -371,7 +388,7 @@ export const METHODS: Method[] = [
     wishes: ["fewerPeriods", "stopAnytime"],
     howOften: "A new patch each week for 3 weeks, then a week off",
     howToGet: {
-      text: "Prescription from a clinic, by video visit, or in many states straight from a pharmacist (some of those states require you to be 18).",
+      text: "Prescription from a clinic or by video visit. In some states a pharmacist can prescribe it too; which methods are covered, and from what age, varies by state.",
       src: ["aafp2025", "kffPharmacist", "aapNews2025"],
     },
     howItWorks: { text: "Estrogen and progestin through the skin stop the ovaries from releasing eggs.", src: CDC },
@@ -397,7 +414,7 @@ export const METHODS: Method[] = [
     wishes: ["fewerPeriods", "stopAnytime"],
     howOften: "In for 3 weeks, out for 1 week",
     howToGet: {
-      text: "Prescription from a clinic, by video visit, or in many states straight from a pharmacist (some of those states require you to be 18).",
+      text: "Prescription from a clinic or by video visit. In some states a pharmacist can prescribe it too; which methods are covered, and from what age, varies by state.",
       src: ["aafp2025", "kffPharmacist", "aapNews2025"],
     },
     howItWorks: { text: "Estrogen and progestin released in the vagina stop the ovaries from releasing eggs.", src: CDC },
@@ -713,8 +730,8 @@ export const TALKING: { title: string; lines: Line[] }[] = [
         src: ["usspr"],
       },
       {
-        text: "Pediatricians are asked to make time one-on-one with teens to talk about sexual health, even when a parent is supportive. ACOG advises starting with the most effective methods, IUDs and implants.",
-        src: ["aapNews2025", "aapPolicy2025", "acogCounsel"],
+        text: "Pediatricians are asked to make time one-on-one with teens to talk about sexual health, even when a parent is supportive. ACOG and AAFP favor counseling that starts from the teen's own goals rather than a ranking of methods.",
+        src: ["aapNews2025", "aapPolicy2025", "acogCs1", "aafpCounsel2024"],
       },
     ],
   },
@@ -735,8 +752,8 @@ export const TALKING: { title: string; lines: Line[] }[] = [
     title: "For parents",
     lines: [
       {
-        text: "AAP asks pediatricians to share decisions with teens: the clinician brings what they know about each method, and the teen brings their own needs and preferences. ACOG says a teen should never be made to use a method someone else chose, a parent included.",
-        src: ["aapNews2025", "aapPolicy2025", "acogCounsel"],
+        text: "AAP asks pediatricians to share decisions with teens: the clinician brings what they know about each method, and the teen brings their own needs and preferences. Pushing a teen toward one method, even a very effective one, can feel coercive and isn't recommended.",
+        src: ["aapNews2025", "aapPolicy2025", "aafpCounsel2024"],
       },
     ],
   },
@@ -753,8 +770,8 @@ export const LIMITS: Line[] = [
     src: ["ct22", "sundaram2017"],
   },
   {
-    text: "Rates differ a lot between groups. The pill's real-world failure rate ranged from about 3 to 48 in 100 across US groups, and younger users get pregnant more often with methods they have to remember.",
-    src: ["ct22", "winner2012"],
+    text: "Rates differ a lot between groups. In US survey data from 1995, the pill's failure rate ranged from about 3 to 48 in 100 across groups, and younger users get pregnant more often with methods they have to remember.",
+    src: ["fu1999", "ct22", "winner2012"],
   },
   {
     text: "Numbers from clinical trials come from volunteers who are watched closely, so they may look better than real life. Studies of fertility awareness and spermicides have more design problems than most.",
@@ -849,15 +866,6 @@ export const SOURCES: Source[] = [
     url: "https://doi.org/10.1097/AOG.0000000000002632",
   },
   {
-    id: "acogCounsel",
-    cite: "ACOG Committee Opinion No. 710. Obstet Gynecol 2017;130(2):e74-e80.",
-    title: "Counseling Adolescents About Contraception",
-    date: "August 2017",
-    pmid: "28742675",
-    doi: "10.1097/AOG.0000000000002234",
-    url: "https://doi.org/10.1097/AOG.0000000000002234",
-  },
-  {
     id: "acogVte",
     cite: "ACOG Committee Opinion No. 540. Obstet Gynecol 2012;120(5):1239-42.",
     title: "Risk of venous thromboembolism among users of drospirenone-containing oral contraceptive pills",
@@ -912,7 +920,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "skovlund2016",
-    cite: "Skovlund CW, Mørch LS, Kessing LV, Lidegaard Ø. JAMA Psychiatry 2016;73(11):1154-1162.",
+    cite: "Skovlund CW, Mørch LS, Kessing LV, Lidegaard Ø. JAMA Psychiatry 2016;73(11):1154-1162. Correction (Table 1 SD values) in JAMA Psychiatry 2017;74(7):764, PMID 28593268.",
     title: "Association of Hormonal Contraception With Depression",
     date: "November 1, 2016",
     pmid: "27680324",
@@ -939,7 +947,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "girum2018",
-    cite: "Girum T, Wasie A. Contracept Reprod Med 2018;3:9.",
+    cite: "Girum T, Wasie A. Contracept Reprod Med 2018;3:9. Correction (abstract wording) in Contracept Reprod Med 2023;8:29, PMID 37085940.",
     title: "Return of fertility after discontinuation of contraception: a systematic review and meta-analysis",
     date: "July 23, 2018",
     pmid: "30062044",
@@ -1024,6 +1032,38 @@ export const SOURCES: Source[] = [
     title: "Birth Control Sponge",
     date: "Last updated October 20, 2026",
     url: "https://my.clevelandclinic.org/health/articles/24324-birth-control-sponge",
+  },
+  {
+    id: "fu1999",
+    cite: "Fu H, Darroch JE, Haas T, Ranjit N. Fam Plann Perspect 1999;31(2):56-63.",
+    title: "Contraceptive failure rates: new estimates from the 1995 National Survey of Family Growth",
+    date: "March-April 1999",
+    pmid: "10224543",
+    url: "https://pubmed.ncbi.nlm.nih.gov/10224543/",
+  },
+  {
+    id: "acogCs1",
+    cite: "ACOG Committee Statement No. 1. Obstet Gynecol 2022;139(2):350-353.",
+    title: "Patient-Centered Contraceptive Counseling",
+    date: "February 2022",
+    pmid: "35061341",
+    doi: "10.1097/AOG.0000000000004659",
+    url: "https://doi.org/10.1097/AOG.0000000000004659",
+  },
+  {
+    id: "aafpCounsel2024",
+    cite: "Klein DA, Williamson RL, Yocom EA. Am Fam Physician 2024;110(4):428-431B.",
+    title: "Patient-Centered Contraceptive Counseling: A Reproductive Justice-Informed Shift to Shared Decision-Making",
+    date: "October 2024",
+    pmid: "39418551",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39418551/",
+  },
+  {
+    id: "cdcPop",
+    cite: "Centers for Disease Control and Prevention. U.S. Selected Practice Recommendations, 2024.",
+    title: "Progestin-Only Pills (recommended actions after late or missed pills)",
+    date: "Last updated November 19, 2024",
+    url: "https://www.cdc.gov/contraception/hcp/usspr/progestin-only-pills.html",
   },
   {
     id: "guttmacherMinors",
