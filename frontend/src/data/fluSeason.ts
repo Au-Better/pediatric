@@ -211,7 +211,7 @@ export const VACCINE = {
     } satisfies FluLine,
   },
   home: {
-    text: "Since 2024, the FDA has allowed parents to give FluMist at home to children 2 to 17, with a prescription filled through an online pharmacy. Ask your child's doctor whether that's an option for your family.",
+    text: "Since 2024, the FDA has allowed parents to give FluMist at home to children 2 to 17, with a prescription filled through an online pharmacy, where that service is available. It doesn't reach every state yet, so ask your child's doctor whether it's an option for your family.",
     src: ["fdaFluMist"],
   } satisfies FluLine,
 };
@@ -253,8 +253,8 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Can the shot cause a fever seizure?",
     a: [
       {
-        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine.",
-        src: ["contempPeds2026", "aapFlu2627"],
+        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
+        src: ["contempPeds2026", "aapFlu2627", "pcvVis"],
       },
     ],
   },
@@ -266,7 +266,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
         src: ["cdcMyths"],
       },
       {
-        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated, and the vaccine cut a child's risk of dying from flu by about 80%.",
+        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated, and the vaccine lowered a child's risk of dying from flu by an estimated 80%. That estimate comes from comparing the children who died with vaccination rates across the country, not from a trial.",
         src: ["leonard2026"],
       },
     ],
@@ -322,8 +322,8 @@ export const HOME_CARE: FluLine[] = [
 /** Flu medicine (antivirals). */
 export const ANTIVIRALS: FluLine[] = [
   {
-    text: "Prescription flu medicine (an antiviral) can help a child get better about a day sooner and lowers the chance of some serious problems from flu.",
-    src: ["cdcAntivirals"],
+    text: "Prescription flu medicine (an antiviral) can help a child get better about a day sooner and lowers the chance of some serious problems from flu, such as ear infections. Most of the evidence that it prevents hospital stays and deaths comes from studies that watched patients rather than from trials.",
+    src: ["cdcAntivirals", "malosh2018"],
   },
   {
     text: "**Call the doctor in the first day or two** if your child is under 5, has a condition on the high-risk list, or seems very sick. The AAP recommends offering these children flu medicine as soon as possible.",
@@ -446,6 +446,22 @@ export const KEEP_READING: { to: FluLinkKey; text: string; about: string }[] = [
 
 /** Sources used only on this page. */
 const FLU_SOURCES: Source[] = [
+  {
+    id: "malosh2018",
+    cite: "Malosh RE, et al. Clinical Infectious Diseases. 2018;66(10):1492-1500.",
+    title: "Efficacy and safety of oseltamivir in children: systematic review and individual patient data meta-analysis of randomized controlled trials",
+    date: "May 2, 2018",
+    pmid: "29186364",
+    doi: "10.1093/cid/cix1040",
+    url: "https://doi.org/10.1093/cid/cix1040",
+  },
+  {
+    id: "pcvVis",
+    cite: "Centers for Disease Control and Prevention. Vaccine Information Statement.",
+    title: "Pneumococcal conjugate vaccine (PCV): what you need to know",
+    date: "May 29, 2025",
+    url: "https://www.cdc.gov/vaccines/hcp/current-vis/pneumococcal-conjugate.html",
+  },
   {
     id: "aapFlu2627",
     cite: "Committee on Infectious Diseases. American Academy of Pediatrics policy statement. Pediatrics. 2026;158(5):e2026078778.",

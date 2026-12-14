@@ -184,6 +184,11 @@ export const SYMPTOMS: Symptom[] = [
         src: ["aapFeverBaby"],
       },
       {
+        text: "Temperature 103°F (39.4°C) or higher.",
+        ages: ["m6to11"],
+        src: ["aapFeverBaby"],
+      },
+      {
         text: "Fever has lasted more than 24 hours in a child under 2, or more than 3 days (72 hours) in a child 2 or older.",
         ages: NOT_U3M,
         src: ["aapWhenToCall"],
@@ -321,7 +326,7 @@ export const SYMPTOMS: Symptom[] = [
     ],
     home: [
       {
-        text: "Honey, 2 to 5 mL (½ to 1 teaspoon), helps cough and sleep. Corn syrup works if you have no honey.",
+        text: "Honey, 2 to 5 mL (½ to 1 teaspoon) at bedtime, may ease cough and help sleep a little for the night. Corn syrup works if you have no honey.",
         ages: FROM_1Y,
         src: ["aapCoughCold", "oduwole2018", "paul2007"],
       },
@@ -562,7 +567,7 @@ export const SYMPTOMS: Symptom[] = [
         link: { to: "medicineCabinet", text: "What's in my medicine cabinet" },
       },
       {
-        text: "For a child 6 months to 5 years who is only mildly sick and still drinking, half-strength apple juice (half juice, half water) and their usual drinks did as well as electrolyte drinks in a large trial.",
+        text: "For a child 6 months to 5 years who is only mildly sick and still drinking, half-strength apple juice (half juice, half water) and their usual drinks did as well as electrolyte drinks in a large trial at one Canadian children's emergency department, with fewer treatment failures (17% vs 25%).",
         ages: ["m6to11", "y1to5"],
         ageLabel: "6 months to 5 years",
         src: ["freedman2016"],
@@ -617,7 +622,7 @@ export const SYMPTOMS: Symptom[] = [
     label: "Not drinking or peeing less",
     about: [
       {
-        text: "Children dry out faster than adults, especially with vomiting, diarrhea or fever. The dehydration check below shows what to watch for and when to get help.",
+        text: "Children dry out faster than adults, especially with vomiting, diarrhea or fever. The dehydration check below shows what to watch for and when to get help. Most of these signs were studied in children under 5.",
         src: ["aapDehydration", "king2003"],
       },
     ],
@@ -693,8 +698,13 @@ export const SYMPTOMS: Symptom[] = [
       },
       {
         text: "More than 40 breaths a minute.",
-        ages: FROM_1Y,
+        ages: ["y1to5"],
         src: ["nice143"],
+      },
+      {
+        text: "Breathing fast at rest, or working hard to breathe.",
+        ages: ["y6up"],
+        src: ["chopDistress"],
       },
       {
         text: "A new wheeze (whistling when breathing out).",
@@ -972,7 +982,7 @@ export const DEHYDRATION: { level: "ok" | "today" | "er"; title: string; lines: 
         src: ["aapDehydration"],
       },
       {
-        text: "Fingernail test: press a fingernail until it turns white, then let go. The pink should come back within 2 seconds. Slower than that, especially with other signs here, means your child needs to be seen today.",
+        text: "Fingernail test: press a fingernail until it turns white, then let go. The pink should come back within 2 seconds. Slower than that, especially with other signs here, means your child needs to be seen today. It's a rough guide that doctors use alongside other signs, not a test on its own.",
         src: ["gorelick1997", "steiner2004"],
       },
     ],
@@ -1087,7 +1097,7 @@ export const SOURCES: Source[] = [
     id: "thompson2013",
     cite: "Thompson M, et al. BMJ.",
     title: "Duration of symptoms of respiratory tract infections in children: systematic review",
-    date: "December 11, 2013",
+    date: "December 11, 2013 (correction published 2014)",
     pmid: "24335668",
     doi: "10.1136/bmj.f7027",
     url: "https://doi.org/10.1136/bmj.f7027",

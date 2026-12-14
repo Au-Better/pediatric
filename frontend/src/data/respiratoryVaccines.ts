@@ -265,8 +265,8 @@ export const VACCINES: RvVaccine[] = [
         label: "How well it works",
         lines: [
           {
-            text: "Nirsevimab lowered a baby's chance of a hospital stay for RSV by **90%**, and of intensive care by 80%. Clesrovimab lowered hospital stays by 84% in its main study.",
-            src: ["aapRsvTech"],
+            text: "In real-world studies, nirsevimab lowered a baby's chance of a hospital stay for RSV by **about 80%**, and of intensive care by about 75% to 80%. Clesrovimab lowered hospital stays by 84% in its main study.",
+            src: ["aapRsvTech", "lee2025", "sumsuzzman2025"],
           },
           {
             text: "The vaccine in pregnancy lowered severe RSV illness in babies by 82% in the first 3 months and 69% in the first 6 months.",
@@ -454,7 +454,7 @@ export const VACCINES: RvVaccine[] = [
             src: ["fdaMyocarditis", "cdcCovidSafety"],
           },
           {
-            text: "In a study of people 16 to 25, myocarditis was 10 times more common after COVID-19 illness (0.05%) than after the vaccine (0.005%).",
+            text: "In a large health-records study of people 16 to 25, myocarditis was 10 times more common after COVID-19 illness (0.05%) than after the vaccine (0.005%).",
             src: ["cdcCovidRoutine"],
           },
         ],
@@ -553,7 +553,7 @@ export const BEFORE: RvLine[] = [
     src: ["cdcContra"],
   },
   {
-    text: "**Don't give fever medicine beforehand** to prevent a fever. In a study of babies given acetaminophen at the time of their shots, their bodies made fewer antibodies to the vaccines.",
+    text: "**Don't give fever medicine beforehand** to prevent a fever. In one trial in the Czech Republic, babies given acetaminophen at the time of their shots made fewer antibodies to the vaccines. It isn't clear whether that made the vaccines protect less, but there's no reason to take the chance.",
     src: ["prymula2009"],
   },
   {
@@ -650,10 +650,28 @@ export const KEEP_READING: { to: RvLinkKey; text: string; about: string; hash?: 
 
 const OWN_SOURCES: Source[] = [
   {
+    id: "lee2025",
+    cite: "Lee B, et al. Thorax. 2025;80(11):838-848.",
+    title: "Real-world effectiveness and safety of nirsevimab, RSV maternal vaccine and RSV vaccines for older adults: a living systematic review and meta-analysis",
+    date: "October 15, 2025",
+    pmid: "40930981",
+    doi: "10.1136/thorax-2025-223376",
+    url: "https://doi.org/10.1136/thorax-2025-223376",
+  },
+  {
+    id: "sumsuzzman2025",
+    cite: "Sumsuzzman DM, et al. Lancet Child & Adolescent Health. 2025;9(6):393-403.",
+    title: "Real-world effectiveness of nirsevimab against respiratory syncytial virus disease in infants: a systematic review and meta-analysis",
+    date: "June 2025 (online May 1, 2025)",
+    pmid: "40319903",
+    doi: "10.1016/S2352-4642(25)00093-8",
+    url: "https://doi.org/10.1016/S2352-4642(25)00093-8",
+  },
+  {
     id: "aapRsvPolicy",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for the prevention of respiratory syncytial virus disease in infants and children: policy statement",
-    date: "November 2026 (online October 26, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683691",
     doi: "10.1542/peds.2026-079047",
     url: "https://doi.org/10.1542/peds.2026-079047",
@@ -662,7 +680,7 @@ const OWN_SOURCES: Source[] = [
     id: "aapRsvTech",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for the prevention of respiratory syncytial virus disease in infants and children: technical report",
-    date: "November 2026 (online October 26, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683685",
     doi: "10.1542/peds.2026-079049",
     url: "https://doi.org/10.1542/peds.2026-079049",
@@ -671,7 +689,7 @@ const OWN_SOURCES: Source[] = [
     id: "aapCovidPolicy",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for COVID-19 vaccines in infants, children, and adolescents, 2026–2027: policy statement",
-    date: "November 2026 (online October 19, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683684",
     doi: "10.1542/peds.2026-079045",
     url: "https://doi.org/10.1542/peds.2026-079045",
@@ -680,7 +698,7 @@ const OWN_SOURCES: Source[] = [
     id: "aapCovidTech",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for COVID-19 vaccines in infants, children, and adolescents, 2026–2027: technical report",
-    date: "November 2026 (online October 19, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683687",
     doi: "10.1542/peds.2026-079046",
     url: "https://doi.org/10.1542/peds.2026-079046",
