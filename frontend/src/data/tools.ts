@@ -10,6 +10,7 @@ import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
+import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import type { PageSummary } from "../utils/sanity";
@@ -192,6 +193,22 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: false,
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  respiratoryCounter: {
+    kind: "guide",
+    fallbackTitle: "Flu, RSV and COVID-19 this season",
+    description:
+      "How many children have been admitted to US hospitals with flu, RSV and COVID-19 this season, which ages are hit hardest, children's flu deaths, and the vaccines and shots that protect them, from the CDC's public data, updated every week.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    // The numbers change every week on their own; this date is for the page's wording and code.
+    contentUpdated: "2026-12-14",
+    onToolsPage: false,
+    citations: () => [
+      ...Object.values(COUNTER_DATA_SOURCES).map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+      ...COUNTER_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+    ],
   },
 };
 

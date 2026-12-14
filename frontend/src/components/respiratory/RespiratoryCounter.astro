@@ -1,0 +1,30 @@
+---
+// The "Flu, RSV and COVID-19 this season" counter for families, shown on a Studio page whose
+// "Interactive tool" is "Respiratory virus counter". Numbers: the newest saved by the weekly CDC
+// pull (utils/cdc/weekly.ts), or the bundled ones in data/respiratoryCounter.ts. The HTML is built
+// by renderRespiratoryCounter.ts and reads in full without JavaScript.
+//
+// Links to other pages are found by their Studio page, so they follow a page if it moves; a link
+// to a page that isn't live yet is left out until it is.
+import * as content from "../../data/respiratoryCounter";
+import { latestCounter } from "../../utils/cdc/weekly";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+import { renderCounterPage } from "./renderRespiratoryCounter";
+import "./respiratoryCounter.css";
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+
+const html = renderCounterPage(content, await latestCounter(), {
+  links: {
+    vaccines: hrefOf(pages.find((p) => p.tool === "respiratoryVaccines")),
+    sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
+  },
+  today: new Date().toISOString().slice(0, 10),
+});
+---
+
+<div class="mx-auto max-w-3xl px-5 pb-16">
+  <Fragment set:html={html} />
+</div>

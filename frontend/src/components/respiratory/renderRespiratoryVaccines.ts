@@ -27,7 +27,7 @@ export interface RvRenderOptions {
   links: Record<RvLinkKey, string | null>;
   /** "hide" leaves out links to pages that aren't live (the site); "mark" greys them (the preview). */
   pendingLinks: "hide" | "mark";
-  /** HTML put after the intro, such as the hospital-stay counter. Empty on the site for now. */
+  /** HTML put after the intro: the respiratory virus counter's card, once its page is published. */
   afterIntro?: string;
 }
 

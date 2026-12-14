@@ -1,0 +1,150 @@
+/*
+ * The respiratory virus counter page and its small card (renderRespiratoryCounter.ts). Everything
+ * is scoped under .rc, because the HTML comes from a string rather than from Tailwind classes.
+ * Colours and fonts match the respiratory vaccines page (respiratoryVaccines.css): the site
+ * palette, plus the same soft colour for each virus.
+ */
+.rc {
+  --card: #ffffff;
+  --soft: #faf6ee;
+  --fg: #1f1f1f;
+  --muted: #4c4c4c;
+  --line: #e6dfd2;
+  --red: #ed1d27;
+  --red-dark: #ba121b;
+  --blush: #fdeceb;
+  --shadow: 0 1px 2px rgb(31 31 31 / 0.04), 0 12px 32px rgb(31 31 31 / 0.06);
+  --display: "Fredoka", "Nunito", sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.rc *, .rc *::before, .rc *::after { box-sizing: border-box; }
+.rc p { margin: 0; }
+.rc h2 {
+  font-family: var(--display); font-weight: 700; line-height: 1.15; text-wrap: balance;
+  margin: 0; color: var(--red); font-size: 2rem;
+}
+.rc h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 0; line-height: 1.2; }
+.rc strong { font-weight: 800; }
+.rc a { color: var(--red-dark); text-underline-offset: 3px; }
+
+/* Each virus's colour, the same as on the respiratory vaccines page. */
+.rc .rc-v-flu { --tint: #fcefd6; --ink: #8a5a12; }
+.rc .rc-v-rsv { --tint: #e6f2ec; --ink: #2f6b50; }
+.rc .rc-v-covid { --tint: #ece8f6; --ink: #5a4791; }
+.rc .rc-v-pneumococcal { --tint: #fbe5e2; --ink: #a33a2c; }
+
+.rc-disclaimer {
+  background: var(--soft); border: 1.5px solid var(--line); color: var(--muted);
+  border-radius: 22px; padding: 16px 20px; font-size: 0.92rem;
+}
+.rc-section { display: flex; flex-direction: column; gap: 14px; }
+.rc-sub { color: var(--muted); font-size: 0.98rem; margin-top: -4px; }
+.rc-note { color: var(--muted); font-size: 0.95rem; }
+.rc-center { text-align: center; }
+.rc-cite { font-size: 0.68em; line-height: 0; margin-left: 2px; white-space: nowrap; }
+.rc-cite a { color: var(--muted); text-decoration: none; }
+.rc-cite a:hover { text-decoration: underline; }
+
+/* The season's totals */
+.rc-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rc-tile {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start;
+  background: var(--tint); color: var(--ink); border-radius: 26px 8px 26px 8px; padding: 16px 16px 12px;
+  animation: rc-in 0.4s ease-out both;
+}
+.rc-tile:nth-child(2) { animation-delay: 0.06s; }
+.rc-tile:nth-child(3) { animation-delay: 0.12s; }
+.rc-name { font-weight: 800; font-size: 1rem; }
+.rc-big { font-family: var(--display); font-weight: 600; font-size: 2.4rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.rc-wk { font-size: 0.86rem; color: var(--fg); opacity: 0.78; }
+.rc-spark { width: 100%; max-width: 160px; height: 44px; margin-top: 6px; }
+.rc-stale { background: var(--soft); border-radius: 14px; padding: 10px 14px; }
+
+.rc-fold { background: var(--soft); border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.rc-fold summary { font-weight: 800; cursor: pointer; min-height: 28px; }
+.rc-fold[open] summary { margin-bottom: 8px; }
+.rc-fold > p, .rc-fold > ul { margin-top: 8px; }
+.rc-table-wrap { overflow-x: auto; }
+.rc-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.rc-table caption { text-align: left; color: var(--muted); font-size: 0.86rem; padding-bottom: 6px; }
+.rc-table th, .rc-table td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.rc-table th:first-child { text-align: left; }
+.rc-table thead th { font-weight: 800; }
+
+/* Bars by age, and deaths at all ages */
+.rc-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rc-bar { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 4.2rem; gap: 10px; align-items: center; font-size: 0.98rem; }
+.rc-bar-label { font-weight: 700; }
+.rc-track { height: 16px; background: var(--blush); border-radius: 10px 4px 10px 4px; overflow: hidden; }
+.rc-track i { display: block; height: 100%; background: var(--red); border-radius: inherit; transform-origin: left; animation: rc-grow 0.6s ease-out both; }
+.rc-bar-num { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rc-bars-all .rc-track i { background: var(--muted); }
+.rc-callout { background: var(--blush); border-radius: 22px 8px 22px 8px; padding: 14px 18px; font-size: 1rem; }
+
+/* Children's flu deaths */
+.rc-deaths { font-size: 1.05rem; }
+.rc-deaths .rc-big { color: var(--red-dark); margin-right: 4px; }
+
+/* What protects your child */
+.rc-protect-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rc-protect-list li { background: var(--tint); border-radius: 20px; padding: 13px 16px; font-size: 0.98rem; }
+.rc-protect-list strong { color: var(--ink); }
+.rc-btn {
+  display: block; text-align: center; text-decoration: none; font-weight: 800; color: #fff !important;
+  background: var(--red); border-radius: 26px 8px 26px 8px; padding: 14px 18px; min-height: 48px;
+  transition: background 0.2s, transform 0.2s;
+}
+.rc-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+.rc-btn:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; }
+
+/* Where the numbers come from */
+.rc-sources { font-size: 0.85rem; color: var(--muted); }
+.rc-sources h3 { color: var(--fg); margin-top: 6px; }
+.rc-data { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.rc-data strong { color: var(--fg); }
+.rc-sources ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.rc-sources li:target { background: var(--soft); border-radius: 8px; }
+.rc-sources .rc-note { font-size: 0.85rem; }
+
+/* The small card on other pages */
+.rc-card {
+  gap: 10px; background: var(--card); border: 2px solid var(--line); box-shadow: var(--shadow);
+  border-radius: 28px 10px 28px 10px; padding: 18px 20px;
+}
+.rc-card h2 { font-size: 1.35rem; }
+.rc-card-nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rc-card-nums li { background: var(--tint); color: var(--ink); border-radius: 18px 6px 18px 6px; padding: 10px 12px; display: flex; flex-direction: column; }
+.rc-card-num { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rc-card-name { font-weight: 800; font-size: 0.9rem; }
+.rc-card-when { color: var(--muted); font-size: 0.88rem; }
+.rc-card-link { font-weight: 800; }
+.rc-card-link::after { content: " →"; }
+
+@keyframes rc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rc-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .rc-tile, .rc-track i { animation: none; }
+  .rc-btn { transition: none; }
+}
+@media (max-width: 640px) {
+  .rc { font-size: 16px; gap: 32px; }
+  .rc h2 { font-size: 1.6rem; }
+  .rc-tiles { grid-template-columns: minmax(0, 1fr); }
+  .rc-tile { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .rc-tile .rc-name { grid-column: 1 / -1; }
+  .rc-tile .rc-spark { grid-column: 2; grid-row: 2 / 4; width: 110px; margin: 0; }
+  .rc-bar { grid-template-columns: 4.8rem minmax(0, 1fr) 3.8rem; }
+  .rc-card h2 { font-size: 1.2rem; }
+  .rc-card-num { font-size: 1.35rem; }
+}
+@media print {
+  .rc-tile, .rc-track i { animation: none; }
+  .rc-fold { display: block; }
+}
