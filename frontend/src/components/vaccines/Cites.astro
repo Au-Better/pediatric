@@ -1,0 +1,28 @@
+---
+// Superscript source numbers for a statement on the vaccine page, linking to the sources list.
+import { SOURCES } from "../../data/vaccineSafety";
+
+interface Props {
+  ids?: string[];
+}
+
+const { ids = [] } = Astro.props;
+const numbers = ids.map((id) => {
+  const n = SOURCES.findIndex((s) => s.id === id) + 1;
+  if (!n) throw new Error(`Unknown source id "${id}" in vaccineSafety content`);
+  return { id, n };
+});
+---
+
+{
+  numbers.length > 0 && (
+    <sup class="c">
+      {numbers.map(({ id, n }, i) => (
+        <>
+          {i > 0 && ", "}
+          <a href={`#vs-src-${id}`} aria-label={`Source ${n}`}>{n}</a>
+        </>
+      ))}
+    </sup>
+  )
+}

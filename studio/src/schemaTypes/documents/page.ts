@@ -60,6 +60,7 @@ export default defineType({
           {title: 'Medicine cabinet cards', value: 'medicineCabinet'},
           {title: 'Flu season guide for parents', value: 'fluSeason'},
           {title: 'Respiratory vaccines (RSV, flu, COVID-19, pneumococcal)', value: 'respiratoryVaccines'},
+          {title: 'Vaccine safety (side effects, VAERS and VICP)', value: 'vaccineSafety'},
         ],
       },
     }),
