@@ -38,7 +38,8 @@ export default function RetirementGuide() {
               <p>
                 Many employers add money when you contribute, such as 50 cents
                 for each dollar up to 6% of pay. That’s an instant return, so
-                most people contribute at least enough to get all of it.
+                putting in at least enough to get all of it usually makes sense
+                if you can afford it.
               </p>
               <p>
                 Ask about vesting: employer money can take a few years to become
@@ -106,10 +107,14 @@ export default function RetirementGuide() {
             <Account title="Health savings account (HSA)">
               <p>
                 Only with HSA-eligible coverage: a high-deductible health plan,
-                or, starting in 2026, a bronze or catastrophic plan. Some direct
-                primary care arrangements also qualify. Money goes in before
-                tax (through payroll it also skips Social Security and Medicare
+                or, starting in 2026, a bronze or catastrophic plan of the kind
+                sold to individuals through the Marketplace (an employer’s
+                bronze plan doesn’t count unless it is also high-deductible).
+                Paying for direct primary care, up to $150 a month ($300 for a
+                family), no longer rules you out. Money goes in before tax
+                (through payroll it also skips Social Security and Medicare
                 tax), grows tax-free, and comes out tax-free for medical costs.
+                A few states, such as California, still tax HSA money.
                 Unused money rolls over every year and the account is yours if
                 you change jobs.
               </p>
@@ -159,8 +164,11 @@ export default function RetirementGuide() {
             between the two.
           </p>
           <p className="leading-snug">
-            <strong>New from {now.year}:</strong> if your wages from an employer
-            were over {money(now.rothCatchUpWageThreshold)} the year before, any
+            <strong>New from {now.year}:</strong> if your Social Security wages
+            (box 3 of your W-2) from an employer were over{" "}
+            {money(now.rothCatchUpWageThreshold)} the year before (
+            {money(next.rothCatchUpWageThreshold)} for catch-ups in {next.year}
+            ), any
             catch-up contributions you make at 50 or older to that employer’s
             plan have to go in as Roth.
           </p>
@@ -197,7 +205,7 @@ export default function RetirementGuide() {
                   values={LIMITS.map((l) => money(l.deferral))}
                 />
                 <LimitRow
-                  label="Catch-up at 50 or older"
+                  label="Catch-up at 50 or older (not in a non-governmental 457(b))"
                   values={LIMITS.map((l) => `+${money(l.catchUp50)}`)}
                 />
                 <LimitRow
@@ -296,6 +304,7 @@ export default function RetirementGuide() {
             "irsI8606",
             "irsTc424",
             "irsHsaObbba",
+            "caFtb1001",
           ]}
         />
       </div>

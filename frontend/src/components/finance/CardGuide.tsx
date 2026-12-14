@@ -74,8 +74,11 @@ export default function CardGuide() {
               see your true cost.
             </li>
             <li>
-              Points are worth the most when moved to airline or hotel partners,
-              and least as cash or gift cards.
+              Points are often worth the most when moved to airline or hotel
+              partners, and least as cash or gift cards. Transfer rates differ
+              by card and can change (in 2026 Chase moved Sapphire Preferred
+              transfers to Hyatt from 1:1 to 4 points for 3), and an issuer’s
+              own travel site can sometimes match a transfer for a given trip.
             </li>
             <li>
               Each new card means a credit check, which can lower your score for
