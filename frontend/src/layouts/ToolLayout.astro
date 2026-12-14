@@ -9,8 +9,11 @@
 // previews see a tool page exactly as they did before it moved into this layout.
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SickKidButton from "../components/SickKidButton.astro";
 import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
+import type { PageSummary } from "../utils/sanity";
+import { sickKidButtonHref } from "../utils/sickKidButton";
 import "../styles/tool-shell.css";
 
 interface Props extends HeadProps {
@@ -18,9 +21,15 @@ interface Props extends HeadProps {
   backHref: string;
   /** What the back arrow says to screen readers, such as "Back to Finances". */
   backLabel: string;
+  /** The Studio's page list, so the "My kid is sick" button can find the sick child guide. */
+  pages: PageSummary[];
 }
 
-const { backHref, backLabel, ...head } = Astro.props;
+const { backHref, backLabel, pages, ...head } = Astro.props;
+
+// The "My kid is sick" button in the bottom right corner, on most tools but not the sick child
+// guide itself or the tools for clinicians (utils/sickKidButton.ts).
+const sickKidHref = sickKidButtonHref(Astro.url.pathname, pages);
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -44,6 +53,10 @@ const visualEditingEnabled =
       }
       .au-logo {
         view-transition-name: au-logo;
+      }
+      /* The "My kid is sick" button stays still from page to page (see Layout.astro). */
+      .sick-kid {
+        view-transition-name: sick-kid;
       }
       @media (prefers-reduced-motion: reduce) {
         ::view-transition-group(*),
@@ -78,10 +91,12 @@ const visualEditingEnabled =
         </a>
         <span aria-hidden="true"></span>
       </header>
+      {sickKidHref && <SickKidButton href={sickKidHref} tone="shell" />}
       <!-- overflow-x-clip: nothing in a tool can make the page scroll sideways on a phone. -->
       <main class="flex-1 overflow-x-clip">
         <slot />
       </main>
+      {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
     </div>
 
     <script>

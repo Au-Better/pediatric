@@ -2,7 +2,13 @@
 // A Studio page with pages under it works as a menu: each page below it is linked as a large
 // button. The Studio's "Menu button style" picks solid red buttons in one column (the default) or
 // red-outlined cream buttons in a two-column grid.
-import { pagePath, type PageSummary } from "../utils/sanity";
+//
+// - A page that isn't written yet (the "Under development… check back soon" page, see
+//   isUnderDevelopment) gets no button, so visitors don't land on a dead end. Its button appears
+//   by itself once the page has real content and is published.
+// - The sick child guide ("My kid is sick. What do I do?") always comes first, because a parent
+//   with a sick child shouldn't have to look for it. The other buttons keep their usual order.
+import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 
 interface Props {
   page: PageSummary;
@@ -10,7 +16,15 @@ interface Props {
 }
 
 const { page, pages } = Astro.props;
-const children = pages.filter((p) => p.parentId === page._id);
+const children = pages
+  .filter((p) => p.parentId === page._id && !isUnderDevelopment(p, pages))
+  .map((p, index) => ({ p, index }))
+  .sort((a, b) => urgency(a.p) - urgency(b.p) || a.index - b.index)
+  .map(({ p }) => p);
+
+function urgency(p: PageSummary): number {
+  return p.tool === "sickChild" ? 0 : 1;
+}
 const menuIsGrid = page.menuStyle === "grid";
 ---
 

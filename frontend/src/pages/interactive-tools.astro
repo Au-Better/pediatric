@@ -1,8 +1,8 @@
 ---
 // The Interactive Tools page, linked from the site menu. It gathers the site's interactive tools
-// in one place, as one card each. Each tool lives on whichever Studio page has "Interactive tool"
-// set to it, so the cards follow those pages if they are moved or renamed in the Studio. A tool
-// with no published page gets no card.
+// in one place, as one card each, under "For families" and "For medical professionals". Each
+// tool lives on whichever Studio page has "Interactive tool" set to it, so the cards follow those
+// pages if they are moved or renamed in the Studio. A tool with no published page gets no card.
 import Layout from "../layouts/Layout.astro";
 import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
 import { getPages, pagePath } from "../utils/sanity";
@@ -14,17 +14,29 @@ const pages = await getPages();
 // descriptions live in data/tools.ts, which the site's search and AI descriptions also use.
 // A card shows its Studio page's title, or the fallback name if that page has no title.
 const cards = TOOLS_PAGE_ORDER.flatMap((tool) => {
-  const { fallbackTitle, description } = TOOLS[tool];
+  const { fallbackTitle, description, audience, kind } = TOOLS[tool];
   const page = pages.find((p) => p.tool === tool);
   return page
-    ? [{ title: page.title || fallbackTitle, href: pagePath(page, pages), description }]
+    ? [{ title: page.title || fallbackTitle, href: pagePath(page, pages), description, audience, kind }]
     : [];
 });
+
+// The cards in two groups, each with its own heading, so parents and clinicians each see their
+// own tools together. A group with no cards is left out.
+const groups = [
+  { id: "families", heading: "For families", cards: cards.filter((c) => c.audience === "families") },
+  {
+    id: "medical-professionals",
+    heading: "For medical professionals",
+    cards: cards.filter((c) => c.audience === "medicalProfessionals"),
+  },
+].filter((group) => group.cards.length > 0);
 ---
 
 <Layout
+  pages={pages}
   title="Interactive Tools — Au Better"
-  description="Au Better's interactive tools: the careers in medicine roadmap, the children's dose calculator and tools for doctors' finances."
+  description="Au Better's interactive tools and guides: for families, what to do when your child is sick, the children's dose calculator and the careers in medicine roadmap; for medical professionals, tools for doctors' finances."
   page={{
     name: "Interactive Tools",
     kind: "CollectionPage",
@@ -45,36 +57,53 @@ const cards = TOOLS_PAGE_ORDER.flatMap((tool) => {
       Interactive Tools
     </h1>
     <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
-      Pick a tool to open it.
+      Pick a tool or guide to open it.
     </p>
 
     {
-      cards.length > 0 ? (
-        <ul class="mt-10 flex list-none flex-col gap-4 p-0">
-          {cards.map((card) => (
-            <li>
-              <a
-                href={card.href}
-                class="group block rounded-3xl border-2 border-brand-red bg-cream px-6 py-5 no-underline transition-colors hover:bg-brand-red focus-visible:bg-brand-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark sm:px-8 sm:py-6"
-              >
-                <span class="flex items-center justify-between gap-4">
-                  <span class="font-display text-2xl font-bold leading-tight text-brand-red group-hover:text-cream group-focus-visible:text-cream sm:text-3xl">
-                    {card.title}
-                  </span>
-                  <span
-                    class="font-display text-3xl font-bold text-brand-red group-hover:text-cream group-focus-visible:text-cream"
-                    aria-hidden="true"
+      groups.length > 0 ? (
+        groups.map((group) => (
+          <section class="mt-12" aria-labelledby={`tools-${group.id}`}>
+            <h2
+              id={`tools-${group.id}`}
+              class="font-display text-3xl font-bold leading-tight text-brand-red md:text-4xl"
+            >
+              {group.heading}
+            </h2>
+            <ul class="mt-5 flex list-none flex-col gap-4 p-0">
+              {group.cards.map((card) => (
+                <li>
+                  <a
+                    href={card.href}
+                    class="group block rounded-3xl border-2 border-brand-red bg-cream px-6 py-5 no-underline transition-colors hover:bg-brand-red focus-visible:bg-brand-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark sm:px-8 sm:py-6"
                   >
-                    →
-                  </span>
-                </span>
-                <span class="mt-2 block text-lg leading-relaxed text-ink/80 group-hover:text-cream group-focus-visible:text-cream">
-                  {card.description}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+                    <span class="flex items-center justify-between gap-4">
+                      <span class="font-display text-2xl font-bold leading-tight text-brand-red group-hover:text-cream group-focus-visible:text-cream sm:text-3xl">
+                        {card.title}
+                      </span>
+                      <span
+                        class="font-display text-3xl font-bold text-brand-red group-hover:text-cream group-focus-visible:text-cream"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </span>
+                    {/* A guide is mostly reading, not a tool that works things out (see "kind" in
+                        data/tools.ts), so its card says so. */}
+                    {card.kind === "guide" && (
+                      <span class="mt-2 inline-block rounded-full bg-red-tint px-3 py-0.5 text-sm font-bold tracking-wide text-brand-red-dark uppercase">
+                        Guide
+                      </span>
+                    )}
+                    <span class="mt-2 block text-lg leading-relaxed text-ink/80 group-hover:text-cream group-focus-visible:text-cream">
+                      {card.description}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       ) : (
         <p class="mt-10 text-xl leading-relaxed text-ink/80">
           There are no tools to show right now. Please check back soon.

@@ -1,10 +1,15 @@
 ---
 // The site menu: a three-line button at the top right of every page that opens a small panel
 // of links. To add a page to the menu, add a line to `links` below.
+// The Opinion link shows only once the Studio has a published opinion piece, so until then the
+// menu doesn't lead to the "Under development" page (see hasOpinions in utils/sanity.ts).
+import { hasOpinions } from "../utils/sanity";
+
+const showOpinion = await hasOpinions();
 const links = [
   { label: "About", href: "/about" },
   { label: "Interactive Tools", href: "/interactive-tools" },
-  { label: "Opinion", href: "/opinion" },
+  ...(showOpinion ? [{ label: "Opinion", href: "/opinion" }] : []),
 ];
 
 interface Props {

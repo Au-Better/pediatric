@@ -9,6 +9,8 @@
 import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
+import { SOURCES as FLU_SOURCES } from "./fluSeason";
+import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
 import type { PageSummary } from "../utils/sanity";
@@ -68,11 +70,11 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "app",
     fallbackTitle: "Children's dose calculator",
     description:
-      "Answer a few questions to find a dose of liquid Tylenol, Motrin or Advil for your child by weight.",
+      "Answer a few questions to find a dose of liquid acetaminophen (Tylenol) or ibuprofen (Motrin, Advil) for your child by weight.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-13",
     onToolsPage: true,
     citations: () =>
       [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
@@ -167,6 +169,31 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     contentUpdated: "2026-12-13",
     onToolsPage: false,
   },
+  fluSeason: {
+    kind: "guide",
+    fallbackTitle: "How to stay healthy this flu season",
+    description:
+      "A parent's guide to the 2026–27 flu season: flu or a cold, which children get sickest, the flu vaccine (who, how many doses, shot or nasal spray, common worries), care at home, prescription flu medicine, going back to school, and when to call the doctor or 911.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  respiratoryVaccines: {
+    kind: "guide",
+    fallbackTitle: "RSV, flu, COVID-19 and pneumonia shots",
+    description:
+      "Who gets RSV protection, the flu vaccine, the COVID-19 vaccine and the pneumococcal vaccine, and when; what each prevents and how well it works; common and rare side effects; and how to care for a child at home after the shot, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () =>
+      RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
   vaccineSafety: {
     kind: "guide",
     fallbackTitle: "Vaccine side effects: what the data show",
@@ -182,11 +209,15 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
   },
 };
 
-/** The tools in the order the Interactive Tools page shows them. */
+/**
+ * The tools in the order the Interactive Tools page shows them. That page splits them by audience
+ * (families first, then medical professionals) and keeps this order within each group, so the
+ * sick child guide stays at the top for parents.
+ */
 export const TOOLS_PAGE_ORDER: ToolId[] = [
-  "careersRoadmap",
-  "doseCalculator",
   "sickChild",
+  "doseCalculator",
+  "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
   "creditCardGuide",

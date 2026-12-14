@@ -81,6 +81,8 @@ export interface PageSummary {
     | "researchReviews"
     | "sickChild"
     | "medicineCabinet"
+    | "fluSeason"
+    | "respiratoryVaccines"
     | "vaccineSafety";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
@@ -220,4 +222,13 @@ export async function getOpinions(): Promise<Opinion[]> {
       }
     }`,
   );
+}
+
+/**
+ * True once the Studio has at least one published opinion piece with a web address. The site
+ * menu shows its Opinion link only then, so visitors aren't sent to an empty section. It asks
+ * for a single yes or no, not the pieces themselves, so it adds almost nothing to a page's load.
+ */
+export async function hasOpinions(): Promise<boolean> {
+  return loadQuery<boolean>(groq`count(*[_type == "opinion" && defined(slug.current)][0...1]) > 0`);
 }

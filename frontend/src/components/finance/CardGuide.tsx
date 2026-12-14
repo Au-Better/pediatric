@@ -230,7 +230,7 @@ function CardEntry({
 
       {card.credits.length > 0 && (
         <fieldset className="grid gap-2 rounded-2xl bg-cream-light p-3.5">
-          <legend className="sr-only">Credits on the {card.name}</legend>
+          <legend className="sr-only">Credits for {card.name}</legend>
           <p className="font-extrabold">
             Credits: tick the ones you’d really use
           </p>

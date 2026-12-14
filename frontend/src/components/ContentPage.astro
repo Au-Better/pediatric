@@ -10,7 +10,9 @@ import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
+import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
+import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
@@ -51,7 +53,7 @@ const moneyFlowLinks = showsMoneyFlow
   : {};
 ---
 
-<Layout {...pageHeadProps(page, pages)}>
+<Layout {...pageHeadProps(page, pages)} pages={pages}>
   {
     underDevelopment ? (
       <UnderDevelopment
@@ -79,6 +81,8 @@ const moneyFlowLinks = showsMoneyFlow
 
         {page.tool === "researchReviews" && <ResearchReviews />}
         {page.tool === "medicineCabinet" && <MedicineCabinet />}
+        {page.tool === "fluSeason" && <FluSeason />}
+        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
         {page.tool === "vaccineSafety" && (
           <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
         )}
