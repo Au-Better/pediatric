@@ -217,7 +217,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    onToolsPage: true,
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -231,6 +231,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
 export const TOOLS_PAGE_ORDER: ToolId[] = [
   "sickChild",
   "doseCalculator",
+  "bellyPain",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
