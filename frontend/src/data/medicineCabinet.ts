@@ -27,7 +27,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Store-brand acetaminophen has the same active ingredient, strength, safety and quality as Tylenol, and costs less.</li><li>It has one ingredient. Pediatricians advise against multi-ingredient medicines for children under 6, and combination products make it easy to give a double dose by accident.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
-          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources.</li><li>For a child under 2, ask your pediatrician or pharmacist for the dose.</li><li>A baby under 3 months with a temperature of 100.4°F or higher needs a call to the doctor right away.</li></ul></div>
+          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources. The label on 500 mg caplets sets a lower limit, 6 caplets (3,000 mg) in 24 hours, unless a doctor says otherwise.</li><li>For a child under 2, ask your pediatrician or pharmacist for the dose.</li><li>A baby under 3 months with a temperature of 100.4°F or higher needs a call to the doctor right away.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Any other medicine that contains acetaminophen, prescription or over the counter. If you're not sure whether a medicine has it, ask a pharmacist.</li><li>Warfarin, a blood thinner. Ask a doctor or pharmacist first.</li><li>Alcohol. For adults, 3 or more drinks a day raises the risk of liver damage.</li></ul></div>
         <details><summary>Prices</summary>
@@ -272,7 +272,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Rinsing the nose and thinning mucus during colds and allergies.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>Like the gel, saline spray isn't habit-forming, unlike decongestant sprays.</li><li>A 2025 review of 9 trials in allergy sufferers found hypertonic saline worked about as well as regular saline, not better.</li></ul></div>
+          <ul><li>Like the gel, saline spray isn't habit-forming, unlike decongestant sprays.</li><li>Reviews of allergy trials (2025 and 2026) found that salty (hypertonic) saline rinses eased nose symptoms in adults and children. Most trials compared them with regular saline or no rinse, used larger rinses rather than sprays, and didn't study colds, so it's unclear whether the salty kind beats regular saline.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>It may sting briefly.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
@@ -465,7 +465,7 @@ export const CABINET_HTML = `
       </button>
       <div class="back" id="naloxone-nasal-spray-4-mg-back" hidden>
         <div class="part"><span class="label">What it's for</span>
-          <ul><li>An emergency medicine that quickly reverses an opioid overdose. Worth keeping if anyone in or visiting your home takes opioid pain medicine.</li><li>Give it, then call 911. A second dose may be needed.</li></ul></div>
+          <ul><li>An emergency medicine that quickly reverses an opioid overdose. Worth keeping if anyone in or visiting your home takes opioid pain medicine, and if you have teens: fake pills sold as pain or anxiety medicine often contain fentanyl.</li><li>Give it, then call 911. A second dose may be needed.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Generic naloxone has the same active ingredient and strength as Narcan and costs less.</li><li>It won't harm someone who isn't having an opioid overdose, so you can give it if you're unsure.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
@@ -518,7 +518,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why parents reach for it</span>
           <p>It's a household standby for an upset stomach and diarrhea.</p></div>
         <div class="part"><span class="label">Why it's counterproductive</span>
-          <p>Its active ingredient breaks down in the body into salicylate, a chemical relative of aspirin, so it carries the same Reye syndrome concern. Children under 12 shouldn't take salicylates, and the label says children and teens who have or are getting over chickenpox or flu-like symptoms shouldn't use it. It can also turn the tongue and stool black for a while, which can be alarming. For a stomach bug, oral rehydration solution treats what matters most.</p></div>
+          <p>Its active ingredient breaks down in the body into salicylate, a chemical relative of aspirin, so it carries the same Reye syndrome concern. Regular Pepto-Bismol is labeled for ages 12 and up, and the label says children and teens who have or are getting over chickenpox or flu-like symptoms shouldn't use it. It can also turn the tongue and stool black for a while, which can be alarming. For a stomach bug, oral rehydration solution treats what matters most.</p></div>
       <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Aspirin or any other salicylate product.</li><li>Blood thinners, or medicines for diabetes, gout or arthritis. Ask a doctor or pharmacist first.</li></ul></div>
         </div>
@@ -575,6 +575,6 @@ export const CABINET_HTML = `
 
   <section id="sources" class="sources" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
-    <p>American Academy of Pediatrics (HealthyChildren.org): fever, ibuprofen, taking a child's temperature, diaper rash, cough and cold medicines, aspirin and Reye syndrome, nasal suctioning. AAP clinical report on fever, via American Family Physician. U.S. Food and Drug Administration: generic drug facts and the 2023 approval of over-the-counter naloxone. CDC: naloxone. MedlinePlus (National Library of Medicine): acetaminophen, ibuprofen and loperamide. DailyMed Drug Facts labels: Tylenol, Children's Tylenol, Advil, Children's Motrin, Zyrtec, Children's Zyrtec, MiraLAX, Cortizone-10, Desitin Maximum Strength, Narcan, Bayer aspirin, Pepto-Bismol, Delsym and Imodium A-D. Narcan prescribing information on DailyMed. MedlinePlus: dextromethorphan. Abbott: Pedialyte. American Academy of Dermatology: wound care. Ohio State University Wexner Medical Center: wound cleaning. Cleveland Clinic: nasal sprays. Cincinnati Children's: nasal suctioning. Merck Manual: oral rehydration. University of Michigan Health: rehydration in children. Poison Control (poison.org) and American Family Physician: ipecac and bismuth subsalicylate. Mayo Clinic: Reye syndrome. A 2025 meta-analysis of hypertonic versus regular saline, as reported by HCPLive.</p>
+    <p>American Academy of Pediatrics (HealthyChildren.org): fever, ibuprofen, taking a child's temperature, diaper rash, cough and cold medicines, aspirin and Reye syndrome, nasal suctioning. AAP clinical report on fever, via American Family Physician. U.S. Food and Drug Administration: generic drug facts and the 2023 approval of over-the-counter naloxone. CDC: naloxone. MedlinePlus (National Library of Medicine): acetaminophen, ibuprofen and loperamide. DailyMed Drug Facts labels: Tylenol, Children's Tylenol, Advil, Children's Motrin, Zyrtec, Children's Zyrtec, MiraLAX, Cortizone-10, Desitin Maximum Strength, Narcan, Bayer aspirin, Pepto-Bismol, Delsym and Imodium A-D. Narcan prescribing information on DailyMed. MedlinePlus: dextromethorphan. Abbott: Pedialyte. American Academy of Dermatology: wound care. Ohio State University Wexner Medical Center: wound cleaning. Cleveland Clinic: nasal sprays. Cincinnati Children's: nasal suctioning. Merck Manual: oral rehydration. University of Michigan Health: rehydration in children. Poison Control (poison.org) and American Family Physician: ipecac and bismuth subsalicylate. Mayo Clinic: Reye syndrome. Meta-analyses of hypertonic saline in allergic rhinitis: Singh et al, Allergologia et Immunopathologia, 2025 (PMID 40923434), and Esmaeel et al, International Journal of Pediatric Otorhinolaryngology, 2026 (PMID 42579992).</p>
   </section>
 `;

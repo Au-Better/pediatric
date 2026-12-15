@@ -49,8 +49,8 @@ const beforeResidency: readonly Step[] = [
     kind: "exam",
     title: "Take the MCAT",
     detail:
-      "The Medical College Admission Test is a standardized, multiple-choice exam that nearly every US medical school requires; a few early-assurance programs waive it. Students take it before applying, through AMCAS for MD schools or AACOMAS for DO schools.",
-    sources: ["aamcMCAT", "icahnFlexMed", "fsmbPathway"],
+      "The Medical College Admission Test is a standardized, multiple-choice exam that nearly every US medical school requires; a few early-assurance programs waive it. Students register with the AAMC and take it before applying. Scores go to schools with the application: AMCAS for most MD schools, AACOMAS for DO schools, and TMDSAS for most medical schools in Texas.",
+    sources: ["aamcMCAT", "icahnFlexMed", "fsmbPathway", "tmdsas"],
   },
   {
     kind: "school",
@@ -86,8 +86,8 @@ function afterResidency(specialty: Specialty): Step[] {
       kind: "license",
       title: "Get a state medical license",
       detail:
-        "State medical boards license physicians. Every state requires at least one year of residency first, and some require more.",
-      sources: ["fsmbLicensure", "blsPhysicians"],
+        "State medical boards license physicians. For graduates of US medical schools, every state requires at least one year of residency first, and some require more. As of May 2026, 27 states and two territories had passed laws opening other routes for some internationally trained physicians.",
+      sources: ["fsmbLicensure", "blsPhysicians", "wesImgPathways"],
     },
     {
       kind: "exam",
@@ -188,8 +188,9 @@ export const physicians: Career[] = [
       optional: true,
       detail:
         "Pediatricians can go on to a subspecialty such as cardiology, neonatology or critical care. Most pediatric fellowships last at least three years.",
-      varies: "Pediatric hospital medicine fellowships last two or three years, depending on the program.",
-      sources: ["abpSubspecialties"],
+      varies:
+        "Pediatric hospital medicine fellowships last two years. For fellows starting in July 2028, the American Board of Pediatrics has approved a path that lets fellows who show they are ready finish other subspecialties in two years, with an optional third year.",
+      sources: ["abpSubspecialties", "acgmePHM", "healioAbpTwoYear"],
     },
     pay: blsPay(210040, "general pediatricians"),
   }),
@@ -315,9 +316,10 @@ export const physicians: Career[] = [
     aboutSources: ["blsPhysicians"],
     residency: {
       years: [4, 4],
-      detail: "Four years in all: one year of internal medicine, then three years of neurology.",
+      detail:
+        "Four years in all: a broad first year, mostly internal medicine, then three years of neurology.",
       varies:
-        "Some programs include the first year; others start after a separate first year of internal medicine.",
+        "The first year must include at least 8 months of internal medicine, or 6 months plus 2 more months of pediatrics, emergency medicine, internal medicine or family medicine. Some programs include the first year; others start after a separate first year.",
       sources: ["acgmeNeuro"],
     },
     board: "American Board of Psychiatry and Neurology",

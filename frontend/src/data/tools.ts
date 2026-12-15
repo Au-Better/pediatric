@@ -59,7 +59,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
     audience: "families",
     category: "EducationalApplication",
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
     citations: () =>
       Object.values(careersSources).map((s) => ({
@@ -88,7 +88,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "See a resident's or attending's monthly pay, what comes out for taxes, retirement and insurance, and what's left to spend.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-11-15",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
   },
   billTracker: {
@@ -98,7 +98,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Keep track of loans, credit cards, rent or a mortgage: what's due next and how long each debt will take to pay off. Saved only in your browser.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-11-15",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
   },
   creditCardGuide: {
@@ -108,7 +108,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
   },
   bankAccountsGuide: {
@@ -118,7 +118,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Checking, savings, high-yield savings accounts and CDs side by side: how their interest is taxed, how deposit insurance works, and what interest is worth after tax.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
   },
   retirementGuide: {
@@ -128,7 +128,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "The retirement accounts doctors usually have (403(b) or 401(k), 457(b), traditional and Roth IRAs, the backdoor Roth IRA and HSAs), choosing Roth or traditional, and this year's and next year's contribution limits.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
   },
   researchReviews: {
@@ -138,7 +138,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Five referenced reviews of Pediatrics research from October to December 2026 for clinicians: UTI and antibiotic stewardship, RSV, flu and COVID-19 immunization, child injury and mortality, teen mental health and nicotine, and the newborn, each with its bottom line, the evidence and open questions.",
     audience: "medicalProfessionals",
     category: "EducationalApplication",
-    contentUpdated: "2026-12-12",
+    contentUpdated: "2026-12-14",
     onToolsPage: false,
     citations: () =>
       REVIEW_REFERENCES.map((r) => ({
@@ -155,7 +155,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
+    contentUpdated: "2026-12-14",
     onToolsPage: true,
     citations: () =>
       SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -168,7 +168,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
+    contentUpdated: "2026-12-14",
     onToolsPage: false,
   },
   fluSeason: {
@@ -179,7 +179,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
+    contentUpdated: "2026-12-14",
     onToolsPage: false,
     citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -191,7 +191,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
+    contentUpdated: "2026-12-14",
     onToolsPage: false,
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -218,7 +218,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    onToolsPage: true,
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -248,6 +248,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
 export const TOOLS_PAGE_ORDER: ToolId[] = [
   "sickChild",
   "doseCalculator",
+  "bellyPain",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",

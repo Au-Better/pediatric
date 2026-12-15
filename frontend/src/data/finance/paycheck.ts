@@ -98,6 +98,12 @@ export const HSA_FAMILY_LIMIT = {
   cite: ["irsHsa2026"] as FinanceCited,
 };
 
+/** 2026 HSA limit for self-only coverage. Source: Rev. Proc. 2025-19. */
+export const HSA_SELF_LIMIT = {
+  amount: 4_400,
+  cite: ["irsHsa2026"] as FinanceCited,
+};
+
 export type StateChoice = "nm" | "none";
 
 export interface PaycheckInputs {
@@ -324,7 +330,8 @@ export function computePaycheck(inputs: PaycheckInputs): PaycheckResult {
       label: "Medicare",
       annual: medicare,
       kind: "tax",
-      note: "1.45% of all pay, plus 0.9% on wages over $200,000.",
+      note:
+        "1.45% of all pay, plus 0.9% withheld on wages over $200,000 (for married couples filing jointly the extra tax starts at $250,000 combined, settled at tax time).",
     },
     {
       id: "federal",
