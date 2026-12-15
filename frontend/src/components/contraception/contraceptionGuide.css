@@ -6,22 +6,25 @@
    anything chosen, and one honey accent. The opening numbers borrow from year-in-review story
    cards: three bold color blocks, each with one oversized number and a field of 100 dots. The
    method list and the comparison borrow from product comparison pages: one clean column per
-   thing, with the same facts on the same rows. The --ts- values come from the shell; the
-   fallbacks after them keep the tool whole anywhere else. */
+   thing, with the same facts on the same rows. Colours, shapes and shadows are the site's one
+   palette (styles/global.css); the fallback after each var() is the same value, so the tool stays
+   whole in a standalone preview. */
 
 .bc-guide {
   --bc-ink: var(--color-ink, #3a0f14);
-  --bc-fill: var(--ts-fill, #74222a);
-  --bc-honey: var(--ts-honey, #e2b04a);
-  --bc-honey-light: var(--ts-honey-light, #f6e3b4);
-  --bc-blush: var(--ts-blush, rgb(116 34 42 / 0.07));
-  --bc-blush-strong: var(--ts-blush-strong, rgb(116 34 42 / 0.13));
-  --bc-sheen: var(--ts-sheen, linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%));
-  --bc-shape: var(--ts-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
-  --bc-shape-on: var(--ts-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem);
-  --bc-shape-lg: var(--ts-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
-  --bc-shape-lg-on: var(--ts-shape-lg-on, 1.6rem 0.55rem 1.6rem 1.6rem);
-  --bc-ease: var(--ts-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  --bc-fill: var(--color-rosewood, #74222a);
+  --bc-honey: var(--color-honey, #e2b04a);
+  --bc-honey-light: var(--color-honey-light, #f6e3b4);
+  --bc-blush: var(--color-blush, rgb(116 34 42 / 0.07));
+  --bc-blush-strong: var(--color-blush-strong, rgb(116 34 42 / 0.13));
+  --bc-line: var(--color-line, rgb(58 15 20 / 0.12));
+  --bc-sheen: var(--au-sheen, linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%));
+  --bc-card-shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  --bc-shape: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
+  --bc-shape-on: var(--au-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem);
+  --bc-shape-lg: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --bc-shape-lg-on: var(--au-shape-lg-on, 1.6rem 0.55rem 1.6rem 1.6rem);
+  --bc-ease: var(--au-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
   --bc-display: var(--font-display, "Fredoka", system-ui, sans-serif);
   color: var(--bc-ink);
   line-height: 1.55;
@@ -356,7 +359,7 @@
 .bc-method[open] {
   border-radius: var(--bc-shape-lg-on);
   background: rgb(255 255 255 / 0.72);
-  box-shadow: 0 0.8rem 2rem -1.4rem rgb(78 20 27 / 0.55);
+  box-shadow: var(--bc-card-shadow);
 }
 .bc-dim {
   opacity: 0.38;
@@ -481,7 +484,7 @@
   padding: 0.7rem 0;
 }
 .bc-row + .bc-row {
-  border-top: 1px solid rgb(58 15 20 / 0.09);
+  border-top: 1px solid var(--bc-line);
 }
 .bc-row dt {
   font-size: 0.8rem;
@@ -591,7 +594,7 @@
 .bc-cell {
   padding: 0.6rem 0;
   font-size: 0.93rem;
-  border-top: 1px solid rgb(58 15 20 / 0.09);
+  border-top: 1px solid var(--bc-line);
 }
 .bc-col h4 + .bc-cell {
   border-top: 0;

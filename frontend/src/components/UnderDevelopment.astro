@@ -42,7 +42,7 @@ const { pageTitle, backHref, backLabel, inverted = false } = Astro.props;
     id="under-development-heading"
     class:list={[
       "font-display text-4xl leading-tight font-bold text-balance md:text-5xl",
-      inverted ? "text-cream" : "text-brand-red",
+      inverted ? "text-cream" : "text-ink",
       pageTitle ? "mt-3" : "mt-8",
     ]}
   >
@@ -60,10 +60,10 @@ const { pageTitle, backHref, backLabel, inverted = false } = Astro.props;
   <a
     href={backHref}
     class:list={[
-      "mt-8 rounded-full px-6 py-3 font-display text-lg font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+      "mt-8 px-6 py-3 text-lg",
       inverted
-        ? "bg-cream text-brand-red-dark hover:bg-brand-yellow focus-visible:outline-cream"
-        : "bg-brand-red text-cream hover:bg-brand-red-dark focus-visible:outline-brand-red",
+        ? "au-tile bg-cream text-brand-red-dark hover:bg-brand-yellow focus-visible:outline-cream"
+        : "au-tile au-tile-main",
     ]}
   >
     ← {backLabel}

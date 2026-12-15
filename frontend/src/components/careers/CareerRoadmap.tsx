@@ -90,7 +90,7 @@ export default function CareerRoadmap({ initialCareer, initialCompare }: Props) 
 
       <CareerPicker selectedId={careerId} onChoose={(id) => choose(id)} />
 
-      <div className="mt-8 flex flex-col gap-2 rounded-3xl bg-white/70 p-5 sm:flex-row sm:items-center sm:gap-4">
+      <div className="mt-8 flex flex-col gap-2 rounded-[1.6rem_1.6rem_1.6rem_0.55rem] bg-white/70 p-5 sm:flex-row sm:items-center sm:gap-4">
         <label htmlFor="compare-career" className="font-display text-lg font-semibold">
           Compare with another career
         </label>
@@ -116,7 +116,7 @@ export default function CareerRoadmap({ initialCareer, initialCompare }: Props) 
         {compare && (
           <button
             type="button"
-            className="min-h-11 self-start rounded-full px-4 py-2 font-semibold text-brand-red-dark underline underline-offset-4 hover:text-ink sm:self-auto"
+            className="min-h-11 self-start rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-4 py-2 font-semibold text-rosewood underline underline-offset-4 hover:text-ink sm:self-auto"
             onClick={() => chooseCompare("")}
           >
             Clear
@@ -204,7 +204,7 @@ function CareerPath({
 }) {
   const headingId = `career-${career.id}`;
   return (
-    <article aria-labelledby={headingId} className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+    <article aria-labelledby={headingId} className="au-card p-5 sm:p-8">
       <p className="text-sm font-extrabold tracking-wide text-ink/80 uppercase">
         {families.find((f) => f.id === career.family)?.name}
       </p>
@@ -212,7 +212,7 @@ function CareerPath({
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="mt-1 scroll-mt-6 font-display text-4xl leading-tight font-bold text-brand-red-dark focus:outline-none"
+        className="mt-1 scroll-mt-6 font-display text-4xl leading-tight font-bold text-ink focus:outline-none"
       >
         {career.name}
       </h2>
@@ -222,7 +222,7 @@ function CareerPath({
         <Refs ids={career.aboutSources} />
       </p>
       {career.note && (
-        <p className="mt-3 rounded-2xl border-l-4 border-brand-yellow bg-cream px-4 py-3 leading-relaxed">
+        <p className="mt-3 rounded-[0_0.8rem_0.8rem_0] border-l-4 border-honey bg-cream px-4 py-3 leading-relaxed">
           {career.note.text}
           <Refs ids={career.note.sources} />
         </p>
@@ -278,7 +278,7 @@ function CareerPath({
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-cream p-3">
+    <div className="rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream p-3">
       <dt className="text-xs font-extrabold tracking-wide text-ink/80 uppercase">{label}</dt>
       <dd className="mt-1 text-lg leading-snug font-extrabold">{children}</dd>
     </div>
@@ -304,7 +304,7 @@ function StepItem({ step, last }: { step: Step; last: boolean }) {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-extrabold tracking-wide text-ink/80 uppercase">
           <span>{KIND_LABEL[step.kind]}</span>
           {step.optional && (
-            <span className="rounded-full border border-ink/40 px-2 py-0.5 text-xs normal-case">
+            <span className="rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-blush-strong px-2 py-0.5 text-xs normal-case">
               optional
             </span>
           )}
@@ -312,7 +312,7 @@ function StepItem({ step, last }: { step: Step; last: boolean }) {
         <h4 className="mt-1 text-lg leading-snug font-extrabold">
           {step.title}
           {step.years && (
-            <span className="ml-2 inline-block rounded-full bg-brand-yellow px-2.5 py-0.5 align-middle text-sm font-bold whitespace-nowrap">
+            <span className="ml-2 inline-block rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-honey-light px-2.5 py-0.5 align-middle text-sm font-bold whitespace-nowrap">
               {step.lengthLabel ?? `${formatYears(step.years)} ${yearsWord(step.years)}`}
             </span>
           )}
@@ -322,8 +322,8 @@ function StepItem({ step, last }: { step: Step; last: boolean }) {
           <Refs ids={step.sources} />
         </p>
         {step.varies && (
-          <details className="group mt-2 rounded-2xl bg-cream px-4 py-2">
-            <summary className="cursor-pointer py-1 font-bold text-brand-red-dark">Paths vary</summary>
+          <details className="group mt-2 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream px-4 py-2">
+            <summary className="cursor-pointer py-1 font-bold text-rosewood">Paths vary</summary>
             <p className="pb-2 leading-relaxed">{step.varies}</p>
           </details>
         )}
@@ -335,9 +335,9 @@ function StepItem({ step, last }: { step: Step; last: boolean }) {
 const MARKER_STYLE: Record<StepKind, string> = {
   school: "bg-ink text-cream",
   training: "bg-brand-red-dark text-cream",
-  exam: "bg-brand-yellow text-ink",
-  license: "bg-white text-brand-red-dark ring-2 ring-inset ring-brand-red-dark",
-  milestone: "bg-white text-ink ring-2 ring-inset ring-ink/40",
+  exam: "bg-honey text-ink",
+  license: "bg-red-tint text-brand-red-dark",
+  milestone: "bg-blush-strong text-ink",
 };
 
 function KindMarker({ kind, optional }: { kind: StepKind; optional?: boolean }) {
@@ -345,7 +345,8 @@ function KindMarker({ kind, optional }: { kind: StepKind; optional?: boolean }) 
     <span
       aria-hidden="true"
       className={
-        "relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full " +
+        // Leaf tiles, like the tools' answers, filled from the site palette with no outlines.
+        "relative z-10 flex size-11 shrink-0 items-center justify-center rounded-[1.05rem_1.05rem_1.05rem_0.4rem] " +
         MARKER_STYLE[kind] +
         (optional ? " opacity-70" : "")
       }
@@ -425,20 +426,20 @@ function YearsBar({ career, className = "" }: { career: Career; className?: stri
         {career.name} timeline in years: {steps.map((s) => `${s.title}, ${stepLength(s)}`).join("; ")}.
       </figcaption>
       <div aria-hidden="true">
-        <div className="flex h-9 w-full overflow-hidden rounded-full bg-ink/10">
+        <div className="flex h-9 w-full overflow-hidden rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-blush">
           {steps.map((s, i) => {
             const [min, max] = s.years!;
             const tone = s.kind === "training" ? "training" : "school";
             return (
               <div key={i} className="flex h-full" style={{ width: `${(max / SCALE_YEARS) * 100}%` }}>
                 <div
-                  className={`h-full border-r-2 border-white ${SEGMENT_STYLE[tone]}`}
+                  className={`h-full border-r-2 border-cream-light ${SEGMENT_STYLE[tone]}`}
                   style={{ width: `${(min / max) * 100}%` }}
                   title={`${s.title}: ${stepLength(s)}`}
                 />
                 {max > min && (
                   <div
-                    className={`h-full border-r-2 border-white opacity-45 ${SEGMENT_STYLE[tone]} bar-stripes`}
+                    className={`h-full border-r-2 border-cream-light opacity-45 ${SEGMENT_STYLE[tone]} bar-stripes`}
                     style={{ width: `${((max - min) / max) * 100}%` }}
                   />
                 )}
@@ -474,14 +475,14 @@ function BarLegend() {
   return (
     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm" role="list" aria-label="Bar colors">
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-ink" /> School
+        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-ink" /> School
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-brand-red-dark" /> Clinical
+        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-brand-red-dark" /> Clinical
         training
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="bar-stripes inline-block h-3 w-6 rounded-sm bg-ink opacity-45" />{" "}
+        <span aria-hidden="true" className="bar-stripes inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-ink opacity-45" />{" "}
         Can take longer
       </li>
     </ul>
@@ -490,7 +491,7 @@ function BarLegend() {
 
 function CompareBars({ a, b }: { a: Career; b: Career }) {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+    <div className="au-card p-5 sm:p-8">
       <h2 className="font-display text-3xl font-bold">How long each road takes</h2>
       <p className="mt-1 text-ink/80">Years after high school, if each step follows the last.</p>
       {[a, b].map((c) => {
@@ -517,7 +518,7 @@ function AllCareersChart({ selectedId, onChoose }: { selectedId: string; onChoos
     return xMin - yMin || xMax - yMax || x.name.localeCompare(y.name);
   });
   return (
-    <section aria-labelledby={headingId} className="mt-12 rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+    <section aria-labelledby={headingId} className="au-card mt-12 p-5 sm:p-8">
       <h2 id={headingId} className="font-display text-3xl font-bold">
         Every career at a glance
       </h2>
@@ -533,8 +534,8 @@ function AllCareersChart({ selectedId, onChoose }: { selectedId: string; onChoos
                 aria-pressed={selected}
                 onClick={() => onChoose(c.id)}
                 className={
-                  "grid w-full grid-cols-1 items-center gap-1 rounded-2xl px-3 py-2 text-left sm:grid-cols-[13rem_1fr_4.5rem] sm:gap-3 motion-safe:transition-colors " +
-                  (selected ? "bg-brand-yellow" : "hover:bg-cream")
+                  "grid w-full grid-cols-1 items-center gap-1 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-3 py-2 text-left sm:grid-cols-[13rem_1fr_4.5rem] sm:gap-3 motion-safe:transition-colors " +
+                  (selected ? "bg-honey-light" : "hover:bg-blush")
                 }
               >
                 <span className="font-bold">
@@ -565,19 +566,19 @@ function AllCareersChart({ selectedId, onChoose }: { selectedId: string; onChoos
 function YearsBarMini({ career }: { career: Career }) {
   const steps = timedSteps(career);
   return (
-    <span aria-hidden="true" className="flex h-4 flex-1 overflow-hidden rounded-full bg-ink/10">
+    <span aria-hidden="true" className="flex h-4 flex-1 overflow-hidden rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-blush">
       {steps.map((s, i) => {
         const [min, max] = s.years!;
         const tone = s.kind === "training" ? "training" : "school";
         return (
           <span key={i} className="flex h-full" style={{ width: `${(max / SCALE_YEARS) * 100}%` }}>
             <span
-              className={`h-full border-r border-white ${SEGMENT_STYLE[tone]}`}
+              className={`h-full border-r border-cream-light ${SEGMENT_STYLE[tone]}`}
               style={{ width: `${(min / max) * 100}%` }}
             />
             {max > min && (
               <span
-                className={`bar-stripes h-full border-r border-white opacity-45 ${SEGMENT_STYLE[tone]}`}
+                className={`bar-stripes h-full border-r border-cream-light opacity-45 ${SEGMENT_STYLE[tone]}`}
                 style={{ width: `${((max - min) / max) * 100}%` }}
               />
             )}
@@ -598,7 +599,7 @@ function Refs({ ids }: { ids: Cited }) {
           {i > 0 && ","}
           <a
             href={`#source-${sourceNumber[id]}`}
-            className="text-brand-red-dark underline-offset-2 hover:underline"
+            className="text-rosewood underline-offset-2 hover:underline"
             aria-label={`Source ${sourceNumber[id]}: ${sources[id].publisher}`}
           >
             {sourceNumber[id]}
@@ -635,7 +636,7 @@ function SourceList() {
               {s.publisher}.{" "}
               <a
                 href={s.url}
-                className="break-words text-brand-red-dark underline underline-offset-2 hover:text-ink"
+                className="break-words text-rosewood underline underline-offset-2 hover:text-ink"
               >
                 {s.title}
               </a>

@@ -1,0 +1,20 @@
+---
+// One paragraph or list item of the vaccine page: its bold lead-in, its text (with any links) and
+// its source numbers.
+import Cites from "./Cites.astro";
+import type { Para } from "../../data/vaccineSafety";
+
+interface Props {
+  para: Para;
+  tag?: "p" | "li";
+}
+
+const { para, tag = "p" } = Astro.props;
+const Tag = tag;
+---
+
+<Tag>
+  {para.lead && <><b>{para.lead}</b>{" "}</>}
+  {para.text.map((part) => (typeof part === "string" ? part : <a href={part.href}>{part.text}</a>))}
+  <Cites ids={para.src} />
+</Tag>

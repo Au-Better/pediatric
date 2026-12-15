@@ -5,20 +5,54 @@
   --font-display: "Fredoka", sans-serif;
   --font-sans: "Nunito", sans-serif;
 
-  /* Palette taken from the reference site: red, yellow and cream, with near-black ink */
+  /*
+   * The one palette for the whole site. Every page, tool and reading-page style file takes its
+   * colours from here, so pages can't drift apart as new ones are added. Rules for using it:
+   * - Text is oxblood ("ink"), never black. Lighter text is ink at 75% or more (7 to 1 on cream).
+   * - Honey is the one accent: lines under titles, highlights, tags. Honey-light is for soft
+   *   fills such as notes and warnings. Honey alone is too faint on cream to carry meaning.
+   * - Bright red is for the logo, the home greeting and anything urgent; deep red for 911 boxes.
+   * - Rosewood fills the one main button on a screen and any chosen option.
+   * - Bright yellow belongs to the red Opinion pages only, where honey would be too faint.
+   */
   --color-cream: #f5eee1;
-  --color-ink: #1f1f1f;
+  --color-ink: #3a0f14;
+  --color-rosewood: #74222a;
+  --color-honey: #e2b04a;
+  --color-honey-light: #f6e3b4;
   --color-brand-red: #ed1d27;
   --color-brand-red-dark: #ba121b;
   --color-brand-yellow: #fddd5d;
   --color-white: #fff;
 
-  /* Softer tones for tools such as the dose calculator. Yellow is kept for warnings only. */
-  --color-cream-light: #faf6ee;
-  --color-line: #e6dfd2;
+  /* Softer tones. Lines and tints are the oxblood or rosewood at low strength, so they add no
+     new colour. Warnings are pale honey. */
+  --color-cream-light: #fffaf2;
+  --color-line: rgb(58 15 20 / 0.12);
+  --color-blush: rgb(116 34 42 / 0.07);
+  --color-blush-strong: rgb(116 34 42 / 0.13);
   --color-red-tint: #fbe6e4;
-  --color-warn: #fff6d6;
-  --color-warn-line: #f0d36a;
+  --color-warn: #fbf0d4;
+  --color-warn-line: #e2b04a;
+}
+
+/*
+ * Shapes, glows and motion shared by every page (the tools use the same values, see
+ * styles/tool-shell.css). Corners come in three sizes, small tags, controls and panels, each a
+ * soft leaf with one corner tucked in. Pointing at a control moves the tuck to the opposite
+ * corner.
+ */
+:root {
+  --au-shape-sm: 0.8rem 0.8rem 0.8rem 0.3rem;
+  --au-shape-sm-on: 0.8rem 0.3rem 0.8rem 0.8rem;
+  --au-shape: 1.25rem 1.25rem 1.25rem 0.45rem;
+  --au-shape-on: 1.25rem 0.45rem 1.25rem 1.25rem;
+  --au-shape-lg: 1.6rem 1.6rem 1.6rem 0.55rem;
+  --au-shape-lg-on: 1.6rem 0.55rem 1.6rem 1.6rem;
+  --au-sheen: linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%);
+  --au-sheen-shadow: 0 0.6rem 1.4rem -0.7rem rgb(78 20 27 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  --au-card-shadow: 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18);
+  --au-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html {
@@ -26,6 +60,18 @@ html {
   color: var(--color-ink);
   font-family: var(--font-sans);
   text-size-adjust: 100%;
+  accent-color: var(--color-rosewood);
+}
+
+html:not(.tone-inverted) ::selection {
+  background-color: var(--color-honey-light);
+  color: var(--color-ink);
+}
+
+/* Lighter text at 60% would be just under 4.5 to 1 in oxblood, so it is raised to 75% (7 to 1).
+   This sits outside the style layers on purpose, so it wins over the class itself. */
+.text-ink\/60 {
+  color: rgb(58 15 20 / 0.75);
 }
 
 body {
@@ -72,6 +118,25 @@ html.tone-inverted ::selection {
 /* The looping logo on an inverted page's "Under development" screen is drawn in cream. */
 html.tone-inverted .ab-loader .ab-ink {
   stroke: var(--color-cream);
+}
+
+/* Studio body text on the site's cream pages: the site's oxblood in place of the typography
+   plugin's greys, and links in rosewood (9 to 1 on cream), underlined. */
+.prose-au {
+  --tw-prose-body: rgb(58 15 20 / 0.88);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: rgb(58 15 20 / 0.8);
+  --tw-prose-links: var(--color-rosewood);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: rgb(58 15 20 / 0.75);
+  --tw-prose-bullets: var(--color-honey);
+  --tw-prose-hr: rgb(58 15 20 / 0.12);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-honey);
+  --tw-prose-captions: rgb(58 15 20 / 0.75);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: rgb(58 15 20 / 0.2);
+  --tw-prose-td-borders: rgb(58 15 20 / 0.1);
 }
 
 /* Studio body text on an inverted page: cream text, yellow links. */
@@ -244,5 +309,184 @@ html.tone-inverted .ab-loader .ab-ink {
   .sick-kid,
   .sick-kid-room {
     display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Shared building blocks for the site's main pages, matching the interactive tools' shell
+ * (styles/tool-shell.css), so the whole site is one family: no pills and no grey edges.
+ * They sit in the "components" layer, so a page's own Tailwind classes still apply on top.
+ *
+ * Contrast (WCAG AA asks 4.5 to 1 for text): oxblood on the blush tile is 13 to 1 or more; white
+ * on the rosewood glow is 8.3 to 1 at its lightest.
+ * ------------------------------------------------------------------------------------------- */
+@layer components {
+  /* A large tile that leads to another page: a blush leaf with an arrow mark at its end. */
+  .au-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 1rem 1rem 1rem 1.5rem;
+    border: 0;
+    border-radius: var(--au-shape-lg);
+    background-color: var(--color-blush);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color, background-position, box-shadow, border-radius, scale;
+    transition-duration: 0.15s, 0.15s, 0.4s, 0.2s, 0.35s, 0.15s;
+    transition-timing-function: var(--au-ease);
+  }
+  .au-tile:hover {
+    border-radius: var(--au-shape-lg-on);
+    background-color: var(--color-blush-strong);
+  }
+  .au-tile:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 3px;
+  }
+  /* The one tile that matters most on a screen glows rosewood. */
+  .au-tile-main {
+    color: #fff;
+    background: var(--au-sheen) 0% 0% / 160% 160%;
+    box-shadow: var(--au-sheen-shadow);
+  }
+  .au-tile-main:hover {
+    background-position: 100% 100%;
+  }
+
+  /* The small arrow mark inside a tile. */
+  .au-dot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem 0.7rem 0.7rem 0.25rem;
+    background: var(--color-blush-strong);
+    color: var(--color-rosewood);
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-radius 0.35s var(--au-ease),
+      translate 0.2s var(--au-ease);
+  }
+  .au-tile:hover > .au-dot,
+  .au-card-link:hover .au-dot {
+    border-radius: 0.7rem 0.25rem 0.7rem 0.7rem;
+    background: var(--color-rosewood);
+    color: #fff;
+    translate: 0.15rem 0;
+  }
+  .au-tile-main > .au-dot {
+    background: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+  .au-tile-main:hover > .au-dot {
+    background: rgb(255 255 255 / 0.26);
+  }
+
+  /* A card: a white leaf panel with a soft shadow, no edge. */
+  .au-card {
+    border: 0;
+    border-radius: var(--au-shape-lg);
+    background: #fff;
+    box-shadow: var(--au-card-shadow);
+  }
+  /* A card that is a link lifts a little when pointed at. */
+  .au-card-link {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      box-shadow 0.2s var(--au-ease),
+      translate 0.2s var(--au-ease),
+      border-radius 0.35s var(--au-ease);
+  }
+  .au-card-link:hover {
+    translate: 0 -2px;
+    border-radius: var(--au-shape-lg-on);
+    box-shadow: 0 1px 2px rgb(58 15 20 / 0.06), 0 1.2rem 2.4rem -0.9rem rgb(58 15 20 / 0.26);
+  }
+  .au-card-link:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 3px;
+  }
+
+  /* A small label, such as "Guide". */
+  .au-tag {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--au-shape-sm);
+    background: var(--color-honey-light);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* The short honey line under a page's title block, drawn in from the left as the page opens,
+     as on the tools. */
+  .au-rule {
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 1.5rem;
+    border-radius: 999px;
+    background: var(--color-honey);
+    transform-origin: left;
+    animation: au-draw 0.7s 0.25s var(--au-ease) backwards;
+  }
+
+  /* The page rises into place when it opens: the title first, then what follows. */
+  .au-rise {
+    animation: au-rise 0.6s var(--au-ease) backwards;
+  }
+  .au-rise-2 {
+    animation-delay: 0.08s;
+  }
+  .au-rise-3 {
+    animation-delay: 0.16s;
+  }
+
+  /* Buttons, links that look like buttons, and fold-out rows press in a little while held. */
+  :where(.au-tile, .au-card-link, button, summary, [role="button"]):active:not(:disabled) {
+    scale: 0.98;
+  }
+}
+
+@keyframes au-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes au-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-rule,
+  .au-rise {
+    animation: none;
+  }
+  .au-tile,
+  .au-dot,
+  .au-card-link {
+    transition-duration: 0s;
+  }
+  .au-tile:hover > .au-dot,
+  .au-card-link:hover,
+  :where(.au-tile, .au-card-link, button, summary, [role="button"]):active {
+    translate: none;
+    scale: none;
   }
 }

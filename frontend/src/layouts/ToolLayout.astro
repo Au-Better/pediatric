@@ -2,14 +2,15 @@
 // The interactive tools' own layout: the "tool shell". Every Studio page with an interactive tool
 // opens in it (see components/tools/ToolPage.astro), apart from the rest of the site's layout
 // (Layout.astro). It is built for phones first and kept to as little as possible: a back arrow
-// and the Au Better logo in the top middle, a slowly moving background, and the tool. Its design
-// rules are in styles/tool-shell.css.
+// and the Au Better logo in the top middle, a slowly moving background, the tool, and the site's
+// footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
 //
 // The <head> is the same SiteHead as every other page, so search engines, AI tools and link
 // previews see a tool page exactly as they did before it moved into this layout.
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SickKidButton from "../components/SickKidButton.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
@@ -79,7 +80,7 @@ const visualEditingEnabled =
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.2"
+            stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -96,6 +97,8 @@ const visualEditingEnabled =
       <main class="flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- The same footer as every other page, with the link to the terms of use. -->
+      <SiteFooter pages={pages} />
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
     </div>
 

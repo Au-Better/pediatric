@@ -83,7 +83,9 @@ export interface PageSummary {
     | "medicineCabinet"
     | "fluSeason"
     | "respiratoryVaccines"
-    | "contraception";
+    | "contraception"
+    | "vaccineSafety"
+    | "bellyPain";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;

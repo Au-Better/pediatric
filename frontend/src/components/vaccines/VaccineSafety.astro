@@ -1,0 +1,337 @@
+---
+// The vaccine side effects page for families, shown on the Studio page whose "Interactive tool" is
+// "Vaccine safety". The page's title and intro come from the Studio; everything below them comes
+// from data/vaccineSafety.ts, where every statement carries its sources. Sources are numbered in
+// the order they are listed there and shown at the end.
+import * as v from "../../data/vaccineSafety";
+import type { Para } from "../../data/vaccineSafety";
+import Cites from "./Cites.astro";
+import Paragraph from "./Paragraph.astro";
+import "../../styles/vaccine-safety.css";
+
+interface Props {
+  /** The address of the children's dose calculator page, when it is published. */
+  doseCalculatorHref?: string;
+}
+
+const { doseCalculatorHref } = Astro.props;
+
+const sourceNumber = new Map(v.SOURCES.map((s, i) => [s.id, i + 1]));
+const checkIds = (ids: string[]) =>
+  ids.forEach((id) => {
+    if (!sourceNumber.get(id)) throw new Error(`Unknown source id "${id}" in vaccineSafety content`);
+  });
+
+// Every cited id must be in the list (Cites checks that too), and every source listed is cited
+// somewhere, so the list at the end holds nothing unused.
+const cited = new Set<string>();
+const collect = (paras: (Para | undefined)[]) =>
+  paras.forEach((para) => para?.src?.forEach((id) => cited.add(id)));
+collect([
+  ...v.OPENING,
+  v.COMMON_INTRO,
+  v.HOME_CARE_INTRO,
+  ...v.COMMON_AFTER,
+  v.RARE_INTRO,
+  v.RARE_AFTER,
+  ...v.WHAT_IT_LOOKS_LIKE.flatMap((w) => w.paras),
+  ...v.VAERS_INTRO,
+  v.VAERS_LIMITS_INTRO,
+  ...v.VAERS_LIMITS,
+  v.VAERS_SO,
+  ...v.VAERS_AFTER,
+  v.VICP_NOT_PROOF,
+  ...v.VICP_TABLE_NOTES,
+  v.VICP_COVERED,
+  v.INJURY_TABLE_INTRO,
+  v.INJURY_TABLE_AFTER,
+  ...v.FILING_STEPS,
+  v.FILING_AFTER,
+]);
+v.RARE_REACTIONS.forEach((r) => r.src.forEach((id) => cited.add(id)));
+v.VAERS_REVIEWS.forEach((r) => r.src.forEach((id) => cited.add(id)));
+cited.add(v.VICP_REPORT.sourceId);
+checkIds([...cited]);
+const unused = v.SOURCES.filter((s) => !cited.has(s.id)).map((s) => s.id);
+if (unused.length) throw new Error(`vaccineSafety sources never cited: ${unused.join(", ")}`);
+
+// The 2006-2024 compensation table: its rows must add up to HRSA's own totals, and each row's
+// compensated count must be the sum of its three ways of resolving a claim.
+const rows = v.VICP_SINCE_2006;
+type CountKey = "doses" | "concession" | "court" | "settlement" | "compensated" | "dismissed";
+const sum = (key: CountKey) =>
+  rows.reduce((total, row) => total + row[key], 0);
+for (const key of Object.keys(v.VICP_SINCE_2006_TOTALS) as (keyof typeof v.VICP_SINCE_2006_TOTALS)[]) {
+  if (sum(key) !== v.VICP_SINCE_2006_TOTALS[key]) {
+    throw new Error(`VICP 2006-2024 ${key}: rows add to ${sum(key)}, HRSA's total is ${v.VICP_SINCE_2006_TOTALS[key]}`);
+  }
+}
+for (const row of rows) {
+  if (row.concession + row.court + row.settlement !== row.compensated) {
+    throw new Error(`VICP 2006-2024 ${row.vaccine}: compensated does not equal its three parts`);
+  }
+}
+
+const T = v.VICP_SINCE_2006_TOTALS;
+const shownRows = rows.filter((r) => r.shown);
+const otherRows = rows.filter((r) => !r.shown);
+const otherSum = (key: "doses" | "compensated" | "dismissed") =>
+  otherRows.reduce((total, row) => total + row[key], 0);
+const perMillion = (count: number, doses: number) => (count / doses) * 1_000_000;
+const overallPerMillion = perMillion(T.compensated, T.doses);
+const count = (n: number) => n.toLocaleString("en-US");
+const millionDoses = (n: number) =>
+  `${(n / 1_000_000).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} million`;
+const billions = (n: number, digits: number) => `$${(n / 1e9).toFixed(digits)} billion`;
+const millions = (n: number) => `$${Math.round(n / 1e6).toLocaleString("en-US")} million`;
+const share = (n: number) => `${Math.round((n / T.compensated) * 100)}%`;
+const resolution = [
+  { how: "Settlement (no finding that the vaccine caused the injury)", n: T.settlement },
+  { how: "HHS conceded the claim", n: T.concession },
+  { how: "Decided by the court", n: T.court },
+];
+const vt = v.VICP_TOTALS;
+const report = v.VICP_REPORT;
+---
+
+<div class="vs mx-auto max-w-3xl px-5 pb-16">
+  {v.OPENING.map((para) => <Paragraph para={para} />)}
+  <p class="disclaimer" role="note">{v.DISCLAIMER}</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#vs-common"><b>1</b>Common reactions</a>
+    <a href="#vs-rare"><b>2</b>Rare but serious reactions</a>
+    <a href="#vs-vaers"><b>3</b>VAERS reports</a>
+    <a href="#vs-vicp"><b>4</b>Compensation (VICP)</a>
+  </nav>
+
+  {/* 1. Common reactions */}
+  <section id="vs-common" class="card">
+    <h2>1. Common reactions and what to do at home</h2>
+    <Paragraph para={v.COMMON_INTRO} />
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">Vaccine</th><th scope="col">Mild reactions CDC lists</th></tr></thead>
+        <tbody>
+          {v.COMMON_REACTIONS.map((r) => <tr><td>{r.vaccine}</td><td>{r.reactions}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <Paragraph para={v.HOME_CARE_INTRO} />
+    <ul>
+      {
+        v.HOME_CARE.map((step, i) => (
+          <li>
+            {step}
+            {i === 2 && doseCalculatorHref && (
+              <>
+                {" "}If they say yes, the <a href={doseCalculatorHref}>children's dose calculator</a> on this
+                site gives the dose by weight.
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    {v.COMMON_AFTER.map((para) => <Paragraph para={para} />)}
+  </section>
+
+  {/* 2. Rare but serious reactions */}
+  <section id="vs-rare" class="card">
+    <h2>2. Rare but serious reactions</h2>
+    <Paragraph para={v.RARE_INTRO} />
+    <div class="scroll">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th scope="col">Reaction</th>
+            <th scope="col">Vaccine</th>
+            <th scope="col">How often</th>
+            <th scope="col">When it starts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            v.RARE_REACTIONS.map((r) => (
+              <tr>
+                <td>{r.reaction}</td>
+                <td>{r.vaccine}</td>
+                <td>
+                  {r.rate}
+                  <Cites ids={r.src} />
+                </td>
+                <td>{r.onset}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <Paragraph para={v.RARE_AFTER} />
+
+    <h3>What each one looks like, and what getting through it involves</h3>
+    {
+      v.WHAT_IT_LOOKS_LIKE.map((w) => (
+        <div class="reaction">
+          <h4>{w.title}</h4>
+          {w.paras.map((para) => <Paragraph para={para} />)}
+        </div>
+      ))
+    }
+  </section>
+
+  {/* 3. VAERS */}
+  <section id="vs-vaers" class="card">
+    <h2>3. VAERS, the government's early-warning system</h2>
+    {v.VAERS_INTRO.map((para) => <Paragraph para={para} />)}
+    <Paragraph para={v.VAERS_LIMITS_INTRO} />
+    <ul>
+      {v.VAERS_LIMITS.map((para) => <Paragraph para={para} tag="li" />)}
+    </ul>
+    <Paragraph para={v.VAERS_SO} />
+
+    <h3>What CDC found when it reviewed VAERS reports</h3>
+    <div class="scroll">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th scope="col">Vaccine</th>
+            <th scope="col">Years reviewed</th>
+            <th scope="col">Reports</th>
+            <th scope="col">Share serious</th>
+            <th scope="col">What CDC concluded</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            v.VAERS_REVIEWS.map((r) => (
+              <tr>
+                <td>{r.vaccine}</td>
+                <td>{r.years}</td>
+                <td>{r.reports}</td>
+                <td>{r.serious}</td>
+                <td>
+                  {r.conclusion}
+                  <Cites ids={r.src} />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    {v.VAERS_AFTER.map((para) => <Paragraph para={para} />)}
+  </section>
+
+  {/* 4. VICP */}
+  <section id="vs-vicp" class="card">
+    <h2>4. VICP, the federal compensation program</h2>
+    <p>
+      Since 1988, the National Vaccine Injury Compensation Program has paid about {billions(vt.awards, 2)} to
+      people who filed claims, plus about {millions(vt.attorneyFees)} in their attorneys' fees and costs.
+      Through {report.asOf}, {count(vt.filed)} claims were filed; of the {count(vt.adjudicated)} decided,{" "}
+      {count(vt.compensated)} were compensated and {count(vt.dismissed)} were dismissed. HRSA puts total
+      program outlays at about {billions(vt.outlays, 1)}.<Cites ids={[report.sourceId]} />
+    </p>
+    <Paragraph para={v.VICP_NOT_PROOF} />
+
+    <h3>How compensated claims were resolved (claims filed 2006-2024)</h3>
+    <div class="scroll">
+      <table class="stack narrow">
+        <thead><tr><th scope="col">How the claim was resolved</th><th scope="col">Claims</th><th scope="col">Share</th></tr></thead>
+        <tbody>
+          {resolution.map((r) => <tr><td>{r.how}</td><td class="num">{count(r.n)}</td><td class="num">{share(r.n)}</td></tr>)}
+          <tr class="total"><td>All compensated claims</td><td class="num">{count(T.compensated)}</td><td class="num">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <b>How often compensation happens.</b> From 2006 through 2024, about {(T.doses / 1e9).toFixed(2)} billion
+      doses of covered vaccines were distributed in the US and {count(T.compensated)} claims were compensated.
+      That is about {Math.round(overallPerMillion)} compensated claims per million doses.<Cites ids={[report.sourceId]} />
+    </p>
+
+    <h3>By vaccine (claims filed 2006-2024, all ages)</h3>
+    <div class="scroll">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th scope="col">Vaccine</th>
+            <th scope="col">Doses distributed</th>
+            <th scope="col">Compensated</th>
+            <th scope="col">Dismissed</th>
+            <th scope="col">Compensated per million doses</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            shownRows.map((r) => (
+              <tr>
+                <td>{r.vaccine}</td>
+                <td class="num">{millionDoses(r.doses)}</td>
+                <td class="num">{count(r.compensated)}</td>
+                <td class="num">{count(r.dismissed)}</td>
+                <td class="num">{perMillion(r.compensated, r.doses).toFixed(2)}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <td>Everything else in HRSA's table<span class="sub">Tetanus and Td shots, older vaccines, less-used combinations, and claims that name no vaccine</span></td>
+            <td class="num">{millionDoses(otherSum("doses"))}</td>
+            <td class="num">{count(otherSum("compensated"))}</td>
+            <td class="num">{count(otherSum("dismissed"))}</td>
+            <td class="num">Not worked out<span class="sub">some claims have no dose count</span></td>
+          </tr>
+          <tr class="total">
+            <td>All covered vaccines</td>
+            <td class="num">{millionDoses(T.doses)}</td>
+            <td class="num">{count(T.compensated)}</td>
+            <td class="num">{count(T.dismissed)}</td>
+            <td class="num">{overallPerMillion.toFixed(2)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {v.VICP_TABLE_NOTES.map((para) => <Paragraph para={para} />)}
+
+    <Paragraph para={v.VICP_COVERED} />
+    <Paragraph para={v.INJURY_TABLE_INTRO} />
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">Injury</th><th scope="col">Vaccine</th><th scope="col">Must start within</th></tr></thead>
+        <tbody>
+          {v.INJURY_TABLE.map((r) => <tr><td>{r.injury}</td><td>{r.vaccine}</td><td>{r.window}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <Paragraph para={v.INJURY_TABLE_AFTER} />
+
+    <h3>How a family files a claim</h3>
+    <ol class="steps">
+      {v.FILING_STEPS.map((para) => <Paragraph para={para} tag="li" />)}
+    </ol>
+    <Paragraph para={v.FILING_AFTER} />
+  </section>
+
+  <section class="refs" id="vs-sources">
+    <h2>Sources</h2>
+    <ol>
+      {
+        v.SOURCES.map((s) => (
+          <li id={`vs-src-${s.id}`}>
+            {s.cite}{/[.?]$/.test(s.cite) ? "" : "."}{" "}
+            <a href={s.url} rel="noopener">{s.title}</a>{/[.?]$/.test(s.title) ? "" : "."} {s.date}.
+            {s.pmid && <> PMID {s.pmid}.</>}
+            {s.doi && <> doi:{s.doi}.</>}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="note">
+      Study details are as listed in PubMed; DOI links go to the publisher. Government pages show the
+      date on the page, or the day it was read when the page has none. Compensation numbers are from
+      HRSA's report updated {report.asOf}.
+    </p>
+  </section>
+</div>

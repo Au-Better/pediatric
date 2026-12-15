@@ -85,7 +85,7 @@ export default function BankAccountsGuide() {
             {ACCOUNTS.map((a) => (
               <li
                 key={a.name}
-                className="grid content-start gap-2 rounded-[22px] bg-cream-light p-4"
+                className="grid content-start gap-2 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-4"
               >
                 <h3 className="font-display text-xl font-semibold">{a.name}</h3>
                 <dl className="grid gap-1.5 leading-snug">
@@ -384,7 +384,7 @@ function Out({
 }) {
   return (
     <div
-      className={`grid content-start gap-0.5 rounded-[18px] px-3.5 py-3 ${strong ? "bg-cream" : "bg-cream-light"}`}
+      className={`grid content-start gap-0.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-3.5 py-3 ${strong ? "bg-cream" : "bg-cream-light"}`}
     >
       <dt className="text-xs font-extrabold tracking-wide text-ink/80 uppercase">
         {label}

@@ -80,7 +80,7 @@ export function dotGrid(rate: Rate | null, cls: string): string {
   return `<span class="bc-dots ${cls}" aria-hidden="true">${dots}</span>`;
 }
 
-const CHEVRON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>`;
+const CHEVRON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
 
 export function renderContraceptionGuide(content: GuideContent, options: RenderOptions): string {
   const { METHODS, SOURCES } = content;
