@@ -47,8 +47,21 @@ collect([
   v.INJURY_TABLE_AFTER,
   ...v.FILING_STEPS,
   v.FILING_AFTER,
+  ...v.WITHOUT_INTRO,
+  ...v.WITHOUT_TABLE_AFTER,
+  v.DISEASES_INTRO,
+  v.DISEASES_AFTER,
+  v.RECENT_INTRO,
+  ...v.RECENT,
 ]);
-v.RARE_REACTIONS.forEach((r) => r.src.forEach((id) => cited.add(id)));
+v.RARE_REACTIONS.forEach((r) =>
+  [...r.src, ...r.withoutVaccine.src, ...(r.withoutVaccine.sameStudy?.src ?? [])].forEach((id) =>
+    cited.add(id),
+  ),
+);
+v.DISEASES.forEach((d) =>
+  [d.does, d.before, d.since].forEach((cell) => cell.src?.forEach((id) => cited.add(id))),
+);
 v.VAERS_REVIEWS.forEach((r) => r.src.forEach((id) => cited.add(id)));
 cited.add(v.VICP_REPORT.sourceId);
 checkIds([...cited]);
@@ -103,6 +116,7 @@ const report = v.VICP_REPORT;
     <a href="#vs-rare"><b>2</b>Rare but serious reactions</a>
     <a href="#vs-vaers"><b>3</b>VAERS reports</a>
     <a href="#vs-vicp"><b>4</b>Compensation (VICP)</a>
+    <a href="#vs-without"><b>5</b>Without the vaccine</a>
   </nav>
 
   {/* 1. Common reactions */}
@@ -312,6 +326,88 @@ const report = v.VICP_REPORT;
       {v.FILING_STEPS.map((para) => <Paragraph para={para} tag="li" />)}
     </ol>
     <Paragraph para={v.FILING_AFTER} />
+  </section>
+
+  {/* 5. Without the vaccine */}
+  <section id="vs-without" class="card">
+    <h2>5. What the diseases do without the vaccine</h2>
+    {v.WITHOUT_INTRO.map((para) => <Paragraph para={para} />)}
+
+    <h3>Each rare reaction next to the disease</h3>
+    <div class="scroll">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th scope="col">Reaction (vaccine)</th>
+            <th scope="col">After the vaccine</th>
+            <th scope="col">The same kind of harm from the disease</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            v.RARE_REACTIONS.map((r) => {
+              const w = r.withoutVaccine;
+              const vaccineSide = w.sameStudy ?? { text: r.rate, src: r.src };
+              return (
+                <tr>
+                  <td>
+                    {r.reaction}
+                    <span class="sub">{r.vaccine}</span>
+                  </td>
+                  <td>
+                    {vaccineSide.text}
+                    <Cites ids={vaccineSide.src} />
+                    {w.sameStudy && <span class="sub">Same study as the disease column</span>}
+                  </td>
+                  <td>
+                    <b>{w.disease}.</b> {w.text}
+                    <Cites ids={w.src} />
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    {v.WITHOUT_TABLE_AFTER.map((para) => <Paragraph para={para} />)}
+
+    <h3>What each disease does</h3>
+    <Paragraph para={v.DISEASES_INTRO} />
+    <div class="scroll">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th scope="col">Disease</th>
+            <th scope="col">What it can do</th>
+            <th scope="col">US before the vaccine</th>
+            <th scope="col">US since</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            v.DISEASES.map((d) => (
+              <tr>
+                <td>{d.disease}</td>
+                {[d.does, d.before, d.since].map((cell) => (
+                  <td>
+                    {cell.text}
+                    <Cites ids={cell.src} />
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <Paragraph para={v.DISEASES_AFTER} />
+
+    <h3>What it looks like when children are not protected, 2024-2026</h3>
+    <Paragraph para={v.RECENT_INTRO} />
+    <ul>
+      {v.RECENT.map((para) => <Paragraph para={para} tag="li" />)}
+    </ul>
   </section>
 
   <section class="refs" id="vs-sources">
