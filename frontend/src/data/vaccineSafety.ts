@@ -1141,7 +1141,7 @@ export const DISEASES: DiseaseRow[] = [
   {
     disease: "Chickenpox (varicella)",
     does: {
-      text: "Skin infections, pneumonia and, rarely, low platelets. Brain swelling (encephalitis) in about 1 in 50,000 unvaccinated children, and death in about 1 in 100,000 children ages 1 to 14.",
+      text: "Skin infections, pneumonia and, rarely, low platelets. Brain swelling (encephalitis) in about 1 in 50,000 unvaccinated children, and death in about 1 in 100,000 children ages 1 to 14 who get it.",
       src: ["pinkVaricella"],
     },
     before: {
@@ -1156,7 +1156,7 @@ export const DISEASES: DiseaseRow[] = [
   {
     disease: "Hib",
     does: {
-      text: "Meningitis in 50% to 65% of cases before the vaccine. 3% to 6% of children die, and 15% to 30% of survivors have hearing loss or other nerve damage.",
+      text: "Meningitis in 50% to 65% of cases before the vaccine. 3% to 6% of people who get it die, and 15% to 30% of survivors have hearing loss or other nerve damage.",
       src: ["pinkHib"],
     },
     before: {
@@ -1235,7 +1235,7 @@ export const DISEASES: DiseaseRow[] = [
       src: ["pinkTetanus"],
     },
     before: {
-      text: "500 to 600 reported cases a year in the 1940s.",
+      text: "500 to 600 reported cases a year in the late 1940s, when the vaccine became routine for children.",
       src: ["pinkTetanus"],
     },
     since: {
@@ -1802,7 +1802,7 @@ export const SOURCES: Source[] = [
   {
     id: "fluview2026w39",
     cite: "CDC, FluView",
-    title: "Weekly US Influenza Surveillance Report, week 39",
+    title: "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
     date: "October 9, 2026",
     url: "https://www.cdc.gov/fluview/surveillance/2026-week-39.html",
   },
