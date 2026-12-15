@@ -200,11 +200,11 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Vaccine side effects: what the data show",
     description:
-      "Vaccine side effects for parents: the common mild reactions and what to do at home, the rare serious ones with how often they happen and what care looks like, what VAERS reports can and cannot show, and the federal Vaccine Injury Compensation Program's numbers and how to file a claim.",
+      "Vaccine side effects for parents: the common mild reactions and what to do at home, the rare serious ones with how often they happen and what care looks like, what VAERS reports can and cannot show, the federal Vaccine Injury Compensation Program's numbers and how to file a claim, and what the diseases themselves do without the vaccine.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
+    contentUpdated: "2026-12-15",
     onToolsPage: false,
     citations: () =>
       VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
