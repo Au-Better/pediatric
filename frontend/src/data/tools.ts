@@ -88,7 +88,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "See a resident's or attending's monthly pay, what comes out for taxes, retirement and insurance, and what's left to spend.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-14",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
   },
   billTracker: {

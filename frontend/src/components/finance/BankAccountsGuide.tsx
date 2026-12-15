@@ -4,7 +4,7 @@
 // Federal Reserve (see the source ids next to each section).
 
 import { useId, useState } from "react";
-import { FEDERAL } from "../../data/finance/paycheck";
+import { LATEST_TAX_YEAR, TAX_YEARS } from "../../data/finance/paycheck";
 import {
   EducationalNote,
   More,
@@ -65,7 +65,12 @@ const ACCOUNTS: Account[] = [
   },
 ];
 
-const FEDERAL_RATES = [...new Set(FEDERAL.brackets.single.map((b) => b.rate))];
+// The federal rates are the same in every year the paycheck tool has; only the brackets move.
+const FEDERAL_RATES = [
+  ...new Set(
+    TAX_YEARS[LATEST_TAX_YEAR].federal.brackets.single.map((b) => b.rate),
+  ),
+];
 
 export default function BankAccountsGuide() {
   return (
