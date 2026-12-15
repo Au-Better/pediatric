@@ -73,9 +73,9 @@
 }
 
 /* ---------------------------------------------------------------------------------------------
- * The moving background: two soft glows that drift, and the Au Better growth rings spreading out
- * from behind the logo, breathing slowly. It sits behind everything and takes no taps. It is
- * faint on purpose: oxblood lines at 7% and pale tints, so text over it keeps its full contrast.
+ * The moving background: two soft glows that drift. It sits behind everything and takes no taps.
+ * It is faint on purpose, pale tints only, so text over it keeps its full contrast. (It once had
+ * growth rings too; they came off every page on Dec 15 at Jake's ask, as they were distracting.)
  * ------------------------------------------------------------------------------------------- */
 .ts-backdrop {
   position: fixed;
@@ -111,59 +111,6 @@
 @keyframes ts-drift-b {
   to {
     transform: translate(12vmax, -12vmax) scale(1.08);
-  }
-}
-
-/* The rings are centred on the logo in the header, so they seem to grow out of it. */
-.ts-rings {
-  position: absolute;
-  top: calc(var(--ts-bar-height) / 2);
-  left: 50%;
-  width: max(150vmin, 56rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  animation: ts-turn 160s linear infinite;
-}
-.ts-rings svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  animation: ts-breathe 10s ease-in-out infinite;
-}
-.ts-rings path {
-  fill: none;
-  stroke: var(--ts-ink);
-  stroke-opacity: 0.07;
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-/* The inner ring leads, so each breath ripples outward, ring by ring. Negative delays start the
-   rings mid-breath, so nothing pops in when the page opens. */
-.ts-rings svg:nth-child(1) {
-  animation-delay: -3.6s;
-}
-.ts-rings svg:nth-child(2) {
-  animation-delay: -2.4s;
-}
-.ts-rings svg:nth-child(3) {
-  animation-delay: -1.2s;
-}
-@keyframes ts-breathe {
-  0%,
-  100% {
-    transform: scale(0.96);
-  }
-  50% {
-    transform: scale(1.03);
-  }
-}
-@keyframes ts-turn {
-  to {
-    rotate: 360deg;
   }
 }
 
@@ -365,8 +312,7 @@
 
 /* ---------------------------------------------------------------------------------------------
  * The tools' controls: buttons, choices, fields and cards. No pills and no grey edges. Each
- * control is a soft, leaf-like tile with one corner tucked in, a shape borrowed from the growth
- * rings and contour lines behind the page. Pointing at a control, or choosing it, moves the tuck
+ * control is a soft, leaf-like tile with one corner tucked in. Pointing at a control, or choosing it, moves the tuck
  * to the opposite corner, so the tile seems to turn and ripple as you use it. Controls waiting
  * to be chosen sit on a soft blush of the oxblood. A chosen option and the main button on each
  * step glow with a deep rosewood-to-oxblood gradient under white text. Every text colour here
@@ -532,8 +478,6 @@
  * ------------------------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .ts-glow,
-  .ts-rings,
-  .ts-rings svg,
   .ts-rise,
   .ts-rule {
     animation: none;

@@ -80,7 +80,7 @@ const visualEditingEnabled =
     <VisualEditing enabled={visualEditingEnabled} />
     <div class="flex min-h-dvh flex-col">
       <!-- relative z-50: the header, and the menu panel that drops down from it, stay above
-           everything on the page below it, including the growth rings behind page headings. -->
+           everything on the page below it. -->
       <header class="site-header relative z-50 flex items-center justify-between gap-4 px-5 py-4">
         <a
           href="/"
@@ -106,7 +106,7 @@ const visualEditingEnabled =
         <SiteMenu inverted={inverted} />
       </header>
       {sickKidHref && <SickKidButton href={sickKidHref} tone={inverted ? "inverted" : "main"} />}
-      <!-- isolate: decoration placed behind the page (the growth rings behind headings) sits
+      <!-- isolate: any decoration placed behind the page sits
            under all of the page's text, buttons and tools, and never above them.
            overflow-x-clip: such decoration that runs past the screen's side edges is cut off there
            instead of making the page scroll sideways. -->
