@@ -9,7 +9,7 @@ import * as content from "../../data/respiratoryVaccines";
 import type { RvLinkKey } from "../../data/respiratoryVaccines";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderRespiratoryVaccines } from "./renderRespiratoryVaccines";
-import "./respiratoryVaccines.css";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 

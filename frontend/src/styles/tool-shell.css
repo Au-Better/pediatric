@@ -298,7 +298,8 @@
   color: rgb(58 15 20 / 0.75);
 }
 
-/* The page rises into place when it opens: the title first, then the tool. */
+/* The page rises into place when it opens: the title first, then the tool. It only moves, it
+   doesn't fade in, so the page's main text counts as shown at once (see .au-rise in global.css). */
 .ts-rise {
   animation: ts-rise 0.6s var(--ts-ease) backwards;
 }
@@ -310,7 +311,6 @@
 }
 @keyframes ts-rise {
   from {
-    opacity: 0;
     transform: translateY(1rem);
   }
 }

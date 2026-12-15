@@ -17,6 +17,7 @@ import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
+import { guideStylesheets } from "../styles/guideStylesheets";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 import { formatDay } from "../utils/seo";
@@ -54,7 +55,11 @@ const moneyFlowLinks = showsMoneyFlow
   : {};
 ---
 
-<Layout {...pageHeadProps(page, pages)} pages={pages}>
+<Layout
+  {...pageHeadProps(page, pages)}
+  pages={pages}
+  stylesheets={underDevelopment ? [] : guideStylesheets(page.tool)}
+>
   {
     underDevelopment ? (
       <UnderDevelopment
