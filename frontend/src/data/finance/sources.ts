@@ -21,6 +21,14 @@ export const financeSources = {
     url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
     accessed: READ,
   },
+  // Federal income tax, 2027
+  irsTax2027: {
+    publisher: "IRS",
+    title:
+      "IRS releases tax inflation adjustments for tax year 2027 (IR-2026-133, Nov. 5, 2026, Rev. Proc. 2026-35)",
+    url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    accessed: "2026-12-15",
+  },
   // Payroll taxes
   irsTc751: {
     publisher: "IRS",
@@ -34,6 +42,13 @@ export const financeSources = {
       "Cost-of-Living Increase and Other Determinations for 2026 (Nov. 3, 2025)",
     url: "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf",
     accessed: READ,
+  },
+  ssaWageBase2027: {
+    publisher: "Social Security Administration (Federal Register)",
+    title:
+      "Cost-of-Living Increase and Other Determinations for 2027 (Oct. 26, 2026)",
+    url: "https://public-inspection.federalregister.gov/2026-21796.pdf",
+    accessed: "2026-12-15",
   },
   irsTc424: {
     publisher: "IRS",
