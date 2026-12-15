@@ -62,6 +62,7 @@ export default defineType({
           {title: 'Respiratory vaccines (RSV, flu, COVID-19, pneumococcal)', value: 'respiratoryVaccines'},
           {title: 'Vaccine safety (side effects, VAERS and VICP)', value: 'vaccineSafety'},
           {title: 'Belly pain (scrolling drawing of common causes)', value: 'bellyPain'},
+          {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
         ],
       },
     }),
