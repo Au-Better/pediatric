@@ -11,6 +11,7 @@ import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
+import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -221,6 +222,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: true,
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  constipation: {
+    kind: "guide",
+    fallbackTitle: "Constipation in children",
+    description:
+      "How constipation starts in children (the holding cycle), what it can lead to (a stretched rectum, overflow soiling, wetting and urinary infections, pain and tears), the rarer causes and warning signs, and how treatment is fitted to each child, shown on a drawing of the large bowel that follows along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-15",
+    onToolsPage: false,
+    citations: () =>
+      CONSTIPATION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",
