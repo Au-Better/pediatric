@@ -4,6 +4,7 @@
 import * as C from "../../data/fluSeason";
 import type { FluLine, FluLinkKey } from "../../data/fluSeason";
 import type { SeasonBox } from "./seasonBox";
+import { lineIcon } from "../icons";
 
 export interface RenderOptions {
   /** Where each linked page lives, or null while that page isn't live (its link is left out). */
@@ -18,7 +19,7 @@ const esc = (s: string) =>
 /** Escapes text and turns **words** into bold. */
 const rich = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
-// Simple line drawings, one per section, in the page's red.
+// Simple line drawings, one per section, in the site's one icon style (components/icons.ts).
 const ICON: Record<string, string> = {
   compare: `<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>`,
   shield: `<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>`,
@@ -31,10 +32,9 @@ const ICON: Record<string, string> = {
   bell: `<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>`,
   book: `<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>`,
 };
-const icon = (name: string) =>
-  `<svg class="fs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</svg>`;
+const icon = (name: string) => lineIcon(ICON[name], 'class="fs-icon"');
 
-const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>`;
+const ARROW = lineIcon(`<path d="M12 4v15M6 13l6 6 6-6"/>`);
 
 export function renderFluSeason(opts: RenderOptions): string {
   const season: SeasonBox = opts.season ?? { asOf: C.SEASON_NOW.asOf, lines: C.SEASON_NOW.lines };

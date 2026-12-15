@@ -17,7 +17,7 @@ const { page, part } = Astro.props;
 {
   part === "image" && page.mainImage && (
     <img
-      class="mt-8 w-full rounded-3xl object-cover"
+      class="mt-8 w-full rounded-[1.6rem_1.6rem_1.6rem_0.55rem] object-cover"
       src={urlFor(page.mainImage).width(1200).auto("format").quality(85).url()}
       width={page.mainImage.width}
       height={page.mainImage.height}
@@ -27,7 +27,7 @@ const { page, part } = Astro.props;
 }
 {
   part === "body" && page.body && (
-    <div class="prose prose-lg mt-10 max-w-none prose-a:text-brand-red">
+    <div class="prose prose-au prose-lg mt-10 max-w-none">
       <PortableText value={page.body} components={{ type: { code: CodeBlock } }} />
     </div>
   )

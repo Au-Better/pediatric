@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   <button
     type="button"
     class:list={[
-      "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+      "flex h-12 w-12 cursor-pointer items-center justify-center rounded-[1.25rem_1.25rem_1.25rem_0.45rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
       inverted
         ? "text-cream hover:bg-cream/15 focus-visible:outline-cream"
         : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
@@ -42,7 +42,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2.25"
+      stroke-width="2"
       stroke-linecap="round"
       aria-hidden="true"
       focusable="false"
@@ -56,8 +56,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   <nav
     id="site-menu-panel"
     class:list={[
-      "absolute top-full right-0 z-50 mt-2 min-w-48 rounded-3xl border-2 p-2 shadow-lg",
-      inverted ? "border-cream bg-brand-red-dark" : "border-brand-red bg-cream",
+      "absolute top-full right-0 z-50 mt-2 min-w-48 rounded-[1.6rem_0.55rem_1.6rem_1.6rem] p-2",
+      inverted ? "border-2 border-cream bg-brand-red-dark shadow-lg" : "au-card",
     ]}
     aria-label="Site menu"
     hidden
@@ -70,10 +70,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
             <a
               href={link.href}
               class:list={[
-                "block rounded-2xl px-5 py-3 font-display text-xl font-semibold whitespace-nowrap no-underline transition-colors focus-visible:outline-none",
+                "block rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-5 py-3 font-display text-xl font-semibold whitespace-nowrap no-underline transition-colors focus-visible:outline-none",
                 inverted
                   ? "text-cream hover:bg-cream hover:text-brand-red-dark focus-visible:bg-cream focus-visible:text-brand-red-dark"
-                  : "text-brand-red hover:bg-brand-red hover:text-cream focus-visible:bg-brand-red focus-visible:text-cream",
+                  : "text-ink hover:bg-blush-strong focus-visible:bg-blush-strong aria-[current=page]:bg-blush",
               ]}
               aria-current={currentPath === link.href ? "page" : undefined}
             >

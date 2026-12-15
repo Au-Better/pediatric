@@ -2,10 +2,10 @@
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SickKidButton from "../components/SickKidButton.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import type { HeadProps } from "../utils/pageHead";
-import { pagePath, type PageSummary } from "../utils/sanity";
-import { siteDay } from "../utils/siteTime";
+import type { PageSummary } from "../utils/sanity";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 
 interface Props extends HeadProps {
@@ -29,12 +29,6 @@ const { inverted = false, pages, sickKidButton = true, ...head } = Astro.props;
 
 // The "My kid is sick" button in the bottom right corner, on most pages (utils/sickKidButton.ts).
 const sickKidHref = sickKidButton ? sickKidButtonHref(Astro.url.pathname, pages) : undefined;
-
-// The footer's year, in the site's own time zone, and its link to the terms of use. Pages that
-// load the Studio's page list follow the terms page wherever it is; the others use its address.
-const year = siteDay().slice(0, 4);
-const termsPage = pages?.find((p) => p.slug === "terms-of-use");
-const termsHref = termsPage && pages ? pagePath(termsPage, pages) : "/terms-of-use";
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -112,27 +106,9 @@ const visualEditingEnabled =
       <main class="isolate flex-1 overflow-x-clip">
         <slot />
       </main>
-      <!-- The footer: the copyright line and a link to the terms of use ("Before we begin..."). -->
-      <footer class="flex justify-end px-5 py-6">
-        <p
-          class:list={[
-            "flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-sm",
-            inverted ? "text-cream/90" : "text-ink/70",
-          ]}
-        >
-          <span>© {year} Au Better</span>
-          <span aria-hidden="true">·</span>
-          <a
-            href={termsHref}
-            class:list={[
-              "underline underline-offset-2 hover:decoration-2",
-              inverted ? "text-cream/90" : "text-ink/70",
-            ]}
-          >
-            Terms of use
-          </a>
-        </p>
-      </footer>
+      <!-- The footer: the copyright line and a link to the terms of use, the same on every page,
+           tools included (components/SiteFooter.astro). -->
+      <SiteFooter inverted={inverted} pages={pages} />
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
     </div>
   </body>
