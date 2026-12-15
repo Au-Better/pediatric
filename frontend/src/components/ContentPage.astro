@@ -10,6 +10,7 @@ import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
+import Constipation from "./constipation/Constipation.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
@@ -99,6 +100,7 @@ const moneyFlowLinks = showsMoneyFlow
           <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
         )}
         {page.tool === "bellyPain" && <BellyPain />}
+        {page.tool === "constipation" && <Constipation />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
         {updatedDay && (

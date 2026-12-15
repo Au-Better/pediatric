@@ -1,0 +1,109 @@
+/*
+ * The constipation page (components/constipation/Constipation.astro), built like the belly pain
+ * page (styles/belly-pain.css): a scrolling story with a pinned drawing of the large bowel.
+ * Everything is scoped under .cp. Colours, shapes and shadows are the site's one palette
+ * (styles/global.css); each var() keeps the same value as its fallback. The drawing's own skin
+ * tones are soft rosewood tints, and the part in focus turns honey. Deep red is kept for "go now".
+ */
+.cp {
+  --fg: var(--color-ink, #3a0f14);
+  --soft: rgb(58 15 20 / 0.75);
+  --bg: var(--color-cream, #f5eee1);
+  --card: #fff;
+  --blush: var(--color-blush, rgb(116 34 42 / 0.07));
+  --fill: var(--color-rosewood, #74222a);
+  --hon: var(--color-honey, #e2b04a);
+  --red: var(--color-brand-red-dark, #ba121b);
+  --red-t: var(--color-red-tint, #fbe6e4);
+  --org: #ecc9bd;
+  --orl: #b0646b;
+  --org2: #dba79c;
+  --body: var(--color-cream-light, #fffaf2);
+  --bodyl: rgb(58 15 20 / 0.18);
+  --stool: #8a5a3a;
+  --stool-d: #5a3722;
+  --stool-l: #b98a5e;
+  --shape: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.cp *, .cp *::before, .cp *::after { box-sizing: border-box; min-width: 0; }
+.cp h2, .cp h3 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; line-height: 1.08; margin: 0; }
+.cp a { color: var(--fill); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cp sup.c { font-size: 0.68em; line-height: 0; }
+.cp sup.c a { text-decoration: none; padding: 0 1px; }
+.cp-cue { margin: -1.5rem 0 0.5rem; font-weight: 700; font-size: 15px; color: var(--soft); }
+
+.cp-story { position: relative; }
+/* The drawing stays pinned and keeps to its own box, so a zoom never spills onto the text. */
+.cp .fig { position: sticky; top: 0; z-index: 3; height: 46svh; background: var(--bg); display: flex; flex-direction: column; padding: 8px 0 0; }
+.cp .fig::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 22px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.cp .stage { flex: 1; position: relative; min-height: 0; overflow: hidden; clip-path: inset(0); }
+.cp svg#cp-gut { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.cp .cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 4px; font-size: 15px; }
+.cp .cap b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 18px; }
+.cp .dots { display: flex; gap: 5px; flex: none; }
+.cp .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--bodyl); transition: background 0.3s, transform 0.3s; }
+.cp .dots i.on { background: var(--fill); transform: scale(1.3); }
+
+.cp .steps { position: relative; z-index: 1; padding: 4svh 0 34svh; }
+.cp .step { margin: 0 0 52svh; }
+.cp .step:last-child { margin-bottom: 0; }
+.cp .card { background: var(--card); border-radius: var(--shape); padding: 22px 22px 20px; box-shadow: var(--shadow); max-width: 34rem; }
+.cp .card h2 { font-size: clamp(26px, 5vw, 32px); color: var(--fg); }
+.cp .tag { display: block; color: var(--soft); font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+.cp .card p { margin: 12px 0 0; }
+.cp .flag { margin-top: 16px; background: var(--red-t); border-radius: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem); padding: 12px 14px; font-size: 16px; }
+.cp .flag strong { color: var(--red); }
+.cp .flag.call { background: var(--blush); }
+.cp .flag.call strong { color: var(--fill); }
+.cp .card.go { background: var(--red-t); }
+.cp .card.go h2 { color: var(--red); }
+.cp .card ul { margin: 12px 0 0; padding-left: 1.15em; list-style: disc; }
+.cp .card li { margin: 6px 0; }
+.cp .card h3 { font-size: 22px; margin: 22px 0 0; color: var(--fill); }
+
+@media (min-width: 820px) {
+  .cp-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4vw; }
+  .cp .fig { grid-column: 2; grid-row: 1; align-self: start; height: 100svh; padding: 4svh 0 max(3svh, 5.5rem); } /* keeps the caption above the "My kid is sick" button */
+  .cp .fig::after { display: none; }
+  .cp .steps { grid-column: 1; grid-row: 1; padding: 30svh 0 40svh; }
+  .cp .step { margin-bottom: 70svh; }
+}
+
+/* The drawing. Parts fade back when another is in focus; the one in focus turns honey. */
+#cp-gut .f { fill: var(--org); stroke: var(--orl); stroke-width: 2; }
+#cp-gut .s { fill: none; stroke: var(--org2); stroke-linecap: round; stroke-linejoin: round; }
+#cp-gut .organ { transition: opacity 0.55s; }
+#cp-gut .organ :is(.f, .s) { transition: fill 0.55s, stroke 0.55s; }
+#cp-gut.focus .organ { opacity: 0.22; }
+#cp-gut.focus .organ.on { opacity: 1; }
+#cp-gut .organ.on .f { fill: var(--hon); stroke: #a8771b; }
+#cp-gut .organ.on .s { stroke: var(--hon); }
+#cp-gut .bodyline { fill: var(--body); stroke: var(--bodyl); stroke-width: 2; }
+/* Stool, water and movement marks: hidden until a step's data-show names them. */
+#cp-gut .layer { opacity: 0; transition: opacity 0.55s; }
+#cp-gut .layer.show { opacity: 1; }
+#cp-gut .stool { fill: var(--stool); }
+#cp-gut .stool-d { fill: var(--stool-d); }
+#cp-gut .stool-l { fill: none; stroke: var(--stool-l); stroke-linecap: round; }
+#cp-gut .mark { fill: none; stroke: var(--fill); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#cp-gut .drop { fill: var(--body); stroke: var(--orl); stroke-width: 1.5; }
+#cp-gut .wide { fill: var(--hon); stroke: #a8771b; stroke-width: 2; }
+#cp-gut .tear { fill: none; stroke: var(--fill); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cp-sources { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-line, rgb(58 15 20 / 0.12)); font-size: 0.85rem; }
+.cp-sources h2 { font-size: 1.3rem; margin-bottom: 10px; }
+.cp-sources ol { margin: 0; padding-left: 1.4rem; list-style: decimal; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.cp-sources li:target { background: var(--color-warn, #fbf0d4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cp *, #cp-gut * { transition: none !important; animation: none !important; }
+}
+@media print {
+  .cp .fig { display: none; }
+  .cp .step { margin: 0 0 16px; }
+  .cp .steps { padding: 0; }
+}

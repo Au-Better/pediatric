@@ -1,0 +1,399 @@
+---
+// The scrolling constipation page for families, built like the belly pain page
+// (components/belly/BellyPain.astro) and shown on the Studio page whose "Interactive tool" is
+// "Constipation (scrolling drawing)". The title and intro come from the Studio. Below them a
+// drawing of the large bowel stays pinned (beside the text on a computer, above it on a phone)
+// while the reader scrolls: the parts each step names (its data-organs) turn honey and the drawing
+// zooms to them, and the stool, water and movement marks each step names (its data-show) fade in.
+// Sources are in data/constipation.ts and are numbered in the order listed there. Links to other
+// pages are found by their Studio page, so they follow a page if it moves; a link to a page that
+// isn't live is left as plain text.
+import Cites from "./Cites.astro";
+import { SOURCES } from "../../data/constipation";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+const cabinetHref = hrefOf(pages.find((p) => p.tool === "medicineCabinet"));
+const bellyHref = hrefOf(pages.find((p) => p.tool === "bellyPain"));
+
+// A small water drop, centred on x, y.
+const drop = (x: number, y: number) =>
+  `M${x} ${y - 7}C${x + 6} ${y} ${x + 5} ${y + 5} ${x} ${y + 5}C${x - 5} ${y + 5} ${x - 6} ${y} ${x} ${y - 7}Z`;
+---
+
+<div class="cp mx-auto max-w-6xl px-5 pb-16" data-constipation>
+  <p class="cp-cue">Scroll down to follow the drawing.</p>
+  <div class="cp-story">
+  <div class="fig" id="cp-fig" aria-hidden="true">
+    <div class="stage">
+      <svg id="cp-gut" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
+        <!-- A front view of the lower belly. Parts a step can light up are groups with ids cp- and
+             the name its data-organs uses (spine, small-bowel, colon, sigmoid, rectum, anus,
+             bladder); the marks a step can show are groups with class "layer" and the name its
+             data-show uses (soft, hard, wide, mass, leak, water, wave, squeeze, tear). -->
+        <path class="bodyline" d="M44 8H256Q286 8 286 38V318Q286 366 236 374L184 384Q166 388 150 388Q134 388 116 384L64 374Q14 366 14 318V38Q14 8 44 8Z"/>
+        <g id="cp-spine" class="organ">
+          {[92, 112, 132, 152, 172, 192, 212].map((y) => <rect class="f" x="139" y={y} width="22" height="13" rx="4"/>)}
+          <path class="f" d="M136 234H164L158 282Q150 292 142 282Z"/>
+        </g>
+        <g id="cp-small-bowel" class="organ">
+          <path class="s" stroke-width="9" d="M110 108C150 100 192 106 190 122C188 138 112 128 110 146C108 164 190 156 190 174C190 192 114 184 112 202C110 218 170 216 186 226"/>
+        </g>
+        <g id="cp-colon" class="organ">
+          <path class="s" stroke-width="26" d="M70 250V84Q70 60 94 60H206Q230 60 230 84V232"/>
+          <path class="s" stroke-width="32" d="M70 252V262"/>
+        </g>
+        <g id="cp-sigmoid" class="organ">
+          <path class="s" stroke-width="24" d="M230 232Q232 282 198 288Q160 294 152 310"/>
+        </g>
+        <g id="cp-rectum" class="organ">
+          <path class="s" stroke-width="30" d="M152 310V348"/>
+        </g>
+        <g id="cp-anus" class="organ">
+          <path class="s" stroke-width="12" d="M152 350V368"/>
+        </g>
+        <g id="cp-wide" class="layer">
+          <ellipse class="wide" cx="152" cy="330" rx="34" ry="30"/>
+        </g>
+        <g id="cp-bladder" class="organ">
+          <ellipse class="f" cx="102" cy="324" rx="25" ry="18"/>
+        </g>
+        <g id="cp-soft" class="layer">
+          <ellipse class="stool" cx="70" cy="214" rx="8" ry="11"/>
+          <ellipse class="stool" cx="70" cy="122" rx="8" ry="11"/>
+          <ellipse class="stool" cx="150" cy="60" rx="11" ry="8"/>
+          <ellipse class="stool" cx="230" cy="150" rx="8" ry="11"/>
+          <ellipse class="stool" cx="212" cy="282" rx="10" ry="7"/>
+          <ellipse class="stool" cx="152" cy="328" rx="8" ry="10"/>
+        </g>
+        <g id="cp-hard" class="layer">
+          {[[226, 140], [234, 152], [227, 164], [233, 186], [226, 198], [231, 212], [222, 268], [212, 280], [200, 286], [186, 290], [150, 316], [156, 328], [148, 338]].map(([x, y]) => <circle class="stool-d" cx={x} cy={y} r="5.5"/>)}
+        </g>
+        <g id="cp-mass" class="layer">
+          <ellipse class="stool-d" cx="152" cy="330" rx="24" ry="22"/>
+          <path class="stool-l" stroke-width="2" d="M138 322Q150 316 164 324M140 338Q152 332 166 340"/>
+        </g>
+        <g id="cp-leak" class="layer">
+          <path class="stool-l" stroke-width="4" d="M134 342Q138 356 147 360Q153 366 151 378"/>
+          <ellipse class="stool" cx="151" cy="383" rx="3" ry="4"/>
+        </g>
+        <g id="cp-water" class="layer">
+          {[[204, 110], [204, 196], [118, 86], [182, 86], [96, 168], [96, 232]].map(([x, y]) => <path class="drop" d={drop(x, y)}/>)}
+        </g>
+        <g id="cp-wave" class="layer">
+          <path class="mark" d="M38 214L44 206L50 214M38 140L44 132L50 140M116 30L124 36L116 42M176 30L184 36L176 42M250 120L256 128L262 120M250 194L256 202L262 194"/>
+        </g>
+        <g id="cp-squeeze" class="layer">
+          <path class="mark" d="M134 352Q141 360 134 368M170 352Q163 360 170 368M126 360H132M172 360H178"/>
+        </g>
+        <g id="cp-tear" class="layer">
+          <path class="tear" d="M156 358L162 361L157 364L163 367"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cap"><span id="cp-cap"><b>The large bowel</b></span><span class="dots" id="cp-dots"></span></div>
+  </div>
+
+  <div class="steps" id="cp-steps">
+    <div class="step" data-organs="" data-show="soft">
+      <div class="card">
+        <span class="tag">Start here</span>
+        <h2>Constipation is common, and usually not a disease</h2>
+        <p>About 1 in 10 children worldwide have constipation.<Cites ids={["koppen2018", "gordon2026"]} /> After the first weeks of life, more than 95 in 100 of them have no disease behind it. Doctors call this functional constipation.<Cites ids={["leungHon2021"]} /></p>
+        <p>It's most common in the preschool years, and often starts around new foods, toilet training or starting school.<Cites ids={["leungHon2021"]} /></p>
+        <p>Follow the drawing to see how it starts, what it can lead to and how it's treated.</p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="colon sigmoid rectum" data-show="soft wave water" data-name="Large bowel (colon)">
+      <div class="card">
+        <span class="tag">Large bowel (colon)</span>
+        <h2>Where poop gets firm</h2>
+        <p>The large bowel moves stool along toward the rectum and takes water back out of it on the way. The longer stool stays, the harder it gets.<Cites ids={["leungHon2021"]} /></p>
+        <p>Eating sets off a natural push in the bowel. In a study of toddlers still in diapers, most who pooped after a meal did so within half an hour.<Cites ids={["vanAggelpoel2020"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="rectum anus" data-show="soft" data-name="Babies">
+      <div class="card">
+        <span class="tag">Babies</span>
+        <h2>What's normal for babies</h2>
+        <p>How often babies poop varies a lot. In a study of 1,052 healthy babies up to 4 months old, breastfed babies pooped more often than formula-fed babies. Green poop was common, and hard poop was rare.<Cites ids={["solasaari2024"]} /></p>
+        <p>Some healthy babies strain and cry for 10 minutes or more before passing a soft poop. This is called infant dyschezia, and it isn't constipation.<Cites ids={["benninga2016"]} /> It's probably a baby learning to relax the bottom while pushing, and it fades as babies grow.<Cites ids={["benninga2016", "kramer2015"]} /></p>
+        <div class="flag call"><strong>Call your baby's doctor</strong> if your newborn's first poop came more than 2 days after birth, or if constipation started in the first weeks of life. Both make a cause other than holding more likely.<Cites ids={["leungHon2021"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-organs="colon sigmoid rectum anus" data-show="hard water squeeze" data-name="How it starts">
+      <div class="card">
+        <span class="tag">How it starts</span>
+        <h2>The holding cycle</h2>
+        <p>It usually starts with a poop that hurts. Next time, the child holds it in by squeezing the muscles around the bottom. While stool waits, the bowel keeps taking water out of it, so the next poop is bigger and harder and hurts more, and the child holds harder still.<Cites ids={["leungHon2021"]} /></p>
+        <p>Holding can start on a busy day of play, at a school or public toilet a child doesn't want to use, while traveling, in times of stress, or when toilet training feels pushed. Switching to cow's milk, low fiber, too little fluid or fluid lost during an illness, and less activity can all play a part. Constipation often runs in families.<Cites ids={["leungHon2021"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="rectum anus" data-show="hard squeeze" data-name="Rectum and anus">
+      <div class="card">
+        <span class="tag">What it looks like</span>
+        <h2>Holding can look like hard work</h2>
+        <p>Young children who are holding may cry, go red, sweat, stiffen their legs, rock back and forth, cross their ankles, hold onto furniture, or squat or hide in a corner.<Cites ids={["leungHon2021"]} /></p>
+        <p>Other signs are 2 or fewer poops a week, poops that are hard, painful or big enough to block the toilet, a swollen belly and a poor appetite.<Cites ids={["leungHon2021"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="rectum anus" data-show="hard wide mass leak" data-name="Rectum">
+      <div class="card">
+        <span class="tag">Rectum</span>
+        <h2>When the rectum stretches</h2>
+        <p>Over time, held stool can build into a large mass that stretches the rectum. A stretched rectum loses some of its feeling, and with it the urge to go.<Cites ids={["leungHon2021"]} /></p>
+        <p>Softer stool can then leak around the mass and stain underwear. This is called overflow soiling.<Cites ids={["leungHon2021"]} /> Explaining how holding and overflow soiling work, to the child and the family, is part of treatment.<Cites ids={["gordon2026"]} /></p>
+        <p>Left untreated, stool can get stuck (impaction), and in severe cases it can block the bowel.<Cites ids={["leungHon2021"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="bladder rectum" data-show="wide mass" data-name="Bladder">
+      <div class="card">
+        <span class="tag">Bladder</span>
+        <h2>It can affect the bladder too</h2>
+        <p>The rectum sits right behind the bladder. Daytime and nighttime wetting and urinary tract infections are common in children with long-standing constipation.<Cites ids={["leungHon2021"]} /></p>
+        <p>In one clinic study of 234 children with constipation and soiling, 29 in 100 wet during the day, 34 in 100 wet at night, and 11 in 100 had a urinary tract infection, girls far more often than boys. When the constipation got better, daytime wetting went away in 89 in 100 and nighttime wetting in 63 in 100, and repeat infections stopped in every child whose urinary tract was normal.<Cites ids={["loeningBaucke1997"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="rectum anus" data-show="hard tear" data-name="Rectum and anus">
+      <div class="card">
+        <span class="tag">Belly and bottom</span>
+        <h2>Pain, tears and prolapse</h2>
+        <p>Constipation is the most common cause of sudden belly pain in children.<Cites ids={["loeningBaucke2007"]} /> In older children the pain often comes and goes around the belly button.<Cites ids={["leungHon2021"]} />{bellyHref ? <> Other causes are on <a href={bellyHref}>Where does it hurt?</a></> : ""}</p>
+        <p>A hard poop can tear the skin at the opening (an anal fissure). Pooping hurts, and you may see blood on the poop or the wipe. That pain can feed the holding cycle, and treating the constipation lets the tear heal.<Cites ids={["patkova2020", "leungHon2021"]} /></p>
+        <p>Severe, long-lasting constipation can also push the lining of the rectum out through the anus (rectal prolapse).<Cites ids={["leungHon2021"]} /></p>
+        <div class="flag call"><strong>Call the doctor</strong> about any blood in the poop, so they can check that a tear is the cause.<Cites ids={["leungHon2021"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-organs="" data-show="hard" data-name="Everyday life">
+      <div class="card">
+        <span class="tag">Everyday life</span>
+        <h2>It weighs on children and families</h2>
+        <p>In studies of more than 2,300 children, those with constipation rated their quality of life well below healthy children, and their parents' ratings agreed.<Cites ids={["vriesman2019"]} /></p>
+        <p>It can mean missed school, and it's linked with worry, low mood and anger.<Cites ids={["leungHon2021"]} /> Stressful events can also set it off.<Cites ids={["koppen2018", "leungHon2021"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="spine colon sigmoid rectum anus" data-show="" data-name="Other causes">
+      <div class="card">
+        <span class="tag">Other causes</span>
+        <h2>When it's something else</h2>
+        <p>A few children have a condition behind their constipation. Doctors look for:<Cites ids={["leungHon2021"]} /></p>
+        <ul>
+          <li>Hirschsprung disease, where nerve cells are missing from the end of the bowel from birth</li>
+          <li>A problem with the lower spine or spinal cord</li>
+          <li>An anus that formed too narrow or in the wrong place</li>
+          <li>An underactive thyroid, celiac disease, cystic fibrosis or lead poisoning</li>
+          <li>Conditions that affect the nerves or muscle tone, such as cerebral palsy or Down syndrome</li>
+          <li>Medicines, such as opioid pain medicines, iron and some antidepressants</li>
+        </ul>
+        <p>In a teen whose constipation is new, doctors also think about an eating disorder.<Cites ids={["leungHon2021"]} /> In a child who isn't getting better with usual treatment, they sometimes suspect cow's milk allergy.<Cites ids={["gordon2026"]} /></p>
+        <div class="flag call"><strong>Call the doctor</strong> for poop as thin as a ribbon, blood that isn't from a small tear, poor growth or weight loss, a very swollen belly, or a dimple, tuft of hair or lump low on the back.<Cites ids={["leungHon2021"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-organs="colon sigmoid rectum small-bowel" data-show="" data-name="Rare emergencies">
+      <div class="card">
+        <span class="tag">Rare emergencies</span>
+        <h2>Two rare emergencies</h2>
+        <p>Hirschsprung disease can lead to a serious bowel inflammation called enterocolitis. It's the leading cause of serious illness and death in children with Hirschsprung disease. The classic signs are a swollen belly, fever and diarrhea, and some children vomit, have bloody poop or are unusually sleepy.<Cites ids={["gosain2017", "leungHon2021"]} /></p>
+        <p>Infant botulism affects babies under 12 months and can be life-threatening. Constipation is often the first sign, followed by weakness that spreads down the body.<Cites ids={["antonucci2021"]} /> Babies may be floppy, feed poorly, have a weak cry or droopy eyelids.<Cites ids={["goldberg2023"]} /> Honey can cause botulism in babies under 12 months, so don't give them honey.<Cites ids={["cdcHoney"]} /></p>
+        <div class="flag"><strong>Go now</strong> for a swollen belly with fever, vomiting or diarrhea in a baby or a child with Hirschsprung disease, or a baby who is constipated and floppy, feeding poorly, or has a weak cry or droopy eyelids.<Cites ids={["gosain2017", "antonucci2021", "goldberg2023"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-organs="colon sigmoid rectum" data-show="soft wave" data-name="Treatment">
+      <div class="card">
+        <span class="tag">Treatment</span>
+        <h2>Treatment is fitted to each child</h2>
+        <p>There's no single plan. Your child's doctor fits it to your child and how severe the constipation is, and decides it with you.<Cites ids={["gordon2026"]} /> Most plans have a few parts:</p>
+        <ul>
+          <li><b>Understanding it.</b> Knowing how holding and overflow soiling work.<Cites ids={["gordon2026"]} /></li>
+          <li><b>Clearing the backlog.</b> If a lot of stool is stuck, a few days of medicine by mouth or an enema.<Cites ids={["gordon2026"]} /></li>
+          <li><b>Keeping poop soft.</b> Usually a daily medicine for months. Polyethylene glycol (MiraLAX) is the first choice, and there are others when it doesn't suit. Studies found no serious side effects from it, and no evidence that it harms the nervous system.<Cites ids={["gordon2026"]} /></li>
+          <li><b>Toilet time.</b> Sitting on the toilet after meals, feet supported, with praise or rewards for trying.<Cites ids={["gordon2026", "leungHon2021"]} /> If constipation started during toilet training, doctors often suggest pausing training for a while.<Cites ids={["leungHon2021"]} /></li>
+          <li><b>Food and play.</b> A normal, balanced diet with the usual amounts of water and fiber, and normal activity. More than the usual amounts hasn't been shown to help.<Cites ids={["gordon2026"]} /></li>
+        </ul>
+        <p>Depending on the child, doctors may add other medicines, a short trial without cow's milk with a dietitian, pelvic floor physical therapy or a psychologist's help. Only a few specific probiotic mixtures have any evidence, and it's weak.<Cites ids={["gordon2026"]} /></p>
+        <p>Ask your child's doctor for the dose of any medicine.{cabinetHref ? <> Polyethylene glycol is also in <a href={cabinetHref}>What's in my medicine cabinet</a>.</> : ""}</p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="colon sigmoid rectum" data-show="soft" data-name="What to expect">
+      <div class="card">
+        <span class="tag">What to expect</span>
+        <h2>It takes months, and it can come back</h2>
+        <p>Getting over holding usually takes several months. Stopping medicine too soon can bring constipation back, so doctors keep it going for a while after things are better and then lower it slowly.<Cites ids={["leungHon2021"]} /></p>
+        <p>In one study of 418 children treated at a specialty clinic, 6 in 10 were doing well after a year and 8 in 10 after 8 years, though half of those had at least one setback along the way.<Cites ids={["vanGinkel2003"]} /> In another, about 1 in 4 still had symptoms as adults.<Cites ids={["bongers2010"]} /></p>
+        <p>Children who were seen sooner after it started did better.<Cites ids={["bongers2010"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-organs="" data-show="" data-name="Warning signs">
+      <div class="card go">
+        <span class="tag">Constipation</span>
+        <h2>Go to the emergency department now for</h2>
+        <ul>
+          <li>Green vomit<Cites ids={["reust2016"]} /></li>
+          <li>A belly that is hard, or hurts more with any bump or jolt<Cites ids={["reust2016"]} /></li>
+          <li>A swollen belly with fever, vomiting or diarrhea in a baby or a child with Hirschsprung disease<Cites ids={["gosain2017", "leungHon2021"]} /></li>
+          <li>A constipated baby who is floppy, feeding poorly, or has a weak cry or droopy eyelids<Cites ids={["antonucci2021", "goldberg2023"]} /></li>
+        </ul>
+        <h3>Call your child's doctor for</h3>
+        <ul>
+          <li>Constipation since the first weeks of life, or a newborn whose first poop came more than 2 days after birth<Cites ids={["leungHon2021"]} /></li>
+          <li>Poop as thin as a ribbon<Cites ids={["leungHon2021"]} /></li>
+          <li>Blood in the poop<Cites ids={["leungHon2021"]} /></li>
+          <li>Poor growth or weight loss, or a very swollen belly<Cites ids={["leungHon2021"]} /></li>
+          <li>A dimple, tuft of hair or lump low on the back<Cites ids={["leungHon2021"]} /></li>
+          <li>New wetting, day or night<Cites ids={["leungHon2021", "loeningBaucke1997"]} /></li>
+          <li>Constipation that isn't getting better with treatment<Cites ids={["bongers2010"]} /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <section class="cp-sources" aria-labelledby="cp-src-h">
+    <h2 id="cp-src-h">Sources</h2>
+    <ol>
+      {SOURCES.map((s) => (
+        <li id={`cp-src-${s.id}`}>
+          {s.cite} <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. {s.date}.
+          {s.pmid && ` PMID ${s.pmid}.`}
+          {s.doi && ` DOI ${s.doi}.`}
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Picks the step whose card sits on the reading line (mid-screen on a computer, or partway down
+  // the space under the drawing on a phone), lights up the parts it names, shows the marks it
+  // names and zooms the drawing to the parts. With "reduce motion" set, the drawing switches
+  // without zooming or fading. The same reading line and zoom as the belly pain page.
+  const root = document.querySelector<HTMLElement>("[data-constipation]");
+  const svg = root?.querySelector<SVGSVGElement>("#cp-gut");
+  const fig = root?.querySelector<HTMLElement>("#cp-fig");
+  const cap = root?.querySelector<HTMLElement>("#cp-cap");
+  const dots = root?.querySelector<HTMLElement>("#cp-dots");
+  if (root && svg && fig && cap && dots) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".step")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = matchMedia("(min-width: 820px)");
+    const listOf = (v: string | undefined) => (v ?? "").split(" ").filter(Boolean);
+    const part = (name: string) => svg.querySelector<SVGGraphicsElement>(`#cp-${name}`);
+    for (const s of steps) for (const name of listOf(s.dataset.organs)) part(name)?.classList.add("organ");
+    const layers = [...svg.querySelectorAll<SVGElement>(".layer")];
+    const full = (svg.getAttribute("viewBox") ?? "0 0 300 400").split(/[\s,]+/).map(Number);
+    let view = full.slice();
+    let anim = 0;
+    let cur = -1;
+    let ticking = false;
+
+    dots.innerHTML = steps.map(() => "<i></i>").join("");
+    const dotEls = [...dots.children];
+
+    const setView = (v: number[]) => {
+      view = v;
+      svg.setAttribute("viewBox", v.map((n) => n.toFixed(2)).join(" "));
+    };
+
+    // The box around the named parts, in the drawing's own units, padded so neighbours stay in sight.
+    const boxFor = (names: string[]): number[] => {
+      const m = svg.getScreenCTM();
+      if (!names.length || !m) return full;
+      const inv = m.inverse();
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const name of names) {
+        const g = part(name);
+        if (!g) continue;
+        const r = g.getBoundingClientRect();
+        for (const [px, py] of [[r.left, r.top], [r.right, r.bottom]]) {
+          const p = new DOMPoint(px, py).matrixTransform(inv);
+          x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y);
+          x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y);
+        }
+      }
+      if (!isFinite(x0)) return full;
+      const w = Math.min(Math.max((x1 - x0) * 1.5, full[2] * 0.5), full[2]);
+      const h = Math.min(Math.max((y1 - y0) * 1.5, full[3] * 0.42), full[3]);
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      return [cx - w / 2, cy - h / 2, w, h];
+    };
+
+    const zoomTo = (target: number[]) => {
+      cancelAnimationFrame(anim);
+      if (calm.matches) return setView(target);
+      const from = view.slice();
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - t0) / 750);
+        const e = 1 - (1 - t) ** 3;
+        setView(from.map((v, i) => v + (target[i] - v) * e));
+        if (t < 1) anim = requestAnimationFrame(frame);
+      };
+      anim = requestAnimationFrame(frame);
+    };
+
+    const go = (i: number) => {
+      cur = i;
+      const s = steps[i];
+      const names = listOf(s.dataset.organs);
+      const shows = listOf(s.dataset.show);
+      svg.classList.toggle("focus", names.length > 0);
+      for (const g of svg.querySelectorAll<SVGElement>(".organ")) {
+        g.classList.toggle("on", names.includes(g.id.replace(/^cp-/, "")));
+      }
+      for (const g of layers) g.classList.toggle("show", shows.includes(g.id.replace(/^cp-/, "")));
+      const b = document.createElement("b");
+      b.textContent = s.dataset.name || "The large bowel";
+      cap.replaceChildren(b);
+      dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+      // Measure at the full view, then glide there from wherever the drawing is now.
+      const keep = view;
+      setView(full);
+      const target = boxFor(names);
+      setView(keep);
+      zoomTo(names.length ? target : full);
+    };
+
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.5 : r.bottom + (vh - r.bottom) * 0.42;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { cur = -1; onScroll(); });
+    go(0);
+    onScroll();
+  }
+</script>

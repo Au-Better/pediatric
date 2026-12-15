@@ -2,8 +2,8 @@
 // tool does, except the ones listed here: long reading pages that use the field to show a guide
 // and stay in the site's main layout with its menu (ContentPage.astro), such as the Research
 // page's five research reviews, the medicine cabinet cards, the flu season guide, the respiratory
-// vaccines page, the families' vaccine side effects page, the scrolling belly pain page and the
-// respiratory virus counter.
+// vaccines page, the families' vaccine side effects page, the scrolling belly pain and constipation
+// pages and the respiratory virus counter.
 import type { ToolId } from "../../data/tools";
 
 export const MAIN_LAYOUT_TOOLS = [
@@ -13,6 +13,7 @@ export const MAIN_LAYOUT_TOOLS = [
   "respiratoryVaccines",
   "vaccineSafety",
   "bellyPain",
+  "constipation",
   "respiratoryCounter",
 ] as const;
 

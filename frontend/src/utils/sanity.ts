@@ -85,6 +85,7 @@ export interface PageSummary {
     | "respiratoryVaccines"
     | "vaccineSafety"
     | "bellyPain"
+    | "constipation"
     | "respiratoryCounter";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
