@@ -3,9 +3,11 @@
 // A plain function that returns a string, so the same markup serves the site (through
 // RespiratoryVaccines.astro) and a standalone preview. The page reads in full without JavaScript;
 // the script (respiratoryVaccinesClient.ts) only switches the age tabs and opens the cards.
-// Only types are imported here; the content comes in as an argument.
+// Apart from the shared icon helper (components/icons.ts), only types are imported here; the
+// content comes in as an argument.
 
 import type { RvAge, RvLine, RvLinkKey, RvPart, RvVaccine, Source } from "../../data/respiratoryVaccines";
+import { lineIcon } from "../icons";
 
 export interface RvContent {
   DISCLAIMER: string;
@@ -38,7 +40,9 @@ const esc = (text: string): string =>
 const rich = (text: string): string => esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
 /** A small shield in each vaccine's colour. */
-const SHIELD = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.5 4.5 5.4v6.1c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.4L12 2.5Z" fill="currentColor" opacity=".22"/><path d="M12 2.5 4.5 5.4v6.1c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.4L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12.1 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// The site's one icon style (components/icons.ts), in the vaccine's own colour, sitting in a small
+// tile of that colour (see .rv-icon).
+const SHIELD = lineIcon(`<path d="M12 2.5 4.5 5.4v6.1c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.4L12 2.5Z"/><path d="m8.6 12.1 2.4 2.4 4.6-4.8"/>`, 'width="22" height="22"');
 
 export function renderRespiratoryVaccines(content: RvContent, options: RvRenderOptions): string {
   const { SOURCES, VACCINES } = content;

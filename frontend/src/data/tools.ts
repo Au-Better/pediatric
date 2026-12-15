@@ -10,9 +10,11 @@ import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
+import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
+import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -193,6 +195,32 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: false,
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  vaccineSafety: {
+    kind: "guide",
+    fallbackTitle: "Vaccine side effects: what the data show",
+    description:
+      "Vaccine side effects for parents: the common mild reactions and what to do at home, the rare serious ones with how often they happen and what care looks like, what VAERS reports can and cannot show, and the federal Vaccine Injury Compensation Program's numbers and how to file a claim.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-13",
+    onToolsPage: false,
+    citations: () =>
+      VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  bellyPain: {
+    kind: "guide",
+    fallbackTitle: "Where does it hurt?",
+    description:
+      "Common causes of belly pain in children, from infections outside the belly to appendicitis, constipation, urinary infections, hernias and twisted testicles or ovaries, shown on a drawing of the body that follows along as you scroll, with the signs that mean go to the emergency department now and sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-15",
+    onToolsPage: false,
+    citations: () =>
+      BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",

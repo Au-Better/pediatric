@@ -127,7 +127,7 @@ export default function RetirementGuide() {
             Roth or traditional?
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="grid content-start gap-1.5 rounded-[22px] bg-cream-light p-4 leading-snug">
+            <div className="grid content-start gap-1.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-4 leading-snug">
               <h3 className="font-display text-xl font-semibold">
                 Traditional (pretax)
               </h3>
@@ -140,7 +140,7 @@ export default function RetirementGuide() {
                 attending.
               </p>
             </div>
-            <div className="grid content-start gap-1.5 rounded-[22px] bg-cream-light p-4 leading-snug">
+            <div className="grid content-start gap-1.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-4 leading-snug">
               <h3 className="font-display text-xl font-semibold">
                 Roth (after tax)
               </h3>
@@ -305,7 +305,7 @@ export default function RetirementGuide() {
 
 function Account({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <article className="grid gap-2 rounded-[22px] bg-cream-light p-4 leading-snug sm:p-5">
+    <article className="grid gap-2 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-4 leading-snug sm:p-5">
       <h3 className="font-display text-xl font-semibold">{title}</h3>
       {children}
     </article>

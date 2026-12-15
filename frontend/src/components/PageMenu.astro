@@ -1,13 +1,16 @@
 ---
 // A Studio page with pages under it works as a menu: each page below it is linked as a large
-// button. The Studio's "Menu button style" picks solid red buttons in one column (the default) or
-// red-outlined cream buttons in a two-column grid.
+// tile, the same soft leaf-shaped tile as the interactive tools' answers (see .au-tile in
+// styles/global.css), with an arrow mark at its end. The Studio's "Menu button style" picks one
+// column (the default) or a two-column grid.
 //
 // - A page that isn't written yet (the "Under development… check back soon" page, see
 //   isUnderDevelopment) gets no button, so visitors don't land on a dead end. Its button appears
 //   by itself once the page has real content and is published.
 // - The sick child guide ("My kid is sick. What do I do?") always comes first, because a parent
 //   with a sick child shouldn't have to look for it. The other buttons keep their usual order.
+//   Its tile glows rosewood, like the main button on a tool's screen, so it stands out.
+import ArrowDot from "./ArrowDot.astro";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 
 interface Props {
@@ -31,20 +34,20 @@ const menuIsGrid = page.menuStyle === "grid";
 {
   children.length > 0 && (
     <nav
-      class:list={["mt-10 gap-4", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}
+      class:list={["mt-10 gap-3", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}
       aria-label={`${page.title} sections`}
     >
       {children.map((child) => (
         <a
           href={pagePath(child, pages)}
           class:list={[
-            "rounded-full py-5 text-center font-display no-underline transition-colors",
-            menuIsGrid
-              ? "flex items-center justify-center border-2 border-brand-red bg-cream px-3 text-xl leading-tight font-bold text-brand-red hover:bg-brand-red hover:text-cream sm:px-8 sm:text-2xl"
-              : "bg-brand-red px-8 text-2xl font-semibold text-cream hover:bg-brand-red-dark",
+            "au-tile",
+            child.tool === "sickChild" && "au-tile-main",
+            menuIsGrid ? "py-4 pr-3 pl-4 text-lg sm:pl-6 sm:text-xl" : "text-xl sm:text-2xl",
           ]}
         >
-          {child.title}
+          <span>{child.title}</span>
+          <ArrowDot />
         </a>
       ))}
     </nav>

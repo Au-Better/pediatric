@@ -1,18 +1,22 @@
 /*
  * The respiratory vaccines page (renderRespiratoryVaccines.ts). Everything is scoped under .rv,
- * because the HTML comes from a string rather than from Tailwind classes. Colours and fonts are
- * the site palette (styles/global.css, as in styles/medicine-cabinet.css), plus a soft colour for
- * each vaccine so the age list and the cards match.
+ * because the HTML comes from a string rather than from Tailwind classes. Colours, shapes and
+ * fonts are the site's one palette (styles/global.css); each var() keeps the same value as its
+ * fallback. On top of it, each vaccine keeps a soft colour of its own, because the colour stands
+ * for that vaccine in the age list and on its card.
  */
 .rv {
   --card: #ffffff;
-  --soft: #faf6ee;
-  --fg: #1f1f1f;
-  --muted: #4c4c4c;
-  --line: #e6dfd2;
-  --red: #ed1d27;
-  --red-dark: #ba121b;
-  --shadow: 0 1px 2px rgb(31 31 31 / 0.04), 0 12px 32px rgb(31 31 31 / 0.06);
+  --soft: var(--color-blush, rgb(116 34 42 / 0.07));
+  --fg: var(--color-ink, #3a0f14);
+  --muted: rgb(58 15 20 / 0.78);
+  --line: rgb(58 15 20 / 0.12);
+  --accent: var(--color-rosewood, #74222a);
+  --red-dark: var(--color-brand-red-dark, #ba121b);
+  --shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  --shape: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --shape-md: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
+  --shape-sm: var(--au-shape-sm, 0.8rem 0.8rem 0.8rem 0.3rem);
   --display: "Fredoka", "Nunito", sans-serif;
   --body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   display: flex;
@@ -27,12 +31,12 @@
 .rv p { margin: 0; }
 .rv h2 {
   font-family: var(--display); font-weight: 700; line-height: 1.15; text-wrap: balance;
-  margin: 0; color: var(--red); font-size: 2rem;
+  margin: 0; color: var(--fg); font-size: 2rem;
 }
 .rv h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 0; line-height: 1.2; }
 .rv strong { font-weight: 800; }
 .rv ul { margin: 0; padding-left: 1.2rem; list-style: disc; display: flex; flex-direction: column; gap: 8px; }
-.rv a { color: var(--red-dark); text-underline-offset: 3px; }
+.rv a { color: var(--accent); text-underline-offset: 3px; }
 
 /* Each vaccine's colour: --tint is a fill, --ink is text and the shield. */
 .rv .rv-v-rsv { --tint: #e6f2ec; --ink: #2f6b50; }
@@ -41,8 +45,8 @@
 .rv .rv-v-pneumococcal { --tint: #fbe5e2; --ink: #a33a2c; }
 
 .rv-disclaimer {
-  background: var(--soft); border: 1.5px solid var(--line); color: var(--muted);
-  border-radius: 22px; padding: 16px 20px; font-size: 0.92rem;
+  background: var(--card); color: var(--muted); box-shadow: var(--shadow);
+  border-radius: var(--shape); padding: 16px 20px; font-size: 0.92rem;
 }
 .rv-intro { display: flex; flex-direction: column; gap: 12px; font-size: 1.12rem; }
 .rv-section { display: flex; flex-direction: column; gap: 16px; }
@@ -61,19 +65,24 @@
 .rv-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .rv-tab {
   all: unset; box-sizing: border-box; cursor: pointer; font-family: var(--body); font-weight: 700;
-  font-size: 0.95rem; padding: 9px 16px; border-radius: 16px 6px 16px 6px;
-  background: var(--soft); color: var(--muted); transition: background 0.2s, color 0.2s, transform 0.2s;
+  font-size: 0.95rem; padding: 9px 16px; border-radius: var(--shape-md);
+  background: var(--soft); color: var(--fg);
+  transition: background-color 0.15s, color 0.15s, border-radius 0.35s var(--au-ease, ease), box-shadow 0.2s;
 }
-.rv-tab:hover { color: var(--fg); }
-.rv-tab[aria-selected="true"] { background: var(--red); color: #fff; transform: translateY(-1px); }
-.rv-tab:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 2px; }
+.rv-tab:hover { background-color: var(--color-blush-strong, rgb(116 34 42 / 0.13)); border-radius: var(--au-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem); }
+/* The chosen age glows rosewood, like a chosen answer in the tools. */
+.rv-tab[aria-selected="true"] {
+  color: #fff; border-radius: var(--au-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem);
+  background: var(--au-sheen, #74222a); box-shadow: var(--au-sheen-shadow, none);
+}
+.rv-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rv-ages { display: flex; flex-direction: column; gap: 24px; }
 .rv-js .rv-agetitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rv-agepanel { display: flex; flex-direction: column; gap: 10px; animation: rv-in 0.25s ease-out; }
 .rv-agelist { list-style: none; padding: 0; gap: 10px; }
 .rv-agelist li {
   display: flex; flex-direction: column; gap: 6px; padding: 14px 16px;
-  background: var(--tint); border-radius: 20px;
+  background: var(--tint); border-radius: var(--shape);
 }
 .rv-tag {
   align-self: flex-start; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
@@ -86,7 +95,7 @@
 /* The four shots */
 .rv-deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .rv-card {
-  background: var(--card); border-radius: 24px; box-shadow: var(--shadow); overflow: clip;
+  background: var(--card); border-radius: var(--shape); box-shadow: var(--shadow); overflow: clip;
   display: flex; flex-direction: column; scroll-margin-top: 16px; min-width: 0;
 }
 .rv-card.open { grid-column: 1 / -1; }
@@ -94,8 +103,13 @@
   all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
   padding: 18px 18px 14px; width: 100%; background: var(--tint); font-family: var(--body); color: var(--fg);
 }
-.rv-face:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; border-radius: 20px; }
-.rv-icon { color: var(--ink); display: flex; }
+.rv-face:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; border-radius: var(--shape); }
+/* The shield in a small leaf of the vaccine's own colour. */
+.rv-icon {
+  color: var(--ink); display: grid; place-items: center; align-self: flex-start;
+  width: 2.4rem; height: 2.4rem; border-radius: var(--shape-sm);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
 .rv-title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--ink); }
 .rv-use { font-size: 0.95rem; line-height: 1.4; }
 .rv-names { font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
@@ -108,13 +122,13 @@
 .rv-part { display: flex; flex-direction: column; gap: 6px; }
 .rv-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
 .rv-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
-.rv-col { background: var(--soft); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+.rv-col { background: var(--soft); border-radius: var(--shape-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
 .rv-who { font-family: var(--display); font-weight: 600; color: var(--fg); }
 
 /* After the shot */
-.rv-box { border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.rv-box { border-radius: var(--shape); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 .rv-box-doctor { background: var(--soft); }
-.rv-box-911 { background: #fdeceb; box-shadow: inset 0 0 0 1.5px #f4c4c1; }
+.rv-box-911 { background: var(--color-red-tint, #fbe6e4); }
 .rv-box-911 h3 { color: var(--red-dark); }
 
 .rv-read ul { list-style: none; padding: 0; gap: 12px; }
@@ -122,7 +136,7 @@
 .rv-read li span { color: var(--muted); font-size: 0.92rem; }
 
 .rv-sources ol { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
-.rv-sources li:target { background: var(--soft); border-radius: 8px; }
+.rv-sources li:target { background: var(--color-honey-light, #f6e3b4); border-radius: 8px; }
 
 @media (max-width: 640px) {
   .rv { font-size: 16px; gap: 34px; }

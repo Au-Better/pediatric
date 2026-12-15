@@ -258,7 +258,7 @@ export default function DoseCalculator() {
 
   return (
     <div className="mx-auto max-w-xl px-5 pb-16">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgb(31_31_31/0.04),0_12px_32px_rgb(31_31_31/0.06)] sm:p-8">
+      <div className="grid grid-cols-[minmax(0,1fr)] au-card gap-6 p-5 sm:p-8">
         <Warning>
           <strong>
             This calculator is for educational purposes only. Talk to a licensed medical professional
@@ -277,7 +277,7 @@ export default function DoseCalculator() {
                   {[1, 2, 3, 4].map((n) => (
                     <i
                       key={n}
-                      className={`h-1.5 rounded-full ${n <= stepNumber ? "bg-brand-red-dark" : "bg-line"}`}
+                      className={`h-1.5 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] ${n <= stepNumber ? "bg-brand-red-dark" : "bg-blush-strong"}`}
                     />
                   ))}
                 </div>
@@ -428,7 +428,7 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
           value={weight}
           onChange={(e) => onWeight(e.target.value)}
           aria-describedby="dose-weight-conversion"
-          className={`ts-field ts-tile h-19 w-0 min-w-0 flex-[1_1_150px] px-5.5 font-display text-[2.4rem] font-semibold tabular-nums placeholder:text-[#c9c1b3] ${focusRing}`}
+          className={`ts-field ts-tile h-19 w-0 min-w-0 flex-[1_1_150px] px-5.5 font-display text-[2.4rem] font-semibold tabular-nums placeholder:text-ink/35 ${focusRing}`}
         />
         <fieldset className="ts-seg ts-tile grid flex-[0_0_150px] grid-cols-2 gap-1 p-1.25">
           <legend className="sr-only">Weight unit</legend>
@@ -474,7 +474,7 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
           </Warning>
         )}
         {result?.status === "ok" && (
-          <div className="grid gap-3 rounded-[22px] bg-cream px-5.5 py-5">
+          <div className="grid gap-3 rounded-[1.6rem_1.6rem_1.6rem_0.55rem] bg-cream px-5.5 py-5">
             <p className="font-display text-[clamp(4rem,19vw,5.2rem)] leading-none font-bold tabular-nums">
               {result.ml}
               <span className="ml-1.5 text-[0.4em] font-semibold">mL</span>
@@ -551,12 +551,12 @@ function Choice({ title, note, onClick }: { title: string; note?: string; onClic
         aria-hidden="true"
         className="ts-dot size-8.5"
       >
-        <svg width="16" height="16" viewBox="0 0 16 16">
+        <svg width="18" height="18" viewBox="0 0 24 24">
           <path
-            d="M6 3l5 5-5 5"
+            d="m9 6 6 6-6 6"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -579,7 +579,7 @@ function TextButton({
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-10 rounded-[10px] px-2 py-1.5 text-[0.95rem] font-bold transition-colors hover:bg-cream-light hover:text-ink ${focusRing} ${className}`}
+      className={`min-h-10 rounded-[0.8rem_0.8rem_0.8rem_0.3rem] px-2 py-1.5 text-[0.95rem] font-bold transition-colors hover:bg-cream-light hover:text-ink ${focusRing} ${className}`}
     >
       {children}
     </button>
@@ -589,10 +589,10 @@ function TextButton({
 /** The only place yellow is used: warnings, including the legal disclaimer. */
 function Warning({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-warn-line bg-warn px-3.5 py-3 leading-snug">
+    <div className="flex items-start gap-3 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-warn px-3.5 py-3 leading-snug">
       <span
         aria-hidden="true"
-        className="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-bold text-warn"
+        className="mt-px grid size-6 shrink-0 place-items-center rounded-[0.5rem_0.5rem_0.5rem_0.2rem] bg-ink font-display text-sm font-bold text-warn"
       >
         !
       </span>
@@ -604,7 +604,7 @@ function Warning({ children }: { children: ReactNode }) {
 function Summary({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <summary
-      className={`flex min-h-13 cursor-pointer list-none items-center gap-2.5 rounded-2xl px-4 py-2.5 font-extrabold [&::-webkit-details-marker]:hidden ${focusRing} ${className}`}
+      className={`flex min-h-13 cursor-pointer list-none items-center gap-2.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-4 py-2.5 font-extrabold [&::-webkit-details-marker]:hidden ${focusRing} ${className}`}
     >
       <span
         aria-hidden="true"
@@ -620,7 +620,7 @@ function Summary({ children, className = "" }: { children: ReactNode; className?
 
 function More({ summary, children }: { summary: string; children: ReactNode }) {
   return (
-    <details className="group rounded-2xl bg-cream-light">
+    <details className="group rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light">
       <Summary>{summary}</Summary>
       <div className="grid gap-3 px-4 pb-4">{children}</div>
     </details>
@@ -629,7 +629,7 @@ function More({ summary, children }: { summary: string; children: ReactNode }) {
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-[14px] bg-white px-3 py-2.5">
+    <div className="rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-white px-3 py-2.5">
       <dt className="text-xs font-extrabold tracking-wide text-ink/80 uppercase">{label}</dt>
       <dd className="leading-snug font-extrabold">{children}</dd>
     </div>
@@ -638,9 +638,20 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 
 function DoctorBadge() {
   return (
-    <div className="grid size-14 place-items-center rounded-full bg-red-tint text-brand-red-dark" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 26 26">
-        <path d="M10 3h6v7h7v6h-7v7h-6v-7H3v-6h7z" fill="currentColor" />
+    <div
+      className="grid size-14 place-items-center rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-red-tint text-brand-red-dark"
+      aria-hidden="true"
+    >
+      {/* The site's icon style: a line of 2 on a 24-point grid, round ends. */}
+      <svg width="28" height="28" viewBox="0 0 24 24">
+        <path
+          d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );

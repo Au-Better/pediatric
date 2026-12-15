@@ -83,6 +83,8 @@ export interface PageSummary {
     | "medicineCabinet"
     | "fluSeason"
     | "respiratoryVaccines"
+    | "vaccineSafety"
+    | "bellyPain"
     | "respiratoryCounter";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;

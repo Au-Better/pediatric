@@ -1,19 +1,22 @@
 ---
 // A regular Studio page, in the site's main layout: its title, intro, image, the buttons to the
 // pages below it, its body text and, for a reading page listed in tools/shellTools.ts, its guide
-// (the Research page's reviews). A page with no real content yet shows the "Under development…
-// check back soon" page instead (see isUnderDevelopment). Pages with an interactive tool are
-// drawn by tools/ToolPage.astro in their own layout.
+// (the Research page's reviews, the medicine cabinet cards, the families' vaccine page). A page
+// with no real content yet shows the "Under development… check back soon" page instead (see
+// isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
+// own layout.
 import GrowthRings from "./GrowthRings.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
+import BellyPain from "./belly/BellyPain.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
 import RespiratoryCounter from "./respiratory/RespiratoryCounter.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
+import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
@@ -63,25 +66,36 @@ const moneyFlowLinks = showsMoneyFlow
     ) : (
       <>
         <section class="mx-auto max-w-3xl px-5 pt-10 pb-16">
-          <h1 class="relative font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl">
-            <GrowthRings />
-            {page.title}
-          </h1>
-          {showsIntro(page) && (
-            <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
-              {page.intro}
-            </p>
-          )}
-          <PageBody page={page} part="image" />
-          <PageMenu page={page} pages={pages} />
-          {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
-          <PageBody page={page} part="body" />
+          {/* Every page's title looks the same, here and in the tools: oxblood, with a short
+              honey line under the title block (see .au-rule in styles/global.css). */}
+          <div class="au-rise">
+            <h1 class="relative font-display text-5xl font-bold leading-tight text-ink md:text-6xl">
+              <GrowthRings />
+              {page.title}
+            </h1>
+            {showsIntro(page) && (
+              <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
+                {page.intro}
+              </p>
+            )}
+            <span class="au-rule" aria-hidden="true" />
+          </div>
+          <div class="au-rise au-rise-2">
+            <PageBody page={page} part="image" />
+            <PageMenu page={page} pages={pages} />
+            {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
+            <PageBody page={page} part="body" />
+          </div>
         </section>
 
         {page.tool === "researchReviews" && <ResearchReviews />}
         {page.tool === "medicineCabinet" && <MedicineCabinet />}
         {page.tool === "fluSeason" && <FluSeason />}
         {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
+        {page.tool === "vaccineSafety" && (
+          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
+        )}
+        {page.tool === "bellyPain" && <BellyPain />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
         {updatedDay && (

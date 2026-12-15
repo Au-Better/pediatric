@@ -1,8 +1,8 @@
 /*
  * The interactive tools' shell (layouts/ToolLayout.astro): the shared design rules for the part of
  * the site where the tools live. Phone first, with as few colours as possible and no stark black:
- * the site's cream ground, a deep oxblood red, close to black, for text in place of the site's
- * near-black ink, a softer rosewood red for filled buttons, one honey line under each title, and
+ * the site's cream ground, the site's deep oxblood red, close to black, for text, a softer
+ * rosewood red for filled buttons, one honey line under each title, and
  * the logo's bright red, which is otherwise left to the tools (where bright red means "pay
  * attention"). Soft tints of those same colours give the background and the buttons depth. Every text colour keeps at least WCAG AA
  * contrast (4.5 to 1) on the cream ground and on the tools' white panels.
@@ -24,28 +24,27 @@
 @layer properties, theme, base, components, utilities;
 
 .tool-shell {
-  /* The tools' palette. Their Tailwind classes ask for the theme's "ink" (text-ink, bg-ink and so
-     on); here that ink becomes a deep oxblood red instead of near-black, so a tool page has no
-     stark black on it. Oxblood on cream is 14.5 to 1, and at 80% strength still 8.3 to 1. The
-     rest of the site keeps its own ink (styles/global.css). */
+  /* The tools' palette is the site's one palette (styles/global.css): oxblood text ("ink"),
+     never black. Oxblood on cream is 14.5 to 1, and at 80% strength still 8.3 to 1. The fallback
+     after each var() is the same value, for the moment before the site's styles load. */
   --color-ink: #3a0f14;
   /* Filled buttons and dark marks: a softer rosewood red, 10.5 to 1 under white text. */
-  --ts-fill: #74222a;
+  --ts-fill: var(--color-rosewood, #74222a);
   /* One warm accent: the honey line under each title, and the colour of selected text. */
-  --ts-honey: #e2b04a;
-  --ts-honey-light: #f6e3b4;
+  --ts-honey: var(--color-honey, #e2b04a);
+  --ts-honey-light: var(--color-honey-light, #f6e3b4);
   /* The fallbacks after each var() are the theme's own values (styles/global.css). */
   --ts-ink: var(--color-ink);
   --ts-cream: var(--color-cream, #f5eee1);
   --ts-red: var(--color-brand-red-dark, #ba121b);
   --ts-red-tint: var(--color-red-tint, #fbe6e4);
-  --ts-cream-light: var(--color-cream-light, #faf6ee);
+  --ts-cream-light: var(--color-cream-light, #fffaf2);
   /* Lines and soft fills are the oxblood itself at low strength, so they add no new colour. */
   --ts-line: rgb(58 15 20 / 0.12);
   --ts-soft: rgb(58 15 20 / 0.06);
   /* A comfortable fingertip: every control in the shell is at least this tall and wide. */
   --ts-tap: 2.9rem;
-  --ts-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ts-ease: var(--au-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
   --ts-bar-height: 4.5rem;
 
   background: var(--ts-cream);
@@ -379,10 +378,11 @@
  * type) still apply on top.
  * ------------------------------------------------------------------------------------------- */
 .tool-shell {
-  --ts-shape: 1.25rem 1.25rem 1.25rem 0.45rem;
-  --ts-shape-on: 1.25rem 0.45rem 1.25rem 1.25rem;
-  --ts-shape-lg: 1.6rem 1.6rem 1.6rem 0.55rem;
-  --ts-shape-lg-on: 1.6rem 0.55rem 1.6rem 1.6rem;
+  /* The same shapes as every other page (styles/global.css). */
+  --ts-shape: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
+  --ts-shape-on: var(--au-shape-on, 1.25rem 0.45rem 1.25rem 1.25rem);
+  --ts-shape-lg: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --ts-shape-lg-on: var(--au-shape-lg-on, 1.6rem 0.55rem 1.6rem 1.6rem);
   --ts-blush: rgb(116 34 42 / 0.07);
   --ts-blush-strong: rgb(116 34 42 / 0.13);
   --ts-sheen: linear-gradient(135deg, #8c2b35 0%, #74222a 48%, #4e141b 100%);
