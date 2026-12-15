@@ -4,11 +4,14 @@
 // for their source. When CDC can't be reached, or its numbers look wrong, the row from the week
 // before stays, so a page never goes blank.
 //
-// To add another weekly CDC pull (such as the respiratory virus counter), add a function to
-// PULLS below that saves under its own source name, and read it with latestWeekly().
+// To add another weekly CDC pull, add a function to PULLS below that saves under its own source
+// name, and read it with latestWeekly(). The respiratory virus counter is one (COUNTER).
 
 import { visitsDb, type D1Database } from "../d1";
 import { checkFluViewReport, fetchLatestFluViewReport, type FluViewReport } from "./fluview";
+import { buildCounterSnapshot, COUNTER, sameNumbers } from "./respiratoryCounter";
+import { isSnapshot, newerSnapshot } from "./respiratoryCounterParse";
+import { FALLBACK_SNAPSHOT, type CounterSnapshot } from "../../data/respiratoryCounter";
 
 type Outcome = "saved" | "same" | "kept" | "failed";
 
@@ -66,8 +69,29 @@ async function pullFluView(db: D1Database, fetcher: typeof fetch): Promise<[Outc
   return ["saved", `week ending ${checked.report.weekEnding}${checked.report.deathsCarried ? ", child deaths carried from the week before" : ""}`];
 }
 
+/** The respiratory virus counter's numbers (utils/cdc/respiratoryCounter.ts), saved under COUNTER. */
+export async function latestCounter(db = visitsDb()): Promise<CounterSnapshot> {
+  const saved = await latestWeekly<unknown>(COUNTER, db);
+  return newerSnapshot(FALLBACK_SNAPSHOT, isSnapshot(saved) ? saved : null);
+}
+
+async function pullRespiratoryCounter(db: D1Database, fetcher: typeof fetch): Promise<[Outcome, string]> {
+  const prev = await latestCounter(db);
+  const fluView = await latestWeekly<SavedFluView>(FLUVIEW, db);
+  const today = new Date().toISOString().slice(0, 10);
+  const { snapshot, kept } = await buildCounterSnapshot(prev, fluView, fetcher, today);
+  const why = kept.length ? `; kept: ${kept.join("; ")}` : "";
+  const saved = await latestWeekly<unknown>(COUNTER, db);
+  if (saved && sameNumbers(snapshot, prev)) return ["same", `no newer numbers${why}`];
+  const week = snapshot.admissions.weeks[snapshot.admissions.weeks.length - 1];
+  await save(db, COUNTER, week, snapshot);
+  return ["saved", `admissions through ${week}${why}`];
+}
+
+// Run in this order: the counter takes children's flu deaths from the FluView report saved just before it.
 const PULLS: Record<string, (db: D1Database, fetcher: typeof fetch) => Promise<[Outcome, string]>> = {
   [FLUVIEW]: pullFluView,
+  [COUNTER]: pullRespiratoryCounter,
 };
 
 /** Runs every weekly pull. One failing doesn't stop the others. */

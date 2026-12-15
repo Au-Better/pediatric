@@ -84,7 +84,8 @@ export interface PageSummary {
     | "fluSeason"
     | "respiratoryVaccines"
     | "vaccineSafety"
-    | "bellyPain";
+    | "bellyPain"
+    | "respiratoryCounter";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;

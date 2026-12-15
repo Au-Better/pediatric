@@ -51,8 +51,8 @@ export const financeSources = {
   nmHB252: {
     publisher: "New Mexico Legislature",
     title:
-      "House Bill 252 (2024), personal income tax rates for taxable years from Jan. 1, 2025",
-    url: "https://www.nmlegis.gov/Sessions/24%20Regular/bills/house/HB0252.pdf",
+      "House Bill 252 (2024) as passed, personal income tax rates for taxable years from Jan. 1, 2025",
+    url: "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf",
     accessed: READ,
   },
   nmConformity: {
@@ -127,6 +127,13 @@ export const financeSources = {
       "Treasury, IRS provide guidance on new tax benefits for health savings account participants under the One, Big, Beautiful Bill (IR-2025-119, December 9, 2025)",
     url: "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
     accessed: "2026-12-12",
+  },
+  caFtb1001: {
+    publisher: "California Franchise Tax Board",
+    title:
+      "Publication 1001 (2024), Supplemental Guidelines to California Adjustments: health savings accounts",
+    url: "https://www.ftb.ca.gov/forms/2024/2024-1001-publication.pdf",
+    accessed: "2026-12-14",
   },
   irsP969: {
     publisher: "IRS",

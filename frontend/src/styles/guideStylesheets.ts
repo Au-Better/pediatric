@@ -9,7 +9,8 @@
 // shared stylesheet loaded them before, ahead of the site's main styles.
 //
 // A new guide with its own stylesheet: import the file here with "?url" (not from the component)
-// and add it under the guide's tool ID.
+// and add it under the guide's tool ID. A page that also shows another guide's part, like the
+// respiratory vaccines page with the counter's card, lists both files, in the order they load.
 import type { ToolId } from "../data/tools";
 import bellyPain from "./belly-pain.css?url";
 import fluSeason from "./flu-season.css?url";
@@ -17,20 +18,22 @@ import medicineCabinet from "./medicine-cabinet.css?url";
 import researchReviews from "./research-reviews.css?url";
 import vaccineSafety from "./vaccine-safety.css?url";
 import respiratoryVaccines from "../components/respiratory/respiratoryVaccines.css?url";
+import respiratoryCounter from "../components/respiratory/respiratoryCounter.css?url";
 import sickChild from "../components/sick/sickChildGuide.css?url";
 
-export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string>> = {
-  bellyPain,
-  fluSeason,
-  medicineCabinet,
-  researchReviews,
-  vaccineSafety,
-  respiratoryVaccines,
-  sickChild,
+export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
+  bellyPain: [bellyPain],
+  fluSeason: [fluSeason],
+  medicineCabinet: [medicineCabinet],
+  researchReviews: [researchReviews],
+  vaccineSafety: [vaccineSafety],
+  // The respiratory vaccines page shows the counter's card after its intro.
+  respiratoryVaccines: [respiratoryVaccines, respiratoryCounter],
+  respiratoryCounter: [respiratoryCounter],
+  sickChild: [sickChild],
 };
 
-/** The stylesheet a page's guide needs, if it has one. */
+/** The stylesheets a page's guide needs, if it has any. */
 export function guideStylesheets(tool: ToolId | undefined): string[] {
-  const href = tool ? GUIDE_STYLESHEETS[tool] : undefined;
-  return href ? [href] : [];
+  return (tool && GUIDE_STYLESHEETS[tool]) || [];
 }

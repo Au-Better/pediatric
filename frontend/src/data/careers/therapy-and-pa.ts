@@ -33,7 +33,7 @@ export const physicianAssociate: Career = {
       detail:
         "Many PA programs require hands-on health care experience before you apply, for example as an EMT, paramedic or medical assistant.",
       varies:
-        "How many hours programs want differs. NCCPA's guide for high school students says to plan on at least 1,000 hours.",
+        "How many hours programs want differs. NCCPA's guide for high school students says to plan on at least 1,000 hours, and AAPA says most students have about three years of health care experience before they start, so the whole path often takes longer than the total shown.",
       sources: ["aapaBecome", "blsPA", "nccpaHighSchool"],
     },
     {

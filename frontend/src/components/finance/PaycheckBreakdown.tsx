@@ -10,6 +10,7 @@ import {
   EXAMPLES,
   FEDERAL,
   HSA_FAMILY_LIMIT,
+  HSA_SELF_LIMIT,
   PAYROLL,
   TAX_YEAR,
   computePaycheck,
@@ -338,7 +339,8 @@ export default function PaycheckBreakdown({
             {result.capped.hsa && (
               <p>
                 HSA contributions were capped at the {TAX_YEAR} family limit of{" "}
-                {money(HSA_FAMILY_LIMIT.amount)}.
+                {money(HSA_FAMILY_LIMIT.amount)}. With self-only coverage the
+                limit is lower: {money(HSA_SELF_LIMIT.amount)} in {TAX_YEAR}.
               </p>
             )}
             {result.capped.overPay && (
@@ -453,8 +455,11 @@ export default function PaycheckBreakdown({
               Social Security is {pct(PAYROLL.socialSecurityRate)} of wages up
               to {money(PAYROLL.socialSecurityWageBase)}. Medicare is{" "}
               {pct(PAYROLL.medicareRate)} of all wages, plus{" "}
-              {pct(PAYROLL.additionalMedicareRate)} over{" "}
-              {money(PAYROLL.additionalMedicareThreshold)}.
+              {pct(PAYROLL.additionalMedicareRate)} withheld on wages over{" "}
+              {money(PAYROLL.additionalMedicareThreshold)}. For a married
+              couple filing jointly, that extra tax actually starts at
+              $250,000 of combined wages, and the difference is settled on the
+              tax return.
             </li>
             <li>
               Pretax 403(b), 401(k) and 457(b) money lowers income tax but not
@@ -462,8 +467,10 @@ export default function PaycheckBreakdown({
               out through payroll lower both.
             </li>
             <li>
-              New Mexico tax starts from the same taxable income as the federal
-              return, using New Mexico’s {TAX_YEAR} brackets.
+              New Mexico tax is figured on federal adjusted gross income minus
+              the federal standard deduction, using New Mexico’s {TAX_YEAR}{" "}
+              brackets. New Mexico’s own exemptions and deductions, which can
+              lower it, are left out.
             </li>
             <li>
               This is a yearly estimate split into months. Your paycheck

@@ -14,6 +14,7 @@ import BellyPain from "./belly/BellyPain.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
+import RespiratoryCounter from "./respiratory/RespiratoryCounter.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
@@ -100,6 +101,7 @@ const moneyFlowLinks = showsMoneyFlow
           <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
         )}
         {page.tool === "bellyPain" && <BellyPain />}
+        {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
         {updatedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

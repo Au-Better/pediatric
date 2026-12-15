@@ -563,12 +563,21 @@ function BillCard({
               <strong className="text-brand-red-dark">
                 This payment doesn’t cover the monthly interest
               </strong>
-              , so the balance will grow. That can be expected on some
-              income-driven student loan plans; ask your servicer how interest
-              works on yours.
+              , so by this simple math the balance would grow. On the federal
+              Repayment Assistance Plan (from July 1, 2026) the government
+              covers interest your payment doesn’t, so the balance doesn’t
+              grow; on some other income-driven plans it can. Ask your
+              servicer how interest works on yours.
             </>
           )}
           {p.kind === "none" && "."}
+        </p>
+      )}
+      {bill.kind === "studentLoan" && (
+        <p className="text-sm text-ink/80">
+          Payoff time assumes this payment never changes. Income-driven plans
+          reset the payment each year, and Public Service Loan Forgiveness can
+          end payments sooner.
         </p>
       )}
       {bill.kind === "creditCard" && (
