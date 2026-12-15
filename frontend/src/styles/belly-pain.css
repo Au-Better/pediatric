@@ -63,7 +63,7 @@
 
 @media (min-width: 820px) {
   .bp-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4vw; }
-  .bp .fig { grid-column: 2; grid-row: 1; align-self: start; height: 100svh; padding: 4svh 0 3svh; }
+  .bp .fig { grid-column: 2; grid-row: 1; align-self: start; height: 100svh; padding: 4svh 0 max(3svh, 5.5rem); } /* keeps the caption above the "My kid is sick" button */
   .bp .fig::after { display: none; }
   .bp .steps { grid-column: 1; grid-row: 1; padding: 30svh 0 40svh; }
   .bp .step { margin-bottom: 70svh; }
