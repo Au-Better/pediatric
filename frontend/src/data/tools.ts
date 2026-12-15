@@ -10,6 +10,7 @@ import { sources as careersSources } from "./careers/sources";
 import { DOSING_SOURCES, SAFETY_RESEARCH } from "./dosing";
 import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
+import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
@@ -206,6 +207,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: false,
     citations: () =>
       VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  bellyPain: {
+    kind: "guide",
+    fallbackTitle: "Where does it hurt?",
+    description:
+      "Common causes of belly pain in children, from infections outside the belly to appendicitis, constipation, urinary infections, hernias and twisted testicles or ovaries, shown on a drawing of the body that follows along as you scroll, with the signs that mean go to the emergency department now and sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-15",
+    onToolsPage: false,
+    citations: () =>
+      BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
 };
 

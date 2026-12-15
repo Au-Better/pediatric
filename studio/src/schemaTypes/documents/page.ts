@@ -61,6 +61,7 @@ export default defineType({
           {title: 'Flu season guide for parents', value: 'fluSeason'},
           {title: 'Respiratory vaccines (RSV, flu, COVID-19, pneumococcal)', value: 'respiratoryVaccines'},
           {title: 'Vaccine safety (side effects, VAERS and VICP)', value: 'vaccineSafety'},
+          {title: 'Belly pain (scrolling drawing of common causes)', value: 'bellyPain'},
         ],
       },
     }),
