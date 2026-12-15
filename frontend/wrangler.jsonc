@@ -2,6 +2,13 @@
   "name": "pediatric",
   "compatibility_date": "2026-09-25",
   "compatibility_flags": ["nodejs_compat"],
+  // Astro answers page requests; src/worker.ts also runs the weekly CDC pulls on the schedule below.
+  "main": "./src/worker.ts",
+  // Fridays at 23:00 UTC (4 PM in Albuquerque in winter), after CDC posts its weekly reports.
+  // One schedule for every weekly CDC pull: see src/utils/cdc/weekly.ts.
+  "triggers": {
+    "crons": ["0 23 * * 5"]
+  },
   // Turns off pediatric.jsoens27.workers.dev so the site has one public address.
   // aubetter.org is connected in the Cloudflare dashboard (Workers & Pages → pediatric → Domains)
   // and is not affected by this line.

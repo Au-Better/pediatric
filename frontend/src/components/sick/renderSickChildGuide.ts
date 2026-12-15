@@ -3,9 +3,11 @@
 // It is a plain function that returns a string, so the same markup serves the site (through
 // SickChildGuide.astro) and a standalone preview, and the whole guide reads without JavaScript.
 // The filter script (sickChildGuideClient.ts) only hides and shows parts of it.
-// Only types are imported here; the content comes in as an argument.
+// Apart from the shared icon helper (components/icons.ts), only types are imported here; the
+// content comes in as an argument.
 
 import type { AgeId, Line, LinkKey, Source, Symptom } from "../../data/sickChild";
+import { lineIcon } from "../icons";
 
 export interface GuideContent {
   AGES: { id: AgeId; label: string; short: string }[];
@@ -38,8 +40,11 @@ const esc = (text: string): string =>
     .replace(/"/g, "&quot;");
 
 // Plain line icons, drawn in the text color.
-const BACK_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`;
-const PRINT_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
+const BACK_ICON = lineIcon(`<path d="M15 5l-7 7 7 7"/>`, 'width="24" height="24"');
+const PRINT_ICON = lineIcon(
+  `<path d="M6 9V3h12v6"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v7H6z"/>`,
+  'width="24" height="24"',
+);
 
 export function renderSickChildGuide(content: GuideContent, options: RenderOptions): string {
   const { AGES, SOURCES } = content;

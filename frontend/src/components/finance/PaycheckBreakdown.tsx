@@ -571,7 +571,7 @@ function SegmentedBar({
           : "Point at or tab to a piece of the bar to read it."}
       </p>
       <div
-        className="flex h-16 w-full gap-[2px] overflow-hidden rounded-[10px] bg-white"
+        className="flex h-16 w-full gap-[2px] overflow-hidden rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-white"
         role="img"
         aria-label={`Gross pay of ${money(gross)} ${unit}: ${groups
           .map((g) => `${g.label} ${money(g.amount)}`)
@@ -710,7 +710,7 @@ function Row({
 }) {
   return (
     <li
-      className={`grid gap-1.5 rounded-2xl px-3 py-2.5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center sm:gap-4 ${strong ? "bg-cream-light" : ""}`}
+      className={`grid gap-1.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-3 py-2.5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center sm:gap-4 ${strong ? "bg-cream-light" : ""}`}
     >
       <div className="grid gap-0.5">
         <div className="flex items-baseline justify-between gap-3">

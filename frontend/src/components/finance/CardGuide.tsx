@@ -229,7 +229,7 @@ function CardEntry({
       </div>
 
       {card.credits.length > 0 && (
-        <fieldset className="grid gap-2 rounded-2xl bg-cream-light p-3.5">
+        <fieldset className="grid gap-2 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-3.5">
           <legend className="sr-only">Credits for {card.name}</legend>
           <p className="font-extrabold">
             Credits: tick the ones you’d really use
@@ -239,7 +239,7 @@ function CardEntry({
               const key = keyOf(c.label);
               return (
                 <li key={c.label}>
-                  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-1 py-1.5 hover:bg-white">
+                  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-[0.8rem_0.8rem_0.8rem_0.3rem] px-1 py-1.5 hover:bg-white">
                     <input
                       type="checkbox"
                       checked={!!used[key]}

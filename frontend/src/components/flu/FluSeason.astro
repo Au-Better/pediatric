@@ -1,0 +1,32 @@
+---
+// "How to stay healthy this flu season", shown on the page whose "Interactive tool" is "Flu season
+// guide" in the Studio. The content lives in data/fluSeason.ts and the HTML is built by
+// renderFluSeason.ts. Links to other pages are found by their Studio page, so they follow a page
+// if it moves; a link to a page that isn't live yet is left out until it is. The "This season so
+// far" box comes from CDC's newest weekly flu report saved by the weekly pull (utils/cdc/weekly.ts),
+// or from SEASON_NOW in data/fluSeason.ts until one is saved.
+import { renderFluSeason } from "./renderFluSeason";
+import { seasonBox } from "./seasonBox";
+import { FLUVIEW, latestWeekly, type SavedFluView } from "../../utils/cdc/weekly";
+import type { FluLinkKey } from "../../data/fluSeason";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+import "../../styles/flu-season.css";
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+
+const links: Record<FluLinkKey, string | null> = {
+  sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
+  doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
+  medicineCabinet: hrefOf(pages.find((p) => p.tool === "medicineCabinet")),
+  respiratoryVaccines: hrefOf(pages.find((p) => p.tool === "respiratoryVaccines")),
+  vaccines: hrefOf(pages.find((p) => p.slug === "vaccines")),
+};
+
+const html = renderFluSeason({ links, season: seasonBox(await latestWeekly<SavedFluView>(FLUVIEW)) });
+---
+
+<div class="mx-auto max-w-3xl px-5 pb-16">
+  <Fragment set:html={html} />
+</div>

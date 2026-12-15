@@ -250,7 +250,7 @@ export default function BillTracker() {
         )}
 
         {loaded && data.bills.length === 0 && editing === null && (
-          <div className="grid gap-4 rounded-[22px] bg-cream px-5.5 py-6">
+          <div className="grid gap-4 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream px-5.5 py-6">
             <h2 className="font-display text-2xl font-semibold">
               Start with your first bill
             </h2>
@@ -337,7 +337,7 @@ export default function BillTracker() {
 
 function PrivacyNote({ storageOk }: { storageOk: boolean }) {
   return (
-    <div className="grid gap-1.5 rounded-2xl bg-cream-light px-4 py-3.5 leading-snug">
+    <div className="grid gap-1.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light px-4 py-3.5 leading-snug">
       <p className="font-extrabold">Your entries stay in this browser.</p>
       <p className="text-ink/80">
         They’re saved on this device only and never sent to Au Better or anyone
@@ -366,7 +366,7 @@ function Tile({
   note: string;
 }) {
   return (
-    <div className="grid content-start gap-0.5 rounded-[18px] bg-cream-light px-3.5 py-3">
+    <div className="grid content-start gap-0.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light px-3.5 py-3">
       <dt className="text-xs font-extrabold tracking-wide text-ink/80 uppercase">
         {label}
       </dt>
@@ -458,7 +458,7 @@ function DueRow({
       {open && (
         <form
           onSubmit={submit}
-          className="grid gap-3 rounded-2xl bg-cream-light p-3.5 sm:grid-cols-3"
+          className="grid gap-3 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-3.5 sm:grid-cols-3"
           aria-label={`Mark ${item.bill.name} paid`}
         >
           <Field label="Amount paid" htmlFor={`${id}-amount`}>
@@ -525,7 +525,7 @@ function BillCard({
       : `Due on day ${bill.dueDay} of each month`;
 
   return (
-    <article className="grid gap-2.5 rounded-[20px] bg-cream-light px-4 py-3.5 sm:px-5">
+    <article className="grid gap-2.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light px-4 py-3.5 sm:px-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-0.5">
           <h3 className="font-display text-xl leading-tight font-semibold">
@@ -581,7 +581,7 @@ function BillCard({
       {recent.length > 0 && (
         <details className="group">
           <summary
-            className={`inline-flex min-h-10 cursor-pointer list-none items-center rounded-[10px] px-2 text-[0.95rem] font-bold text-ink/80 hover:bg-white [&::-webkit-details-marker]:hidden ${focusRing}`}
+            className={`inline-flex min-h-10 cursor-pointer list-none items-center rounded-[0.8rem_0.8rem_0.8rem_0.3rem] px-2 text-[0.95rem] font-bold text-ink/80 hover:bg-white [&::-webkit-details-marker]:hidden ${focusRing}`}
           >
             Payments marked paid ({bill.payments.length})
           </summary>
@@ -589,7 +589,7 @@ function BillCard({
             {recent.map((pay) => (
               <li
                 key={pay.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[0.95rem]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[0.8rem_0.8rem_0.8rem_0.3rem] bg-white px-3 py-2 text-[0.95rem]"
               >
                 <span>
                   {moneyCents(pay.amount)} for {formatDay(pay.covers)}, paid{" "}
@@ -598,7 +598,7 @@ function BillCard({
                 <button
                   type="button"
                   onClick={() => onUndo(pay.id)}
-                  className={`min-h-9 rounded-[10px] px-2 font-bold text-brand-red-dark hover:bg-cream-light ${focusRing}`}
+                  className={`min-h-9 rounded-[0.8rem_0.8rem_0.8rem_0.3rem] px-2 font-bold text-brand-red-dark hover:bg-cream-light ${focusRing}`}
                 >
                   Undo
                 </button>
