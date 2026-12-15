@@ -1,4 +1,5 @@
 ---
+import ArrowDot from "../components/ArrowDot.astro";
 import GrowthRings from "../components/GrowthRings.astro";
 import Layout from "../layouts/Layout.astro";
 import { getSiteSettings } from "../utils/sanity";
@@ -25,8 +26,8 @@ const introParts = intro.split(/(better)/);
   <section
     class="mx-auto flex min-h-[70dvh] max-w-3xl flex-col items-center justify-center px-5 py-12 text-center"
   >
-    <h1 class="relative font-display text-7xl font-bold leading-none text-brand-red md:text-9xl">
-      <GrowthRings align="center" size={3} top={0.5} />
+    <h1 class="au-rise relative font-display text-7xl font-bold leading-none text-brand-red md:text-9xl">
+      <GrowthRings align="center" size={3} top={0.5} tone="brand" />
       {headline}
     </h1>
     <p class="mt-8 max-w-2xl text-xl leading-relaxed md:text-2xl">
@@ -43,21 +44,18 @@ const introParts = intro.split(/(better)/);
       }
     </p>
     <!--
-      Side by side, the two buttons stretch to the same height, so a shorter label is centered
-      top to bottom inside its button (items-center) instead of sitting at the top.
+      The two choices are the site's leaf-shaped tiles (see .au-tile in styles/global.css), the
+      same as every menu and tool. Side by side, they stretch to the same height. The bright red
+      greeting above is the home page's one brand moment.
     -->
-    <div class="mt-10 flex w-full max-w-xl flex-col gap-4 sm:flex-row">
-      <a
-        href="/medical-professionals"
-        class="flex flex-1 items-center justify-center rounded-full bg-brand-red px-8 py-5 font-display text-2xl font-semibold text-cream no-underline transition-colors hover:bg-brand-red-dark"
-      >
-        {medicalLabel}
+    <div class="au-rise au-rise-2 mt-10 flex w-full max-w-xl flex-col gap-3 text-left sm:flex-row">
+      <a href="/medical-professionals" class="au-tile flex-1 text-2xl">
+        <span>{medicalLabel}</span>
+        <ArrowDot />
       </a>
-      <a
-        href="/families"
-        class="flex flex-1 items-center justify-center rounded-full bg-brand-yellow px-8 py-5 font-display text-2xl font-semibold text-ink no-underline transition-colors hover:bg-brand-red hover:text-cream"
-      >
-        {familyLabel}
+      <a href="/families" class="au-tile flex-1 text-2xl">
+        <span>{familyLabel}</span>
+        <ArrowDot />
       </a>
     </div>
   </section>

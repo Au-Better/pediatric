@@ -11,9 +11,9 @@ export const focusRing =
 
 /** The white panel each tool sits in. */
 export const panel =
-  "rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgb(31_31_31/0.04),0_12px_32px_rgb(31_31_31/0.06)] sm:p-8";
+  "au-card p-5 sm:p-8";
 
-export const inputClass = `ts-field h-12 w-full min-w-0 px-4 font-semibold tabular-nums placeholder:text-[#a39b8d] ${focusRing}`;
+export const inputClass = `ts-field h-12 w-full min-w-0 px-4 font-semibold tabular-nums placeholder:text-ink/50 ${focusRing}`;
 
 const usd0 = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -57,10 +57,10 @@ export function formatDay(iso: string): string {
 /** The educational note at the top of every finance tool. Yellow is kept for notes like this. */
 export function Warning({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-warn-line bg-warn px-3.5 py-3 leading-snug">
+    <div className="flex items-start gap-3 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-warn px-3.5 py-3 leading-snug">
       <span
         aria-hidden="true"
-        className="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-bold text-warn"
+        className="mt-px grid size-6 shrink-0 place-items-center rounded-[0.5rem_0.5rem_0.5rem_0.2rem] bg-ink font-display text-sm font-bold text-warn"
       >
         !
       </span>
@@ -90,7 +90,7 @@ export function Summary({
 }) {
   return (
     <summary
-      className={`flex min-h-13 cursor-pointer list-none items-center gap-2.5 rounded-2xl px-4 py-2.5 font-extrabold [&::-webkit-details-marker]:hidden ${focusRing} ${className}`}
+      className={`flex min-h-13 cursor-pointer list-none items-center gap-2.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-4 py-2.5 font-extrabold [&::-webkit-details-marker]:hidden ${focusRing} ${className}`}
     >
       <span
         aria-hidden="true"
@@ -114,7 +114,7 @@ export function More({
   open?: boolean;
 }) {
   return (
-    <details className="group rounded-2xl bg-cream-light" open={open}>
+    <details className="group rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light" open={open}>
       <Summary>{summary}</Summary>
       <div className="grid gap-3 px-4 pb-4">{children}</div>
     </details>

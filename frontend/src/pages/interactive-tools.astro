@@ -3,6 +3,7 @@
 // in one place, as one card each, under "For families" and "For medical professionals". Each
 // tool lives on whichever Studio page has "Interactive tool" set to it, so the cards follow those
 // pages if they are moved or renamed in the Studio. A tool with no published page gets no card.
+import ArrowDot from "../components/ArrowDot.astro";
 import Layout from "../layouts/Layout.astro";
 import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
 import { getPages, pagePath } from "../utils/sanity";
@@ -53,49 +54,47 @@ const groups = [
   }}
 >
   <section class="mx-auto max-w-3xl px-5 pt-10 pb-16">
-    <h1 class="font-display text-5xl font-bold leading-tight text-brand-red md:text-6xl">
-      Interactive Tools
-    </h1>
-    <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
-      Pick a tool or guide to open it.
-    </p>
+    <div class="au-rise">
+      <h1 class="font-display text-5xl font-bold leading-tight text-ink md:text-6xl">
+        Interactive Tools
+      </h1>
+      <p class="mt-4 max-w-3xl text-xl leading-relaxed text-ink/80 md:text-2xl">
+        Pick a tool or guide to open it.
+      </p>
+      <span class="au-rule" aria-hidden="true"></span>
+    </div>
 
     {
       groups.length > 0 ? (
         groups.map((group) => (
-          <section class="mt-12" aria-labelledby={`tools-${group.id}`}>
+          <section class="au-rise au-rise-2 mt-12" aria-labelledby={`tools-${group.id}`}>
             <h2
               id={`tools-${group.id}`}
-              class="font-display text-3xl font-bold leading-tight text-brand-red md:text-4xl"
+              class="font-display text-3xl font-bold leading-tight text-ink md:text-4xl"
             >
               {group.heading}
             </h2>
             <ul class="mt-5 flex list-none flex-col gap-4 p-0">
               {group.cards.map((card) => (
                 <li>
+                  {/* A white leaf card with a soft shadow, the site's one card (see .au-card in
+                      styles/global.css). It lifts a little when pointed at. */}
                   <a
                     href={card.href}
-                    class="group block rounded-3xl border-2 border-brand-red bg-cream px-6 py-5 no-underline transition-colors hover:bg-brand-red focus-visible:bg-brand-red focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark sm:px-8 sm:py-6"
+                    class="au-card au-card-link px-6 py-5 sm:px-8 sm:py-6"
                   >
                     <span class="flex items-center justify-between gap-4">
-                      <span class="font-display text-2xl font-bold leading-tight text-brand-red group-hover:text-cream group-focus-visible:text-cream sm:text-3xl">
+                      <span class="font-display text-2xl font-bold leading-tight sm:text-3xl">
                         {card.title}
                       </span>
-                      <span
-                        class="font-display text-3xl font-bold text-brand-red group-hover:text-cream group-focus-visible:text-cream"
-                        aria-hidden="true"
-                      >
-                        →
-                      </span>
+                      <ArrowDot />
                     </span>
                     {/* A guide is mostly reading, not a tool that works things out (see "kind" in
                         data/tools.ts), so its card says so. */}
                     {card.kind === "guide" && (
-                      <span class="mt-2 inline-block rounded-full bg-red-tint px-3 py-0.5 text-sm font-bold tracking-wide text-brand-red-dark uppercase">
-                        Guide
-                      </span>
+                      <span class="au-tag mt-2">Guide</span>
                     )}
-                    <span class="mt-2 block text-lg leading-relaxed text-ink/80 group-hover:text-cream group-focus-visible:text-cream">
+                    <span class="mt-2 block text-lg leading-relaxed text-ink/80">
                       {card.description}
                     </span>
                   </a>

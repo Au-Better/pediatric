@@ -10,12 +10,13 @@ import { RINGS } from "./ringPaths";
 // top of it. It is decoration only: screen readers skip it and it takes no clicks or taps. People
 // who ask their device for less motion see the rings still.
 //
-// Contrast: the heading is large red text, which needs 3:1 against what is behind it (WCAG AA).
-// Red text on cream is 3.79:1. Behind a faint red ring it is 3.17:1, and behind a yellow ring
-// 3.37:1. The rings never touch each other, even while they move: each stays between 95% and
-// 103% of its drawn size, and neighbouring pen lines stay at least about 7 units apart (the pen
-// is 3 units wide), so a red ring never crosses a yellow one. Keep those numbers in mind before
-// making the rings darker, bigger or faster-growing.
+// Contrast: a page title is oxblood (the site's ink), 14.5:1 on cream and still above 8:1
+// behind a honey ring. The home page's greeting is large bright red text, which needs 3:1 against
+// what is behind it (WCAG AA): 3.79:1 on cream, 3.17:1 behind a faint red ring and above 3:1
+// behind its pale honey ring. The rings never touch each other, even while they move: each stays
+// between 95% and 103% of its drawn size, and neighbouring pen lines stay at least about 7 units
+// apart (the pen is 3 units wide). Keep those numbers in mind before making the rings darker,
+// bigger or faster-growing.
 interface Props {
   /** "start" centres the rings near the start of a left-aligned heading; "center" behind the middle. */
   align?: "start" | "center";
@@ -24,21 +25,32 @@ interface Props {
   /** Where the rings' centre sits from the top of the heading, in ems: the middle of the first line. */
   top?: number;
   /**
-   * "inverted" for a heading in cream on the red page of the Opinion section (see Layout): the
+   * "standard" for an oxblood page title: honey rings with faint oxblood ones between them, the
+   * same pair as the tools' background. "brand" for the home page's bright red greeting: honey
+   * and faint red. "inverted" for a heading in cream on the red page of the Opinion section (see Layout): the
    * rings are then yellow and cream. Cream heading text stays at least 3.8:1 against the darker
    * red behind a yellow ring, and 4.7:1 behind a cream one.
    */
-  tone?: "standard" | "inverted";
+  tone?: "standard" | "brand" | "inverted";
 }
 
 const { align = "start", size = 3.6, top = 0.625, tone = "standard" } = Astro.props;
 
-// Yellow and red take turns, starting from the inside. Red stays faint (see Contrast above).
+// The accent and a darker line take turns, starting from the inside. The darker line stays faint
+// (see Contrast above). Honey is the site's one accent; the Opinion pages keep bright yellow,
+// because honey is too faint on their red.
 const STROKES =
   tone === "inverted"
     ? ["#FDDD5D", "#F5EEE1", "#FDDD5D", "#F5EEE1"]
-    : ["#FDDD5D", "#ED1D27", "#FDDD5D", "#ED1D27"];
-const OPACITIES = tone === "inverted" ? [0.3, 0.15, 0.3, 0.15] : [0.75, 0.12, 0.75, 0.12];
+    : tone === "brand"
+      ? ["#E2B04A", "#ED1D27", "#E2B04A", "#ED1D27"]
+      : ["#E2B04A", "#3A0F14", "#E2B04A", "#3A0F14"];
+const OPACITIES =
+  tone === "inverted"
+    ? [0.3, 0.15, 0.3, 0.15]
+    : tone === "brand"
+      ? [0.6, 0.12, 0.6, 0.12]
+      : [0.55, 0.08, 0.55, 0.08];
 ---
 
 <span

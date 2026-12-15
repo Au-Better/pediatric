@@ -1,18 +1,21 @@
 /*
  * The vaccine side effects page for families (components/vaccines/VaccineSafety.astro). Scoped
- * under .vs like the research reviews' .rr, with the site palette (styles/global.css) written out
- * because Tailwind only emits the theme variables its own classes use.
+ * under .vs like the research reviews' .rr, with the site's one palette (styles/global.css). Each
+ * var() keeps the same value as its fallback, in case Tailwind leaves a theme variable out.
  */
 .vs {
-  --card: #faf6ee;
-  --ink: #1f1f1f;
-  --muted: #5d574e;
-  --line: #e6dfd2;
-  --red: #ed1d27;
-  --red-dark: #ba121b;
-  --tint: #fbe6e4;
-  --warn: #fff6d6;
-  --warn-line: #f0d36a;
+  --card: #ffffff;
+  --ink: var(--color-ink, #3a0f14);
+  --muted: rgb(58 15 20 / 0.78);
+  --line: rgb(58 15 20 / 0.12);
+  --accent: var(--color-rosewood, #74222a);
+  --red-dark: var(--color-brand-red-dark, #ba121b);
+  --tint: var(--color-red-tint, #fbe6e4);
+  --warn: var(--color-honey-light, #f6e3b4);
+  --soft: var(--color-blush, rgb(116 34 42 / 0.07));
+  --shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  --shape: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --shape-sm: var(--au-shape-sm, 0.8rem 0.8rem 0.8rem 0.3rem);
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
@@ -35,7 +38,7 @@
   margin: 0.35em 0;
 }
 .vs a {
-  color: var(--red-dark);
+  color: var(--accent);
   text-decoration: underline;
 }
 .vs b {
@@ -59,7 +62,7 @@
 .vs h4 {
   font-size: 18px;
   margin: 1.2em 0 0.2em;
-  color: var(--red-dark);
+  color: var(--accent);
 }
 .vs sup.c {
   font-size: 0.68em;
@@ -76,8 +79,7 @@
 
 .vs .disclaimer {
   background: var(--warn);
-  border: 1px solid var(--warn-line);
-  border-radius: 14px;
+  border-radius: var(--shape-sm);
   padding: 10px 16px;
   font-size: 16px;
 }
@@ -90,9 +92,9 @@
 }
 .vs nav.toc a {
   display: block;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  background: var(--soft);
+  border-radius: var(--shape-sm);
+  transition: background-color 0.15s, border-radius 0.35s var(--au-ease, ease);
   padding: 10px 12px;
   text-decoration: none;
   color: var(--ink);
@@ -102,15 +104,19 @@
 }
 .vs nav.toc a b {
   display: block;
-  color: var(--red);
+  color: var(--accent);
   font-family: Fredoka, sans-serif;
   font-size: 13px;
+}
+.vs nav.toc a:hover {
+  background: var(--color-blush-strong, rgb(116 34 42 / 0.13));
+  border-radius: var(--au-shape-sm-on, 0.8rem 0.3rem 0.8rem 0.8rem);
 }
 
 .vs .card {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  box-shadow: var(--shadow);
+  border-radius: var(--shape);
   padding: 26px clamp(16px, 4vw, 34px);
   margin: 34px 0;
   scroll-margin-top: 16px;
@@ -159,7 +165,7 @@
 
 .vs ol.steps li::marker {
   font-weight: 800;
-  color: var(--red-dark);
+  color: var(--accent);
 }
 
 .vs .refs {
