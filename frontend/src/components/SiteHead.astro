@@ -4,6 +4,9 @@
 // Both layouts use it: Layout.astro (the regular pages) and ToolLayout.astro (the interactive
 // tools), so a tool page tells search engines and AI tools exactly what a regular page does.
 import "../styles/global.css";
+import "../styles/fonts.css";
+import fredokaLatin from "../assets/fonts/fredoka-latin.woff2?url";
+import nunitoLatin from "../assets/fonts/nunito-latin.woff2?url";
 import type { HeadProps } from "../utils/pageHead";
 import {
   SITE_NAME,
@@ -84,12 +87,9 @@ const jsonLd = structuredData({
 <!-- Structured data: who runs the site and what this page is, for search engines and AI -->
 <script is:inline type="application/ld+json" set:html={jsonForScriptTag(jsonLd)} />
 
-<!-- Google fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
-  rel="stylesheet"
-/>
+<!-- The two fonts come from the site itself (styles/fonts.css). Preloading the English ("latin")
+     files starts their download with the page, so titles and text show in the right font sooner. -->
+<link rel="preload" href={fredokaLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
 
 <title>{title}</title>

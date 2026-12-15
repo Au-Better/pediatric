@@ -9,7 +9,7 @@ import * as content from "../../data/sickChild";
 import type { LinkKey } from "../../data/sickChild";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderSickChildGuide } from "./renderSickChildGuide";
-import "./sickChildGuide.css";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 

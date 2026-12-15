@@ -20,6 +20,7 @@ import SickChildGuide from "../sick/SickChildGuide.astro";
 import PageMenu from "../PageMenu.astro";
 import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
+import { guideStylesheets } from "../../styles/guideStylesheets";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
 import { pagePath, type PageSummary } from "../../utils/sanity";
 import { formatDay } from "../../utils/seo";
@@ -71,6 +72,7 @@ const billTrackerHref = billTrackerPage ? pagePath(billTrackerPage, pages) : und
   backHref={back.href}
   backLabel={backLabel}
   pages={pages}
+  stylesheets={guideStylesheets(tool)}
 >
   <div class:list={["mx-auto px-5 pt-4 pb-8", width]}>
     <div class="ts-rise">

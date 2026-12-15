@@ -10,7 +10,7 @@ import * as content from "../../data/respiratoryCounter";
 import { latestCounter } from "../../utils/cdc/weekly";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderCounterPage } from "./renderRespiratoryCounter";
-import "./respiratoryCounter.css";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 const hrefOf = (page: PageSummary | undefined): string | null =>
