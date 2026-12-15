@@ -50,11 +50,10 @@ export function longDay(day: string, noYear = false): string {
   return `${MONTHS[m - 1]} ${d}${noYear ? "" : `, ${y}`}`;
 }
 
-/** "2026-12-05" → "Dec 5". */
-const shortDay = (day: string): string => {
-  const [, m, d] = day.split("-").map(Number);
-  return `${MONTHS[m - 1].slice(0, 3)} ${d}`;
-};
+/** Two days as a range in full month names: "October 4 to December 5, 2026", with the
+ *  first year shown only when the range crosses into a new year. */
+const dayRange = (from: string, to: string, joiner = "to"): string =>
+  `${longDay(from, from.slice(0, 4) === to.slice(0, 4))} ${joiner} ${longDay(to)}`;
 
 const DAY = 86_400_000;
 const addDays = (day: string, days: number): string =>
@@ -147,7 +146,7 @@ export function renderCounterPage(content: RcContent, s: CounterSnapshot, option
       <li class="rc-tile rc-v-${v.id}">
         <span class="rc-name">${esc(v.name)}</span>
         <span class="rc-big">${whole(sum(values))}</span>
-        <span class="rc-wk">${whole(values[values.length - 1])} in the week ending ${esc(shortDay(latest))}</span>
+        <span class="rc-wk">${whole(values[values.length - 1])} in the week ending ${esc(longDay(latest, true))}</span>
         ${sparkline(values)}
       </li>`;
   }).join("");
@@ -155,7 +154,7 @@ export function renderCounterPage(content: RcContent, s: CounterSnapshot, option
   const weekRows = weeks
     .map(
       (w, i) =>
-        `<tr><th scope="row">${esc(shortDay(w))}</th>${VIRUSES.map((v) => `<td>${whole(a[v.id][i])}</td>`).join("")}</tr>`,
+        `<tr><th scope="row">${esc(longDay(w, true))}</th>${VIRUSES.map((v) => `<td>${whole(a[v.id][i])}</td>`).join("")}</tr>`,
     )
     .join("");
 
@@ -250,7 +249,7 @@ export function renderCounterPage(content: RcContent, s: CounterSnapshot, option
 
   <section class="rc-section" aria-labelledby="rc-now-h">
     <h2 id="rc-now-h">Children in the hospital this season</h2>
-    <p class="rc-sub">Children under 18 admitted to US hospitals with flu, RSV or COVID-19 from ${esc(longDay(seasonStart))} through ${esc(longDay(latest))}, as hospitals reported them to the CDC.</p>
+    <p class="rc-sub">Children under 18 admitted to US hospitals with flu, RSV or COVID-19 from ${esc(dayRange(seasonStart, latest, "through"))}, as hospitals reported them to the CDC.</p>
     <ul class="rc-tiles">${tiles}</ul>
     ${admissionNotes(s).map((n) => `<p class="rc-note">${esc(n)}</p>`).join("")}
     ${
@@ -283,7 +282,7 @@ export function renderCounterPage(content: RcContent, s: CounterSnapshot, option
     <p class="rc-deaths"><span class="rc-big">${whole(f.count)}</span> ${deathsLine}</p>
     <p class="rc-note">The CDC's weekly count of children's deaths covers flu only, so deaths from RSV and COVID-19 aren't shown here.</p>
     <details class="rc-fold">
-      <summary>Deaths at all ages, ${esc(shortDay(d.from))} to ${esc(longDay(d.to))}</summary>
+      <summary>Deaths at all ages, ${esc(dayRange(d.from, d.to))}</summary>
       <p>Deaths at all ages with each illness listed on the death certificate.</p>
       <ul class="rc-bars rc-bars-all">${allBars}</ul>
       <p class="rc-note">One death can list more than one of these, and pneumonia has many causes, including flu and COVID-19, so the numbers overlap. The last few weeks are still being counted and will go up. Numbers as of ${esc(longDay(d.asOf))}.</p>
@@ -301,7 +300,7 @@ export function renderCounterPage(content: RcContent, s: CounterSnapshot, option
   <section class="rc-section rc-sources" aria-labelledby="rc-src-h">
     <h2 id="rc-src-h">Where the numbers come from</h2>
     <ul class="rc-data">
-      ${dataSource("nhsn", `Children admitted (${esc(season)} season, weeks ending ${esc(shortDay(weeks[0]))} to ${esc(longDay(latest))}).`)}
+      ${dataSource("nhsn", `Children admitted (${esc(season)} season, weeks ending ${esc(dayRange(weeks[0], latest))}).`)}
       ${dataSource("respnet", `Hospital stays by age, and last season (through ${esc(longDay(r.weekEnding))}).`)}
       ${dataSource("fluview", `Children's flu deaths (week ${f.week}, ending ${esc(longDay(f.weekEnding))}).`)}
       ${dataSource("nchs", `Deaths at all ages (as of ${esc(longDay(d.asOf))}).`)}
@@ -325,7 +324,7 @@ export function renderCounterCard(content: Pick<RcContent, "VIRUSES">, s: Counte
 <aside class="rc rc-card" aria-labelledby="rc-card-h">
   <h2 id="rc-card-h">Children in US hospitals this season</h2>
   <ul class="rc-card-nums">${nums}</ul>
-  <p class="rc-card-when">Admitted from ${esc(longDay(addDays(a.weeks[0], -6), true))} through ${esc(longDay(latest))}. CDC hospital data, updated weekly.</p>
+  <p class="rc-card-when">Admitted from ${esc(dayRange(addDays(a.weeks[0], -6), latest, "through"))}. CDC hospital data, updated weekly.</p>
   <a class="rc-card-link" href="${esc(href)}">See the season and what protects children</a>
 </aside>`;
 }
