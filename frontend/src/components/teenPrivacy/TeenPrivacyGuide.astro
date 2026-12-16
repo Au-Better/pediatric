@@ -1,0 +1,28 @@
+---
+// The "Teen privacy laws by state" tool, shown on a Studio page whose "Interactive tool" is set
+// to "Teen privacy laws by state". The content lives in src/data/teenPrivacy.ts.
+import * as content from "../../data/teenPrivacy";
+import { getPages, isUnderDevelopment, pagePath } from "../../utils/sanity";
+import { renderTeenPrivacyGuide } from "./renderTeenPrivacyGuide";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const terms = pages.find((p) => p.slug === "terms-of-use");
+const termsHref = terms && !isUnderDevelopment(terms, pages) ? pagePath(terms, pages) : null;
+
+// Today in Mountain Time, so a law that starts on a set day (Illinois, January 1, 2027) shows
+// from that day. The page is drawn on the server for each visit.
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver" }).format(new Date());
+
+const html = renderTeenPrivacyGuide(content, { termsHref, today });
+---
+
+{/* Its own box, as wide as the title above it (WIDTHS in tools/ToolPage.astro). */}
+<div class="mx-auto max-w-3xl px-5 pb-16">
+  <Fragment set:html={html} />
+</div>
+
+<script>
+  import { setUpAllTeenPrivacyGuides } from "./teenPrivacyClient";
+  setUpAllTeenPrivacyGuides();
+</script>
