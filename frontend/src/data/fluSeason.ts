@@ -439,8 +439,8 @@ export const KEEP_READING: { to: FluLinkKey; text: string; about: string }[] = [
   },
   {
     to: "vaccines",
-    text: "Vaccines by age",
-    about: "Which shots protect against which illnesses, visit by visit.",
+    text: "Vaccine side effects: what the data show",
+    about: "Common and rare reactions, how often they happen and what to do.",
   },
 ];
 

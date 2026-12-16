@@ -326,7 +326,7 @@ export const SYMPTOMS: Symptom[] = [
     ],
     home: [
       {
-        text: "Honey, 2 to 5 mL (½ to 1 teaspoon) at bedtime, may ease cough and help sleep a little for the night. Corn syrup works if you have no honey.",
+        text: "Honey, 2 to 5 mL (½ to 1 teaspoon) at bedtime, may ease a night cough and help your child sleep a little better. Corn syrup works if you have no honey.",
         ages: FROM_1Y,
         src: ["aapCoughCold", "oduwole2018", "paul2007"],
       },
@@ -1052,8 +1052,8 @@ export const KEEP_READING: { to: LinkKey; text: string; about: string }[] = [
   },
   {
     to: "vaccines",
-    text: "Pros and cons to vaccines",
-    about: "Common questions parents ask about vaccines.",
+    text: "Vaccine side effects: what the data show",
+    about: "Common and rare reactions, how often they happen and what to do.",
   },
   {
     to: "learn",
