@@ -42,7 +42,7 @@ export const physicianAssociate: Career = {
       years: [2, 2.25],
       lengthLabel: "23–27 months",
       detail:
-        "Most students apply through one central application, CASPA. PA school mixes classroom science with clinical rotations, AAPA says more than 2,000 hours, that must include family medicine, emergency medicine, internal medicine, surgery, pediatrics, women's health and behavioral health.",
+        "Most students apply through one central application, CASPA. PA school mixes classroom science with clinical rotations (more than 2,000 hours, AAPA says) that must include family medicine, emergency medicine, internal medicine, surgery, pediatrics, women's health and behavioral health.",
       sources: ["nccpaHighSchool", "aapaBecome", "arcpaStandards"],
     },
     {

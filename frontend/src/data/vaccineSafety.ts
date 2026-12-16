@@ -46,7 +46,7 @@ const p = (text: string | Part[], src?: string[], lead?: string): Para => ({
 
 export const OPENING: Para[] = [
   p(
-    'As a pediatrician in training, the question I hear most from parents is some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. Below I cover the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). I explain what each one can and cannot tell you, because both are easy to misread. Last, I put those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
+    'As a pediatrician in training, I hear one question from parents more than any other: some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. Below I cover the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). I explain what each one can and cannot tell you, because both are easy to misread. Last, I put those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
   ),
 ];
 
@@ -211,8 +211,8 @@ export const RARE_REACTIONS: RareReaction[] = [
     src: ["duffy2016"],
     withoutVaccine: {
       disease: "Flu",
-      text: "CDC estimates 7,000 to 26,000 US children under 5 are hospitalized with flu each year. In the 2024-25 season, 280 US children died of flu, and 40 of them had encephalopathy or encephalitis (brain dysfunction or swelling) reported.",
-      src: ["pinkInfluenza", "reinhart2025"],
+      text: "CDC estimates 7,000 to 26,000 US children under 5 are hospitalized with flu each year. In the 2024-25 season, CDC counted 290 children who died of flu. In its report on the first 280 of them, 40 had encephalopathy or encephalitis (brain dysfunction or swelling) reported.",
+      src: ["pinkInfluenza", "cdcBurden2425", "reinhart2025"],
     },
   },
   {
@@ -1318,8 +1318,8 @@ export const RECENT: Para[] = [
     "Measles.",
   ),
   p(
-    "280 US children died of flu in the 2024-25 season, the most in one season since reporting began in 2004, outside the 2009-10 pandemic. Their median age was 7, 44% had no underlying medical condition, and 89% of the 208 eligible children with known vaccination status were not fully vaccinated. As of CDC's October 9, 2026 report, 198 children had died in the 2025-26 season.",
-    ["reinhart2025", "fluview2026w39"],
+    "CDC counted 290 children who died of flu in the 2024-25 season as of February 14, 2026, the most in one season since reporting began in 2004, outside the 2009-10 pandemic. In CDC's report on the first 280 of them, the median age was 7, 44% had no underlying medical condition, and 89% of the 208 eligible children with known vaccination status were not fully vaccinated. As of CDC's October 9, 2026 report, 198 children had died in the 2025-26 season.",
+    ["cdcBurden2425", "reinhart2025", "fluview2026w39"],
     "Flu.",
   ),
   p(
@@ -1680,6 +1680,13 @@ export const SOURCES: Source[] = [
     pmid: "40996933",
     doi: "10.15585/mmwr.mm7436a2",
     url: "https://doi.org/10.15585/mmwr.mm7436a2",
+  },
+  {
+    id: "cdcBurden2425",
+    cite: "CDC",
+    title: "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
+    date: "Updated March 12, 2026",
+    url: "https://www.cdc.gov/flu-burden/php/data-vis-vac/2024-2025-prevented.html",
   },
   {
     id: "pinkRotavirus",
