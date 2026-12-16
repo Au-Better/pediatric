@@ -1,0 +1,559 @@
+/* Styles for the "Teen privacy laws by state" tool (renderTeenPrivacyGuide.ts).
+   Plain CSS with tp- class names, so a standalone preview can use the same file.
+
+   It lives in the tools' own layout (styles/tool-shell.css) and takes its look: oxblood ink on
+   cream, soft leaf-shaped blush tiles with no grey edges and no pills. The map is a grid of
+   squares, one per state. One scale runs through every view: deep rosewood where a teen decides
+   alone, lighter rose in between, honey where a parent decides, and pale cream where no law
+   speaks. Colours, shapes and shadows are the site's one palette (styles/global.css); the
+   fallback after each var() is the same value, so the tool stays whole in a standalone preview. */
+
+.tp-guide {
+  --tp-ink: var(--color-ink, #3a0f14);
+  --tp-fill: var(--color-rosewood, #74222a);
+  --tp-honey: var(--color-honey, #e2b04a);
+  --tp-honey-light: var(--color-honey-light, #f6e3b4);
+  --tp-blush: var(--color-blush, rgb(116 34 42 / 0.07));
+  --tp-blush-strong: var(--color-blush-strong, rgb(116 34 42 / 0.13));
+  --tp-card-shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  --tp-shape: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem);
+  --tp-shape-lg: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --tp-shape-lg-on: var(--au-shape-lg-on, 1.6rem 0.55rem 1.6rem 1.6rem);
+  --tp-ease: var(--au-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  --tp-display: var(--font-display, "Fredoka", system-ui, sans-serif);
+
+  /* The one scale. */
+  --tp-k1: #74222a;
+  --tp-k2: #a2474f;
+  --tp-k3: #e8c3c6;
+  --tp-k4: #f4ddde;
+  --tp-k5: #e2b04a;
+  --tp-k6: #c48a1e;
+  --tp-k7: #f7f0e8;
+
+  color: var(--tp-ink);
+  line-height: 1.55;
+}
+.tp-guide,
+.tp-guide [id] {
+  scroll-margin-top: calc(var(--ts-bar-height, 0rem) + env(safe-area-inset-top, 0rem) + 0.75rem);
+}
+.tp-guide h2,
+.tp-guide h3,
+.tp-guide h4 {
+  margin: 0;
+  font-family: var(--tp-display);
+  line-height: 1.2;
+}
+.tp-guide h2 {
+  font-size: clamp(1.55rem, 5.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.tp-guide h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.tp-guide p {
+  margin: 0;
+}
+.tp-guide a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.tp-guide :is(a, button, summary, select):focus-visible {
+  outline: 3px solid var(--tp-fill);
+  outline-offset: 3px;
+}
+.tp-cite {
+  margin-left: 0.1em;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 0;
+  white-space: nowrap;
+}
+.tp-cite a {
+  color: rgb(58 15 20 / 0.72);
+  text-decoration: none;
+}
+.tp-cite a:hover {
+  color: var(--tp-fill);
+  text-decoration: underline;
+}
+.tp-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.tp-list li + li {
+  margin-top: 0.45rem;
+}
+.tp-list li::marker {
+  color: var(--tp-honey);
+}
+.tp-lede {
+  font-size: 1.15rem;
+  color: rgb(58 15 20 / 0.85);
+  text-wrap: pretty;
+}
+.tp-section {
+  margin-top: 2.75rem;
+}
+.tp-section > h2 {
+  margin-bottom: 1rem;
+}
+.tp-count {
+  font-weight: 600;
+  color: rgb(58 15 20 / 0.7);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Colors. A key class (tp-k-…) or a tile's data-level picks one step of the scale.
+ * ------------------------------------------------------------------------------------------- */
+.tp-k-gA, .tp-k-c-any, .tp-k-a-none, .tp-k-r-teen,
+.tp-tile:is([data-level="gA"], [data-level="c-any"], [data-level="a-none"], [data-level="r-teen"]) {
+  --tp-bg: var(--tp-k1);
+  --tp-fg: #fff;
+}
+.tp-k-gB, .tp-k-c-young, .tp-k-a-paused,
+.tp-tile:is([data-level="gB"], [data-level="c-young"], [data-level="a-paused"]) {
+  --tp-bg: var(--tp-k2);
+  --tp-fg: #fff;
+}
+.tp-k-gC, .tp-k-c-older, .tp-k-a-notice, .tp-k-r-provider,
+.tp-tile:is([data-level="gC"], [data-level="c-older"], [data-level="a-notice"], [data-level="r-provider"]) {
+  --tp-bg: var(--tp-k3);
+  --tp-fg: var(--tp-ink);
+}
+.tp-k-c-some,
+.tp-tile[data-level="c-some"] {
+  --tp-bg: var(--tp-k4);
+  --tp-fg: var(--tp-ink);
+}
+.tp-k-gD, .tp-k-c-parent, .tp-k-a-consent, .tp-k-r-parent,
+.tp-tile:is([data-level="gD"], [data-level="c-parent"], [data-level="a-consent"], [data-level="r-parent"]) {
+  --tp-bg: var(--tp-k5);
+  --tp-fg: var(--tp-ink);
+}
+.tp-k-a-both,
+.tp-tile[data-level="a-both"] {
+  --tp-bg: var(--tp-k6);
+  --tp-fg: var(--tp-ink);
+}
+.tp-k-c-none,
+.tp-tile[data-level="c-none"] {
+  --tp-bg: var(--tp-k7);
+  --tp-fg: var(--tp-ink);
+  --tp-edge: inset 0 0 0 1.5px rgb(58 15 20 / 0.28);
+}
+.tp-k-c-unclear,
+.tp-tile[data-level="c-unclear"] {
+  --tp-bg: repeating-linear-gradient(135deg, var(--tp-honey-light) 0 5px, var(--tp-k7) 5px 10px);
+  --tp-fg: var(--tp-ink);
+  --tp-edge: inset 0 0 0 1.5px rgb(58 15 20 / 0.28);
+}
+
+.tp-swatch {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.35rem 0.35rem 0.35rem 0.12rem;
+  background: var(--tp-bg);
+  box-shadow: var(--tp-edge, none);
+  vertical-align: -0.15em;
+}
+.tp-chip {
+  display: inline-block;
+  margin-right: 0.15rem;
+  padding: 0.05rem 0.5rem 0.1rem;
+  border-radius: 0.6rem 0.6rem 0.6rem 0.2rem;
+  font-family: var(--tp-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--tp-fg);
+  background: var(--tp-bg);
+  box-shadow: var(--tp-edge, none);
+}
+.tp-chip-ban {
+  color: #fff;
+  background: var(--tp-ink);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The map.
+ * ------------------------------------------------------------------------------------------- */
+.tp-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.tp-views[hidden] {
+  display: none;
+}
+.tp-view {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.95rem;
+}
+.tp-map {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(8, auto);
+  gap: clamp(0.15rem, 0.8vw, 0.35rem);
+}
+.tp-tile {
+  position: relative;
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  border-radius: 0.55rem 0.55rem 0.55rem 0.2rem;
+  font-family: var(--tp-display);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--tp-fg, var(--tp-ink));
+  background: var(--tp-bg, var(--tp-blush-strong));
+  box-shadow: var(--tp-edge, none);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-radius 0.3s var(--tp-ease),
+    scale 0.15s var(--tp-ease);
+}
+.tp-tile b {
+  font-size: clamp(0.62rem, 2.6vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.tp-tile small {
+  font-size: clamp(0.5rem, 2vw, 0.7rem);
+  font-weight: 600;
+  opacity: 0.85;
+}
+.tp-tile small:empty {
+  display: none;
+}
+.tp-tile:hover {
+  border-radius: 0.55rem 0.2rem 0.55rem 0.55rem;
+  scale: 1.06;
+}
+.tp-tile[aria-current] {
+  outline: 3px solid var(--tp-ink);
+  outline-offset: 1px;
+  z-index: 1;
+}
+/* States where abortion is banned, in the abortion view. */
+.tp-tile[data-ban]::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tp-ink);
+  box-shadow: 0 0 0 1.5px var(--tp-k7);
+}
+.tp-legend {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.tp-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tp-legend-foot {
+  margin-top: 0.6rem !important;
+  font-size: 0.9rem;
+  color: rgb(58 15 20 / 0.8);
+}
+.tp-pick {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 22rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+.tp-pick[hidden] {
+  display: none;
+}
+.tp-pick select {
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 500;
+}
+.tp-picked:not(:empty) {
+  margin-top: 1.25rem;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * The four patterns, and what the map shows.
+ * ------------------------------------------------------------------------------------------- */
+.tp-groups,
+.tp-patterns {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-group {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--tp-shape-lg);
+  background: var(--tp-blush);
+}
+.tp-group > .tp-swatch {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+}
+.tp-group h3 .tp-count {
+  margin-left: 0.25rem;
+  font-size: 0.9rem;
+}
+.tp-group p {
+  margin-top: 0.3rem !important;
+}
+.tp-group-states {
+  font-size: 0.9rem;
+  color: rgb(58 15 20 / 0.75);
+}
+.tp-pattern {
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--tp-shape-lg);
+  background: var(--tp-blush);
+}
+.tp-pattern:nth-child(even) {
+  border-radius: var(--tp-shape-lg-on);
+}
+.tp-pattern p {
+  margin-top: 0.35rem !important;
+}
+@media (min-width: 40rem) {
+  .tp-patterns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tp-pattern:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Each state.
+ * ------------------------------------------------------------------------------------------- */
+.tp-states {
+  display: grid;
+  gap: 0.45rem;
+}
+.tp-state {
+  border-radius: var(--tp-shape-lg);
+  background: var(--tp-blush);
+  transition:
+    background-color 0.2s,
+    border-radius 0.35s var(--tp-ease);
+}
+.tp-state:hover {
+  background: var(--tp-blush-strong);
+}
+.tp-state[open] {
+  border-radius: var(--tp-shape-lg-on);
+  background: rgb(255 255 255 / 0.72);
+  box-shadow: var(--tp-card-shadow);
+}
+.tp-state summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.tp-state summary::-webkit-details-marker {
+  display: none;
+}
+.tp-st-name {
+  display: grid;
+  min-width: 0;
+}
+.tp-st-name strong {
+  font-family: var(--tp-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.tp-st-name small {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: rgb(58 15 20 / 0.75);
+}
+.tp-st-name small .tp-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.tp-open {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.tp-open svg {
+  transition: rotate 0.3s var(--tp-ease);
+}
+.tp-state[open] .tp-open svg {
+  rotate: 180deg;
+}
+.tp-state summary:hover > .tp-open {
+  border-radius: 0.7rem 0.25rem 0.7rem 0.7rem;
+  background: var(--tp-fill);
+  color: #fff;
+}
+.tp-st-body {
+  padding: 0 1.1rem 1.15rem;
+}
+.tp-note {
+  margin-bottom: 0.8rem !important;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.9rem 0.9rem 0.9rem 0.3rem;
+  font-size: 0.95rem;
+  background: var(--tp-honey-light);
+}
+.tp-rows {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+.tp-row dt {
+  font-family: var(--tp-display);
+  font-weight: 600;
+}
+.tp-row dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.97rem;
+}
+@media (min-width: 40rem) {
+  .tp-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+  }
+  .tp-row dd {
+    margin: 0;
+  }
+}
+.tp-changes {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(58 15 20 / 0.12);
+}
+.tp-changes h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.tp-changes ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+.tp-changes li::marker {
+  color: var(--tp-honey);
+}
+.tp-checked {
+  margin-top: 0.9rem !important;
+  font-size: 0.85rem;
+  color: rgb(58 15 20 / 0.7);
+}
+.tp-state-picked {
+  background: rgb(255 255 255 / 0.85);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Federal rules, why it matters, limits and sources.
+ * ------------------------------------------------------------------------------------------- */
+.tp-feds {
+  display: grid;
+  gap: 0.7rem;
+}
+.tp-fed {
+  padding: 1.05rem 1.15rem 1.15rem;
+  border-radius: var(--tp-shape-lg);
+  background: var(--tp-blush);
+}
+.tp-fed h3 {
+  margin-bottom: 0.4rem;
+}
+@media (min-width: 40rem) {
+  .tp-feds {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tp-limits .tp-list li + li {
+  margin-top: 0.65rem;
+}
+.tp-disclaimer {
+  margin-top: 2.5rem !important;
+  font-size: 0.92rem;
+  opacity: 0.8;
+}
+.tp-sources {
+  margin-top: 2.25rem;
+  font-size: 0.85rem;
+}
+.tp-sources h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem !important;
+}
+.tp-sources ol {
+  margin: 0;
+  padding-left: 1.6rem;
+}
+.tp-sources li + li {
+  margin-top: 0.35rem;
+}
+.tp-sources li {
+  overflow-wrap: anywhere;
+}
+.tp-sources li:target {
+  background: var(--tp-honey-light);
+  border-radius: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-tile,
+  .tp-state,
+  .tp-open svg {
+    transition: none;
+  }
+  .tp-tile:hover {
+    scale: none;
+  }
+}
+@media print {
+  .tp-views,
+  .tp-pick,
+  .tp-picked {
+    display: none;
+  }
+  .tp-state {
+    break-inside: avoid;
+  }
+}

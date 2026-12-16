@@ -23,6 +23,7 @@ import respiratoryVaccines from "../components/respiratory/respiratoryVaccines.c
 import respiratoryCounter from "../components/respiratory/respiratoryCounter.css?url";
 import sickChild from "../components/sick/sickChildGuide.css?url";
 import contraception from "../components/contraception/contraceptionGuide.css?url";
+import teenPrivacy from "../components/teenPrivacy/teenPrivacyGuide.css?url";
 
 export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   bellyPain: [bellyPain],
@@ -37,6 +38,7 @@ export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   respiratoryCounter: [respiratoryCounter],
   sickChild: [sickChild],
   contraception: [contraception],
+  teenPrivacy: [teenPrivacy],
 };
 
 /** The stylesheets a page's guide needs, if it has any. */

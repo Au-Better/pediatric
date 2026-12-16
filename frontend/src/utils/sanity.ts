@@ -88,7 +88,8 @@ export interface PageSummary {
     | "bellyPain"
     | "constipation"
     | "careOptions"
-    | "respiratoryCounter";
+    | "respiratoryCounter"
+    | "teenPrivacy";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
