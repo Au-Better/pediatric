@@ -3,9 +3,9 @@
 // built from the same code.
 //
 // Text uses three small marks: **bold**; [[id,id]] for the sources a statement rests on (numbered
-// on each page in the order the page first cites them); {{tool|words}} for a link to one of the
-// other three pages, left as plain words while that page isn't live; and <<https://…|words>> for
-// an outside link.
+// on each page in the order the page first cites them); {{tool|words}} for a link to the partner
+// page in the same half of the site (families or clinicians), left as plain words while that page
+// isn't live; and <<https://…|words>> for an outside link.
 
 import { SOURCES, STATES, FPL_2026, povertyLine, topLimit, type StateLimits } from "../../data/publicCoverage";
 import { lineIcon } from "../icons";
@@ -45,7 +45,7 @@ const ICON: Record<string, string> = {
 };
 const icon = (name: string) => lineIcon(ICON[name], 'class="pc-icon"');
 
-/** The four pages, in the order the page switcher shows them. */
+/** The four pages, in switcher order; each page shows only the two in its own half of the site. */
 const PAGES: { tool: CoverageTool; label: string }[] = [
   { tool: "medicaidFamilies", label: "Medicaid for families" },
   { tool: "chipFamilies", label: "CHIP for families" },
@@ -160,8 +160,9 @@ export function renderCoverage(opts: RenderOptions): string {
   const box = (inner: string, cls: string) => `<div class="${cls}">${inner}</div>`;
   const details = (q: string, inner: string) => `<details><summary>${esc(q)}</summary>${inner}</details>`;
 
-  // The other three pages, as a small two-by-two switcher.
-  const switcher = `<nav class="pc-switch" aria-label="Medicaid and CHIP pages">${PAGES.map(({ tool: t, label }) => {
+  // This page and its partner in the same half of the site (families or clinicians), side by side.
+  // The families' and clinicians' pages never link to each other.
+  const switcher = `<nav class="pc-switch" aria-label="Medicaid and CHIP pages">${PAGES.filter(({ tool: t }) => t.endsWith("Families") === forFamilies).map(({ tool: t, label }) => {
     if (t === tool) return `<span aria-current="page">${esc(label)}</span>`;
     const href = links[t];
     return href ? `<a href="${esc(href)}">${esc(label)}</a>` : "";
@@ -228,7 +229,7 @@ ${body}
   <label><span>Your child's age</span><select name="age"><option value="0">Under 1</option><option value="1" selected>1 to 5</option><option value="2">6 to 18</option></select></label>
 </form>
 <div class="pc-result" data-pc-result aria-live="polite"><p class="pc-hint">Your estimate shows here.</p></div>
-<noscript><p class="pc-hint">This estimate needs JavaScript. The table of limits on this site's clinician pages, or InsureKidsNow.gov, can help instead.</p></noscript>`,
+<noscript><p class="pc-hint">This estimate needs JavaScript. InsureKidsNow.gov or 1-877-KIDS-NOW (1-877-543-7669) can point you to your state's limits instead.</p></noscript>`,
       "pc-check",
     );
   }
@@ -319,7 +320,7 @@ ${body}
         "Remind families to open and answer every letter from the state, and that a parent's loss of Medicaid in 2027 or later doesn't end a child's coverage.[[sho25001]]",
         "Point families to 1-877-KIDS-NOW (1-877-543-7669) or InsureKidsNow.gov to find their state's program; applications are taken any time of year.[[ikn,healthcareGov]]",
         "For applications from January 1, 2027, Medicaid covers up to 2 months before the month of application for children (1 month for expansion adults); separate CHIP may cover up to 2 months if the state chooses.[[wftc]]",
-      ])}${p("Family-facing versions of these pages: {{medicaidFamilies|Medicaid for families}} and {{chipFamilies|CHIP for families}}.", "pc-note")}`,
+      ])}`,
     );
   }
 
@@ -462,8 +463,7 @@ ${section("pc-apply", "pen", "How to apply", ul(F.apply))}
 ${keeping()}
 ${pregnancy()}
 ${section("pc-immigration", "globe", "Immigration and green cards", F.publicCharge.map((l) => p(l)).join(""))}
-${help()}
-${p("For doctors, nurses and clinic staff: {{chipProviders|CHIP for clinicians}}.", "pc-note")}`;
+${help()}`;
   }
 
   function medicaidFamilies() {
@@ -525,8 +525,7 @@ ${section(
 ${pregnancy()}
 ${section("pc-apply", "pen", "How to apply", ul(F.apply))}
 ${section("pc-immigration", "globe", "Immigration and green cards", F.publicCharge.map((l) => p(l)).join(""))}
-${help()}
-${p("For doctors, nurses and clinic staff: {{medicaidProviders|Medicaid for clinicians}}.", "pc-note")}`;
+${help()}`;
   }
 
   function chipProviders() {
