@@ -88,7 +88,11 @@ export interface PageSummary {
     | "bellyPain"
     | "constipation"
     | "careOptions"
-    | "respiratoryCounter";
+    | "respiratoryCounter"
+    | "chipFamilies"
+    | "chipProviders"
+    | "medicaidFamilies"
+    | "medicaidProviders";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
