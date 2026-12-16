@@ -1,0 +1,145 @@
+---
+// The scrolling grid at the top of the vaccine page. One 10,000-square grid stays pinned (beside
+// the text on a computer, above it on a phone) while the reader scrolls past one step for each
+// grid in data/vaccineSafety.ts DOT_PANELS: the vaccine's rare reactions, then the disease's
+// hospital stays. Each step's squares are drawn ahead of time (dots.ts) and the script only shows
+// the step on the reading line, so it does no drawing. When the script can't run, the grids show
+// side by side instead (DotGrid.astro), with the same words.
+import * as v from "../../data/vaccineSafety";
+import type { DotGrid as Grid } from "../../data/vaccineSafety";
+import Cites from "./Cites.astro";
+import DotGrid from "./DotGrid.astro";
+import Paragraph from "./Paragraph.astro";
+import { CELL, COLS, gridLabel, marked, square } from "./dots";
+
+const steps: { grid: Grid; id: string; panel: string }[] = v.DOT_PANELS.flatMap((panel) => [
+  { grid: panel.vaccine, id: `vs-sg-${panel.id}-vaccine`, panel: panel.title },
+  { grid: panel.disease, id: `vs-sg-${panel.id}-disease`, panel: panel.title },
+]);
+const drawn = steps.map((s) => ({ ...s, ...marked(s.grid, s.id) }));
+const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =>
+  `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${fill}"/>`;
+---
+
+<div class="sg" data-scroll-grid>
+  <script is:inline>document.currentScript.parentElement.classList.add("sg-js")</script>
+  <div class="sg-story">
+    <div class="sg-fig" aria-hidden="true">
+      <p class="sg-cap" data-sg-cap>Each square is one child</p>
+      <svg class="sg-grid" viewBox="-24 -24 1048 1048" data-sg-svg data-state="0">
+        <defs>
+          <pattern id="vs-sg-bg" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#3a0f14", 0.13)} />
+          <pattern id="vs-sg-on" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#74222a")} />
+          <pattern id="vs-sg-range" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#74222a", 0.4)} />
+        </defs>
+        <rect x="0" y="0" width={COLS * CELL} height={COLS * CELL} fill="url(#vs-sg-bg)" />
+        {
+          drawn.map((d, i) => (
+            <g
+              class="sg-state"
+              data-i={i + 1}
+              set:html={[
+                ...d.dark.map((b) => rect(b, "#ffffff")),
+                ...d.light.map((b) => rect(b, "#ffffff")),
+                ...d.dark.map((b) => rect(b, "url(#vs-sg-on)")),
+                ...d.light.map((b) => rect(b, "url(#vs-sg-range)")),
+                ...d.ringed.map(
+                  (b) =>
+                    `<rect x="${b.x - 9}" y="${b.y - 9}" width="${b.w + 18}" height="${b.h + 18}" rx="14" fill="none" stroke="#74222a" stroke-width="5"/>`,
+                ),
+              ].join("")}
+            />
+          ))
+        }
+      </svg>
+      <p class="sg-legend"><span class="on"></span>Reaction or hospital stay <span class="range"></span>Range</p>
+    </div>
+    <div class="sg-steps">
+      <div class="sg-step" data-caption="Each square is one child">
+        <div class="sg-card">
+          <Paragraph para={v.DOTS_INTRO} />
+        </div>
+      </div>
+      {
+        drawn.map((d) => (
+          <div class="sg-step" data-caption={d.grid.who}>
+            <div class="sg-card" role="group" aria-label={gridLabel(d.grid)}>
+              <p class="sg-kicker">{d.panel}</p>
+              <p class="sg-who">{d.grid.who}</p>
+              {d.grid.marks.map((m) => (
+                <p class="sg-mark">
+                  <b class="sg-n">{m.lead}</b> {m.text}
+                  <Cites ids={m.src} />
+                </p>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="sg-static">
+    {
+      v.DOT_PANELS.map((panel) => (
+        <figure class="dots" aria-labelledby={`vs-dots-${panel.id}`}>
+          <h3 id={`vs-dots-${panel.id}`}>{panel.title}</h3>
+          <div class="dots-pair">
+            <DotGrid grid={panel.vaccine} id={`vs-dots-${panel.id}-vaccine`} />
+            <DotGrid grid={panel.disease} id={`vs-dots-${panel.id}-disease`} />
+          </div>
+        </figure>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Shows the grid for the step whose card sits on the reading line (mid-screen on a computer,
+  // partway down the space under the grid on a phone), and its caption. The squares fade in
+  // unless "reduce motion" is set, which the stylesheet handles.
+  const root = document.querySelector<HTMLElement>("[data-scroll-grid]");
+  const svg = root?.querySelector<SVGSVGElement>("[data-sg-svg]");
+  const cap = root?.querySelector<HTMLElement>("[data-sg-cap]");
+  const fig = root?.querySelector<HTMLElement>(".sg-fig");
+  if (root && svg && cap && fig) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".sg-step")];
+    const wide = matchMedia("(min-width: 820px)");
+    let cur = -1;
+    let ticking = false;
+    const go = (i: number) => {
+      cur = i;
+      svg.dataset.state = String(i);
+      cap.textContent = steps[i].dataset.caption ?? "";
+      steps.forEach((s, j) => s.classList.toggle("on", j === i));
+    };
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.55 : r.bottom + (vh - r.bottom) * 0.45;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) {
+          bd = d;
+          best = i;
+        }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    pick();
+  }
+</script>

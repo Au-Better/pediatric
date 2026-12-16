@@ -7,7 +7,9 @@ import * as v from "../../data/vaccineSafety";
 import type { Para } from "../../data/vaccineSafety";
 import Cites from "./Cites.astro";
 import Paragraph from "./Paragraph.astro";
-import DotGrid from "./DotGrid.astro";
+import ScrollGrid from "./ScrollGrid.astro";
+import ScaleChart from "./ScaleChart.astro";
+import Bars from "./Bars.astro";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 interface Props {
@@ -55,6 +57,12 @@ collect([
   ...v.WITHOUT_INTRO,
   v.DOTS_INTRO,
   ...v.DOTS_NOTES,
+  v.SCALE_INTRO,
+  v.SCALE_MEASLES,
+  v.PAIRS_INTRO,
+  v.DECLINES_INTRO,
+  v.DECLINES_AFTER,
+  v.VICP_CHART_INTRO,
   v.DISEASES_INTRO,
   v.DISEASES_AFTER,
   v.RECENT_INTRO,
@@ -74,6 +82,15 @@ v.DOT_PANELS.forEach((panel) =>
     grid.marks.forEach((m) => m.src.forEach((id) => cited.add(id))),
   ),
 );
+v.SCALE_ROWS.forEach((r) => r.src.forEach((id) => cited.add(id)));
+v.PAIRS.forEach((pair) => pair.src.forEach((id) => cited.add(id)));
+v.DECLINES.forEach((d) => d.src.forEach((id) => cited.add(id)));
+v.MEASLES_YEARS_SRC.forEach((id) => cited.add(id));
+// Each chart row must match a reaction in the table, so the two can't drift apart.
+const reactionIds = new Set(v.RARE_REACTIONS.map((r) => r.id));
+for (const r of v.SCALE_ROWS) {
+  if (!reactionIds.has(r.id)) throw new Error(`Scale chart row "${r.id}" is not in RARE_REACTIONS`);
+}
 cited.add(v.VICP_REPORT.sourceId);
 checkIds([...cited]);
 const unused = v.SOURCES.filter((s) => !cited.has(s.id)).map((s) => s.id);
@@ -115,29 +132,32 @@ const resolution = [
   { how: "Decided by the court", n: T.court },
 ];
 const vt = v.VICP_TOTALS;
+const vicpBars = shownRows
+  .map((r) => ({ label: r.vaccine, value: perMillion(r.compensated, r.doses) }))
+  .sort((a, b) => b.value - a.value)
+  .map((r) => ({ ...r, shown: r.value.toFixed(2) }));
+const measlesBars = v.MEASLES_YEARS.map((y, i, all) => ({
+  label: y.year,
+  sub: y.note,
+  value: y.cases,
+  shown: count(y.cases),
+  strong: i === all.length - 1,
+}));
 const report = v.VICP_REPORT;
 ---
 
-<div class="vs mx-auto max-w-3xl px-5 pb-16">
-  <div class="bottom-line"><Paragraph para={v.BOTTOM_LINE} /></div>
-  {v.OPENING.map((para) => <Paragraph para={para} />)}
-  <p class="disclaimer" role="note">{v.DISCLAIMER}</p>
+<div class="vs mx-auto max-w-5xl px-5 pb-16">
+  <header class="vs-open">
+    <div class="bottom-line"><Paragraph para={v.BOTTOM_LINE} /></div>
+    <div class="lede">{v.OPENING.map((para) => <Paragraph para={para} />)}</div>
+    <p class="disclaimer" role="note">{v.DISCLAIMER}</p>
+  </header>
 
   {/* The grids of 10,000 children come first, before the lists of reactions. */}
-  <section id="vs-grids" class="card" aria-labelledby="vs-grids-title">
+  <section id="vs-grids" class="part wide" aria-labelledby="vs-grids-title">
+    <p class="kicker">The comparison</p>
     <h2 id="vs-grids-title">10,000 children, side by side</h2>
-    <Paragraph para={v.DOTS_INTRO} />
-    {
-      v.DOT_PANELS.map((panel) => (
-        <figure class="dots" aria-labelledby={`vs-dots-${panel.id}`}>
-          <h3 id={`vs-dots-${panel.id}`}>{panel.title}</h3>
-          <div class="dots-pair">
-            <DotGrid grid={panel.vaccine} id={`vs-dots-${panel.id}-vaccine`} />
-            <DotGrid grid={panel.disease} id={`vs-dots-${panel.id}-disease`} />
-          </div>
-        </figure>
-      ))
-    }
+    <ScrollGrid />
     <div class="dots-notes">
       {v.DOTS_NOTES.map((para) => <Paragraph para={para} />)}
     </div>
@@ -152,8 +172,9 @@ const report = v.VICP_REPORT;
   </nav>
 
   {/* 1. Common reactions */}
-  <section id="vs-common" class="card">
-    <h2>1. Common reactions and what to do at home</h2>
+  <section id="vs-common" class="part">
+    <p class="kicker">Part 1</p>
+    <h2>Common reactions and what to do at home</h2>
     <Paragraph para={v.COMMON_INTRO} />
     <div class="scroll">
       <table class="stack">
@@ -183,9 +204,11 @@ const report = v.VICP_REPORT;
   </section>
 
   {/* 2. Rare but serious reactions */}
-  <section id="vs-rare" class="card">
-    <h2>2. Rare but serious reactions</h2>
+  <section id="vs-rare" class="part">
+    <p class="kicker">Part 2</p>
+    <h2>Rare but serious reactions</h2>
     <Paragraph para={v.RARE_INTRO} />
+    <ScaleChart />
     <div class="scroll">
       <table class="stack">
         <thead>
@@ -227,7 +250,26 @@ const report = v.VICP_REPORT;
         </tbody>
       </table>
     </div>
-    {v.RARE_TABLE_NOTES.map((para) => <Paragraph para={para} />)}
+    <Paragraph para={v.RARE_TABLE_NOTES[0]} />
+    <figure class="chart pairs" aria-labelledby="vs-pairs-title">
+      <h3 id="vs-pairs-title" class="chart-title">Where one study counted both</h3>
+      <div class="chart-dek"><Paragraph para={v.PAIRS_INTRO} /></div>
+      <div class="pairs-grid">
+        {
+          v.PAIRS.map((pair) => (
+            <div class="pair">
+              <p class="pair-title">{pair.title}<Cites ids={pair.src} /></p>
+              <p class="pair-sub">{pair.sub}</p>
+              <Bars
+                rows={pair.bars.map((bar, i) => ({ label: bar.label, value: bar.value, shown: bar.shown, strong: i === 1 }))}
+                unit={pair.unit}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </figure>
+    {v.RARE_TABLE_NOTES.slice(1).map((para) => <Paragraph para={para} />)}
     <Paragraph para={v.RARE_AFTER} />
 
     <h3>What each one looks like, and what getting through it involves</h3>
@@ -242,8 +284,9 @@ const report = v.VICP_REPORT;
   </section>
 
   {/* 3. VAERS */}
-  <section id="vs-vaers" class="card">
-    <h2>3. VAERS, the government's early-warning system</h2>
+  <section id="vs-vaers" class="part">
+    <p class="kicker">Part 3</p>
+    <h2>VAERS, the government's early-warning system</h2>
     {v.VAERS_INTRO.map((para) => <Paragraph para={para} />)}
     <Paragraph para={v.VAERS_LIMITS_INTRO} />
     <ul>
@@ -285,8 +328,9 @@ const report = v.VICP_REPORT;
   </section>
 
   {/* 4. VICP */}
-  <section id="vs-vicp" class="card">
-    <h2>4. VICP, the federal compensation program</h2>
+  <section id="vs-vicp" class="part">
+    <p class="kicker">Part 4</p>
+    <h2>VICP, the federal compensation program</h2>
     <p>
       Since 1988, the National Vaccine Injury Compensation Program has paid about {billions(vt.awards, 2)} to
       people who filed claims, plus about {millions(vt.attorneyFees)} in their attorneys' fees and costs.
@@ -313,7 +357,15 @@ const report = v.VICP_REPORT;
       That is about {Math.round(overallPerMillion)} compensated claims per million doses.<Cites ids={[report.sourceId]} />
     </p>
 
-    <h3>By vaccine (claims filed 2006-2024, all ages)</h3>
+    <figure class="chart" aria-labelledby="vs-vicp-chart-title">
+      <h3 id="vs-vicp-chart-title" class="chart-title">Compensated claims per million doses, by vaccine</h3>
+      <div class="chart-dek"><Paragraph para={v.VICP_CHART_INTRO} /></div>
+      <Bars rows={vicpBars} unit="compensated claims per million doses" />
+      <p class="chart-src">Source: HRSA, claims filed 2006-2024, updated {report.asOf}.<Cites ids={[report.sourceId]} /></p>
+    </figure>
+
+    <details class="more">
+      <summary>See the full table by vaccine, with doses and dismissed claims</summary>
     <div class="scroll">
       <table class="stack">
         <thead>
@@ -354,6 +406,7 @@ const report = v.VICP_REPORT;
         </tbody>
       </table>
     </div>
+    </details>
     {v.VICP_TABLE_NOTES.map((para) => <Paragraph para={para} />)}
 
     <Paragraph para={v.VICP_COVERED} />
@@ -376,9 +429,20 @@ const report = v.VICP_REPORT;
   </section>
 
   {/* 5. Without the vaccine */}
-  <section id="vs-without" class="card">
-    <h2>5. What the diseases do without the vaccine</h2>
+  <section id="vs-without" class="part">
+    <p class="kicker">Part 5</p>
+    <h2>What the diseases do without the vaccine</h2>
     {v.WITHOUT_INTRO.map((para) => <Paragraph para={para} />)}
+    <figure class="chart" aria-labelledby="vs-declines-title">
+      <h3 id="vs-declines-title" class="chart-title">What the vaccines changed</h3>
+      <div class="chart-dek"><Paragraph para={v.DECLINES_INTRO} /></div>
+      <Bars
+        rows={v.DECLINES.map((d) => ({ label: d.disease, sub: d.measure, value: d.percent, shown: d.shown, src: d.src }))}
+        max={100}
+        unit="percent drop in the US after the vaccine"
+      />
+    </figure>
+    <Paragraph para={v.DECLINES_AFTER} />
 
     <h3>What each disease does</h3>
     <Paragraph para={v.DISEASES_INTRO} />
@@ -413,6 +477,11 @@ const report = v.VICP_REPORT;
 
     <h3>What it looks like when children are not protected, 2024-2026</h3>
     <Paragraph para={v.RECENT_INTRO} />
+    <figure class="chart" aria-labelledby="vs-measles-title">
+      <h3 id="vs-measles-title" class="chart-title">Measles cases in the US</h3>
+      <Bars rows={measlesBars} unit="reported cases" />
+      <p class="chart-src">Source: CDC measles cases page.<Cites ids={v.MEASLES_YEARS_SRC} /></p>
+    </figure>
     <ul>
       {v.RECENT.map((para) => <Paragraph para={para} tag="li" />)}
     </ul>
