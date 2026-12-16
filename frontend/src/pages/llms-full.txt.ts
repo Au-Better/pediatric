@@ -63,7 +63,7 @@ export const GET: APIRoute = async ({ url }) => {
     // any other page with content of its own gives the day it last changed.
     const reviewed = bylineDay(page, pages);
     if (reviewed) {
-      parts.push(`Written by: ${BYLINE.name}, ${BYLINE.role.toLowerCase()}`);
+      parts.push(`Written by: ${BYLINE.name}, ${BYLINE.role}`);
       parts.push(`Reviewed: ${formatDay(reviewed)}`);
     } else if (pageHasOwnContent(page, pages)) {
       const day = pageUpdatedDay(page);

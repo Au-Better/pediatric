@@ -64,7 +64,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
     audience: "families",
     category: "EducationalApplication",
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       Object.values(careersSources).map((s) => ({
@@ -133,7 +133,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "The retirement accounts doctors usually have (403(b) or 401(k), 457(b), traditional and Roth IRAs, the backdoor Roth IRA and HSAs), choosing Roth or traditional, and this year's and next year's contribution limits.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
   },
   researchReviews: {
@@ -144,7 +144,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "EducationalApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: false,
     citations: () =>
       REVIEW_REFERENCES.map((r) => ({
@@ -161,7 +161,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -174,7 +174,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: false,
   },
   fluSeason: {
@@ -185,7 +185,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: false,
     citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -210,7 +210,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: false,
     citations: () =>
       VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -223,7 +223,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -236,7 +236,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       CONSTIPATION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -249,7 +249,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),

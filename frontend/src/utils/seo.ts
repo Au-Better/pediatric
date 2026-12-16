@@ -196,7 +196,7 @@ const FOUNDER = {
   "@id": FOUNDER_ID,
   name: "Jake Soens",
   honorificSuffix: "MD",
-  jobTitle: "Pediatric resident",
+  jobTitle: "Pediatric Resident",
   url: `${SITE_URL}/about`,
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
   affiliation: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
@@ -217,7 +217,7 @@ const FOUNDER = {
  */
 export const BYLINE = {
   name: "Jake Soens, MD",
-  role: "Pediatric resident",
+  role: "Pediatric Resident",
   href: "/about",
 } as const;
 
