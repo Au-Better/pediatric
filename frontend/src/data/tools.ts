@@ -246,7 +246,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    onToolsPage: true,
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -278,6 +278,7 @@ export const TOOLS_PAGE_ORDER: ToolId[] = [
   "doseCalculator",
   "bellyPain",
   "constipation",
+  "careOptions",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
