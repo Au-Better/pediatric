@@ -551,8 +551,8 @@ export const BEFORE: RvLine[] = [
     src: ["cdcContra"],
   },
   {
-    text: "**Don't give fever medicine beforehand** to prevent a fever. In one trial in the Czech Republic, babies given acetaminophen at the time of their shots made fewer antibodies to the vaccines. It isn't clear whether that made the vaccines protect less, but there's no reason to take the chance.",
-    src: ["prymula2009"],
+    text: "**Don't give fever medicine beforehand** to prevent a fever. CDC's general immunization guidelines say the evidence doesn't support it. If a fever or sore spot comes after the shot, fever medicine can help then (see below).",
+    src: ["acip2011"],
   },
   {
     text: "Holding your child on your lap, cuddling and breastfeeding during the shot all help.",
@@ -856,13 +856,12 @@ const OWN_SOURCES: Source[] = [
     url: "https://doi.org/10.1016/j.jaci.2015.07.048",
   },
   {
-    id: "prymula2009",
-    cite: "Prymula R, et al. Lancet. 2009;374(9698):1339-1350.",
-    title: "Effect of prophylactic paracetamol administration at time of vaccination on febrile reactions and antibody responses in children",
-    date: "October 17, 2009",
-    pmid: "19837254",
-    doi: "10.1016/S0140-6736(09)61208-3",
-    url: "https://doi.org/10.1016/S0140-6736(09)61208-3",
+    id: "acip2011",
+    cite: "Advisory Committee on Immunization Practices (ACIP). MMWR Recomm Rep. 2011;60(2):1-64.",
+    title: "General recommendations on immunization: recommendations of the Advisory Committee on Immunization Practices (ACIP)",
+    date: "January 28, 2011",
+    pmid: "21293327",
+    url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6002a1.htm",
   },
   {
     id: "cdcAfterShots",

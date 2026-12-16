@@ -43,7 +43,12 @@ const START: Place = { step: "age", product: null };
 const focusRing =
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark";
 
-export default function DoseCalculator() {
+export default function DoseCalculator({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   const [place, setPlace] = useState<Place>(START);
   const [history, setHistory] = useState<Place[]>([]);
   const [unit, setUnit] = useState<WeightUnit>("lb");
@@ -299,6 +304,7 @@ export default function DoseCalculator() {
         </p>
       </div>
 
+      {children}
       <details className="group mt-4">
         <Summary className="text-ink/80">Where these doses come from</Summary>
         <div className="grid gap-3 px-4 pb-4 text-[0.95rem] text-ink/80">

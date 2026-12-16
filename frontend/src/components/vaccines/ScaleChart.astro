@@ -1,0 +1,61 @@
+---
+// "How rare are the rare reactions?": each reaction in data/vaccineSafety.ts SCALE_ROWS as a dot
+// (or a line for a range) on a log scale from 1 in a million to 1 in 1,000. Plain HTML, placed
+// with percentages, so the words wrap on a phone and nothing needs a script.
+import * as v from "../../data/vaccineSafety";
+import Cites from "./Cites.astro";
+import Paragraph from "./Paragraph.astro";
+
+const MIN = 1;
+const MAX = 1000;
+const at = (n: number) => {
+  if (n < MIN || n > MAX) throw new Error(`Scale chart: ${n} per million is off the chart`);
+  return (Math.log10(n / MIN) / Math.log10(MAX / MIN)) * 100;
+};
+const ticks = [
+  { n: 1, label: "1 in a million" },
+  { n: 10, label: "1 in 100,000" },
+  { n: 100, label: "1 in 10,000" },
+  { n: 1000, label: "1 in 1,000" },
+];
+---
+
+<figure class="chart scale" aria-labelledby="vs-scale-title">
+  <h3 id="vs-scale-title" class="chart-title">How rare are the rare reactions?</h3>
+  <div class="chart-dek"><Paragraph para={v.SCALE_INTRO} /></div>
+  <div class="scale-axis" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${at(t.n)}%`}>{t.label}</span>)}
+  </div>
+  <ul class="scale-rows">
+    {
+      v.SCALE_ROWS.map((r) => {
+        const [lo, hi] = r.perMillion;
+        const a = at(lo);
+        const b = at(hi);
+        return (
+          <li>
+            <p class="scale-label">
+              <b>{r.label}</b> <span>{r.sub}</span>
+            </p>
+            <div class="scale-track">
+              {ticks.map((t) => <i class="scale-grid" style={`left:${at(t.n)}%`} aria-hidden="true" />)}
+              {hi > lo && <span class="scale-range" style={`left:${a}%;width:${b - a}%`} aria-hidden="true" />}
+              <span class:list={["scale-dot", r.upTo && "upto"]} style={`left:${a}%`} aria-hidden="true" />
+              {hi > lo && <span class="scale-dot" style={`left:${b}%`} aria-hidden="true" />}
+              {/* Past 62% the number goes on the left of the first dot, so it never runs past the edge
+                  or across the range line. */}
+              <span class:list={["scale-val", b > 62 && "left"]} style={`left:${b > 62 ? a : b}%`}>
+                {r.shown}
+                <Cites ids={r.src} />
+              </span>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="chart-note scale-off">
+    <span class="scale-arrow" aria-hidden="true">→</span>
+    <Paragraph para={v.SCALE_MEASLES} />
+  </div>
+</figure>

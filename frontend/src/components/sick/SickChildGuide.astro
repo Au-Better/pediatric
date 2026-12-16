@@ -9,6 +9,7 @@ import * as content from "../../data/sickChild";
 import type { LinkKey } from "../../data/sickChild";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderSickChildGuide } from "./renderSickChildGuide";
+import { bylineBefore } from "../../utils/byline";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
@@ -25,7 +26,15 @@ const links: Record<LinkKey, string | null> = {
   terms: hrefOf(bySlug("terms-of-use")),
 };
 
-const html = renderSickChildGuide(content, { links, pendingLinks: "hide" });
+const rendered = renderSickChildGuide(content, { links, pendingLinks: "hide" });
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+// The byline goes right before the sources section.
+const html = bylineBefore(rendered, '<section class="sk-sources"', byline);
 ---
 
 {/* Its own box, as wide as the title above it (WIDTHS in tools/ToolPage.astro). */}

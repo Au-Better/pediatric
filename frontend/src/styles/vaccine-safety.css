@@ -16,8 +16,10 @@
   --shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
   --shape: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
   --shape-sm: var(--au-shape-sm, 0.8rem 0.8rem 0.8rem 0.3rem);
-  font-size: 17px;
-  line-height: 1.6;
+  /* The text column. 45.5rem lines its left edge up with the page title above it. */
+  --measure: 45.5rem;
+  font-size: 18px;
+  line-height: 1.7;
   color: var(--ink);
 }
 /* Tailwind's reset removes these, so the page's own text gets them back. */
@@ -51,9 +53,10 @@
   font-weight: 600;
 }
 .vs h2 {
-  font-size: clamp(23px, 4.4vw, 30px);
-  line-height: 1.2;
-  margin: 0.2em 0 0.6em;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.12;
+  margin: 0.1em 0 0.6em;
+  letter-spacing: -0.01em;
 }
 .vs h3 {
   font-size: 20px;
@@ -81,7 +84,8 @@
   background: var(--warn);
   border-radius: var(--shape-sm);
   padding: 10px 16px;
-  font-size: 16px;
+  font-size: 15.5px;
+  line-height: 1.55;
 }
 
 .vs nav.toc {
@@ -195,4 +199,553 @@
   font-size: 13px;
   color: var(--muted);
   white-space: normal;
+}
+
+/* The 10,000-square graphic near the top of the page (components/vaccines/DotGrid.astro). Two grids side by
+   side on wider screens, one above the other on phones. */
+.vs figure.dots {
+  margin: 1.4em 0 0.6em;
+  padding-top: 0.2em;
+  border-top: 1px solid var(--line);
+}
+.vs figure.dots h3 {
+  margin-top: 0.8em;
+  font-size: 18px;
+  color: var(--accent);
+}
+.vs figure.dots:first-of-type {
+  border-top: 0;
+}
+.vs .dots-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px 28px;
+}
+@media (min-width: 640px) {
+  .vs .dots-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.vs .dots-who {
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.35;
+  margin: 0.6em 0 0.4em;
+}
+.vs svg.dots-grid {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+.vs ul.dots-key {
+  list-style: none;
+  padding: 0;
+  margin: 0.6em 0 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.vs ul.dots-key li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.vs .dots-swatch {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: translateY(1px);
+}
+.vs .dots-swatch.none {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.vs .dots-notes {
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+
+/* ------------------------------------------------------------------------------------------
+   The story layout: text in one readable column, charts and the scrolling grid wider, like a
+   long newspaper feature. Parts are set apart by a hairline and a small kicker, not by cards. */
+.vs .vs-open,
+.vs .part > *,
+.vs > .au-byline,
+.vs > .refs,
+.vs nav.toc {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+.vs .part > .scroll,
+.vs .part > figure.chart,
+.vs .part > details.more,
+.vs .part > .sg {
+  max-width: 54rem;
+}
+.vs .part > .sg {
+  max-width: none;
+}
+.vs .part {
+  margin-top: 4.5rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.vs .kicker {
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.2em;
+}
+
+/* The opening: a bottom line set like a newspaper's summary, then the first paragraph with a
+   large first letter. */
+.vs .vs-open {
+  padding-top: 0.4rem;
+}
+.vs .bottom-line {
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0 0.4rem;
+  font-size: clamp(19px, 2.6vw, 22px);
+  line-height: 1.5;
+  margin: 0 0 1.2rem;
+}
+.vs .bottom-line b {
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  color: var(--accent);
+}
+.vs .lede p:first-child::first-letter {
+  float: left;
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 0.82;
+  margin: 0.08em 0.1em 0 0;
+  color: var(--accent);
+}
+
+.vs nav.toc {
+  margin-top: 3rem;
+}
+
+/* Tables: hairlines only. */
+.vs table.stack th {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+.vs details.more {
+  margin: 1.2em auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.5em 0;
+}
+.vs details.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Charts */
+.vs figure.chart {
+  margin: 2.4rem auto;
+  padding: 1.4rem clamp(14px, 3vw, 26px) 1.1rem;
+  background: var(--card);
+  border-radius: var(--shape);
+  box-shadow: var(--shadow);
+}
+.vs .chart-title {
+  font-size: clamp(20px, 3vw, 24px);
+  margin: 0 0 0.1em;
+  color: var(--ink);
+}
+.vs .chart-dek {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.vs .chart-dek p {
+  margin: 0.2em 0 0.9em;
+}
+.vs .chart-note,
+.vs .chart-src,
+.vs .bar-unit {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.vs .chart-src {
+  margin: 0.8em 0 0;
+}
+.vs .bar-unit {
+  margin: 0.3em 0 0;
+  text-align: right;
+}
+
+/* Bars */
+.vs ul.bars {
+  list-style: none;
+  padding: 0;
+  margin: 0.4em 0 0;
+}
+.vs ul.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 14px;
+  margin: 0 0 0.7em;
+}
+@media (min-width: 640px) {
+  .vs ul.bars li {
+    grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.vs .bar-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.vs .bar-label span {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+.vs .bar-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.vs .bar {
+  display: block;
+  height: 18px;
+  border-radius: 3px 6px 6px 3px;
+  background: rgb(116 34 42 / 0.38);
+  transform-origin: left center;
+}
+.vs li.strong .bar {
+  background: var(--accent);
+}
+.vs .bar-val {
+  flex: none;
+  font-weight: 800;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Same-study pairs: side by side on wider screens. */
+.vs .pairs-grid {
+  display: grid;
+  gap: 18px 34px;
+}
+@media (min-width: 760px) {
+  .vs .pairs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vs .pair ul.bars li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.vs .pair-title {
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.35;
+}
+.vs .pair-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0.1em 0 0.6em;
+  line-height: 1.4;
+}
+
+/* The log scale of rare reactions */
+.vs .scale-axis {
+  position: relative;
+  height: 2.6em;
+  margin: 0 3.5rem 0.2em 0.5rem;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.vs .scale-axis span {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 5.5em;
+}
+.vs .scale-axis span:first-child {
+  transform: none;
+  text-align: left;
+}
+.vs .scale-axis span:last-child {
+  transform: translateX(-100%);
+  text-align: right;
+}
+.vs ul.scale-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vs ul.scale-rows li {
+  margin: 0;
+  padding: 0.45em 0 0.2em;
+  border-top: 1px solid var(--line);
+}
+.vs .scale-label {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.vs .scale-label span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.vs .scale-track {
+  position: relative;
+  height: 30px;
+  margin: 0 3.5rem 0 0.5rem;
+}
+.vs .scale-grid {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line);
+}
+.vs .scale-range {
+  position: absolute;
+  top: 13px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.vs .scale-dot {
+  position: absolute;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.vs .scale-dot.upto {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2.5px var(--accent);
+}
+.vs .scale-val {
+  position: absolute;
+  top: 4px;
+  margin-left: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.vs .scale-val.left {
+  margin-left: 0;
+  transform: translateX(calc(-100% - 12px));
+}
+.vs .scale-off {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 0.6em;
+  border-top: 1px solid var(--line);
+}
+.vs .scale-off p {
+  margin: 0.5em 0 0;
+}
+.vs .scale-arrow {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+/* The scrolling grid (components/vaccines/ScrollGrid.astro). Without its script the grids show in
+   pairs (.sg-static); with it, one grid stays pinned while the steps scroll past. */
+.vs .sg-story {
+  display: none;
+}
+.vs .sg-js .sg-story {
+  display: block;
+}
+.vs .sg-js .sg-static {
+  display: none;
+}
+/* On a phone the grid stays pinned at the top and the text cards slide up from below and pass
+   under it, never over it: the grid sits above the cards on an opaque background. */
+.vs .sg-fig {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 52svh;
+  background: var(--color-cream, #f5eee1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 6px;
+}
+.vs .sg-cap {
+  margin: 0 0 6px;
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 28rem;
+}
+.vs svg.sg-grid {
+  display: block;
+  width: min(100%, calc(52svh - 100px));
+  height: auto;
+  aspect-ratio: 1;
+}
+.vs .sg-legend {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.vs .sg-legend span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin: 0 4px 0 10px;
+  vertical-align: -1px;
+  background: var(--accent);
+}
+.vs .sg-legend span.range {
+  background: rgb(116 34 42 / 0.4);
+}
+.vs .sg-state {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.vs .sg-grid[data-state="1"] .sg-state[data-i="1"],
+.vs .sg-grid[data-state="2"] .sg-state[data-i="2"],
+.vs .sg-grid[data-state="3"] .sg-state[data-i="3"],
+.vs .sg-grid[data-state="4"] .sg-state[data-i="4"],
+.vs .sg-grid[data-state="5"] .sg-state[data-i="5"],
+.vs .sg-grid[data-state="6"] .sg-state[data-i="6"],
+.vs .sg-grid[data-state="7"] .sg-state[data-i="7"],
+.vs .sg-grid[data-state="8"] .sg-state[data-i="8"],
+.vs .sg-grid[data-state="9"] .sg-state[data-i="9"],
+.vs .sg-grid[data-state="10"] .sg-state[data-i="10"],
+.vs .sg-grid[data-state="11"] .sg-state[data-i="11"],
+.vs .sg-grid[data-state="12"] .sg-state[data-i="12"] {
+  opacity: 1;
+}
+.vs .sg-steps {
+  position: relative;
+  z-index: 1;
+  padding: 6svh 0 20svh;
+}
+.vs .sg-step {
+  min-height: 48svh;
+  display: flex;
+  align-items: flex-start;
+}
+.vs .sg-card {
+  background: var(--card);
+  border-radius: var(--shape);
+  box-shadow: var(--shadow);
+  padding: 12px 16px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  max-width: 30rem;
+  margin: 0 auto;
+  border-left: 4px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.vs .sg-step.on .sg-card {
+  border-left-color: var(--accent);
+}
+.vs .sg-card p {
+  margin: 0.4em 0;
+}
+.vs .sg-kicker {
+  font-family: Fredoka, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.vs .sg-who {
+  font-weight: 800;
+}
+.vs .sg-n {
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  font-size: 1.35em;
+  color: var(--accent);
+}
+@media (min-width: 820px) {
+  .vs .sg-js .sg-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+  .vs .sg-fig {
+    top: 6vh;
+    height: 88vh;
+    background: transparent;
+  }
+  .vs svg.sg-grid {
+    width: min(100%, calc(88vh - 110px));
+  }
+  .vs .sg-steps {
+    padding: 22vh 0 30vh;
+  }
+  .vs .sg-step {
+    min-height: 80vh;
+    align-items: center;
+  }
+  .vs .sg-card {
+    font-size: 16.5px;
+    line-height: 1.55;
+    padding: 14px 18px;
+  }
+}
+
+/* Motion: the bars grow and the step cards fade only for readers who allow motion, and only in
+   browsers that tie animation to scrolling, so nothing waits on a script. */
+@media (prefers-reduced-motion: reduce) {
+  .vs .sg-state,
+  .vs .sg-card {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vs .bar {
+      animation: vs-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+@keyframes vs-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

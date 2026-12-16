@@ -8,9 +8,10 @@
 // and the totals line are worked out in the component from the raw counts here. Then set
 // contentUpdated for vaccineSafety in data/tools.ts.
 //
-// Section 5 (what the diseases do without the vaccine) puts each rare reaction beside the same kind
-// of harm from the disease (RareReaction.withoutVaccine), then describes each disease (DISEASES)
-// and recent US numbers (RECENT). Recheck the measles counts in RECENT and DISEASES against CDC's
+// The page opens with a bottom line (BOTTOM_LINE), one paragraph and the grids of 10,000 children
+// (DOT_PANELS). Section 2's table puts each rare reaction beside the same kind of harm from the
+// disease (RareReaction.withoutVaccine). Section 5 describes each disease (DISEASES) and recent US
+// numbers (RECENT). Recheck the measles counts in RECENT and DISEASES against CDC's
 // measles cases page whenever the page is updated; they change weekly.
 
 export interface Source {
@@ -44,9 +45,21 @@ const p = (text: string | Part[], src?: string[], lead?: string): Para => ({
 // ---------------------------------------------------------------------------------------------
 // Opening
 
+// The page opens with this bottom line and one paragraph. The Studio page's intro is left empty,
+// because it said the same thing as the old opening paragraph.
+export const BOTTOM_LINE = p(
+  [
+    "Most vaccine reactions are mild, like a sore arm or a low fever, and go away within a few days. Each serious reaction in the ",
+    { text: "table in part 2", href: "#vs-rare" },
+    " happens in fewer than 5 of every 10,000 children or doses. The diseases these vaccines prevent put far more children in the hospital, as the grids below show.",
+  ],
+  ["cdcSideEffects", "cdcMeaslesComplications", "malek2006"],
+  "Bottom line.",
+);
+
 export const OPENING: Para[] = [
   p(
-    'As a pediatrician in training, I hear one question from parents more than any other: some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. Below I cover the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). I explain what each one can and cannot tell you, because both are easy to misread. Last, I put those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
+    "This page gives the numbers for each reaction from large studies and the federal government's own safety and compensation data, what each one looks like, and what to do at home. It also explains what two federal programs parents often hear about can and cannot tell you: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). Last, it shows what each disease does without the vaccine, because a risk only means something next to the risk it replaces.",
   ),
 ];
 
@@ -57,7 +70,7 @@ export const DISCLAIMER =
 // Section 1: common reactions
 
 export const COMMON_INTRO = p(
-  "Most reactions are mild and go away within a few days. CDC's side-effect list, taken from its Vaccine Information Statements, names a sore arm or leg and a low fever as the usual ones.",
+  "CDC's side-effect list, taken from its Vaccine Information Statements, names a sore arm or leg and a low fever as the usual reactions. Most go away within a few days.",
   ["cdcSideEffects"],
 );
 
@@ -108,7 +121,7 @@ export const COMMON_REACTIONS: { vaccine: string; reactions: string }[] = [
   },
 ];
 
-export const HOME_CARE_INTRO = p("What I tell parents to do at home:", [
+export const HOME_CARE_INTRO = p("What CDC advises at home:", [
   "cdcBeforeAfter",
 ]);
 
@@ -143,7 +156,7 @@ export interface RareReaction {
   rate: string;
   onset: string;
   src: string[];
-  /** Section 5: the same kind of harm from the disease the vaccine prevents. */
+  /** The table's last column: the same kind of harm from the disease the vaccine prevents. */
   withoutVaccine: {
     /** The disease, as named in the comparison table. */
     disease: string;
@@ -151,14 +164,14 @@ export interface RareReaction {
     src: string[];
     /**
      * When one study measured the vaccine and the disease in the same people, its vaccine-side
-     * number, shown in place of `rate` in the comparison table.
+     * number, shown under `rate` in the table.
      */
     sameStudy?: { text: string; src: string[] };
   };
 }
 
 export const RARE_INTRO = p(
-  "Serious reactions are rare, and the ones below are the best-measured. These rates come from large studies that compared vaccinated children with the same children at other times or with unvaccinated children, which is how a real link is found. They are not VAERS counts.",
+  "Serious reactions are rare, and the ones below are the best-measured. These rates come from large studies that compared vaccinated children with the same children at other times or with unvaccinated children, which is how a real link is found. They are not VAERS counts. The last column shows the same kind of harm from the disease the vaccine prevents.",
 );
 
 export const RARE_REACTIONS: RareReaction[] = [
@@ -277,6 +290,22 @@ export const RARE_REACTIONS: RareReaction[] = [
   },
 ];
 
+export const RARE_TABLE_NOTES: Para[] = [
+  p(
+    "A vaccine rate counts harm per dose or per vaccinated child. A disease rate counts harm per child who catches the disease. Where one study measured both sides in the same people, the middle column gives that study's vaccine number too, because that is the fairest comparison. The other rows pair a vaccine study with what CDC reports about the disease, so read them as rough comparisons.",
+    undefined,
+    "How to read the comparisons.",
+  ),
+  p(
+    "The health-records heart study in the last column found more myocarditis after vaccination than the VAERS-based study in the middle column, because the two counted cases differently. Compare rates within one study, not across the two.",
+    ["block2022", "oster2022"],
+  ),
+  p(
+    "The Guillain-Barré study is from Ontario, Canada, and includes people of all ages, not only children.",
+    ["kwong2013"],
+  ),
+];
+
 export const RARE_AFTER = p(
   "CDC also lists, without a rate, rare reactions after DTaP: a seizure, nonstop crying for 3 hours or more, a fever over 105°F, and, mostly with the 4th or 5th dose, swelling of the whole arm or leg. Live vaccines (MMR, MMRV, chickenpox) can cause a serious infection in children with severely weakened immune systems, which is why those children should not get them.",
   ["cdcSideEffects"],
@@ -385,7 +414,7 @@ export const VAERS_INTRO: Para[] = [
     ["vaersAbout", "cdcVaers"],
   ),
   p(
-    "It spots patterns. When reports of one problem pile up after one vaccine, CDC and FDA call it a signal and test it in larger studies that compare vaccinated and unvaccinated people. The rates in section 2 come from those larger studies.",
+    "It spots patterns. When reports of one problem pile up after one vaccine, CDC and FDA call it a signal and test it in larger studies that compare vaccinated and unvaccinated people. The rates in part 2 come from those larger studies.",
     ["cdcVaers"],
     "What VAERS is good for.",
   ),
@@ -413,7 +442,7 @@ export const VAERS_LIMITS: Para[] = [
 ];
 
 export const VAERS_SO = p(
-  "So a raw VAERS count can be too high (coincidences) and too low (missed reports) at the same time. That is why I show what CDC found when its doctors reviewed the reports, not raw counts.",
+  "So a raw VAERS count can be too high (coincidences) and too low (missed reports) at the same time. That is why this page shows what CDC found when its doctors reviewed the reports, not raw counts.",
 );
 
 export interface VaersReview {
@@ -943,7 +972,7 @@ export const VICP_TABLE_NOTES: Para[] = [
     ["hrsaVicpReport", "injuryTable"],
   ),
   p(
-    "The per-million column is my own math from HRSA's numbers. HRSA's report rounds the overall figure to \"approximately 1 individual compensated\" per million doses; its own totals work out to about 2.",
+    "The per-million column is worked out on this page from HRSA's numbers. HRSA's report rounds the overall figure to \"approximately 1 individual compensated\" per million doses; its own totals work out to about 2.",
     ["hrsaVicpReport"],
   ),
 ];
@@ -1052,25 +1081,437 @@ export const FILING_AFTER = p(
 
 export const WITHOUT_INTRO: Para[] = [
   p(
-    "Every reaction above is real, and every one is rare. The diseases these vaccines prevent cause the same kinds of harm, such as seizures, low platelets, heart inflammation and nerve damage, and they cause them far more often. They also put children in the hospital and sometimes kill them. Below, each rare reaction sits next to the same kind of harm from the disease, and then each disease is described on its own.",
-  ),
-  p(
-    "A vaccine rate counts harm per dose or per vaccinated child. A disease rate counts harm per child who catches the disease. Before vaccines, most children did catch these diseases: the US had an estimated 3 to 4 million measles cases a year before 1963 and about 4 million chickenpox cases a year before the chickenpox vaccine. Where one study measured both sides in the same group of people, the table says so, because that is the fairest comparison. The other rows pair a vaccine study with what CDC reports about the disease, so read them as rough comparisons.",
+    "The diseases these vaccines prevent cause the same kinds of harm as the rare reactions in part 2, such as seizures, low platelets, heart inflammation and nerve damage, and they cause them far more often. They also put children in the hospital and sometimes kill them. Before vaccines, most children did catch these diseases: the US had an estimated 3 to 4 million measles cases a year before 1963 and about 4 million chickenpox cases a year before the chickenpox vaccine.",
     ["pinkMeasles", "pinkVaricella"],
-    "How to read the comparisons.",
   ),
 ];
 
-export const WITHOUT_TABLE_AFTER: Para[] = [
+/**
+ * The dot graphic near the top of the page, before the sections. Each grid stands for 10,000 children, one square each.
+ * Counts are per 10,000 children, worked out here from each source's own rate (shown beside it).
+ * The component draws dark squares for the low end, then light squares up to the high end, each
+ * rounded to a whole child. A count under 1 draws no square; its line says so.
+ */
+export interface DotMark {
+  /** Children out of 10,000: one number, or the low and high ends of the source's range. */
+  per10k: [number, number];
+  /** Bold lead-in, such as "About 3". */
+  lead: string;
+  text: string;
+  src: string[];
+}
+
+export interface DotGrid {
+  /** Who the 10,000 children are. */
+  who: string;
+  /** "harm" for a vaccine reaction, "hospital" for a hospital stay from the disease. */
+  kind: "harm" | "hospital";
+  marks: DotMark[];
+}
+
+export interface DotPanel {
+  id: string;
+  title: string;
+  /** The vaccine's grids first, then the disease's, in the order they scroll past. */
+  grids: DotGrid[];
+}
+
+export const DOTS_INTRO = p([
+  "Each square stands for one child, and each grid holds 10,000 children. For measles, rotavirus and COVID-19, the grids show how many vaccinated children have a rare reaction, then what the disease does to the same number of children. The ",
+  { text: "table in part 2", href: "#vs-rare" },
+  " gives every rare reaction next to the same kind of harm from the disease.",
+]);
+
+export const DOT_PANELS: DotPanel[] = [
+  {
+    id: "measles",
+    title: "Measles and the MMR shot",
+    grids: [
+      {
+        who: "10,000 children given MMR",
+        kind: "harm",
+        marks: [
+          {
+            // 25 to 34 per 100,000 children = 2.5 to 3.4 per 10,000.
+            per10k: [2.5, 3.4],
+            lead: "About 3",
+            text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
+            src: ["barlow2001"],
+          },
+          {
+            // 1 per 40,000 doses = 0.25 per 10,000.
+            per10k: [0.25, 0.25],
+            lead: "Fewer than 1",
+            text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
+            src: ["france2008"],
+          },
+        ],
+      },
+      {
+        who: "10,000 unvaccinated people in the US who catch measles",
+        kind: "hospital",
+        marks: [
+          {
+            // About 1 in 5 = 2,000 per 10,000.
+            per10k: [2000, 2000],
+            lead: "About 2,000",
+            text: "are hospitalized (about 1 in 5).",
+            src: ["cdcMeaslesComplications"],
+          },
+        ],
+      },
+      {
+        who: "10,000 children under 5 with measles, at the US rate in 2024",
+        kind: "hospital",
+        marks: [
+          {
+            // 62 of 120 = 51.7%, which CDC gives as 52% = 5,200 per 10,000.
+            per10k: [5200, 5200],
+            lead: "About 5,200",
+            text: "would be hospitalized. In 2024, 62 of the 120 children under 5 with measles in the US were (52%).",
+            src: ["cdcMeaslesCases"],
+          },
+        ],
+      },
+      {
+        who: "10,000 children who catch measles",
+        kind: "harm",
+        marks: [
+          {
+            // Nearly 1 to 3 of every 1,000 = 10 to 30 per 10,000. Only deaths are drawn, since a child
+            // with encephalitis may also be one who dies.
+            per10k: [10, 30],
+            lead: "About 10 to 30",
+            text: "die (nearly 1 to 3 of every 1,000). Only deaths are drawn. About 10 get brain swelling (encephalitis), and some of them may be among the children who die.",
+            src: ["cdcMeaslesComplications"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "rotavirus",
+    title: "Rotavirus and the rotavirus vaccine",
+    grids: [
+      {
+        who: "10,000 babies given rotavirus vaccine",
+        kind: "harm",
+        marks: [
+          {
+            // 1 per 20,000 to 100,000 vaccinated infants = 0.1 to 0.5 per 10,000.
+            per10k: [0.1, 0.5],
+            lead: "Fewer than 1",
+            text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
+            src: ["pinkRotavirus"],
+          },
+        ],
+      },
+      {
+        who: "10,000 US children before the vaccine, followed to age 5",
+        kind: "hospital",
+        marks: [
+          {
+            // 1 in 85 to 1 in 67 children by age 5 = 117.6 to 149.3 per 10,000.
+            per10k: [117.6, 149.3],
+            lead: "About 118 to 149",
+            text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
+            src: ["malek2006"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "covid",
+    title: "Heart inflammation: the COVID-19 shot and COVID-19",
+    grids: [
+      {
+        who: "10,000 boys 12 to 17 after dose 2 of an mRNA COVID-19 vaccine",
+        kind: "harm",
+        marks: [
+          {
+            // 26.7 per 100,000 = 2.67 per 10,000.
+            per10k: [2.67, 2.67],
+            lead: "About 3",
+            text: "had heart inflammation (myocarditis) within 21 days: 26.7 per 100,000. In boys 5 to 11, the same records found none after dose 2.",
+            src: ["block2022"],
+          },
+        ],
+      },
+      {
+        who: "10,000 boys 12 to 17 after COVID-19 infection, in the same health records",
+        kind: "harm",
+        marks: [
+          {
+            // 59.0 per 100,000 = 5.9 per 10,000.
+            per10k: [5.9, 5.9],
+            lead: "About 6",
+            text: "had myocarditis within 21 days: 59.0 per 100,000. Counting myocarditis, inflammation of the lining around the heart (pericarditis) or multisystem inflammatory syndrome (MIS) within 42 days, it was 180.0 per 100,000, about 18 in 10,000.",
+            src: ["block2022"],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const DOTS_NOTES: Para[] = [
   p(
-    "The heart study used health records and found more myocarditis after vaccination than the VAERS-based study in section 2, because the two counted cases differently. Compare rates within one study, not across the two.",
-    ["block2022", "oster2022"],
+    "The grids count different groups. The measles disease grids count people who caught measles. The rotavirus disease grid counts all children, because before the vaccine 95% of children caught rotavirus by age 5. The MMR and rotavirus numbers are extra cases caused by the vaccine, above what happens anyway in children that age. The COVID-19 numbers count every case found within 21 days, in the same health records for the shot and the infection.",
+    ["pinkRotavirus", "barlow2001", "france2008", "block2022"],
+    "Read them as rough comparisons.",
   ),
   p(
-    "The Guillain-Barré study is from Ontario, Canada, and includes people of all ages, not only children.",
-    ["kwong2013"],
+    "The vaccine grids count reactions, and a reaction does not always mean a hospital stay. The disease grids count different harms, as each one says: hospital stays, deaths or heart inflammation. Children who had a seizure with fever after MMR were no more likely than other children with febrile seizures to have later seizures or developmental problems.",
+    ["barlow2001"],
+  ),
+  p(
+    "CDC's 1 in 5 measles figure covers unvaccinated people of all ages. The grid for children under 5 uses 2024, the only year with a figure for children on CDC's measles data page, and it rests on 120 children.",
+    ["cdcMeaslesComplications", "cdcMeaslesCases"],
+  ),
+  p(
+    "The disease grids do not show a child's chance of catching the disease today. That depends on how many people around the child are vaccinated.",
   ),
 ];
+
+// ---------------------------------------------------------------------------------------------
+// Charts. Every number below is one already stated, with the same sources, elsewhere on the page;
+// each comment shows how it was worked out from the source's own figure.
+
+/** One reaction on the "how rare" chart, per million doses or children, on a log scale. */
+export interface ScaleRow {
+  /** RareReaction id, so the row stays tied to the table. */
+  id: string;
+  label: string;
+  sub: string;
+  /** Low and high ends per million; the same number twice for a single figure. */
+  perMillion: [number, number];
+  /** What the chart prints beside the dot. */
+  shown: string;
+  /** True when the source gives only an upper limit ("up to"). */
+  upTo?: boolean;
+  src: string[];
+}
+
+export const SCALE_INTRO = p(
+  "Each dot is one rare reaction, placed by how often it happens. Each step to the right is 10 times more common, and the right edge is 1 in 1,000.",
+);
+
+export const SCALE_ROWS: ScaleRow[] = [
+  // 1.31 per million doses.
+  {
+    id: "anaphylaxis",
+    label: "Severe allergic reaction",
+    sub: "Any vaccine, per million doses",
+    perMillion: [1.31, 1.31],
+    shown: "1.3 per million",
+    src: ["mcneil2016"],
+  },
+  // 1 to 2 extra cases per million doses, when studies found a higher risk.
+  {
+    id: "gbs",
+    label: "Guillain-Barré syndrome",
+    sub: "Flu vaccine, extra cases per million doses when a higher risk was found",
+    perMillion: [1, 2],
+    shown: "1 to 2 per million",
+    src: ["cdcGbs"],
+  },
+  // 1 in 100,000 to 1 in 20,000 infants = 10 to 50 per million.
+  {
+    id: "intussusception",
+    label: "Bowel blockage (intussusception)",
+    sub: "Rotavirus vaccine, per million babies",
+    perMillion: [10, 50],
+    shown: "10 to 50 per million",
+    src: ["cdcRotavirusSafety"],
+  },
+  // 1 per 40,000 doses = 25 per million.
+  {
+    id: "itp",
+    label: "Low platelets (ITP)",
+    sub: "MMR at 12 to 23 months, per million doses",
+    perMillion: [25, 25],
+    shown: "25 per million",
+    src: ["france2008"],
+  },
+  // 70.7 (ages 12-15) to 105.9 (ages 16-17) per million second doses, boys.
+  {
+    id: "myocarditis",
+    label: "Heart inflammation (myocarditis)",
+    sub: "mRNA COVID-19, boys 12 to 17 after dose 2, per million doses",
+    perMillion: [70.7, 105.9],
+    shown: "71 to 106 per million",
+    src: ["oster2022"],
+  },
+  // 25 to 34 per 100,000 children = 250 to 340 per million.
+  {
+    id: "febrileSeizureMmr",
+    label: "Seizure with fever",
+    sub: "MMR, per million children",
+    perMillion: [250, 340],
+    shown: "250 to 340 per million",
+    src: ["barlow2001"],
+  },
+  // Up to 30 per 100,000 children = up to 300 per million.
+  {
+    id: "febrileSeizureFlu",
+    label: "Seizure with fever",
+    sub: "Flu shot the same day as PCV or DTaP, ages 6 to 23 months, per million children",
+    perMillion: [300, 300],
+    shown: "up to 300 per million",
+    upTo: true,
+    src: ["duffy2016"],
+  },
+  // 1 per 2,300 doses = 435 per million (434.8).
+  {
+    id: "febrileSeizureMmrv",
+    label: "Seizure with fever",
+    sub: "MMRV as the first dose, compared with separate shots, per million doses",
+    perMillion: [435, 435],
+    shown: "435 per million",
+    src: ["klein2010"],
+  },
+];
+
+/** For scale, at the right edge of the chart: measles hospital stays, which fall far past it. */
+export const SCALE_MEASLES = p(
+  "For comparison, about 1 in 5 unvaccinated people in the US who catch measles is hospitalized. That is 200,000 per million, about 200 times past the right edge of this chart. It counts people who caught measles, not doses, so it is a rough comparison.",
+  ["cdcMeaslesComplications"],
+);
+
+/** One pair of bars from a study that measured the vaccine and the disease in the same people. */
+export interface PairChart {
+  id: string;
+  title: string;
+  /** Who and where, and what the two numbers count. */
+  sub: string;
+  unit: string;
+  bars: { label: string; value: number; shown: string }[];
+  src: string[];
+}
+
+export const PAIRS_INTRO = p(
+  "Two of the reactions were measured in the same study as the disease, in the same people. These are the fairest comparisons on the page.",
+);
+
+export const PAIRS: PairChart[] = [
+  {
+    id: "myocarditis",
+    title: "Heart inflammation (myocarditis) in boys 12 to 17",
+    sub: "Same US health records, within 21 days of each",
+    unit: "per 100,000 boys",
+    bars: [
+      {
+        label: "After dose 2 of an mRNA COVID-19 vaccine",
+        value: 26.7,
+        shown: "26.7",
+      },
+      { label: "After COVID-19 infection", value: 59.0, shown: "59.0" },
+    ],
+    src: ["block2022"],
+  },
+  {
+    id: "gbs",
+    title: "Guillain-Barré syndrome hospital admissions",
+    sub: "Ontario, Canada, all ages, 1993-2011. The flu number counts health care visits for flu.",
+    unit: "per million",
+    bars: [
+      { label: "After a flu vaccination", value: 1.03, shown: "1.03" },
+      {
+        label: "After a health care visit for flu",
+        value: 17.2,
+        shown: "17.2",
+      },
+    ],
+    src: ["kwong2013"],
+  },
+];
+
+/** One bar of the "what the vaccines changed" chart. */
+export interface DeclineRow {
+  disease: string;
+  /** What fell, in plain words. */
+  measure: string;
+  /** Percent drop; a "more than" figure is drawn at its lower end. */
+  percent: number;
+  shown: string;
+  src: string[];
+}
+
+export const DECLINES_INTRO = p(
+  'How much each disease fell in the US after its vaccine. Each bar measures something a little different, as its label says. A "more than" figure is drawn at its lower end.',
+);
+
+/** The same figures as the "US since" column of DISEASES. */
+export const DECLINES: DeclineRow[] = [
+  {
+    disease: "Hib",
+    measure: "cases",
+    percent: 99,
+    shown: "more than 99%",
+    src: ["pinkHib"],
+  },
+  {
+    disease: "Mumps",
+    measure: "cases a year",
+    percent: 99,
+    shown: "more than 99%",
+    src: ["pinkMumps"],
+  },
+  {
+    disease: "Measles",
+    measure: "cases",
+    percent: 95,
+    shown: "more than 95%",
+    src: ["pinkMeasles"],
+  },
+  {
+    disease: "Chickenpox",
+    measure: "hospital stays",
+    percent: 93,
+    shown: "93%",
+    src: ["pinkVaricella"],
+  },
+  {
+    disease: "Pneumococcus",
+    measure: "serious disease from the PCV13 strains, children",
+    percent: 90,
+    shown: "90%",
+    src: ["pinkPneumococcal"],
+  },
+  // 9.6 per 100,000 in 1982 to 1.0 in 2018 = 89.6%.
+  {
+    disease: "Hepatitis B",
+    measure: "new cases per 100,000 people, 1982 to 2018",
+    percent: 90,
+    shown: "about 90%",
+    src: ["pinkHepB"],
+  },
+  {
+    disease: "HPV",
+    measure: "infection with types 6, 11, 16 and 18, females 14 to 19",
+    percent: 86,
+    shown: "86%",
+    src: ["pinkHpv"],
+  },
+];
+
+export const DECLINES_AFTER = p(
+  "Three more have all but disappeared: the last US polio case caught from wild virus was in 1979, the US had 14 diphtheria cases from 1996 to 2018, and rubella stopped spreading in the US in 2004.",
+  ["pinkPolio", "pinkDiphtheria", "cdcSurvRubella"],
+);
+
+/** US measles cases by year, from CDC's measles cases page. */
+export const MEASLES_YEARS: { year: string; cases: number; note?: string }[] = [
+  { year: "2024", cases: 285 },
+  { year: "2025", cases: 2289 },
+  { year: "2026", cases: 7828, note: "as of December 10" },
+];
+export const MEASLES_YEARS_SRC = ["cdcMeaslesCases"];
+
+export const VICP_CHART_INTRO = p(
+  "Compensated claims per million doses distributed, by vaccine, for claims filed from 2006 through 2024. These are all ages, and a compensated claim is not proof that the vaccine caused the injury (see above).",
+);
 
 /** One cell of the disease table: its text and the sources for it. */
 export interface Cell {
@@ -1675,7 +2116,8 @@ export const SOURCES: Source[] = [
   {
     id: "reinhart2025",
     cite: "Reinhart K, et al. MMWR Morb Mortal Wkly Rep.",
-    title: "Influenza-associated pediatric deaths, United States, 2024-25 influenza season",
+    title:
+      "Influenza-associated pediatric deaths, United States, 2024-25 influenza season",
     date: "September 25, 2025",
     pmid: "40996933",
     doi: "10.15585/mmwr.mm7436a2",
@@ -1684,9 +2126,20 @@ export const SOURCES: Source[] = [
   {
     id: "cdcBurden2425",
     cite: "CDC",
-    title: "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
+    title:
+      "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
     date: "Updated March 12, 2026",
     url: "https://www.cdc.gov/flu-burden/php/data-vis-vac/2024-2025-prevented.html",
+  },
+  {
+    id: "malek2006",
+    cite: "Malek MA, et al. Pediatrics.",
+    title:
+      "Diarrhea- and rotavirus-associated hospitalizations among children less than 5 years of age: United States, 1997 and 2000",
+    date: "June 2006",
+    pmid: "16740827",
+    doi: "10.1542/peds.2005-2351",
+    url: "https://doi.org/10.1542/peds.2005-2351",
   },
   {
     id: "pinkRotavirus",
@@ -1809,7 +2262,8 @@ export const SOURCES: Source[] = [
   {
     id: "fluview2026w39",
     cite: "CDC, FluView",
-    title: "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
+    title:
+      "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
     date: "October 9, 2026",
     url: "https://www.cdc.gov/fluview/surveillance/2026-week-39.html",
   },

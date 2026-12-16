@@ -4,7 +4,7 @@
 // issuer's own page (data/finance/cards.ts). A visitor ticks the credits they'd really use to see
 // what the card costs them after those credits. Au Better earns nothing from any card here.
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   CARDS,
   CARD_TYPE_LABEL,
@@ -25,7 +25,12 @@ import {
 type Filter = "all" | CardType;
 type Sort = "feeLow" | "feeHigh";
 
-export default function CardGuide() {
+export default function CardGuide({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   const id = useId();
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("feeLow");
@@ -147,6 +152,7 @@ export default function CardGuide() {
           ))}
         </ul>
 
+        {children}
         <SourceList ids={CARDS.map((c) => c.source)} heading="Issuer pages" />
       </div>
     </div>

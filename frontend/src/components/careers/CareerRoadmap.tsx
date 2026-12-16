@@ -27,11 +27,13 @@ import {
 interface Props {
   initialCareer?: string;
   initialCompare?: string;
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
 }
 
 const DEFAULT_CAREER = "pediatrician";
 
-export default function CareerRoadmap({ initialCareer, initialCompare }: Props) {
+export default function CareerRoadmap({ initialCareer, initialCompare, children }: Props) {
   const [careerId, setCareerId] = useState(getCareer(initialCareer)?.id ?? DEFAULT_CAREER);
   const [compareId, setCompareId] = useState(
     initialCompare && initialCompare !== careerId ? (getCareer(initialCompare)?.id ?? "") : "",
@@ -140,6 +142,7 @@ export default function CareerRoadmap({ initialCareer, initialCompare }: Props) 
 
       <AllCareersChart selectedId={careerId} onChoose={(id) => choose(id, { moveFocus: true })} />
 
+      {children}
       <SourceList />
     </div>
   );

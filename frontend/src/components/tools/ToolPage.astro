@@ -1,6 +1,7 @@
 ---
 // A Studio page with an interactive tool, in the tools' own layout (layouts/ToolLayout.astro):
-// the page's title, intro and byline (who wrote it and the day he last reviewed it), then its tool.
+// the page's title and intro, then its tool, with the byline (who wrote it and the day it was last
+// reviewed) at the foot, just before the tool's sources.
 // This is the one place that knows which component draws which tool and how wide each one is.
 //
 // TO ADD A TOOL: add it to the Studio's "Interactive tool" list (studio/.../documents/page.ts),
@@ -25,6 +26,7 @@ import PageMenu from "../PageMenu.astro";
 import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
 import { guideStylesheets } from "../../styles/guideStylesheets";
+import { bylineHtml } from "../../utils/byline";
 import { backLink, bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
 import { pagePath, type PageSummary } from "../../utils/sanity";
 import { formatDay } from "../../utils/seo";
@@ -64,9 +66,12 @@ const width = WIDTHS[tool];
 const back = backLink(page, pages);
 const backLabel = back.parent?.title ? `Back to ${back.parent.title}` : "Back to home";
 const updatedDay = pageUpdated(page, pages);
-// Every tool page shows the byline ("Written by Jake Soens, MD … Reviewed …") under its title,
-// with the day there, instead of a "Last updated" line at its foot.
+// Every tool page shows the byline ("Written by Jake Soens, MD … Reviewed …") at its foot, just
+// before the tool's sources, instead of a "Last updated" line. The React tools take it as their
+// children and put it in front of their source list; the guides drawn from strings take it as
+// `byline`.
 const reviewedDay = bylineDay(page, pages);
+const byline = reviewedDay ? bylineHtml(reviewedDay) : undefined;
 
 // A shared link can open the careers roadmap on a chosen career or comparison, for example
 // ?career=nurse-practitioner
@@ -93,7 +98,6 @@ const paycheckTaxYear = taxYearFor(new Date());
     <div class="ts-rise">
       <h1 class="ts-title">{page.title}</h1>
       {showsIntro(page) && <p class="ts-lede">{page.intro}</p>}
-      {reviewedDay && <Byline day={reviewedDay} />}
       <span class="ts-rule" aria-hidden="true"></span>
     </div>
     <PageBody page={page} part="image" />
@@ -104,22 +108,46 @@ const paycheckTaxYear = taxYearFor(new Date());
   <div class="ts-rise ts-rise-2">
     {
       tool === "careersRoadmap" && (
-        <CareerRoadmap client:load initialCareer={initialCareer} initialCompare={initialCompare} />
+        <CareerRoadmap client:load initialCareer={initialCareer} initialCompare={initialCompare}>
+          {reviewedDay && <Byline day={reviewedDay} />}
+        </CareerRoadmap>
       )
     }
-    {tool === "doseCalculator" && <DoseCalculator client:load />}
+    {
+      tool === "doseCalculator" && (
+        <DoseCalculator client:load>{reviewedDay && <Byline day={reviewedDay} />}</DoseCalculator>
+      )
+    }
     {
       tool === "paycheckBreakdown" && (
-        <PaycheckBreakdown client:load trackerHref={billTrackerHref} taxYear={paycheckTaxYear} />
+        <PaycheckBreakdown client:load trackerHref={billTrackerHref} taxYear={paycheckTaxYear}>
+          {reviewedDay && <Byline day={reviewedDay} />}
+        </PaycheckBreakdown>
       )
     }
-    {tool === "billTracker" && <BillTracker client:load />}
-    {tool === "creditCardGuide" && <CardGuide client:load />}
-    {tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
-    {tool === "retirementGuide" && <RetirementGuide />}
-    {tool === "sickChild" && <SickChildGuide />}
-    {tool === "contraception" && <ContraceptionGuide />}
-    {tool === "teenPrivacy" && <TeenPrivacyGuide />}
+    {
+      tool === "billTracker" && (
+        <BillTracker client:load>{reviewedDay && <Byline day={reviewedDay} />}</BillTracker>
+      )
+    }
+    {
+      tool === "creditCardGuide" && (
+        <CardGuide client:load>{reviewedDay && <Byline day={reviewedDay} />}</CardGuide>
+      )
+    }
+    {
+      tool === "bankAccountsGuide" && (
+        <BankAccountsGuide client:load>{reviewedDay && <Byline day={reviewedDay} />}</BankAccountsGuide>
+      )
+    }
+    {
+      tool === "retirementGuide" && (
+        <RetirementGuide>{reviewedDay && <Byline day={reviewedDay} />}</RetirementGuide>
+      )
+    }
+    {tool === "sickChild" && <SickChildGuide byline={byline} />}
+    {tool === "contraception" && <ContraceptionGuide byline={byline} />}
+    {tool === "teenPrivacy" && <TeenPrivacyGuide byline={byline} />}
   </div>
 
   {

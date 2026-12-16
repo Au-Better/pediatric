@@ -7,13 +7,16 @@
 // they follow a page if it moves; a link to a page that isn't live yet is left out until it is. The families' pages have a "Could your child qualify?"
 // estimate that runs in the browser (coverageEstimator.ts).
 import { renderCoverage, type CoverageTool } from "./renderCoverage";
+import { bylineBefore } from "../../utils/byline";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 // Its stylesheet loads in the page's <head>, only on these pages: see styles/guideStylesheets.ts.
 
 interface Props {
   tool: CoverageTool;
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
 }
-const { tool } = Astro.props;
+const { tool, byline } = Astro.props;
 
 const pages = await getPages();
 const forFamilies = tool.endsWith("Families");
@@ -23,7 +26,7 @@ const hrefOf = (t: CoverageTool): string | null => {
   return page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
 };
 
-const html = renderCoverage({
+const body = renderCoverage({
   tool,
   links: {
     chipFamilies: hrefOf("chipFamilies"),
@@ -32,6 +35,8 @@ const html = renderCoverage({
     medicaidProviders: hrefOf("medicaidProviders"),
   },
 });
+// The byline goes right before the sources section.
+const html = bylineBefore(body, '<section class="pc-sources"', byline);
 ---
 
 <div class="mx-auto max-w-3xl px-5 pb-16">

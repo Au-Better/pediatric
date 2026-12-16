@@ -22,6 +22,12 @@ const bellyHref = hrefOf(pages.find((p) => p.tool === "bellyPain"));
 // A small water drop, centred on x, y.
 const drop = (x: number, y: number) =>
   `M${x} ${y - 7}C${x + 6} ${y} ${x + 5} ${y + 5} ${x} ${y + 5}C${x - 5} ${y + 5} ${x - 6} ${y} ${x} ${y - 7}Z`;
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
 ---
 
 <div class="cp mx-auto max-w-6xl px-5 pb-16" data-constipation>
@@ -264,6 +270,7 @@ const drop = (x: number, y: number) =>
   </div>
   </div>
 
+  {byline && <Fragment set:html={byline} />}
   <section class="cp-sources" aria-labelledby="cp-src-h">
     <h2 id="cp-src-h">Sources</h2>
     <ol>

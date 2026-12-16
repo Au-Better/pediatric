@@ -4,11 +4,19 @@
 // turn it over; Share sends a link that opens that card. Every closed card is as tall as the
 // tallest one, so the deck reads as a set.
 import { CABINET_HTML } from "../../data/medicineCabinet";
+import { bylineBefore } from "../../utils/byline";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+const html = bylineBefore(CABINET_HTML, '<section id="sources" class="sources"', byline);
 ---
 
 <div class="mc mx-auto max-w-3xl px-5 pb-16" data-medicine-cabinet>
-  <Fragment set:html={CABINET_HTML} />
+  <Fragment set:html={html} />
 </div>
 
 <script>

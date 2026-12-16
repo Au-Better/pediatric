@@ -8,7 +8,12 @@ import { EducationalNote, More, SourceList, money, panel } from "./ui";
 
 const range = ([a, b]: [number, number]) => `${money(a)} to ${money(b)}`;
 
-export default function RetirementGuide() {
+export default function RetirementGuide({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   const [now, next] = LIMITS;
   return (
     <div className="mx-auto max-w-3xl px-5 pb-16">
@@ -293,6 +298,7 @@ export default function RetirementGuide() {
           </p>
         </More>
 
+        {children}
         <SourceList
           ids={[
             ...now.cite,
