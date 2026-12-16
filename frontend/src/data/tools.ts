@@ -12,6 +12,7 @@ import { REVIEW_REFERENCES } from "./research/reviews";
 import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
+import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -235,6 +236,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: false,
     citations: () =>
       CONSTIPATION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  careOptions: {
+    kind: "guide",
+    fallbackTitle: "Where to take your child",
+    description:
+      "How a medical home (your child's own doctor's office) compares with retail clinics, urgent care, video visits and the emergency room: what each does well, what to watch for, how to choose a doctor, when to call 911, and why to share records, shown with stick-figure drawings that follow along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: false,
+    citations: () =>
+      CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",
