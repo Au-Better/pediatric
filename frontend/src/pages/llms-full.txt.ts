@@ -2,8 +2,8 @@
 // file, for AI assistants that read a whole site at once (https://llmstxt.org). /llms.txt is the
 // short guide that links to it.
 //
-// It holds only what the pages themselves show: each page's title, address, last-updated day,
-// intro and body text. Interactive tools work in the browser, so for a tool page it gives the
+// It holds only what the pages themselves show: each page's title, address, byline (author and
+// review day) or last-updated day, intro and body text. Interactive tools work in the browser, so for a tool page it gives the
 // tool's description (from data/tools.ts) and, where every visitor sees the same list, the
 // sources the tool lists. It is built from the Studio on each visit, so new pages appear on their
 // own once published, and like /llms.txt it isn't served while "Show the site in search engines"
@@ -12,6 +12,7 @@ import type { APIRoute } from "astro";
 import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
 import { portableTextToMarkdown } from "../utils/markdown";
+import { bylineDay } from "../utils/pageHead";
 import {
   getOpinions,
   getPages,
@@ -21,6 +22,7 @@ import {
   type PageSummary,
 } from "../utils/sanity";
 import {
+  BYLINE,
   SITE_DESCRIPTION,
   SITE_NAME,
   canonicalUrl,
@@ -57,7 +59,13 @@ export const GET: APIRoute = async ({ url }) => {
   /** One page's full text, under its title as a level-2 heading. */
   const pageText = (page: PageSummary): string => {
     const parts: string[] = [`## ${page.title || SITE_NAME}`, "", `Address: ${href(page)}`];
-    if (pageHasOwnContent(page, pages)) {
+    // A page with the byline gives its author and the day he last reviewed it, as the page shows;
+    // any other page with content of its own gives the day it last changed.
+    const reviewed = bylineDay(page, pages);
+    if (reviewed) {
+      parts.push(`Written by: ${BYLINE.name}, ${BYLINE.role}`);
+      parts.push(`Reviewed: ${formatDay(reviewed)}`);
+    } else if (pageHasOwnContent(page, pages)) {
       const day = pageUpdatedDay(page);
       if (day) parts.push(`Last updated: ${formatDay(day)}`);
     }

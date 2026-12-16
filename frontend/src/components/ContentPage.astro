@@ -5,6 +5,7 @@
 // with no real content yet shows the "Under development… check back soon" page instead (see
 // isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
 // own layout.
+import Byline from "./Byline.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
@@ -20,7 +21,7 @@ import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
 import { guideStylesheets } from "../styles/guideStylesheets";
-import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
+import { backLink, bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 import { formatDay } from "../utils/seo";
 
@@ -36,6 +37,10 @@ const { page, pages } = Astro.props;
 const underDevelopment = isUnderDevelopment(page, pages);
 const back = backLink(page, pages);
 const updatedDay = pageUpdated(page, pages);
+// A health page or guide shows the byline ("Written by Jake Soens, MD … Reviewed …") under its
+// title, with the day there; any other page with content of its own shows "Last updated" at its
+// foot instead.
+const reviewedDay = bylineDay(page, pages);
 
 // A menu page whose buttons include the paycheck tool (the Finances page) also shows the cartoon
 // flow sheet of where pay goes, linking each stop to the tool that explains it, wherever those
@@ -83,6 +88,7 @@ const moneyFlowLinks = showsMoneyFlow
                 {page.intro}
               </p>
             )}
+            {reviewedDay && <Byline day={reviewedDay} />}
             <span class="au-rule" aria-hidden="true" />
           </div>
           <div class="au-rise au-rise-2">
@@ -105,7 +111,7 @@ const moneyFlowLinks = showsMoneyFlow
         {page.tool === "careOptions" && <CareOptions />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
-        {updatedDay && (
+        {updatedDay && !reviewedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">
             Last updated <time datetime={updatedDay}>{formatDay(updatedDay)}</time>
           </p>

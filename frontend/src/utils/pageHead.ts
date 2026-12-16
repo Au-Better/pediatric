@@ -53,6 +53,32 @@ export function pageUpdated(page: PageSummary, pages: PageSummary[]): string | u
   return pageHasOwnContent(page, pages) ? pageUpdatedDay(page) : undefined;
 }
 
+/**
+ * The day a page shows as "Reviewed" in its byline ("Written by Jake Soens, MD", see BYLINE in
+ * utils/seo.ts), or undefined for a page without one. Every page with an interactive tool or
+ * guide has the byline, and so does a topic page for families with its own text (under "I want to
+ * learn more about"). The About page, the terms of use, the privacy policy and menu pages don't.
+ *
+ * The day is the day the page last changed (pageUpdated), because each change goes up only once
+ * Jake has reviewed it, as the About page says: "I review each page before it goes up and update
+ * it when guidance changes." A page with a byline shows this day there instead of a "Last
+ * updated" line at its foot.
+ */
+export function bylineDay(page: PageSummary, pages: PageSummary[]): string | undefined {
+  const updated = pageUpdated(page, pages);
+  if (!updated) return undefined;
+  return page.tool || isFamilyTopicPage(page, pages) ? updated : undefined;
+}
+
+/** A page with no tool and no pages below it under "I want to learn more about" (/families/learn/). */
+function isFamilyTopicPage(page: PageSummary, pages: PageSummary[]): boolean {
+  return (
+    !page.tool &&
+    !pages.some((p) => p.parentId === page._id) &&
+    pagePath(page, pages).startsWith("/families/learn/")
+  );
+}
+
 /** Where a page's back button goes: the page above it, or home for a page at the top of the site. */
 export function backLink(
   page: PageSummary,
@@ -67,7 +93,6 @@ export function pageHeadProps(page: PageSummary, pages: PageSummary[]): HeadProp
   // A page with no real content yet (only placeholder text, see isUnderDevelopment) shows the
   // "Under development… check back soon" page, and asks search engines not to list it.
   const underDevelopment = isUnderDevelopment(page, pages);
-  const children = pages.filter((p) => p.parentId === page._id);
   const pagePathname = pagePath(page, pages);
 
   // What search engines, AI tools and link previews show for the page. The Studio's SEO fields
@@ -79,11 +104,13 @@ export function pageHeadProps(page: PageSummary, pages: PageSummary[]): HeadProp
     ? "This page is under development. Check back soon."
     : pageDescription(page) || SITE_DESCRIPTION;
 
-  // Health pages for families (the dose calculator, and topic pages under "I want to learn more
-  // about" that have no tool) are marked as medical pages; the About page as an about page.
+  // The page's interactive tool, and the sources it lists when that list is the same for everyone.
+  const toolInfo = page.tool && !underDevelopment ? TOOLS[page.tool] : undefined;
+
+  // Medical pages (a tool marked medical in data/tools.ts, and topic pages under "I want to learn
+  // more about" that have no tool) are marked as medical pages; the About page as an about page.
   const kind: PageKind =
-    page.tool === "doseCalculator" ||
-    (!page.tool && children.length === 0 && pagePathname.startsWith("/families/learn/"))
+    toolInfo?.medical || isFamilyTopicPage(page, pages)
       ? "MedicalWebPage"
       : page.slug === "about" && !page.parentId
         ? "AboutPage"
@@ -95,9 +122,6 @@ export function pageHeadProps(page: PageSummary, pages: PageSummary[]): HeadProp
     : pagePathname.startsWith("/medical-professionals")
       ? "medicalProfessionals"
       : undefined;
-
-  // The page's interactive tool, and the sources it lists when that list is the same for everyone.
-  const toolInfo = page.tool && !underDevelopment ? TOOLS[page.tool] : undefined;
 
   const imageSource = page.seo?.ogImage ?? page.mainImage;
   const image = imageSource
@@ -115,6 +139,7 @@ export function pageHeadProps(page: PageSummary, pages: PageSummary[]): HeadProp
       kind,
       breadcrumbs: breadcrumbsFor(page, pages),
       dateModified: pageUpdated(page, pages),
+      reviewed: bylineDay(page, pages),
       audience,
       tool:
         toolInfo?.kind === "app"
