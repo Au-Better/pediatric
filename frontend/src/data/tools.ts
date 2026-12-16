@@ -17,6 +17,7 @@ import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import { SOURCES as CONTRACEPTION_SOURCES } from "./contraception";
+import { SOURCES as TEEN_PRIVACY_SOURCES } from "./teenPrivacy";
 import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
 import { citedSources, type CoverageTool } from "../components/coverage/renderCoverage";
 import type { PageSummary } from "../utils/sanity";
@@ -220,6 +221,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     citations: () =>
       CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
+  teenPrivacy: {
+    kind: "app",
+    fallbackTitle: "Teen privacy laws by state",
+    description:
+      "A map of every US state and DC showing which care a teen can get without a parent (birth control, STI care, pregnancy care, mental health and substance use care), the parent rules for abortion, and how much parents can see of a teen's records, grouped into four patterns, with the federal rules that apply everywhere and sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: true,
+    citations: () =>
+      TEEN_PRIVACY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
   vaccineSafety: {
     kind: "guide",
     fallbackTitle: "Vaccine side effects: what the data show",
@@ -350,6 +364,7 @@ export const TOOLS_PAGE_ORDER: ToolId[] = [
   "constipation",
   "careOptions",
   "contraception",
+  "teenPrivacy",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",

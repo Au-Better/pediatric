@@ -89,6 +89,7 @@ export interface PageSummary {
     | "constipation"
     | "careOptions"
     | "respiratoryCounter"
+    | "teenPrivacy"
     | "chipFamilies"
     | "chipProviders"
     | "medicaidFamilies"

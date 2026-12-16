@@ -66,6 +66,7 @@ export default defineType({
           {title: 'Where to take your child (medical home, clinics, urgent care, ER; scrolling stick figures)', value: 'careOptions'},
           {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
           {title: 'Birth control comparison', value: 'contraception'},
+          {title: 'Teen privacy laws by state', value: 'teenPrivacy'},
           {title: 'Medicaid for families (with "Could your child qualify?")', value: 'medicaidFamilies'},
           {title: 'CHIP for families (with "Could your child qualify?")', value: 'chipFamilies'},
           {title: 'Medicaid for clinicians', value: 'medicaidProviders'},
