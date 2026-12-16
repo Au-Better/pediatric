@@ -325,7 +325,7 @@ export function renderTeenPrivacyGuide(content: GuideContent, options: RenderOpt
       .map((item) => {
         const n = STATES.filter((s) => v.key(s).key === item.key).length;
         if (!n) return "";
-        return `<li><span class="tp-swatch tp-k-${item.key}" aria-hidden="true"></span>${esc(item.label)} <span class="tp-count">${n}</span></li>`;
+        return `<li><span class="tp-swatch tp-k-${item.key}" aria-hidden="true"></span>${esc(item.label)}</li>`;
       })
       .join("");
     return `<div class="tp-legend" data-legend="${v.id}"${i === 0 ? "" : " hidden"}>
