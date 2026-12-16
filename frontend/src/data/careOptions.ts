@@ -183,4 +183,11 @@ export const SOURCES: Source[] = [
     doi: "10.1542/peds.2019-0568",
     url: "https://doi.org/10.1542/peds.2019-0568",
   },
+  {
+    id: "cdcSeizure",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "First aid for seizures",
+    date: "Last reviewed February 8, 2024",
+    url: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+  },
 ];

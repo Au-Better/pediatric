@@ -141,8 +141,8 @@ export default function RetirementGuide() {
                 money out in retirement.
               </p>
               <p className="text-ink/80">
-                Tends to fit years when your tax rate is high, such as as an
-                attending.
+                Tends to fit years when your tax rate is high, such as your
+                years as an attending.
               </p>
             </div>
             <div className="grid content-start gap-1.5 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-4 leading-snug">
@@ -164,7 +164,7 @@ export default function RetirementGuide() {
             between the two.
           </p>
           <p className="leading-snug">
-            <strong>New from {now.year}:</strong> if your Social Security wages
+            <strong>New from 2026:</strong> if your Social Security wages
             (box 3 of your W-2) from an employer were over{" "}
             {money(now.rothCatchUpWageThreshold)} the year before (
             {money(next.rothCatchUpWageThreshold)} for catch-ups in {next.year}

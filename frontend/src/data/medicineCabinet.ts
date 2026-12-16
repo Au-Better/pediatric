@@ -272,7 +272,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Rinsing the nose and thinning mucus during colds and allergies.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>Like the gel, saline spray isn't habit-forming, unlike decongestant sprays.</li><li>Reviews of allergy trials (2025 and 2026) found that salty (hypertonic) saline rinses eased nose symptoms in adults and children. Most trials compared them with regular saline or no rinse, used larger rinses rather than sprays, and didn't study colds, so it's unclear whether the salty kind beats regular saline.</li></ul></div>
+          <ul><li>Like the gel, saline spray isn't habit-forming. Decongestant sprays can be.</li><li>Reviews of allergy trials (2025 and 2026) found that salty (hypertonic) saline rinses eased nose symptoms in adults and children. Most trials compared them with regular saline or no rinse, used larger rinses rather than sprays, and didn't study colds, so it's unclear whether the salty kind beats regular saline.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>It may sting briefly.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
@@ -419,7 +419,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Checking for a fever.</li><li>Rectal readings are the most accurate, especially for babies under 3 months. Oral readings aren't recommended until age 4. Underarm readings are the least accurate.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>A basic digital thermometer can take a rectal reading, the most accurate kind, for a few dollars. Forehead thermometers cost more. They are also accurate and fine at any age, but not as accurate as rectal.</li></ul></div>
+          <ul><li>A basic digital thermometer can take a rectal reading, the most accurate kind, for a few dollars. Forehead thermometers cost more. They work at any age, but they're less accurate than a rectal reading.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>None. Never use an old mercury thermometer.</li></ul></div>
         <details><summary>Prices</summary>
