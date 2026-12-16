@@ -28,9 +28,7 @@ const bySlug = (slug: string) => pages.find((p) => p.slug === slug);
 const links: Record<RvLinkKey, string | null> = {
   sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
   doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
-  medicineCabinet: hrefOf(bySlug("medicine-cabinet")),
   fluSeason: hrefOf(bySlug("flu-season")),
-  vaccinesByAge: hrefOf(bySlug("vaccines-by-age")),
   vaccines: hrefOf(bySlug("vaccines")),
 };
 
