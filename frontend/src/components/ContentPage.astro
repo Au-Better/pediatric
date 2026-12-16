@@ -21,6 +21,7 @@ import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
 import { guideStylesheets } from "../styles/guideStylesheets";
+import { bylineHtml } from "../utils/byline";
 import { backLink, bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 import { formatDay } from "../utils/seo";
@@ -37,10 +38,12 @@ const { page, pages } = Astro.props;
 const underDevelopment = isUnderDevelopment(page, pages);
 const back = backLink(page, pages);
 const updatedDay = pageUpdated(page, pages);
-// A health page or guide shows the byline ("Written by Jake Soens, MD … Reviewed …") under its
-// title, with the day there; any other page with content of its own shows "Last updated" at its
-// foot instead.
+// A health page or guide shows the byline ("Written by Jake Soens, MD … Reviewed …") at its foot,
+// just before its sources: each guide below takes it as `byline` and puts it in front of its own
+// "Sources" section, and a page with no guide shows it after its body. Any other page with content
+// of its own shows "Last updated" at its foot instead.
 const reviewedDay = bylineDay(page, pages);
+const byline = reviewedDay ? bylineHtml(reviewedDay) : undefined;
 
 // A menu page whose buttons include the paycheck tool (the Finances page) also shows the cartoon
 // flow sheet of where pay goes, linking each stop to the tool that explains it, wherever those
@@ -88,7 +91,6 @@ const moneyFlowLinks = showsMoneyFlow
                 {page.intro}
               </p>
             )}
-            {reviewedDay && <Byline day={reviewedDay} />}
             <span class="au-rule" aria-hidden="true" />
           </div>
           <div class="au-rise au-rise-2">
@@ -96,20 +98,21 @@ const moneyFlowLinks = showsMoneyFlow
             <PageMenu page={page} pages={pages} />
             {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
             <PageBody page={page} part="body" />
+            {reviewedDay && !page.tool && <Byline day={reviewedDay} />}
           </div>
         </section>
 
-        {page.tool === "researchReviews" && <ResearchReviews />}
-        {page.tool === "medicineCabinet" && <MedicineCabinet />}
-        {page.tool === "fluSeason" && <FluSeason />}
-        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
+        {page.tool === "researchReviews" && <ResearchReviews byline={byline} />}
+        {page.tool === "medicineCabinet" && <MedicineCabinet byline={byline} />}
+        {page.tool === "fluSeason" && <FluSeason byline={byline} />}
+        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines byline={byline} />}
         {page.tool === "vaccineSafety" && (
-          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
+          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} byline={byline} />
         )}
-        {page.tool === "bellyPain" && <BellyPain />}
-        {page.tool === "constipation" && <Constipation />}
-        {page.tool === "careOptions" && <CareOptions />}
-        {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
+        {page.tool === "bellyPain" && <BellyPain byline={byline} />}
+        {page.tool === "constipation" && <Constipation byline={byline} />}
+        {page.tool === "careOptions" && <CareOptions byline={byline} />}
+        {page.tool === "respiratoryCounter" && <RespiratoryCounter byline={byline} />}
 
         {updatedDay && !reviewedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

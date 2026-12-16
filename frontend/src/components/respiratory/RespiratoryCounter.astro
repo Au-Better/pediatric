@@ -10,19 +10,28 @@ import * as content from "../../data/respiratoryCounter";
 import { latestCounter } from "../../utils/cdc/weekly";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderCounterPage } from "./renderRespiratoryCounter";
+import { bylineBefore } from "../../utils/byline";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 const hrefOf = (page: PageSummary | undefined): string | null =>
   page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
 
-const html = renderCounterPage(content, await latestCounter(), {
+const rendered = renderCounterPage(content, await latestCounter(), {
   links: {
     vaccines: hrefOf(pages.find((p) => p.tool === "respiratoryVaccines")),
     sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
   },
   today: new Date().toISOString().slice(0, 10),
 });
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+// The byline goes right before the sources section.
+const html = bylineBefore(rendered, '<section class="rc-section rc-sources"', byline);
 ---
 
 <div class="mx-auto max-w-3xl px-5 pb-16">

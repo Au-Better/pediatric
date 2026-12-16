@@ -1,10 +1,10 @@
 ---
-// The byline under the title of every health page and tool: who wrote the page and the day he
-// last reviewed it, such as "Written by Jake Soens, MD · Pediatric Resident · Reviewed December
-// 15, 2026". The name links to the About page. Both layouts use it (ContentPage.astro and
-// tools/ToolPage.astro), and the structured data says the same (see BYLINE in utils/seo.ts and
-// bylineDay in utils/pageHead.ts). Styles: .au-byline in styles/global.css.
-import { BYLINE, formatDay } from "../utils/seo";
+// The byline at the foot of every health page and tool, just before its sources: who wrote the
+// page and the day it was last reviewed, such as "Written by Jake Soens, MD · Pediatric Resident ·
+// Reviewed December 15, 2026". The HTML comes from utils/byline.ts, which says where each kind of
+// page puts it. This wrapper is for the React tools (passed in as their children) and for pages
+// with no guide. Styles: .au-byline in styles/global.css.
+import { bylineHtml } from "../utils/byline";
 
 interface Props {
   /** YYYY-MM-DD: the day the page was last reviewed (bylineDay). */
@@ -14,16 +14,4 @@ interface Props {
 const { day } = Astro.props;
 ---
 
-<p class="au-byline">
-  <span class="au-byline-mark" aria-hidden="true">JS</span>
-  <span class="au-byline-text">
-    <span class="au-byline-name">
-      Written by <a href={BYLINE.href}>{BYLINE.name}</a>
-    </span>
-    <span class="au-byline-meta">
-      {BYLINE.role}
-      <span aria-hidden="true">·</span>
-      Reviewed <time datetime={day}>{formatDay(day)}</time>
-    </span>
-  </span>
-</p>
+<Fragment set:html={bylineHtml(day)} />

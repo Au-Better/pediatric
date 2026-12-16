@@ -75,8 +75,11 @@ const pct = (n: number) => `${(n * 100).toFixed(1).replace(/\.0$/, "")}%`;
 export default function PaycheckBreakdown({
   trackerHref,
   taxYear = LATEST_TAX_YEAR,
+  children,
 }: {
   trackerHref?: string;
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
   /** The tax year to use. The page picks it on the server for the day it's shown (taxYearFor). */
   taxYear?: TaxYear;
 }) {
@@ -492,6 +495,7 @@ export default function PaycheckBreakdown({
           </ul>
         </More>
 
+        {children}
         <SourceList
           ids={[...(selected?.cite ?? []), ...t.sources]}
         />

@@ -46,7 +46,7 @@ const p = (text: string | Part[], src?: string[], lead?: string): Para => ({
 
 export const OPENING: Para[] = [
   p(
-    'As a pediatrician in training, I hear one question from parents more than any other: some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. Below I cover the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). I explain what each one can and cannot tell you, because both are easy to misread. Last, I put those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
+    'Parents often ask some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. This page covers the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). It explains what each one can and cannot tell you, because both are easy to misread. Last, it puts those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
   ),
 ];
 
@@ -108,7 +108,7 @@ export const COMMON_REACTIONS: { vaccine: string; reactions: string }[] = [
   },
 ];
 
-export const HOME_CARE_INTRO = p("What I tell parents to do at home:", [
+export const HOME_CARE_INTRO = p("What CDC advises at home:", [
   "cdcBeforeAfter",
 ]);
 
@@ -413,7 +413,7 @@ export const VAERS_LIMITS: Para[] = [
 ];
 
 export const VAERS_SO = p(
-  "So a raw VAERS count can be too high (coincidences) and too low (missed reports) at the same time. That is why I show what CDC found when its doctors reviewed the reports, not raw counts.",
+  "So a raw VAERS count can be too high (coincidences) and too low (missed reports) at the same time. That is why this page shows what CDC found when its doctors reviewed the reports, not raw counts.",
 );
 
 export interface VaersReview {
@@ -943,7 +943,7 @@ export const VICP_TABLE_NOTES: Para[] = [
     ["hrsaVicpReport", "injuryTable"],
   ),
   p(
-    "The per-million column is my own math from HRSA's numbers. HRSA's report rounds the overall figure to \"approximately 1 individual compensated\" per million doses; its own totals work out to about 2.",
+    "The per-million column is worked out on this page from HRSA's numbers. HRSA's report rounds the overall figure to \"approximately 1 individual compensated\" per million doses; its own totals work out to about 2.",
     ["hrsaVicpReport"],
   ),
 ];
@@ -1058,6 +1058,133 @@ export const WITHOUT_INTRO: Para[] = [
     "A vaccine rate counts harm per dose or per vaccinated child. A disease rate counts harm per child who catches the disease. Before vaccines, most children did catch these diseases: the US had an estimated 3 to 4 million measles cases a year before 1963 and about 4 million chickenpox cases a year before the chickenpox vaccine. Where one study measured both sides in the same group of people, the table says so, because that is the fairest comparison. The other rows pair a vaccine study with what CDC reports about the disease, so read them as rough comparisons.",
     ["pinkMeasles", "pinkVaricella"],
     "How to read the comparisons.",
+  ),
+];
+
+/**
+ * The dot graphic at the top of section 5. Each grid stands for 10,000 children, one square each.
+ * Counts are per 10,000 children, worked out here from each source's own rate (shown beside it).
+ * The component draws dark squares for the low end, then light squares up to the high end, each
+ * rounded to a whole child. A count under 1 draws no square; its line says so.
+ */
+export interface DotMark {
+  /** Children out of 10,000: one number, or the low and high ends of the source's range. */
+  per10k: [number, number];
+  /** Bold lead-in, such as "About 3". */
+  lead: string;
+  text: string;
+  src: string[];
+}
+
+export interface DotGrid {
+  /** Who the 10,000 children are. */
+  who: string;
+  /** "harm" for a vaccine reaction, "hospital" for a hospital stay from the disease. */
+  kind: "harm" | "hospital";
+  marks: DotMark[];
+}
+
+export interface DotPanel {
+  id: string;
+  title: string;
+  vaccine: DotGrid;
+  disease: DotGrid;
+}
+
+export const DOTS_INTRO = p(
+  "Each square below stands for one child, and each grid holds 10,000 children. The left grid in each pair shows children who got the vaccine and how many had a rare reaction. The right grid shows how many children needed a hospital stay because of the disease.",
+);
+
+export const DOT_PANELS: DotPanel[] = [
+  {
+    id: "measles",
+    title: "Measles and the MMR shot",
+    vaccine: {
+      who: "10,000 children given MMR",
+      kind: "harm",
+      marks: [
+        {
+          // 25 to 34 per 100,000 children = 2.5 to 3.4 per 10,000.
+          per10k: [2.5, 3.4],
+          lead: "About 3",
+          text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
+          src: ["barlow2001"],
+        },
+        {
+          // 1 per 40,000 doses = 0.25 per 10,000.
+          per10k: [0.25, 0.25],
+          lead: "Fewer than 1",
+          text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
+          src: ["france2008"],
+        },
+      ],
+    },
+    disease: {
+      who: "10,000 unvaccinated people in the US who catch measles",
+      kind: "hospital",
+      marks: [
+        {
+          // About 1 in 5 = 2,000 per 10,000.
+          per10k: [2000, 2000],
+          lead: "About 2,000",
+          text: "are hospitalized (about 1 in 5).",
+          src: ["cdcMeaslesComplications"],
+        },
+      ],
+    },
+  },
+  {
+    id: "rotavirus",
+    title: "Rotavirus and the rotavirus vaccine",
+    vaccine: {
+      who: "10,000 babies given rotavirus vaccine",
+      kind: "harm",
+      marks: [
+        {
+          // 1 per 20,000 to 100,000 vaccinated infants = 0.1 to 0.5 per 10,000.
+          per10k: [0.1, 0.5],
+          lead: "Fewer than 1",
+          text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
+          src: ["pinkRotavirus"],
+        },
+      ],
+    },
+    disease: {
+      who: "10,000 US children before the vaccine, followed to age 5",
+      kind: "hospital",
+      marks: [
+        {
+          // 1 in 85 to 1 in 67 children by age 5 = 117.6 to 149.3 per 10,000.
+          per10k: [117.6, 149.3],
+          lead: "About 118 to 149",
+          text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
+          src: ["malek2006"],
+        },
+      ],
+    },
+  },
+];
+
+export const DOTS_NOTES: Para[] = [
+  p(
+    "The two grids in a pair count different groups. The measles grid on the right counts people who caught measles. The rotavirus grid on the right counts all children, because before the vaccine 95% of children caught rotavirus by age 5.",
+    ["pinkRotavirus"],
+    "Read them as rough comparisons.",
+  ),
+  p(
+    "The left grids count reactions, and a reaction does not always mean a hospital stay. The right grids count hospital stays only. Children who had a seizure with fever after MMR were no more likely than other children with febrile seizures to have later seizures or developmental problems.",
+    ["barlow2001"],
+  ),
+  p(
+    "The vaccine numbers are extra cases caused by the vaccine, above what happens anyway in children that age.",
+    ["barlow2001", "france2008", "pinkRotavirus"],
+  ),
+  p(
+    "CDC's measles figure covers unvaccinated people of all ages. The only figure for children on CDC's measles data page is from 2024, a year with 285 cases, when 62 of the 120 children under 5 with measles were hospitalized.",
+    ["cdcMeaslesComplications", "cdcMeaslesCases"],
+  ),
+  p(
+    "The right grids do not show a child's chance of catching the disease today. That depends on how many people around the child are vaccinated.",
   ),
 ];
 
@@ -1687,6 +1814,16 @@ export const SOURCES: Source[] = [
     title: "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
     date: "Updated March 12, 2026",
     url: "https://www.cdc.gov/flu-burden/php/data-vis-vac/2024-2025-prevented.html",
+  },
+  {
+    id: "malek2006",
+    cite: "Malek MA, et al. Pediatrics.",
+    title:
+      "Diarrhea- and rotavirus-associated hospitalizations among children less than 5 years of age: United States, 1997 and 2000",
+    date: "June 2006",
+    pmid: "16740827",
+    doi: "10.1542/peds.2005-2351",
+    url: "https://doi.org/10.1542/peds.2005-2351",
   },
   {
     id: "pinkRotavirus",

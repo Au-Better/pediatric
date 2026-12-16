@@ -431,17 +431,24 @@ html.tone-inverted .ab-loader .ab-ink {
     text-transform: uppercase;
   }
 
-  /* The byline under the title of every health page and tool (components/Byline.astro): a
-     honey leaf with the author's initials, then "Written by Jake Soens, MD" over his role and
-     the day he last reviewed the page. Quiet oxblood text, never black; the name is a rosewood
-     link to the About page. Both layouts load this file, so it looks the same in the tools. */
+  /* The byline at the foot of every health page and tool, just before its sources
+     (utils/byline.ts): a hairline, then a honey leaf with the author's initials and "Written by
+     Jake Soens, MD" over the role and the day the page was last reviewed. Quiet oxblood text,
+     never black; the name is a rosewood link to the About page. Both layouts load this file, so
+     it looks the same in the tools. The guides' own stylesheets load without a layer and would
+     win over this one, so it sets its own font, size and spacing rather than inheriting them. */
   .au-byline {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin: 1.25rem 0 0;
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(58 15 20 / 0.12);
+    font-family: var(--font-sans);
     font-size: 0.9375rem;
+    font-weight: 400;
     line-height: 1.4;
+    text-align: left;
     color: rgb(58 15 20 / 0.75);
   }
   .au-byline-mark {

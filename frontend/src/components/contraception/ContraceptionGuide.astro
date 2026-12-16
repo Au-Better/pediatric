@@ -4,13 +4,22 @@
 import * as content from "../../data/contraception";
 import { getPages, isUnderDevelopment, pagePath } from "../../utils/sanity";
 import { renderContraceptionGuide } from "./renderContraceptionGuide";
+import { bylineBefore } from "../../utils/byline";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 const terms = pages.find((p) => p.slug === "terms-of-use");
 const termsHref = terms && !isUnderDevelopment(terms, pages) ? pagePath(terms, pages) : null;
 
-const html = renderContraceptionGuide(content, { termsHref });
+const rendered = renderContraceptionGuide(content, { termsHref });
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+// The byline goes right before the sources section.
+const html = bylineBefore(rendered, '<section class="bc-sources"', byline);
 ---
 
 {/* Its own box, as wide as the title above it (WIDTHS in tools/ToolPage.astro). */}

@@ -7,14 +7,17 @@ import * as v from "../../data/vaccineSafety";
 import type { Para } from "../../data/vaccineSafety";
 import Cites from "./Cites.astro";
 import Paragraph from "./Paragraph.astro";
+import DotGrid from "./DotGrid.astro";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 interface Props {
   /** The address of the children's dose calculator page, when it is published. */
   doseCalculatorHref?: string;
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
 }
 
-const { doseCalculatorHref } = Astro.props;
+const { doseCalculatorHref, byline } = Astro.props;
 
 const sourceNumber = new Map(v.SOURCES.map((s, i) => [s.id, i + 1]));
 const checkIds = (ids: string[]) =>
@@ -48,6 +51,8 @@ collect([
   ...v.FILING_STEPS,
   v.FILING_AFTER,
   ...v.WITHOUT_INTRO,
+  v.DOTS_INTRO,
+  ...v.DOTS_NOTES,
   ...v.WITHOUT_TABLE_AFTER,
   v.DISEASES_INTRO,
   v.DISEASES_AFTER,
@@ -63,6 +68,11 @@ v.DISEASES.forEach((d) =>
   [d.does, d.before, d.since].forEach((cell) => cell.src?.forEach((id) => cited.add(id))),
 );
 v.VAERS_REVIEWS.forEach((r) => r.src.forEach((id) => cited.add(id)));
+v.DOT_PANELS.forEach((panel) =>
+  [panel.vaccine, panel.disease].forEach((grid) =>
+    grid.marks.forEach((m) => m.src.forEach((id) => cited.add(id))),
+  ),
+);
 cited.add(v.VICP_REPORT.sourceId);
 checkIds([...cited]);
 const unused = v.SOURCES.filter((s) => !cited.has(s.id)).map((s) => s.id);
@@ -333,6 +343,23 @@ const report = v.VICP_REPORT;
     <h2>5. What the diseases do without the vaccine</h2>
     {v.WITHOUT_INTRO.map((para) => <Paragraph para={para} />)}
 
+    <h3>10,000 children, side by side</h3>
+    <Paragraph para={v.DOTS_INTRO} />
+    {
+      v.DOT_PANELS.map((panel) => (
+        <figure class="dots" aria-labelledby={`vs-dots-${panel.id}`}>
+          <h4 id={`vs-dots-${panel.id}`}>{panel.title}</h4>
+          <div class="dots-pair">
+            <DotGrid grid={panel.vaccine} id={`vs-dots-${panel.id}-vaccine`} />
+            <DotGrid grid={panel.disease} id={`vs-dots-${panel.id}-disease`} />
+          </div>
+        </figure>
+      ))
+    }
+    <div class="dots-notes">
+      {v.DOTS_NOTES.map((para) => <Paragraph para={para} />)}
+    </div>
+
     <h3>Each rare reaction next to the disease</h3>
     <div class="scroll">
       <table class="stack">
@@ -410,6 +437,7 @@ const report = v.VICP_REPORT;
     </ul>
   </section>
 
+  {byline && <Fragment set:html={byline} />}
   <section class="refs" id="vs-sources">
     <h2>Sources</h2>
     <ol>

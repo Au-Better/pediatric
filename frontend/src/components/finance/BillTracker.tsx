@@ -67,7 +67,12 @@ const MONTHS = [
 
 type Editing = { mode: "new" } | { mode: "edit"; id: string } | null;
 
-export default function BillTracker() {
+export default function BillTracker({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown at the foot (this tool has no sources). */
+  children?: ReactNode;
+}) {
   const [data, setData] = useState<TrackerData>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   const [storageOk, setStorageOk] = useState(true);
@@ -330,6 +335,7 @@ export default function BillTracker() {
             }}
           />
         )}
+        {children}
       </div>
     </div>
   );

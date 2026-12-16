@@ -3,7 +3,7 @@
 // calculator for what interest is worth after tax. Facts come from the IRS, FDIC, NCUA and the
 // Federal Reserve (see the source ids next to each section).
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { LATEST_TAX_YEAR, TAX_YEARS } from "../../data/finance/paycheck";
 import {
   EducationalNote,
@@ -72,7 +72,12 @@ const FEDERAL_RATES = [
   ),
 ];
 
-export default function BankAccountsGuide() {
+export default function BankAccountsGuide({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   return (
     <div className="mx-auto max-w-3xl px-5 pb-16">
       <div className={`grid grid-cols-[minmax(0,1fr)] gap-7 ${panel}`}>
@@ -202,6 +207,7 @@ export default function BankAccountsGuide() {
           </ol>
         </More>
 
+        {children}
         <SourceList
           ids={[
             "irsTc403",
