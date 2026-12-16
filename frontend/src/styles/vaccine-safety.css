@@ -77,6 +77,15 @@
   background: var(--warn);
 }
 
+/* The page's opening bottom line, above the one paragraph that says what the page covers. */
+.vs .bottom-line {
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--shape-sm);
+  padding: 4px 18px;
+  font-size: 18px;
+  margin: 0.4em 0 1em;
+}
 .vs .disclaimer {
   background: var(--warn);
   border-radius: var(--shape-sm);
@@ -197,15 +206,20 @@
   white-space: normal;
 }
 
-/* The 10,000-square graphic in section 5 (components/vaccines/DotGrid.astro). Two grids side by
+/* The 10,000-square graphic near the top of the page (components/vaccines/DotGrid.astro). Two grids side by
    side on wider screens, one above the other on phones. */
 .vs figure.dots {
   margin: 1.4em 0 0.6em;
   padding-top: 0.2em;
   border-top: 1px solid var(--line);
 }
-.vs figure.dots h4 {
+.vs figure.dots h3 {
   margin-top: 0.8em;
+  font-size: 18px;
+  color: var(--accent);
+}
+.vs figure.dots:first-of-type {
+  border-top: 0;
 }
 .vs .dots-pair {
   display: grid;

@@ -31,11 +31,13 @@ const cited = new Set<string>();
 const collect = (paras: (Para | undefined)[]) =>
   paras.forEach((para) => para?.src?.forEach((id) => cited.add(id)));
 collect([
+  v.BOTTOM_LINE,
   ...v.OPENING,
   v.COMMON_INTRO,
   v.HOME_CARE_INTRO,
   ...v.COMMON_AFTER,
   v.RARE_INTRO,
+  ...v.RARE_TABLE_NOTES,
   v.RARE_AFTER,
   ...v.WHAT_IT_LOOKS_LIKE.flatMap((w) => w.paras),
   ...v.VAERS_INTRO,
@@ -53,7 +55,6 @@ collect([
   ...v.WITHOUT_INTRO,
   v.DOTS_INTRO,
   ...v.DOTS_NOTES,
-  ...v.WITHOUT_TABLE_AFTER,
   v.DISEASES_INTRO,
   v.DISEASES_AFTER,
   v.RECENT_INTRO,
@@ -118,8 +119,29 @@ const report = v.VICP_REPORT;
 ---
 
 <div class="vs mx-auto max-w-3xl px-5 pb-16">
+  <div class="bottom-line"><Paragraph para={v.BOTTOM_LINE} /></div>
   {v.OPENING.map((para) => <Paragraph para={para} />)}
   <p class="disclaimer" role="note">{v.DISCLAIMER}</p>
+
+  {/* The grids of 10,000 children come first, before the lists of reactions. */}
+  <section id="vs-grids" class="card" aria-labelledby="vs-grids-title">
+    <h2 id="vs-grids-title">10,000 children, side by side</h2>
+    <Paragraph para={v.DOTS_INTRO} />
+    {
+      v.DOT_PANELS.map((panel) => (
+        <figure class="dots" aria-labelledby={`vs-dots-${panel.id}`}>
+          <h3 id={`vs-dots-${panel.id}`}>{panel.title}</h3>
+          <div class="dots-pair">
+            <DotGrid grid={panel.vaccine} id={`vs-dots-${panel.id}-vaccine`} />
+            <DotGrid grid={panel.disease} id={`vs-dots-${panel.id}-disease`} />
+          </div>
+        </figure>
+      ))
+    }
+    <div class="dots-notes">
+      {v.DOTS_NOTES.map((para) => <Paragraph para={para} />)}
+    </div>
+  </section>
 
   <nav class="toc" aria-label="On this page">
     <a href="#vs-common"><b>1</b>Common reactions</a>
@@ -168,29 +190,44 @@ const report = v.VICP_REPORT;
       <table class="stack">
         <thead>
           <tr>
-            <th scope="col">Reaction</th>
-            <th scope="col">Vaccine</th>
-            <th scope="col">How often</th>
-            <th scope="col">When it starts</th>
+            <th scope="col">Reaction (vaccine)</th>
+            <th scope="col">How often after the vaccine</th>
+            <th scope="col">The same kind of harm from the disease</th>
           </tr>
         </thead>
         <tbody>
           {
-            v.RARE_REACTIONS.map((r) => (
-              <tr>
-                <td>{r.reaction}</td>
-                <td>{r.vaccine}</td>
-                <td>
-                  {r.rate}
-                  <Cites ids={r.src} />
-                </td>
-                <td>{r.onset}</td>
-              </tr>
-            ))
+            v.RARE_REACTIONS.map((r) => {
+              const w = r.withoutVaccine;
+              return (
+                <tr>
+                  <td>
+                    {r.reaction}
+                    <span class="sub">{r.vaccine}</span>
+                  </td>
+                  <td>
+                    {r.rate}
+                    <Cites ids={r.src} />
+                    <span class="sub">Starts: {r.onset}</span>
+                    {w.sameStudy && (
+                      <span class="sub">
+                        In the study in the last column: {w.sameStudy.text}
+                        <Cites ids={w.sameStudy.src} />
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    <b>{w.disease}.</b> {w.text}
+                    <Cites ids={w.src} />
+                  </td>
+                </tr>
+              );
+            })
           }
         </tbody>
       </table>
     </div>
+    {v.RARE_TABLE_NOTES.map((para) => <Paragraph para={para} />)}
     <Paragraph para={v.RARE_AFTER} />
 
     <h3>What each one looks like, and what getting through it involves</h3>
@@ -342,62 +379,6 @@ const report = v.VICP_REPORT;
   <section id="vs-without" class="card">
     <h2>5. What the diseases do without the vaccine</h2>
     {v.WITHOUT_INTRO.map((para) => <Paragraph para={para} />)}
-
-    <h3>10,000 children, side by side</h3>
-    <Paragraph para={v.DOTS_INTRO} />
-    {
-      v.DOT_PANELS.map((panel) => (
-        <figure class="dots" aria-labelledby={`vs-dots-${panel.id}`}>
-          <h4 id={`vs-dots-${panel.id}`}>{panel.title}</h4>
-          <div class="dots-pair">
-            <DotGrid grid={panel.vaccine} id={`vs-dots-${panel.id}-vaccine`} />
-            <DotGrid grid={panel.disease} id={`vs-dots-${panel.id}-disease`} />
-          </div>
-        </figure>
-      ))
-    }
-    <div class="dots-notes">
-      {v.DOTS_NOTES.map((para) => <Paragraph para={para} />)}
-    </div>
-
-    <h3>Each rare reaction next to the disease</h3>
-    <div class="scroll">
-      <table class="stack">
-        <thead>
-          <tr>
-            <th scope="col">Reaction (vaccine)</th>
-            <th scope="col">After the vaccine</th>
-            <th scope="col">The same kind of harm from the disease</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            v.RARE_REACTIONS.map((r) => {
-              const w = r.withoutVaccine;
-              const vaccineSide = w.sameStudy ?? { text: r.rate, src: r.src };
-              return (
-                <tr>
-                  <td>
-                    {r.reaction}
-                    <span class="sub">{r.vaccine}</span>
-                  </td>
-                  <td>
-                    {vaccineSide.text}
-                    <Cites ids={vaccineSide.src} />
-                    {w.sameStudy && <span class="sub">Same study as the disease column</span>}
-                  </td>
-                  <td>
-                    <b>{w.disease}.</b> {w.text}
-                    <Cites ids={w.src} />
-                  </td>
-                </tr>
-              );
-            })
-          }
-        </tbody>
-      </table>
-    </div>
-    {v.WITHOUT_TABLE_AFTER.map((para) => <Paragraph para={para} />)}
 
     <h3>What each disease does</h3>
     <Paragraph para={v.DISEASES_INTRO} />

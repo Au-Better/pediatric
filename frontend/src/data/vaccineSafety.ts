@@ -8,9 +8,10 @@
 // and the totals line are worked out in the component from the raw counts here. Then set
 // contentUpdated for vaccineSafety in data/tools.ts.
 //
-// Section 5 (what the diseases do without the vaccine) puts each rare reaction beside the same kind
-// of harm from the disease (RareReaction.withoutVaccine), then describes each disease (DISEASES)
-// and recent US numbers (RECENT). Recheck the measles counts in RECENT and DISEASES against CDC's
+// The page opens with a bottom line (BOTTOM_LINE), one paragraph and the grids of 10,000 children
+// (DOT_PANELS). Section 2's table puts each rare reaction beside the same kind of harm from the
+// disease (RareReaction.withoutVaccine). Section 5 describes each disease (DISEASES) and recent US
+// numbers (RECENT). Recheck the measles counts in RECENT and DISEASES against CDC's
 // measles cases page whenever the page is updated; they change weekly.
 
 export interface Source {
@@ -44,9 +45,21 @@ const p = (text: string | Part[], src?: string[], lead?: string): Para => ({
 // ---------------------------------------------------------------------------------------------
 // Opening
 
+// The page opens with this bottom line and one paragraph. The Studio page's intro is left empty,
+// because it said the same thing as the old opening paragraph.
+export const BOTTOM_LINE = p(
+  [
+    "Most vaccine reactions are mild, like a sore arm or a low fever, and go away within a few days. Each serious reaction in the ",
+    { text: "table in section 2", href: "#vs-rare" },
+    " happens in fewer than 5 of every 10,000 children or doses. The diseases these vaccines prevent put far more children in the hospital, as the grids below show.",
+  ],
+  ["cdcSideEffects", "cdcMeaslesComplications", "malek2006"],
+  "Bottom line.",
+);
+
 export const OPENING: Para[] = [
   p(
-    'Parents often ask some version of "what could go wrong?" It is a fair question, and it deserves a straight answer with real numbers. This page covers the reactions that are common, the ones that are rare but serious, what caring for a child through each one actually looks like, and two federal programs parents often hear about: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). It explains what each one can and cannot tell you, because both are easy to misread. Last, it puts those reactions next to what the diseases themselves do to children, because a risk only means something next to the risk it replaces.',
+    "This page gives the numbers for each reaction from large studies and the federal government's own safety and compensation data, what each one looks like, and what to do at home. It also explains what two federal programs parents often hear about can and cannot tell you: the Vaccine Adverse Event Reporting System (VAERS) and the National Vaccine Injury Compensation Program (VICP). Last, it shows what each disease does without the vaccine, because a risk only means something next to the risk it replaces.",
   ),
 ];
 
@@ -57,7 +70,7 @@ export const DISCLAIMER =
 // Section 1: common reactions
 
 export const COMMON_INTRO = p(
-  "Most reactions are mild and go away within a few days. CDC's side-effect list, taken from its Vaccine Information Statements, names a sore arm or leg and a low fever as the usual ones.",
+  "CDC's side-effect list, taken from its Vaccine Information Statements, names a sore arm or leg and a low fever as the usual reactions. Most go away within a few days.",
   ["cdcSideEffects"],
 );
 
@@ -143,7 +156,7 @@ export interface RareReaction {
   rate: string;
   onset: string;
   src: string[];
-  /** Section 5: the same kind of harm from the disease the vaccine prevents. */
+  /** The table's last column: the same kind of harm from the disease the vaccine prevents. */
   withoutVaccine: {
     /** The disease, as named in the comparison table. */
     disease: string;
@@ -151,14 +164,14 @@ export interface RareReaction {
     src: string[];
     /**
      * When one study measured the vaccine and the disease in the same people, its vaccine-side
-     * number, shown in place of `rate` in the comparison table.
+     * number, shown under `rate` in the table.
      */
     sameStudy?: { text: string; src: string[] };
   };
 }
 
 export const RARE_INTRO = p(
-  "Serious reactions are rare, and the ones below are the best-measured. These rates come from large studies that compared vaccinated children with the same children at other times or with unvaccinated children, which is how a real link is found. They are not VAERS counts.",
+  "Serious reactions are rare, and the ones below are the best-measured. These rates come from large studies that compared vaccinated children with the same children at other times or with unvaccinated children, which is how a real link is found. They are not VAERS counts. The last column shows the same kind of harm from the disease the vaccine prevents.",
 );
 
 export const RARE_REACTIONS: RareReaction[] = [
@@ -275,6 +288,22 @@ export const RARE_REACTIONS: RareReaction[] = [
       },
     },
   },
+];
+
+export const RARE_TABLE_NOTES: Para[] = [
+  p(
+    "A vaccine rate counts harm per dose or per vaccinated child. A disease rate counts harm per child who catches the disease. Where one study measured both sides in the same people, the middle column gives that study's vaccine number too, because that is the fairest comparison. The other rows pair a vaccine study with what CDC reports about the disease, so read them as rough comparisons.",
+    undefined,
+    "How to read the comparisons.",
+  ),
+  p(
+    "The health-records heart study in the last column found more myocarditis after vaccination than the VAERS-based study in the middle column, because the two counted cases differently. Compare rates within one study, not across the two.",
+    ["block2022", "oster2022"],
+  ),
+  p(
+    "The Guillain-Barré study is from Ontario, Canada, and includes people of all ages, not only children.",
+    ["kwong2013"],
+  ),
 ];
 
 export const RARE_AFTER = p(
@@ -1052,17 +1081,13 @@ export const FILING_AFTER = p(
 
 export const WITHOUT_INTRO: Para[] = [
   p(
-    "Every reaction above is real, and every one is rare. The diseases these vaccines prevent cause the same kinds of harm, such as seizures, low platelets, heart inflammation and nerve damage, and they cause them far more often. They also put children in the hospital and sometimes kill them. Below, each rare reaction sits next to the same kind of harm from the disease, and then each disease is described on its own.",
-  ),
-  p(
-    "A vaccine rate counts harm per dose or per vaccinated child. A disease rate counts harm per child who catches the disease. Before vaccines, most children did catch these diseases: the US had an estimated 3 to 4 million measles cases a year before 1963 and about 4 million chickenpox cases a year before the chickenpox vaccine. Where one study measured both sides in the same group of people, the table says so, because that is the fairest comparison. The other rows pair a vaccine study with what CDC reports about the disease, so read them as rough comparisons.",
+    "The diseases these vaccines prevent cause the same kinds of harm as the rare reactions in section 2, such as seizures, low platelets, heart inflammation and nerve damage, and they cause them far more often. They also put children in the hospital and sometimes kill them. Before vaccines, most children did catch these diseases: the US had an estimated 3 to 4 million measles cases a year before 1963 and about 4 million chickenpox cases a year before the chickenpox vaccine.",
     ["pinkMeasles", "pinkVaricella"],
-    "How to read the comparisons.",
   ),
 ];
 
 /**
- * The dot graphic at the top of section 5. Each grid stands for 10,000 children, one square each.
+ * The dot graphic near the top of the page, before the sections. Each grid stands for 10,000 children, one square each.
  * Counts are per 10,000 children, worked out here from each source's own rate (shown beside it).
  * The component draws dark squares for the low end, then light squares up to the high end, each
  * rounded to a whole child. A count under 1 draws no square; its line says so.
@@ -1091,9 +1116,11 @@ export interface DotPanel {
   disease: DotGrid;
 }
 
-export const DOTS_INTRO = p(
-  "Each square below stands for one child, and each grid holds 10,000 children. The left grid in each pair shows children who got the vaccine and how many had a rare reaction. The right grid shows how many children needed a hospital stay because of the disease.",
-);
+export const DOTS_INTRO = p([
+  "Each square stands for one child, and each grid holds 10,000 children. In each pair, the left grid shows children who got the vaccine and how many had a rare reaction. The right grid shows how many needed a hospital stay because of the disease. The ",
+  { text: "table in section 2", href: "#vs-rare" },
+  " gives every rare reaction next to the same kind of harm from the disease.",
+]);
 
 export const DOT_PANELS: DotPanel[] = [
   {
@@ -1167,8 +1194,8 @@ export const DOT_PANELS: DotPanel[] = [
 
 export const DOTS_NOTES: Para[] = [
   p(
-    "The two grids in a pair count different groups. The measles grid on the right counts people who caught measles. The rotavirus grid on the right counts all children, because before the vaccine 95% of children caught rotavirus by age 5.",
-    ["pinkRotavirus"],
+    "The two grids in a pair count different groups. The measles grid on the right counts people who caught measles. The rotavirus grid on the right counts all children, because before the vaccine 95% of children caught rotavirus by age 5. The vaccine numbers are extra cases caused by the vaccine, above what happens anyway in children that age.",
+    ["pinkRotavirus", "barlow2001", "france2008"],
     "Read them as rough comparisons.",
   ),
   p(
@@ -1176,26 +1203,11 @@ export const DOTS_NOTES: Para[] = [
     ["barlow2001"],
   ),
   p(
-    "The vaccine numbers are extra cases caused by the vaccine, above what happens anyway in children that age.",
-    ["barlow2001", "france2008", "pinkRotavirus"],
-  ),
-  p(
-    "CDC's measles figure covers unvaccinated people of all ages. The only figure for children on CDC's measles data page is from 2024, a year with 285 cases, when 62 of the 120 children under 5 with measles were hospitalized.",
+    "CDC's measles figure covers unvaccinated people of all ages. The only figure for children on CDC's measles data page is from 2024, when 62 of the 120 children under 5 with measles were hospitalized.",
     ["cdcMeaslesComplications", "cdcMeaslesCases"],
   ),
   p(
     "The right grids do not show a child's chance of catching the disease today. That depends on how many people around the child are vaccinated.",
-  ),
-];
-
-export const WITHOUT_TABLE_AFTER: Para[] = [
-  p(
-    "The heart study used health records and found more myocarditis after vaccination than the VAERS-based study in section 2, because the two counted cases differently. Compare rates within one study, not across the two.",
-    ["block2022", "oster2022"],
-  ),
-  p(
-    "The Guillain-Barré study is from Ontario, Canada, and includes people of all ages, not only children.",
-    ["kwong2013"],
   ),
 ];
 
