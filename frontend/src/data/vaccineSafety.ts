@@ -1112,12 +1112,12 @@ export interface DotGrid {
 export interface DotPanel {
   id: string;
   title: string;
-  vaccine: DotGrid;
-  disease: DotGrid;
+  /** The vaccine's grids first, then the disease's, in the order they scroll past. */
+  grids: DotGrid[];
 }
 
 export const DOTS_INTRO = p([
-  "Each square stands for one child, and each grid holds 10,000 children. For measles and rotavirus, the grids show how many vaccinated children have a rare reaction, then how many needed a hospital stay because of the disease. The ",
+  "Each square stands for one child, and each grid holds 10,000 children. For measles, rotavirus and COVID-19, the grids show how many vaccinated children have a rare reaction, then what the disease does to the same number of children. The ",
   { text: "table in part 2", href: "#vs-rare" },
   " gives every rare reaction next to the same kind of harm from the disease.",
 ]);
@@ -1126,84 +1126,147 @@ export const DOT_PANELS: DotPanel[] = [
   {
     id: "measles",
     title: "Measles and the MMR shot",
-    vaccine: {
-      who: "10,000 children given MMR",
-      kind: "harm",
-      marks: [
-        {
-          // 25 to 34 per 100,000 children = 2.5 to 3.4 per 10,000.
-          per10k: [2.5, 3.4],
-          lead: "About 3",
-          text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
-          src: ["barlow2001"],
-        },
-        {
-          // 1 per 40,000 doses = 0.25 per 10,000.
-          per10k: [0.25, 0.25],
-          lead: "Fewer than 1",
-          text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
-          src: ["france2008"],
-        },
-      ],
-    },
-    disease: {
-      who: "10,000 unvaccinated people in the US who catch measles",
-      kind: "hospital",
-      marks: [
-        {
-          // About 1 in 5 = 2,000 per 10,000.
-          per10k: [2000, 2000],
-          lead: "About 2,000",
-          text: "are hospitalized (about 1 in 5).",
-          src: ["cdcMeaslesComplications"],
-        },
-      ],
-    },
+    grids: [
+      {
+        who: "10,000 children given MMR",
+        kind: "harm",
+        marks: [
+          {
+            // 25 to 34 per 100,000 children = 2.5 to 3.4 per 10,000.
+            per10k: [2.5, 3.4],
+            lead: "About 3",
+            text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
+            src: ["barlow2001"],
+          },
+          {
+            // 1 per 40,000 doses = 0.25 per 10,000.
+            per10k: [0.25, 0.25],
+            lead: "Fewer than 1",
+            text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
+            src: ["france2008"],
+          },
+        ],
+      },
+      {
+        who: "10,000 unvaccinated people in the US who catch measles",
+        kind: "hospital",
+        marks: [
+          {
+            // About 1 in 5 = 2,000 per 10,000.
+            per10k: [2000, 2000],
+            lead: "About 2,000",
+            text: "are hospitalized (about 1 in 5).",
+            src: ["cdcMeaslesComplications"],
+          },
+        ],
+      },
+      {
+        who: "10,000 children under 5 with measles, at the US rate in 2024",
+        kind: "hospital",
+        marks: [
+          {
+            // 62 of 120 = 51.7%, which CDC gives as 52% = 5,200 per 10,000.
+            per10k: [5200, 5200],
+            lead: "About 5,200",
+            text: "would be hospitalized. In 2024, 62 of the 120 children under 5 with measles in the US were (52%).",
+            src: ["cdcMeaslesCases"],
+          },
+        ],
+      },
+      {
+        who: "10,000 children who catch measles",
+        kind: "harm",
+        marks: [
+          {
+            // Nearly 1 to 3 of every 1,000 = 10 to 30 per 10,000. Only deaths are drawn, since a child
+            // with encephalitis may also be one who dies.
+            per10k: [10, 30],
+            lead: "About 10 to 30",
+            text: "die (nearly 1 to 3 of every 1,000). Only deaths are drawn. About 10 get brain swelling (encephalitis), and some of them may be among the children who die.",
+            src: ["cdcMeaslesComplications"],
+          },
+        ],
+      },
+    ],
   },
   {
     id: "rotavirus",
     title: "Rotavirus and the rotavirus vaccine",
-    vaccine: {
-      who: "10,000 babies given rotavirus vaccine",
-      kind: "harm",
-      marks: [
-        {
-          // 1 per 20,000 to 100,000 vaccinated infants = 0.1 to 0.5 per 10,000.
-          per10k: [0.1, 0.5],
-          lead: "Fewer than 1",
-          text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
-          src: ["pinkRotavirus"],
-        },
-      ],
-    },
-    disease: {
-      who: "10,000 US children before the vaccine, followed to age 5",
-      kind: "hospital",
-      marks: [
-        {
-          // 1 in 85 to 1 in 67 children by age 5 = 117.6 to 149.3 per 10,000.
-          per10k: [117.6, 149.3],
-          lead: "About 118 to 149",
-          text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
-          src: ["malek2006"],
-        },
-      ],
-    },
+    grids: [
+      {
+        who: "10,000 babies given rotavirus vaccine",
+        kind: "harm",
+        marks: [
+          {
+            // 1 per 20,000 to 100,000 vaccinated infants = 0.1 to 0.5 per 10,000.
+            per10k: [0.1, 0.5],
+            lead: "Fewer than 1",
+            text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
+            src: ["pinkRotavirus"],
+          },
+        ],
+      },
+      {
+        who: "10,000 US children before the vaccine, followed to age 5",
+        kind: "hospital",
+        marks: [
+          {
+            // 1 in 85 to 1 in 67 children by age 5 = 117.6 to 149.3 per 10,000.
+            per10k: [117.6, 149.3],
+            lead: "About 118 to 149",
+            text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
+            src: ["malek2006"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "covid",
+    title: "Heart inflammation: the COVID-19 shot and COVID-19",
+    grids: [
+      {
+        who: "10,000 boys 12 to 17 after dose 2 of an mRNA COVID-19 vaccine",
+        kind: "harm",
+        marks: [
+          {
+            // 26.7 per 100,000 = 2.67 per 10,000.
+            per10k: [2.67, 2.67],
+            lead: "About 3",
+            text: "had heart inflammation (myocarditis) within 21 days: 26.7 per 100,000. In boys 5 to 11, the same records found none after dose 2.",
+            src: ["block2022"],
+          },
+        ],
+      },
+      {
+        who: "10,000 boys 12 to 17 after COVID-19 infection, in the same health records",
+        kind: "harm",
+        marks: [
+          {
+            // 59.0 per 100,000 = 5.9 per 10,000.
+            per10k: [5.9, 5.9],
+            lead: "About 6",
+            text: "had myocarditis within 21 days: 59.0 per 100,000. Counting myocarditis, inflammation of the lining around the heart (pericarditis) or multisystem inflammatory syndrome (MIS) within 42 days, it was 180.0 per 100,000, about 18 in 10,000.",
+            src: ["block2022"],
+          },
+        ],
+      },
+    ],
   },
 ];
 
 export const DOTS_NOTES: Para[] = [
   p(
-    "The vaccine grids and the disease grids count different groups. The measles disease grid counts people who caught measles. The rotavirus disease grid counts all children, because before the vaccine 95% of children caught rotavirus by age 5. The vaccine numbers are extra cases caused by the vaccine, above what happens anyway in children that age.",
-    ["pinkRotavirus", "barlow2001", "france2008"],
+    "The grids count different groups. The measles disease grids count people who caught measles. The rotavirus disease grid counts all children, because before the vaccine 95% of children caught rotavirus by age 5. The MMR and rotavirus numbers are extra cases caused by the vaccine, above what happens anyway in children that age. The COVID-19 numbers count every case found within 21 days, in the same health records for the shot and the infection.",
+    ["pinkRotavirus", "barlow2001", "france2008", "block2022"],
     "Read them as rough comparisons.",
   ),
   p(
-    "The vaccine grids count reactions, and a reaction does not always mean a hospital stay. The disease grids count hospital stays only. Children who had a seizure with fever after MMR were no more likely than other children with febrile seizures to have later seizures or developmental problems.",
+    "The vaccine grids count reactions, and a reaction does not always mean a hospital stay. The disease grids count different harms, as each one says: hospital stays, deaths or heart inflammation. Children who had a seizure with fever after MMR were no more likely than other children with febrile seizures to have later seizures or developmental problems.",
     ["barlow2001"],
   ),
   p(
-    "CDC's measles figure covers unvaccinated people of all ages. The only figure for children on CDC's measles data page is from 2024, when 62 of the 120 children under 5 with measles were hospitalized.",
+    "CDC's 1 in 5 measles figure covers unvaccinated people of all ages. The grid for children under 5 uses 2024, the only year with a figure for children on CDC's measles data page, and it rests on 120 children.",
     ["cdcMeaslesComplications", "cdcMeaslesCases"],
   ),
   p(
@@ -1236,21 +1299,78 @@ export const SCALE_INTRO = p(
 
 export const SCALE_ROWS: ScaleRow[] = [
   // 1.31 per million doses.
-  { id: "anaphylaxis", label: "Severe allergic reaction", sub: "Any vaccine, per million doses", perMillion: [1.31, 1.31], shown: "1.3 per million", src: ["mcneil2016"] },
+  {
+    id: "anaphylaxis",
+    label: "Severe allergic reaction",
+    sub: "Any vaccine, per million doses",
+    perMillion: [1.31, 1.31],
+    shown: "1.3 per million",
+    src: ["mcneil2016"],
+  },
   // 1 to 2 extra cases per million doses, when studies found a higher risk.
-  { id: "gbs", label: "Guillain-Barré syndrome", sub: "Flu vaccine, extra cases per million doses when a higher risk was found", perMillion: [1, 2], shown: "1 to 2 per million", src: ["cdcGbs"] },
+  {
+    id: "gbs",
+    label: "Guillain-Barré syndrome",
+    sub: "Flu vaccine, extra cases per million doses when a higher risk was found",
+    perMillion: [1, 2],
+    shown: "1 to 2 per million",
+    src: ["cdcGbs"],
+  },
   // 1 in 100,000 to 1 in 20,000 infants = 10 to 50 per million.
-  { id: "intussusception", label: "Bowel blockage (intussusception)", sub: "Rotavirus vaccine, per million babies", perMillion: [10, 50], shown: "10 to 50 per million", src: ["cdcRotavirusSafety"] },
+  {
+    id: "intussusception",
+    label: "Bowel blockage (intussusception)",
+    sub: "Rotavirus vaccine, per million babies",
+    perMillion: [10, 50],
+    shown: "10 to 50 per million",
+    src: ["cdcRotavirusSafety"],
+  },
   // 1 per 40,000 doses = 25 per million.
-  { id: "itp", label: "Low platelets (ITP)", sub: "MMR at 12 to 23 months, per million doses", perMillion: [25, 25], shown: "25 per million", src: ["france2008"] },
+  {
+    id: "itp",
+    label: "Low platelets (ITP)",
+    sub: "MMR at 12 to 23 months, per million doses",
+    perMillion: [25, 25],
+    shown: "25 per million",
+    src: ["france2008"],
+  },
   // 70.7 (ages 12-15) to 105.9 (ages 16-17) per million second doses, boys.
-  { id: "myocarditis", label: "Heart inflammation (myocarditis)", sub: "mRNA COVID-19, boys 12 to 17 after dose 2, per million doses", perMillion: [70.7, 105.9], shown: "71 to 106 per million", src: ["oster2022"] },
+  {
+    id: "myocarditis",
+    label: "Heart inflammation (myocarditis)",
+    sub: "mRNA COVID-19, boys 12 to 17 after dose 2, per million doses",
+    perMillion: [70.7, 105.9],
+    shown: "71 to 106 per million",
+    src: ["oster2022"],
+  },
   // 25 to 34 per 100,000 children = 250 to 340 per million.
-  { id: "febrileSeizureMmr", label: "Seizure with fever", sub: "MMR, per million children", perMillion: [250, 340], shown: "250 to 340 per million", src: ["barlow2001"] },
+  {
+    id: "febrileSeizureMmr",
+    label: "Seizure with fever",
+    sub: "MMR, per million children",
+    perMillion: [250, 340],
+    shown: "250 to 340 per million",
+    src: ["barlow2001"],
+  },
   // Up to 30 per 100,000 children = up to 300 per million.
-  { id: "febrileSeizureFlu", label: "Seizure with fever", sub: "Flu shot the same day as PCV or DTaP, ages 6 to 23 months, per million children", perMillion: [300, 300], shown: "up to 300 per million", upTo: true, src: ["duffy2016"] },
+  {
+    id: "febrileSeizureFlu",
+    label: "Seizure with fever",
+    sub: "Flu shot the same day as PCV or DTaP, ages 6 to 23 months, per million children",
+    perMillion: [300, 300],
+    shown: "up to 300 per million",
+    upTo: true,
+    src: ["duffy2016"],
+  },
   // 1 per 2,300 doses = 435 per million (434.8).
-  { id: "febrileSeizureMmrv", label: "Seizure with fever", sub: "MMRV as the first dose, compared with separate shots, per million doses", perMillion: [435, 435], shown: "435 per million", src: ["klein2010"] },
+  {
+    id: "febrileSeizureMmrv",
+    label: "Seizure with fever",
+    sub: "MMRV as the first dose, compared with separate shots, per million doses",
+    perMillion: [435, 435],
+    shown: "435 per million",
+    src: ["klein2010"],
+  },
 ];
 
 /** For scale, at the right edge of the chart: measles hospital stays, which fall far past it. */
@@ -1281,7 +1401,11 @@ export const PAIRS: PairChart[] = [
     sub: "Same US health records, within 21 days of each",
     unit: "per 100,000 boys",
     bars: [
-      { label: "After dose 2 of an mRNA COVID-19 vaccine", value: 26.7, shown: "26.7" },
+      {
+        label: "After dose 2 of an mRNA COVID-19 vaccine",
+        value: 26.7,
+        shown: "26.7",
+      },
       { label: "After COVID-19 infection", value: 59.0, shown: "59.0" },
     ],
     src: ["block2022"],
@@ -1293,7 +1417,11 @@ export const PAIRS: PairChart[] = [
     unit: "per million",
     bars: [
       { label: "After a flu vaccination", value: 1.03, shown: "1.03" },
-      { label: "After a health care visit for flu", value: 17.2, shown: "17.2" },
+      {
+        label: "After a health care visit for flu",
+        value: 17.2,
+        shown: "17.2",
+      },
     ],
     src: ["kwong2013"],
   },
@@ -1311,19 +1439,61 @@ export interface DeclineRow {
 }
 
 export const DECLINES_INTRO = p(
-  "How much each disease fell in the US after its vaccine. Each bar measures something a little different, as its label says. A \"more than\" figure is drawn at its lower end.",
+  'How much each disease fell in the US after its vaccine. Each bar measures something a little different, as its label says. A "more than" figure is drawn at its lower end.',
 );
 
 /** The same figures as the "US since" column of DISEASES. */
 export const DECLINES: DeclineRow[] = [
-  { disease: "Hib", measure: "cases", percent: 99, shown: "more than 99%", src: ["pinkHib"] },
-  { disease: "Mumps", measure: "cases a year", percent: 99, shown: "more than 99%", src: ["pinkMumps"] },
-  { disease: "Measles", measure: "cases", percent: 95, shown: "more than 95%", src: ["pinkMeasles"] },
-  { disease: "Chickenpox", measure: "hospital stays", percent: 93, shown: "93%", src: ["pinkVaricella"] },
-  { disease: "Pneumococcus", measure: "serious disease from the PCV13 strains, children", percent: 90, shown: "90%", src: ["pinkPneumococcal"] },
+  {
+    disease: "Hib",
+    measure: "cases",
+    percent: 99,
+    shown: "more than 99%",
+    src: ["pinkHib"],
+  },
+  {
+    disease: "Mumps",
+    measure: "cases a year",
+    percent: 99,
+    shown: "more than 99%",
+    src: ["pinkMumps"],
+  },
+  {
+    disease: "Measles",
+    measure: "cases",
+    percent: 95,
+    shown: "more than 95%",
+    src: ["pinkMeasles"],
+  },
+  {
+    disease: "Chickenpox",
+    measure: "hospital stays",
+    percent: 93,
+    shown: "93%",
+    src: ["pinkVaricella"],
+  },
+  {
+    disease: "Pneumococcus",
+    measure: "serious disease from the PCV13 strains, children",
+    percent: 90,
+    shown: "90%",
+    src: ["pinkPneumococcal"],
+  },
   // 9.6 per 100,000 in 1982 to 1.0 in 2018 = 89.6%.
-  { disease: "Hepatitis B", measure: "new cases per 100,000 people, 1982 to 2018", percent: 90, shown: "about 90%", src: ["pinkHepB"] },
-  { disease: "HPV", measure: "infection with types 6, 11, 16 and 18, females 14 to 19", percent: 86, shown: "86%", src: ["pinkHpv"] },
+  {
+    disease: "Hepatitis B",
+    measure: "new cases per 100,000 people, 1982 to 2018",
+    percent: 90,
+    shown: "about 90%",
+    src: ["pinkHepB"],
+  },
+  {
+    disease: "HPV",
+    measure: "infection with types 6, 11, 16 and 18, females 14 to 19",
+    percent: 86,
+    shown: "86%",
+    src: ["pinkHpv"],
+  },
 ];
 
 export const DECLINES_AFTER = p(
@@ -1946,7 +2116,8 @@ export const SOURCES: Source[] = [
   {
     id: "reinhart2025",
     cite: "Reinhart K, et al. MMWR Morb Mortal Wkly Rep.",
-    title: "Influenza-associated pediatric deaths, United States, 2024-25 influenza season",
+    title:
+      "Influenza-associated pediatric deaths, United States, 2024-25 influenza season",
     date: "September 25, 2025",
     pmid: "40996933",
     doi: "10.15585/mmwr.mm7436a2",
@@ -1955,7 +2126,8 @@ export const SOURCES: Source[] = [
   {
     id: "cdcBurden2425",
     cite: "CDC",
-    title: "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
+    title:
+      "2024-2025 influenza season summary: severity, disease burden, and burden prevented",
     date: "Updated March 12, 2026",
     url: "https://www.cdc.gov/flu-burden/php/data-vis-vac/2024-2025-prevented.html",
   },
@@ -2090,7 +2262,8 @@ export const SOURCES: Source[] = [
   {
     id: "fluview2026w39",
     cite: "CDC, FluView",
-    title: "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
+    title:
+      "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
     date: "October 9, 2026",
     url: "https://www.cdc.gov/fluview/surveillance/2026-week-39.html",
   },

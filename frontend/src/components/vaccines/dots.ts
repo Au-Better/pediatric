@@ -46,7 +46,7 @@ export function marked(grid: DotGrid, id: string) {
     if (next + high > TOTAL) throw new Error(`Dot grid ${id}: more than ${TOTAL} squares marked`);
     dark.push(...boxes(next, next + low));
     light.push(...boxes(next + low, next + high));
-    if (high > 0 && high <= 12) ringed.push(...boxes(next, next + high));
+    if (high > 0 && high <= 40) ringed.push(...boxes(next, next + high));
     next += high;
   }
   return { dark, light, ringed };

@@ -78,7 +78,7 @@ v.DISEASES.forEach((d) =>
 );
 v.VAERS_REVIEWS.forEach((r) => r.src.forEach((id) => cited.add(id)));
 v.DOT_PANELS.forEach((panel) =>
-  [panel.vaccine, panel.disease].forEach((grid) =>
+  panel.grids.forEach((grid) =>
     grid.marks.forEach((m) => m.src.forEach((id) => cited.add(id))),
   ),
 );
