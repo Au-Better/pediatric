@@ -4,7 +4,7 @@
 // Federal Reserve (see the source ids next to each section).
 
 import { useId, useState } from "react";
-import { FEDERAL } from "../../data/finance/paycheck";
+import { LATEST_TAX_YEAR, TAX_YEARS } from "../../data/finance/paycheck";
 import {
   EducationalNote,
   More,
@@ -32,7 +32,7 @@ const ACCOUNTS: Account[] = [
     interest: "Usually little or none.",
     access: "Anytime, by card, transfer or check.",
     watchOut:
-      "Monthly fees unless you keep a minimum balance or have direct deposit. Keep about a month of bills here and no more.",
+      "Monthly fees unless you keep a minimum balance or have direct deposit. Many people keep about a month of bills here and move the rest somewhere that pays interest.",
   },
   {
     name: "Regular savings",
@@ -65,7 +65,12 @@ const ACCOUNTS: Account[] = [
   },
 ];
 
-const FEDERAL_RATES = [...new Set(FEDERAL.brackets.single.map((b) => b.rate))];
+// The federal rates are the same in every year the paycheck tool has; only the brackets move.
+const FEDERAL_RATES = [
+  ...new Set(
+    TAX_YEARS[LATEST_TAX_YEAR].federal.brackets.single.map((b) => b.rate),
+  ),
+];
 
 export default function BankAccountsGuide() {
   return (
@@ -314,7 +319,10 @@ function InterestCalculator() {
             {((after / b) * 100).toFixed(2)}%
           </strong>
           . A Treasury bill at the same rate would skip the state tax and keep
-          about {money(after + stateTax)}.
+          about {money(after + stateTax)}. If your income is over $200,000
+          ($250,000 for a married couple filing jointly), the 3.8% net
+          investment income tax can take about {moneyCents(interest * 0.038)}{" "}
+          more.
         </p>
       )}
     </div>

@@ -9,7 +9,7 @@
 import Cites from "./Cites.astro";
 import { SOURCES } from "../../data/bellyPain";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
-import "../../styles/belly-pain.css";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 const hrefOf = (page: PageSummary | undefined): string | null =>

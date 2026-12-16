@@ -81,10 +81,10 @@ export const nursePractitioner: Career = {
       years: [1.5, 2],
       lengthLabel: "18–24 months (master's)",
       detail:
-        "NPs train in a population focus: family (all ages), adult-gerontology, pediatrics, neonatal, women's health or psychiatric-mental health. The certification boards for family and pediatric NPs, for example, require at least 500 hours of supervised clinical practice.",
+        "NPs train in a population focus: family (all ages), adult-gerontology, pediatrics, neonatal, women's health or psychiatric-mental health. The certification boards for family and pediatric NPs, for example, require at least 500 hours of supervised clinical practice. National NP education standards from 2022 raise the minimum to 750 hours, and certification boards are phasing that in; NCC, for example, requires it for neonatal and women's health NPs who graduate after 2029.",
       varies:
         "The time shown is for a full-time master's. Nursing education groups recommend the doctorate (DNP) for new NPs and more schools now offer it, but a master's still qualifies for national certification. Some RNs with an associate degree enter RN-to-MSN programs, which take about 2 to 3 years.",
-      sources: ["aacnMasters", "aacnDNP", "aprnConsensus", "anccFNP", "pncbPC", "blsNP"],
+      sources: ["aacnMasters", "aacnDNP", "aprnConsensus", "anccFNP", "pncbPC", "blsNP", "pncbNtf2022", "ncc750"],
     },
     {
       kind: "exam",

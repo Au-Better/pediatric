@@ -6,7 +6,6 @@
 // around (cream text on a red page): see "inverted" in Layout.astro.
 import { PortableText } from "astro-portabletext";
 import CodeBlock from "../../components/CodeBlock.astro";
-import GrowthRings from "../../components/GrowthRings.astro";
 import OpinionMark from "../../components/OpinionMark.astro";
 import Layout from "../../layouts/Layout.astro";
 import { urlFor } from "../../utils/image";
@@ -95,7 +94,6 @@ const url = canonicalUrl(`/opinion/${opinion.slug}`);
     <h1
       class="relative mt-3 font-display text-5xl font-bold leading-tight text-cream md:text-6xl"
     >
-      <GrowthRings tone="inverted" />
       {title}
     </h1>
     <OpinionMark kind="squiggle" class="mt-3 h-3 w-40" />

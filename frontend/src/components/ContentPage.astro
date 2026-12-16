@@ -5,18 +5,21 @@
 // with no real content yet shows the "Under development… check back soon" page instead (see
 // isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
 // own layout.
-import GrowthRings from "./GrowthRings.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
+import Constipation from "./constipation/Constipation.astro";
+import CareOptions from "./care/CareOptions.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
+import RespiratoryCounter from "./respiratory/RespiratoryCounter.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
+import { guideStylesheets } from "../styles/guideStylesheets";
 import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 import { formatDay } from "../utils/seo";
@@ -54,7 +57,11 @@ const moneyFlowLinks = showsMoneyFlow
   : {};
 ---
 
-<Layout {...pageHeadProps(page, pages)} pages={pages}>
+<Layout
+  {...pageHeadProps(page, pages)}
+  pages={pages}
+  stylesheets={underDevelopment ? [] : guideStylesheets(page.tool)}
+>
   {
     underDevelopment ? (
       <UnderDevelopment
@@ -69,7 +76,6 @@ const moneyFlowLinks = showsMoneyFlow
               honey line under the title block (see .au-rule in styles/global.css). */}
           <div class="au-rise">
             <h1 class="relative font-display text-5xl font-bold leading-tight text-ink md:text-6xl">
-              <GrowthRings />
               {page.title}
             </h1>
             {showsIntro(page) && (
@@ -95,6 +101,9 @@ const moneyFlowLinks = showsMoneyFlow
           <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
         )}
         {page.tool === "bellyPain" && <BellyPain />}
+        {page.tool === "constipation" && <Constipation />}
+        {page.tool === "careOptions" && <CareOptions />}
+        {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
         {updatedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

@@ -21,6 +21,14 @@ export const financeSources = {
     url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
     accessed: READ,
   },
+  // Federal income tax, 2027
+  irsTax2027: {
+    publisher: "IRS",
+    title:
+      "IRS releases tax inflation adjustments for tax year 2027 (IR-2026-133, Nov. 5, 2026, Rev. Proc. 2026-35)",
+    url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    accessed: "2026-12-15",
+  },
   // Payroll taxes
   irsTc751: {
     publisher: "IRS",
@@ -34,6 +42,13 @@ export const financeSources = {
       "Cost-of-Living Increase and Other Determinations for 2026 (Nov. 3, 2025)",
     url: "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf",
     accessed: READ,
+  },
+  ssaWageBase2027: {
+    publisher: "Social Security Administration (Federal Register)",
+    title:
+      "Cost-of-Living Increase and Other Determinations for 2027 (Oct. 26, 2026)",
+    url: "https://public-inspection.federalregister.gov/2026-21796.pdf",
+    accessed: "2026-12-15",
   },
   irsTc424: {
     publisher: "IRS",
@@ -51,8 +66,8 @@ export const financeSources = {
   nmHB252: {
     publisher: "New Mexico Legislature",
     title:
-      "House Bill 252 (2024), personal income tax rates for taxable years from Jan. 1, 2025",
-    url: "https://www.nmlegis.gov/Sessions/24%20Regular/bills/house/HB0252.pdf",
+      "House Bill 252 (2024) as passed, personal income tax rates for taxable years from Jan. 1, 2025",
+    url: "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf",
     accessed: READ,
   },
   nmConformity: {
@@ -127,6 +142,13 @@ export const financeSources = {
       "Treasury, IRS provide guidance on new tax benefits for health savings account participants under the One, Big, Beautiful Bill (IR-2025-119, December 9, 2025)",
     url: "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
     accessed: "2026-12-12",
+  },
+  caFtb1001: {
+    publisher: "California Franchise Tax Board",
+    title:
+      "Publication 1001 (2024), Supplemental Guidelines to California Adjustments: health savings accounts",
+    url: "https://www.ftb.ca.gov/forms/2024/2024-1001-publication.pdf",
+    accessed: "2026-12-14",
   },
   irsP969: {
     publisher: "IRS",

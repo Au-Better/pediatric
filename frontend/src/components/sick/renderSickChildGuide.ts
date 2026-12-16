@@ -169,7 +169,7 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
       </details>`,
   ).join("");
 
-  const termsLink = pageLink("terms", "Before we begin");
+  const termsLink = pageLink("terms", "our terms of use");
 
   return `
 <div class="sk-guide" data-sick-guide>

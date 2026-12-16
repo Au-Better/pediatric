@@ -85,7 +85,10 @@ export interface PageSummary {
     | "respiratoryVaccines"
     | "contraception"
     | "vaccineSafety"
-    | "bellyPain";
+    | "bellyPain"
+    | "constipation"
+    | "careOptions"
+    | "respiratoryCounter";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;

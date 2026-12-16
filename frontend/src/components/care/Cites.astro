@@ -1,0 +1,17 @@
+---
+// Superscript source numbers for a statement on the care options page, linking to its sources list.
+import { SOURCES } from "../../data/careOptions";
+
+interface Props {
+  ids: string[];
+}
+
+const { ids } = Astro.props;
+const numbers = ids.map((id) => {
+  const n = SOURCES.findIndex((s) => s.id === id) + 1;
+  if (!n) throw new Error(`Unknown source id "${id}" in the care options page`);
+  return { id, n };
+});
+---
+
+<sup class="c">{numbers.map(({ id, n }, i) => (<>{i > 0 && ","}<a href={`#co-src-${id}`} aria-label={`Source ${n}`}>{n}</a></>))}</sup>

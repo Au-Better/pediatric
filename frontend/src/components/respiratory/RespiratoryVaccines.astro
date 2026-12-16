@@ -5,11 +5,17 @@
 // Links to other pages are found by their Studio page, so they follow a page if it moves. A link
 // to a page that isn't published with real content yet is left out, and appears by itself once
 // that page is built and published.
+//
+// Under the intro sits a small card from the respiratory virus counter, with this season's
+// children's hospital admissions. It shows only once the counter's own page is published.
 import * as content from "../../data/respiratoryVaccines";
 import type { RvLinkKey } from "../../data/respiratoryVaccines";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderRespiratoryVaccines } from "./renderRespiratoryVaccines";
-import "./respiratoryVaccines.css";
+import { VIRUSES } from "../../data/respiratoryCounter";
+import { latestCounter } from "../../utils/cdc/weekly";
+import { renderCounterCard } from "./renderRespiratoryCounter";
+// Its stylesheets load in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 
@@ -27,7 +33,10 @@ const links: Record<RvLinkKey, string | null> = {
   vaccines: hrefOf(bySlug("vaccines")),
 };
 
-const html = renderRespiratoryVaccines(content, { links, pendingLinks: "hide" });
+const counterHref = hrefOf(pages.find((p) => p.tool === "respiratoryCounter"));
+const afterIntro = counterHref ? renderCounterCard({ VIRUSES }, await latestCounter(), counterHref) : "";
+
+const html = renderRespiratoryVaccines(content, { links, pendingLinks: "hide", afterIntro });
 ---
 
 <div class="mx-auto max-w-3xl px-5 pb-16">

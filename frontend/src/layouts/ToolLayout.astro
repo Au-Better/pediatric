@@ -7,6 +7,7 @@
 //
 // The <head> is the same SiteHead as every other page, so search engines, AI tools and link
 // previews see a tool page exactly as they did before it moved into this layout.
+import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SickKidButton from "../components/SickKidButton.astro";
@@ -15,7 +16,9 @@ import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
 import { sickKidButtonHref } from "../utils/sickKidButton";
-import "../styles/tool-shell.css";
+// The tool shell's stylesheet is linked in the <head> below rather than imported, so only tool
+// pages download it (see styles/guideStylesheets.ts for why).
+import toolShellCss from "../styles/tool-shell.css?url";
 
 interface Props extends HeadProps {
   /** Where the back arrow goes: the page above the tool, or home. */
@@ -24,9 +27,11 @@ interface Props extends HeadProps {
   backLabel: string;
   /** The Studio's page list, so the "My kid is sick" button can find the sick child guide. */
   pages: PageSummary[];
+  /** Extra stylesheets only this page needs, such as its guide's (styles/guideStylesheets.ts). */
+  stylesheets?: string[];
 }
 
-const { backHref, backLabel, pages, ...head } = Astro.props;
+const { backHref, backLabel, pages, stylesheets = [], ...head } = Astro.props;
 
 // The "My kid is sick" button in the bottom right corner, on most tools but not the sick child
 // guide itself or the tools for clinicians (utils/sickKidButton.ts).
@@ -41,6 +46,8 @@ const visualEditingEnabled =
 <html lang="en" class="tool-shell">
   <head>
     <SiteHead {...head} />
+    <link rel="stylesheet" href={toolShellCss} />
+    {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
 
     <!--
       Page changes, as on the rest of the site (see Layout.astro): the old page fades into the new
@@ -88,7 +95,7 @@ const visualEditingEnabled =
           >
         </a>
         <a href="/" class="ts-logo" aria-label="Au Better home">
-          <img src="/logo.png" alt="" width="480" height="561" class="au-logo" />
+          <img src={logoHeader} alt="" width="164" height="192" class="au-logo" />
         </a>
         <span aria-hidden="true"></span>
       </header>

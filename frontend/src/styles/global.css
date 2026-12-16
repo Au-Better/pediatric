@@ -111,8 +111,8 @@ html.tone-inverted ::selection {
   display: inline-block;
   aspect-ratio: 480 / 561;
   background-color: var(--color-cream);
-  -webkit-mask: url("/logo.png") center / contain no-repeat;
-  mask: url("/logo.png") center / contain no-repeat;
+  -webkit-mask: url("../assets/logo-header.webp") center / contain no-repeat;
+  mask: url("../assets/logo-header.webp") center / contain no-repeat;
 }
 
 /* The looping logo on an inverted page's "Under development" screen is drawn in cream. */
@@ -444,7 +444,9 @@ html.tone-inverted .ab-loader .ab-ink {
     animation: au-draw 0.7s 0.25s var(--au-ease) backwards;
   }
 
-  /* The page rises into place when it opens: the title first, then what follows. */
+  /* The page rises into place when it opens: the title first, then what follows. It only moves,
+     it doesn't fade in: text that starts invisible isn't counted as shown until a later repaint,
+     which made Google's speed test (and phones) wait longer for each page's main text. */
   .au-rise {
     animation: au-rise 0.6s var(--au-ease) backwards;
   }
@@ -468,7 +470,6 @@ html.tone-inverted .ab-loader .ab-ink {
 }
 @keyframes au-rise {
   from {
-    opacity: 0;
     transform: translateY(1rem);
   }
 }

@@ -4,7 +4,7 @@
 import * as content from "../../data/contraception";
 import { getPages, isUnderDevelopment, pagePath } from "../../utils/sanity";
 import { renderContraceptionGuide } from "./renderContraceptionGuide";
-import "./contraceptionGuide.css";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 const terms = pages.find((p) => p.slug === "terms-of-use");

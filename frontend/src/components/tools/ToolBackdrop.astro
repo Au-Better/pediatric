@@ -1,21 +1,10 @@
 ---
 // The tool shell's slowly moving background (see styles/tool-shell.css): two soft glows that
-// drift, and the Au Better growth rings spreading out from behind the logo, breathing. It is
-// decoration only: screen readers skip it, it takes no taps, and it sits still for people who ask
-// their device for less motion.
-import { RINGS } from "../ringPaths";
+// drift. It is decoration only: screen readers skip it, it takes no taps, and it sits still for
+// people who ask their device for less motion.
 ---
 
 <div class="ts-backdrop" aria-hidden="true">
   <span class="ts-glow ts-glow-warm"></span>
   <span class="ts-glow ts-glow-light"></span>
-  <div class="ts-rings">
-    {
-      RINGS.map((d) => (
-        <svg viewBox="0 0 200 200" focusable="false">
-          <path d={d} />
-        </svg>
-      ))
-    }
-  </div>
 </div>
