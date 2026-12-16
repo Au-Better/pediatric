@@ -161,11 +161,6 @@
 .fs .fs-level-now h3 { color: var(--red-dark); }
 .fs .fs-level-today { background: var(--warn); }
 
-.fs .fs-more { list-style: none; padding: 0; gap: 10px; }
-.fs .fs-more li { background: var(--card); border-radius: var(--shape); padding: 12px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-.fs .fs-more li span { font-size: 0.9rem; color: var(--muted); }
-.fs .fs-more .fs-link { white-space: normal; }
-
 .fs .fs-sources { font-size: 0.8rem; gap: 8px; }
 .fs .fs-sources h2 { font-size: 1.1rem; color: var(--fg); }
 .fs .fs-sources ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 5px; overflow-wrap: anywhere; }

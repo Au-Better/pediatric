@@ -14,8 +14,7 @@ export type FluLinkKey =
   | "sickChild"
   | "doseCalculator"
   | "medicineCabinet"
-  | "respiratoryVaccines"
-  | "vaccines";
+  | "respiratoryVaccines";
 
 export interface FluLine {
   /** Plain text. `**bold**` marks the words a parent should see first. */
@@ -412,35 +411,6 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "Still acting sick after the fever comes down, or seeming to get worse.", src: ["aapWhenToCall"] },
     ],
-  },
-];
-
-/** "Keep reading": other pages for parents. A link shows only once its page is live. */
-export const KEEP_READING: { to: FluLinkKey; text: string; about: string }[] = [
-  {
-    to: "sickChild",
-    text: "My kid is sick. What do I do?",
-    about: "Pick your child's age and symptoms to see what to do and when to call.",
-  },
-  {
-    to: "respiratoryVaccines",
-    text: "RSV, flu, COVID-19 and pneumonia shots",
-    about: "The four shots that help protect children from winter breathing illnesses, and who should get each.",
-  },
-  {
-    to: "doseCalculator",
-    text: "Children's dose calculator",
-    about: "The right amount of liquid acetaminophen or ibuprofen for your child's weight.",
-  },
-  {
-    to: "medicineCabinet",
-    text: "What's in my medicine cabinet?",
-    about: "What to keep at home for fever and stomach bugs, and what to leave on the shelf.",
-  },
-  {
-    to: "vaccines",
-    text: "Vaccine side effects: what the data show",
-    about: "Common and rare reactions, how often they happen and what to do.",
   },
 ];
 

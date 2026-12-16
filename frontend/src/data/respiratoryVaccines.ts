@@ -14,9 +14,7 @@ import { SOURCES as SICK_CHILD_SOURCES, type Source } from "./sickChild";
 export type RvLinkKey =
   | "sickChild"
   | "doseCalculator"
-  | "medicineCabinet"
   | "fluSeason"
-  | "vaccinesByAge"
   | "vaccines";
 
 export interface RvLine {
@@ -621,30 +619,6 @@ export const ALSO: RvLine[] = [
   {
     text: "You or your doctor can report any problem after a vaccine to the Vaccine Adverse Event Reporting System (VAERS) at vaers.hhs.gov.",
     src: ["pcvVis"],
-  },
-];
-
-/** "Keep reading": other pages for parents. A link shows only once its page is live. */
-export const KEEP_READING: { to: RvLinkKey; text: string; about: string; hash?: string }[] = [
-  {
-    to: "sickChild",
-    text: "My kid is sick. What do I do?",
-    about: "Fever, cough and breathing trouble, by age, and when to get help.",
-  },
-  {
-    to: "fluSeason",
-    text: "How to stay healthy this flu season",
-    about: "Flu signs, treatment and when your child can go back to school.",
-  },
-  {
-    to: "vaccinesByAge",
-    text: "Vaccines by age",
-    about: "Every vaccine, visit by visit.",
-  },
-  {
-    to: "medicineCabinet",
-    text: "What's in my medicine cabinet",
-    about: "What to keep at home for fever and pain.",
   },
 ];
 

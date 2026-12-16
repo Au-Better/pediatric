@@ -254,10 +254,6 @@
 .sk-ladder { margin: 0.75rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; }
 .sk-gut { margin-top: 1.25rem !important; border-left: 4px solid var(--ts-honey, var(--sk-ink)); padding: 0.2rem 0 0.2rem 1rem; }
 
-.sk-reading { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--sk-line); }
-.sk-reading li { border-bottom: 1px solid var(--sk-line); padding: 0.7rem 0.15rem; display: grid; gap: 0.1rem; }
-.sk-reading span:not(.sk-link) { font-size: 0.92rem; opacity: 0.8; }
-
 .sk-sources { margin-top: 3rem; font-size: 0.82rem; }
 .sk-sources h2 { font-size: 1.1rem; }
 .sk-sources ol { margin: 0.6rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }

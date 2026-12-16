@@ -20,7 +20,6 @@ export interface RvContent {
   CALL_DOCTOR: RvLine[];
   CALL_911: RvLine[];
   ALSO: RvLine[];
-  KEEP_READING: { to: RvLinkKey; text: string; about: string; hash?: string }[];
   SOURCES: Source[];
 }
 
@@ -128,11 +127,6 @@ export function renderRespiratoryVaccines(content: RvContent, options: RvRenderO
     </article>`,
   ).join("");
 
-  const keepReading = content.KEEP_READING.map((k) => {
-    const link = pageLink(k.to, k.text, k.hash);
-    return link ? `<li>${link}<span>${esc(k.about)}</span></li>` : "";
-  }).join("");
-
   const sources = SOURCES.map(
     (s) => `
       <li id="rv-src-${s.id}">
@@ -186,15 +180,6 @@ export function renderRespiratoryVaccines(content: RvContent, options: RvRenderO
     </div>
     ${list(content.ALSO)}
   </section>
-
-  ${
-    keepReading
-      ? `<section class="rv-section rv-read" aria-labelledby="rv-read-h">
-    <h2 id="rv-read-h">Keep reading</h2>
-    <ul>${keepReading}</ul>
-  </section>`
-      : ""
-  }
 
   <section class="rv-section rv-sources" aria-labelledby="rv-src-h">
     <h2 id="rv-src-h">Sources</h2>
