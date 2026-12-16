@@ -1,0 +1,24 @@
+---
+// The "Compare birth control" tool, shown on a Studio page whose "Interactive tool" is set to
+// "Birth control comparison". The content lives in src/data/contraception.ts.
+import * as content from "../../data/contraception";
+import { getPages, isUnderDevelopment, pagePath } from "../../utils/sanity";
+import { renderContraceptionGuide } from "./renderContraceptionGuide";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const terms = pages.find((p) => p.slug === "terms-of-use");
+const termsHref = terms && !isUnderDevelopment(terms, pages) ? pagePath(terms, pages) : null;
+
+const html = renderContraceptionGuide(content, { termsHref });
+---
+
+{/* Its own box, as wide as the title above it (WIDTHS in tools/ToolPage.astro). */}
+<div class="mx-auto max-w-3xl px-5 pb-16">
+  <Fragment set:html={html} />
+</div>
+
+<script>
+  import { setUpAllContraceptionGuides } from "./contraceptionGuideClient";
+  setUpAllContraceptionGuides();
+</script>

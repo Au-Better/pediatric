@@ -18,6 +18,7 @@ import { taxYearFor } from "../../data/finance/paycheck";
 import RetirementGuide from "../finance/RetirementGuide";
 import PageBody from "../PageBody.astro";
 import SickChildGuide from "../sick/SickChildGuide.astro";
+import ContraceptionGuide from "../contraception/ContraceptionGuide.astro";
 import PageMenu from "../PageMenu.astro";
 import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
@@ -51,6 +52,8 @@ const WIDTHS: Record<ShellToolId, string> = {
   retirementGuide: "max-w-3xl",
   // The sick child guide is built for phones: one question at a time in a readable column.
   sickChild: "max-w-2xl",
+  // The birth control comparison needs room for three methods side by side.
+  contraception: "max-w-3xl",
 };
 const width = WIDTHS[tool];
 
@@ -107,6 +110,7 @@ const paycheckTaxYear = taxYearFor(new Date());
     {tool === "bankAccountsGuide" && <BankAccountsGuide client:load />}
     {tool === "retirementGuide" && <RetirementGuide />}
     {tool === "sickChild" && <SickChildGuide />}
+    {tool === "contraception" && <ContraceptionGuide />}
   </div>
 
   {

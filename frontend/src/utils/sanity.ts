@@ -83,6 +83,7 @@ export interface PageSummary {
     | "medicineCabinet"
     | "fluSeason"
     | "respiratoryVaccines"
+    | "contraception"
     | "vaccineSafety"
     | "bellyPain"
     | "constipation"

@@ -16,6 +16,7 @@ import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
+import { SOURCES as CONTRACEPTION_SOURCES } from "./contraception";
 import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
 import type { PageSummary } from "../utils/sanity";
 
@@ -198,6 +199,19 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
+  contraception: {
+    kind: "app",
+    fallbackTitle: "Compare birth control",
+    description:
+      "Compare 18 birth control methods side by side: how many people get pregnant in a year with real-life and perfect use, what you do and how often, hormones, STI protection, periods, side effects, rare risks and how to get each one, plus emergency contraception and teen privacy, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-14",
+    onToolsPage: true,
+    citations: () =>
+      CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
   vaccineSafety: {
     kind: "guide",
     fallbackTitle: "Vaccine side effects: what the data show",
@@ -279,6 +293,7 @@ export const TOOLS_PAGE_ORDER: ToolId[] = [
   "bellyPain",
   "constipation",
   "careOptions",
+  "contraception",
   "careersRoadmap",
   "paycheckBreakdown",
   "billTracker",
