@@ -13,6 +13,8 @@ import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
 import Constipation from "./constipation/Constipation.astro";
 import CareOptions from "./care/CareOptions.astro";
+import CoverageGuide from "./coverage/CoverageGuide.astro";
+import { isCoverageTool } from "./coverage/renderCoverage";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
@@ -31,6 +33,8 @@ interface Props {
 }
 
 const { page, pages } = Astro.props;
+// The four Medicaid and CHIP pages share one component.
+const coverageTool = isCoverageTool(page.tool) ? page.tool : undefined;
 
 // An unwritten page's back button goes to the page above it ("Go back"), or home for a page at
 // the top of the site.
@@ -110,6 +114,7 @@ const moneyFlowLinks = showsMoneyFlow
         {page.tool === "constipation" && <Constipation />}
         {page.tool === "careOptions" && <CareOptions />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
+        {coverageTool && <CoverageGuide tool={coverageTool} />}
 
         {updatedDay && !reviewedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">

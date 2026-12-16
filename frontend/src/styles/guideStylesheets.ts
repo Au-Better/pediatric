@@ -16,6 +16,7 @@ import bellyPain from "./belly-pain.css?url";
 import constipation from "./constipation.css?url";
 import careOptions from "./care-options.css?url";
 import fluSeason from "./flu-season.css?url";
+import publicCoverage from "./public-coverage.css?url";
 import medicineCabinet from "./medicine-cabinet.css?url";
 import researchReviews from "./research-reviews.css?url";
 import vaccineSafety from "./vaccine-safety.css?url";
@@ -39,6 +40,10 @@ export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   sickChild: [sickChild],
   contraception: [contraception],
   teenPrivacy: [teenPrivacy],
+  chipFamilies: [publicCoverage],
+  chipProviders: [publicCoverage],
+  medicaidFamilies: [publicCoverage],
+  medicaidProviders: [publicCoverage],
 };
 
 /** The stylesheets a page's guide needs, if it has any. */

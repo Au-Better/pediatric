@@ -19,6 +19,7 @@ import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
 import { SOURCES as CONTRACEPTION_SOURCES } from "./contraception";
 import { SOURCES as TEEN_PRIVACY_SOURCES } from "./teenPrivacy";
 import { SOURCES as VACCINE_SAFETY_SOURCES } from "./vaccineSafety";
+import { citedSources, type CoverageTool } from "../components/coverage/renderCoverage";
 import type { PageSummary } from "../utils/sanity";
 
 export type ToolId = NonNullable<PageSummary["tool"]>;
@@ -57,6 +58,9 @@ export interface ToolInfo {
   /** The sources the tool lists on its page, when that list is the same for every visitor. */
   citations?: () => ToolCitation[];
 }
+
+const coverageCitations = (tool: CoverageTool) => () =>
+  citedSources(tool).map((s) => ({ name: s.title, url: s.url, publisher: s.cite }));
 
 export const TOOLS: Record<ToolId, ToolInfo> = {
   careersRoadmap: {
@@ -297,6 +301,54 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       ...Object.values(COUNTER_DATA_SOURCES).map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
       ...COUNTER_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
     ],
+  },
+  medicaidFamilies: {
+    kind: "guide",
+    fallbackTitle: "Medicaid for families",
+    description:
+      "What Medicaid covers for children (including EPSDT checkups and treatment), who qualifies in each state, a quick \"Could your child qualify?\" estimate, how to apply and keep coverage, pregnancy and newborn coverage, and the 2027 changes for adults, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: false,
+    citations: coverageCitations("medicaidFamilies"),
+  },
+  chipFamilies: {
+    kind: "guide",
+    fallbackTitle: "CHIP for families",
+    description:
+      "What the Children's Health Insurance Program (CHIP) is, who qualifies in each state, a quick \"Could your child qualify?\" estimate, what it covers and costs, how to apply and keep coverage, and pregnancy coverage, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: false,
+    citations: coverageCitations("chipFamilies"),
+  },
+  medicaidProviders: {
+    kind: "guide",
+    fallbackTitle: "Medicaid for clinicians",
+    description:
+      "Children's Medicaid for clinicians: EPSDT requirements, 12-month continuous eligibility, cost sharing and VFC, pregnancy and postpartum coverage, provider enrollment and presumptive eligibility, immigrant coverage, the 2024 to 2029 federal changes, and every state's income limits, with sources.",
+    audience: "medicalProfessionals",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: false,
+    citations: coverageCitations("medicaidProviders"),
+  },
+  chipProviders: {
+    kind: "guide",
+    fallbackTitle: "CHIP for clinicians",
+    description:
+      "CHIP for clinicians: Medicaid expansion and separate CHIP designs, when EPSDT applies, benefits, VFC and cost sharing, continuous eligibility, enrollment, the 2024 to 2029 federal changes, and every state's income limits, with sources.",
+    audience: "medicalProfessionals",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-16",
+    onToolsPage: false,
+    citations: coverageCitations("chipProviders"),
   },
 };
 

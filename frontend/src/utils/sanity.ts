@@ -89,7 +89,11 @@ export interface PageSummary {
     | "constipation"
     | "careOptions"
     | "respiratoryCounter"
-    | "teenPrivacy";
+    | "teenPrivacy"
+    | "chipFamilies"
+    | "chipProviders"
+    | "medicaidFamilies"
+    | "medicaidProviders";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
