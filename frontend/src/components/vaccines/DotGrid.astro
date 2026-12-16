@@ -5,6 +5,7 @@
 // squares cost a few hundred bytes.
 import type { DotGrid } from "../../data/vaccineSafety";
 import Cites from "./Cites.astro";
+import { citySentence } from "../../data/cities";
 import { CELL, COLS, gridLabel, marked, square, squares } from "./dots";
 
 interface Props {
@@ -45,6 +46,7 @@ const label = gridLabel(grid);
           <span>
             <b>{m.lead}</b> {m.text}
             <Cites ids={m.src} />
+            <span class="city">{citySentence(m.city)}</span>
           </span>
         </li>
       ))

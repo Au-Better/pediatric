@@ -11,6 +11,7 @@ import Cites from "./Cites.astro";
 import DotGrid from "./DotGrid.astro";
 import Paragraph from "./Paragraph.astro";
 import { CELL, COLS, gridLabel, marked, square } from "./dots";
+import { citySentence } from "../../data/cities";
 
 const steps: { grid: Grid; id: string; panel: string }[] = v.DOT_PANELS.flatMap((panel) =>
   panel.grids.map((grid, i) => ({ grid, id: `vs-sg-${panel.id}-${i}`, panel: panel.title })),
@@ -27,7 +28,7 @@ const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =
   <div class="sg-story">
     <div class="sg-fig" aria-hidden="true">
       <p class="sg-cap" data-sg-cap>Each square is one child</p>
-      <svg class="sg-grid" viewBox="-24 -24 1048 1048" data-sg-svg data-state="0">
+      <svg class="sg-grid" viewBox="-24 -24 1048 1048" data-sg-svg data-cell={CELL} data-state="0">
         <defs>
           <pattern id="vs-sg-bg" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#3a0f14", 0.13)} />
           <pattern id="vs-sg-on" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#74222a")} />
@@ -68,10 +69,13 @@ const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =
               <p class="sg-kicker">{d.panel}</p>
               <p class="sg-who">{d.grid.who}</p>
               {d.grid.marks.map((m) => (
-                <p class="sg-mark">
-                  <b class="sg-n">{m.lead}</b> {m.text}
-                  <Cites ids={m.src} />
-                </p>
+                <>
+                  <p class="sg-mark">
+                    <b class="sg-n">{m.lead}</b> {m.text}
+                    <Cites ids={m.src} />
+                  </p>
+                  <p class="city">{citySentence(m.city)}</p>
+                </>
               ))}
             </div>
           </div>
@@ -140,8 +144,30 @@ const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =
         requestAnimationFrame(pick);
       }
     };
+    // Size the grid so each square spans a whole number of screen pixels. Squares that fall between
+    // pixels are drawn a little differently from their neighbours, and that pattern shimmers when
+    // the page moves. The grid ends up at most half a square wider or narrower than the stylesheet's
+    // size, and never wider than the space beside it.
+    let fitFor = "";
+    const fit = () => {
+      const key = `${innerWidth}x${wide.matches ? innerHeight : 0}x${devicePixelRatio}`;
+      if (key === fitFor) return;
+      fitFor = key;
+      svg.style.width = "";
+      const w = svg.getBoundingClientRect().width;
+      const across = svg.viewBox.baseVal.width / Number(svg.dataset.cell || 10);
+      const dpr = devicePixelRatio || 1;
+      const exact = (w * dpr) / across;
+      let k = Math.round(exact);
+      if ((k * across) / dpr > fig.clientWidth) k = Math.floor(exact);
+      if (k >= 1) svg.style.width = `${(k * across) / dpr}px`;
+    };
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("resize", () => {
+      fit();
+      onScroll();
+    });
+    fit();
     pick();
   }
 </script>

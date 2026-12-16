@@ -5,6 +5,7 @@
 import * as v from "../../data/vaccineSafety";
 import Cites from "./Cites.astro";
 import Paragraph from "./Paragraph.astro";
+import { citySentence } from "../../data/cities";
 
 const MIN = 1;
 const MAX = 1000;
@@ -36,6 +37,7 @@ const ticks = [
           <li>
             <p class="scale-label">
               <b>{r.label}</b> <span>{r.sub}</span>
+              <span class="city">{citySentence([v.scaleCity(r)])}</span>
             </p>
             <div class="scale-track">
               {ticks.map((t) => <i class="scale-grid" style={`left:${at(t.n)}%`} aria-hidden="true" />)}

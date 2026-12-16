@@ -10,6 +10,7 @@ import Paragraph from "./Paragraph.astro";
 import ScrollGrid from "./ScrollGrid.astro";
 import ScaleChart from "./ScaleChart.astro";
 import Bars from "./Bars.astro";
+import { citySentence } from "../../data/cities";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 interface Props {
@@ -57,6 +58,7 @@ collect([
   ...v.WITHOUT_INTRO,
   v.DOTS_INTRO,
   ...v.DOTS_NOTES,
+  v.CITY_NOTE,
   v.SCALE_INTRO,
   v.SCALE_MEASLES,
   v.PAIRS_INTRO,
@@ -90,6 +92,11 @@ v.MEASLES_YEARS_SRC.forEach((id) => cited.add(id));
 const reactionIds = new Set(v.RARE_REACTIONS.map((r) => r.id));
 for (const r of v.SCALE_ROWS) {
   if (!reactionIds.has(r.id)) throw new Error(`Scale chart row "${r.id}" is not in RARE_REACTIONS`);
+}
+// The table's city line for each reaction comes from its chart row, so every reaction needs one.
+const scaleRow = new Map(v.SCALE_ROWS.map((r) => [r.id, r]));
+for (const r of v.RARE_REACTIONS) {
+  if (!scaleRow.has(r.id)) throw new Error(`Reaction "${r.id}" has no row on the "how rare" chart`);
 }
 cited.add(v.VICP_REPORT.sourceId);
 checkIds([...cited]);
@@ -160,6 +167,7 @@ const report = v.VICP_REPORT;
     <ScrollGrid />
     <div class="dots-notes">
       {v.DOTS_NOTES.map((para) => <Paragraph para={para} />)}
+      <Paragraph para={v.CITY_NOTE} />
     </div>
   </section>
 
@@ -231,17 +239,20 @@ const report = v.VICP_REPORT;
                   <td>
                     {r.rate}
                     <Cites ids={r.src} />
+                    <span class="sub city">{citySentence([v.scaleCity(scaleRow.get(r.id)!)])}</span>
                     <span class="sub">Starts: {r.onset}</span>
                     {w.sameStudy && (
                       <span class="sub">
                         In the study in the last column: {w.sameStudy.text}
                         <Cites ids={w.sameStudy.src} />
+                        <span class="city">{citySentence(w.sameStudy.city)}</span>
                       </span>
                     )}
                   </td>
                   <td>
                     <b>{w.disease}.</b> {w.text}
                     <Cites ids={w.src} />
+                    {w.city && <span class="sub city">{citySentence(w.city)}</span>}
                   </td>
                 </tr>
               );
@@ -251,6 +262,7 @@ const report = v.VICP_REPORT;
       </table>
     </div>
     <Paragraph para={v.RARE_TABLE_NOTES[0]} />
+    <Paragraph para={v.CITY_NOTE} />
     <figure class="chart pairs" aria-labelledby="vs-pairs-title">
       <h3 id="vs-pairs-title" class="chart-title">Where one study counted both</h3>
       <div class="chart-dek"><Paragraph para={v.PAIRS_INTRO} /></div>
@@ -261,7 +273,13 @@ const report = v.VICP_REPORT;
               <p class="pair-title">{pair.title}<Cites ids={pair.src} /></p>
               <p class="pair-sub">{pair.sub}</p>
               <Bars
-                rows={pair.bars.map((bar, i) => ({ label: bar.label, value: bar.value, shown: bar.shown, strong: i === 1 }))}
+                rows={pair.bars.map((bar, i) => ({
+                  label: bar.label,
+                  sub: citySentence([{ rate: [bar.value, bar.value], per: pair.per }]),
+                  value: bar.value,
+                  shown: bar.shown,
+                  strong: i === 1,
+                }))}
                 unit={pair.unit}
               />
             </div>
