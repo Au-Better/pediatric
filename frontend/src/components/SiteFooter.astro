@@ -1,24 +1,30 @@
 ---
 // The footer at the foot of every page, in the site's main layout (Layout.astro) and the
-// interactive tools' layout (ToolLayout.astro) alike: the copyright line and a link to the terms
-// of use ("Before we begin..."), so every page, tools included, links to the terms.
+// interactive tools' layout (ToolLayout.astro) alike: the copyright line and links to the terms
+// of use and the privacy policy, so every page, tools included, links to both.
 import { pagePath, type PageSummary } from "../utils/sanity";
 import { siteDay } from "../utils/siteTime";
 
 interface Props {
   /** True on a page with the site's colours turned around (red page, cream text): see Layout. */
   inverted?: boolean;
-  /** The Studio's page list, when the page has loaded it, so the link follows the terms page. */
+  /** The Studio's page list, when the page has loaded it, so the links follow the Studio pages. */
   pages?: PageSummary[];
 }
 
 const { inverted = false, pages } = Astro.props;
 
-// The year, in the site's own time zone, and the link to the terms of use. Pages that load the
-// Studio's page list follow the terms page wherever it is; the others use its address.
+// The year, in the site's own time zone, and the links to the terms of use and the privacy policy.
+// Pages that load the Studio's page list follow each page wherever it is; the others use its address.
 const year = siteDay().slice(0, 4);
-const termsPage = pages?.find((p) => p.slug === "terms-of-use");
-const termsHref = termsPage && pages ? pagePath(termsPage, pages) : "/terms-of-use";
+const hrefFor = (slug: string): string => {
+  const page = pages?.find((p) => p.slug === slug);
+  return page && pages ? pagePath(page, pages) : `/${slug}`;
+};
+const links = [
+  { label: "Terms of use", href: hrefFor("terms-of-use") },
+  { label: "Privacy policy", href: hrefFor("privacy-policy") },
+];
 ---
 
 <footer class="relative flex justify-end px-5 py-6">
@@ -29,15 +35,21 @@ const termsHref = termsPage && pages ? pagePath(termsPage, pages) : "/terms-of-u
     ]}
   >
     <span>© {year} Au Better</span>
-    <span aria-hidden="true">·</span>
-    <a
-      href={termsHref}
-      class:list={[
-        "underline underline-offset-2 hover:decoration-2",
-        inverted ? "text-cream/90" : "text-ink/75",
-      ]}
-    >
-      Terms of use
-    </a>
+    {
+      links.map((link) => (
+        <>
+          <span aria-hidden="true">·</span>
+          <a
+            href={link.href}
+            class:list={[
+              "underline underline-offset-2 hover:decoration-2",
+              inverted ? "text-cream/90" : "text-ink/75",
+            ]}
+          >
+            {link.label}
+          </a>
+        </>
+      ))
+    }
   </p>
 </footer>
