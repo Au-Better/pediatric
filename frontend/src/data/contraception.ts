@@ -893,7 +893,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "glasier2010",
-    cite: "Glasier AF, Cameron ST, Fine PM, et al. Lancet 2010;375(9714):555-62.",
+    cite: "Glasier AF, Cameron ST, Fine PM, et al. Lancet 2010;375(9714):555-62. Correction notice in Lancet 2014;384(9953):1504.",
     title: "Ulipristal acetate versus levonorgestrel for emergency contraception: a randomised non-inferiority trial and meta-analysis",
     date: "February 13, 2010",
     pmid: "20116841",
@@ -938,7 +938,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "roland2024",
-    cite: "Roland N, Neumann A, Hoisnard L, et al. BMJ 2024;384:e078078.",
+    cite: "Roland N, Neumann A, Hoisnard L, et al. BMJ 2024;384:e078078. Correction (an author's name spelling and an ORCID only) in BMJ 2024;384:q776, PMID 38548284.",
     title: "Use of progestogens and the risk of intracranial meningioma: national case-control study",
     date: "March 27, 2024",
     pmid: "38537944",
@@ -956,7 +956,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "cdcSti2021",
-    cite: "Workowski KA, Bachmann LH, Chan PA, et al. MMWR Recomm Rep 2021;70(4):1-187.",
+    cite: "Workowski KA, Bachmann LH, Chan PA, et al. MMWR Recomm Rep 2021;70(4):1-187. Erratum (dosing and reference fixes; condom advice unchanged) in MMWR 2023;72(4):107-108, PMID 36701253.",
     title: "Sexually Transmitted Infections Treatment Guidelines, 2021",
     date: "July 23, 2021",
     pmid: "34292926",
@@ -1009,7 +1009,7 @@ export const SOURCES: Source[] = [
     id: "ppPatch",
     cite: "Planned Parenthood.",
     title: "How effective is the birth control patch?",
-    date: "Accessed December 14, 2026",
+    date: "Accessed December 16, 2026",
     url: "https://www.plannedparenthood.org/learn/birth-control/birth-control-patch/how-effective-is-the-birth-control-patch",
   },
   {
