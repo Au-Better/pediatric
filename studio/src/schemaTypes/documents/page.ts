@@ -63,6 +63,7 @@ export default defineType({
           {title: 'Vaccine safety (side effects, VAERS and VICP)', value: 'vaccineSafety'},
           {title: 'Belly pain (scrolling drawing of common causes)', value: 'bellyPain'},
           {title: 'Constipation (scrolling drawing of causes, effects and treatment)', value: 'constipation'},
+          {title: 'Where to take your child (medical home, clinics, urgent care, ER; scrolling stick figures)', value: 'careOptions'},
           {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
         ],
       },

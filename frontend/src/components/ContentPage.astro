@@ -11,6 +11,7 @@ import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
 import Constipation from "./constipation/Constipation.astro";
+import CareOptions from "./care/CareOptions.astro";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
@@ -101,6 +102,7 @@ const moneyFlowLinks = showsMoneyFlow
         )}
         {page.tool === "bellyPain" && <BellyPain />}
         {page.tool === "constipation" && <Constipation />}
+        {page.tool === "careOptions" && <CareOptions />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter />}
 
         {updatedDay && (
