@@ -21,7 +21,6 @@ const links: Record<FluLinkKey, string | null> = {
   doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
   medicineCabinet: hrefOf(pages.find((p) => p.tool === "medicineCabinet")),
   respiratoryVaccines: hrefOf(pages.find((p) => p.tool === "respiratoryVaccines")),
-  vaccines: hrefOf(pages.find((p) => p.slug === "vaccines")),
 };
 
 const html = renderFluSeason({ links, season: seasonBox(await latestWeekly<SavedFluView>(FLUVIEW)) });

@@ -15,10 +15,7 @@ export type AgeId = "u3m" | "m3to5" | "m6to11" | "y1to5" | "y6up";
 export type LinkKey =
   | "doseCalculator"
   | "medicineCabinet"
-  | "fluSeason"
-  | "vaccines"
   | "vaccinesByAge"
-  | "learn"
   | "terms";
 
 export interface Line {
@@ -1025,40 +1022,6 @@ export const WHERE_TO_GO: { title: string; text: string }[] = [
   {
     title: "Care at home",
     text: "Most colds and stomach bugs get better at home. Keep watching, and look at this page again if something changes.",
-  },
-];
-
-/** "Keep reading": links to other pages for parents. */
-export const KEEP_READING: { to: LinkKey; text: string; about: string }[] = [
-  {
-    to: "doseCalculator",
-    text: "Children's dose calculator",
-    about: "The right amount of liquid Tylenol, Motrin or Advil for your child's weight.",
-  },
-  {
-    to: "medicineCabinet",
-    text: "What's in my medicine cabinet?",
-    about: "What to keep at home for colds, fever and stomach bugs, and what to leave on the shelf.",
-  },
-  {
-    to: "fluSeason",
-    text: "How to stay healthy this flu season",
-    about: "Keeping the whole family well through winter.",
-  },
-  {
-    to: "vaccinesByAge",
-    text: "Vaccines by age",
-    about: "Which shots protect against which illnesses, visit by visit.",
-  },
-  {
-    to: "vaccines",
-    text: "Vaccine side effects: what the data show",
-    about: "Common and rare reactions, how often they happen and what to do.",
-  },
-  {
-    to: "learn",
-    text: "I want to learn more about",
-    about: "All of Au Better's topics for families.",
   },
 ];
 

@@ -30,7 +30,6 @@ const ICON: Record<string, string> = {
   pill: `<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.7 8.7l4.6 6.6"/>`,
   school: `<path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.3v4.2c1.3 1.4 3 2 5 2s3.7-.6 5-2v-4.2"/>`,
   bell: `<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>`,
-  book: `<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>`,
 };
 const icon = (name: string) => lineIcon(ICON[name], 'class="fs-icon"');
 
@@ -200,16 +199,6 @@ export function renderFluSeason(opts: RenderOptions): string {
     (g) => `<div class="fs-level fs-level-${g.level}"><h3>${esc(g.title)}</h3>${list(g.lines)}</div>`,
   ).join("")}
 </section>
-
-${(() => {
-  const items = C.KEEP_READING.map((k) => {
-    const l = pageLink(k.to, k.text);
-    return l ? `<li>${l}<span>${esc(k.about)}</span></li>` : "";
-  }).join("");
-  return items
-    ? `<section aria-labelledby="fs-more">${head("fs-more", "book", "Keep reading")}<ul class="fs-more">${items}</ul></section>`
-    : "";
-})()}
 `;
 
   // Built after the body, so the numbers follow the order of first citation.
