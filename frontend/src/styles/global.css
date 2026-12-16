@@ -431,6 +431,56 @@ html.tone-inverted .ab-loader .ab-ink {
     text-transform: uppercase;
   }
 
+  /* The byline under the title of every health page and tool (components/Byline.astro): a
+     honey leaf with the author's initials, then "Written by Jake Soens, MD" over his role and
+     the day he last reviewed the page. Quiet oxblood text, never black; the name is a rosewood
+     link to the About page. Both layouts load this file, so it looks the same in the tools. */
+  .au-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: rgb(58 15 20 / 0.75);
+  }
+  .au-byline-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--au-shape-sm);
+    background: var(--color-honey-light);
+    color: var(--color-rosewood);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .au-byline-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .au-byline-name {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .au-byline-name a {
+    color: var(--color-rosewood);
+    text-decoration: underline;
+    text-decoration-color: rgb(116 34 42 / 0.35);
+    text-underline-offset: 0.18em;
+  }
+  .au-byline-name a:hover {
+    text-decoration-color: currentColor;
+  }
+  .au-byline-name a:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 2px;
+    border-radius: 0.2rem;
+  }
+
   /* The short honey line under a page's title block, drawn in from the left as the page opens,
      as on the tools. */
   .au-rule {

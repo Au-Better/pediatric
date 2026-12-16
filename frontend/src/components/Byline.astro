@@ -1,0 +1,29 @@
+---
+// The byline under the title of every health page and tool: who wrote the page and the day he
+// last reviewed it, such as "Written by Jake Soens, MD · Pediatric resident · Reviewed December
+// 15, 2026". The name links to the About page. Both layouts use it (ContentPage.astro and
+// tools/ToolPage.astro), and the structured data says the same (see BYLINE in utils/seo.ts and
+// bylineDay in utils/pageHead.ts). Styles: .au-byline in styles/global.css.
+import { BYLINE, formatDay } from "../utils/seo";
+
+interface Props {
+  /** YYYY-MM-DD: the day the page was last reviewed (bylineDay). */
+  day: string;
+}
+
+const { day } = Astro.props;
+---
+
+<p class="au-byline">
+  <span class="au-byline-mark" aria-hidden="true">JS</span>
+  <span class="au-byline-text">
+    <span class="au-byline-name">
+      Written by <a href={BYLINE.href}>{BYLINE.name}</a>
+    </span>
+    <span class="au-byline-meta">
+      {BYLINE.role}
+      <span aria-hidden="true">·</span>
+      Reviewed <time datetime={day}>{formatDay(day)}</time>
+    </span>
+  </span>
+</p>

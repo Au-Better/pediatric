@@ -43,7 +43,10 @@ export interface ToolInfo {
   kind: "app" | "guide";
   /** The schema.org application category (https://schema.org/applicationCategory). */
   category: "HealthApplication" | "FinanceApplication" | "EducationalApplication";
-  /** Medical information for families, marked as a medical page for search engines and AI tools. */
+  /**
+   * Medical information (for families, or the research reviews for clinicians), marked as a
+   * medical page for search engines and AI tools.
+   */
   medical?: boolean;
   /** YYYY-MM-DD: the day the tool's facts or wording in the code last changed. See the note above. */
   contentUpdated: string;
@@ -140,6 +143,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Five referenced reviews of Pediatrics research from October to December 2026 for clinicians: UTI and antibiotic stewardship, RSV, flu and COVID-19 immunization, child injury and mortality, teen mental health and nicotine, and the newborn, each with its bottom line, the evidence and open questions.",
     audience: "medicalProfessionals",
     category: "EducationalApplication",
+    medical: true,
     contentUpdated: "2026-12-16",
     onToolsPage: false,
     citations: () =>

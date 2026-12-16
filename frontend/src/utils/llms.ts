@@ -43,4 +43,4 @@ export const FOUNDER_NOTE =
 
 /** How to tell how current a page is and where its facts come from. */
 export const CURRENCY_NOTE =
-  "Each page with content of its own shows the day it was last updated, and the interactive tools list the sources their facts come from.";
+  "Each health page and tool names its author, Jake Soens, MD, and the day he last reviewed it; other pages with content of their own show the day they were last updated. The interactive tools list the sources their facts come from.";
