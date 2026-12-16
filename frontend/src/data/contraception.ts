@@ -295,7 +295,7 @@ export const METHODS: Method[] = [
       { text: "You have a condition that weakens bones.", src: ["usmec"] },
     ],
     afterStopping: {
-      text: "Getting pregnant takes longer: for those who did, it was 10 months after the last shot on average (anywhere from 4 to 31 months).",
+      text: "Getting pregnant takes longer. Among people who got pregnant after stopping, half did within 10 months of the last shot (the range was 4 to 31 months), and the label says 93 in 100 may get pregnant within 18 months.",
       src: ["depoLabel"],
     },
     goodToKnow: [HORMONE_MOOD, CONDOM_TOO],
@@ -696,6 +696,10 @@ export const EMERGENCY: {
       get: "No prescription, no age limit (Plan B One-Step and generics)",
       lines: [
         { text: "Sold on the shelf to anyone, of any age.", src: ["fdaPlanB"] },
+        {
+          text: "The box says to take it within 3 days (72 hours). CDC says it can still be taken up to 5 days after sex, though it works best the sooner it's taken.",
+          src: ["fdaPlanB", "usspr"],
+        },
         { text: "May work less well for people with obesity; ulipristal or an IUD may be better then.", src: ["usspr"] },
       ],
     },
@@ -710,7 +714,7 @@ export const EMERGENCY: {
       src: ["usspr"],
     },
     {
-      text: "Keeping a pill at home ahead of time is safe and lets you take it sooner. AAP encourages it for teens.",
+      text: "Keeping a pill at home ahead of time is safe and lets you take it sooner. AAP encourages it for teens. CDC notes that giving out pills ahead of time hasn't been shown to lower pregnancy rates across a whole population.",
       src: ["usspr", "aapEC2019"],
     },
   ],
@@ -1009,7 +1013,7 @@ export const SOURCES: Source[] = [
     id: "ppPatch",
     cite: "Planned Parenthood.",
     title: "How effective is the birth control patch?",
-    date: "Accessed December 16, 2026",
+    date: "Accessed December 15, 2026",
     url: "https://www.plannedparenthood.org/learn/birth-control/birth-control-patch/how-effective-is-the-birth-control-patch",
   },
   {

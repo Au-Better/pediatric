@@ -200,6 +200,20 @@
 .bc-story .bc-dots {
   margin-top: auto;
 }
+/* A large, faint drawing of the method in the card's top corner. */
+.bc-story-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  opacity: 0.28;
+  pointer-events: none;
+}
+.bc-story-icon svg {
+  display: block;
+}
+.bc-story-icon ~ .bc-story-title {
+  padding-right: 3.75rem;
+}
 
 /* ---------------------------------------------------------------------------------------------
  * 100 dots, ten by ten.
@@ -367,16 +381,48 @@
 }
 .bc-method summary {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 0.8rem;
   min-height: 4.25rem;
-  padding: 0.7rem 0.75rem 0.7rem 1.1rem;
+  padding: 0.7rem 0.75rem;
   cursor: pointer;
   list-style: none;
 }
 .bc-method summary::-webkit-details-marker {
   display: none;
+}
+/* Each method's small line drawing (methodIcons.ts), in a white leaf on its blush tile. */
+.bc-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem 0.8rem 0.8rem 0.3rem;
+  background: #fff;
+  color: var(--bc-fill);
+  transition:
+    background-color 0.2s,
+    border-radius 0.35s var(--bc-ease);
+}
+.bc-method[open] .bc-icon {
+  border-radius: 0.8rem 0.3rem 0.8rem 0.8rem;
+  background: var(--bc-blush-strong);
+}
+.bc-icon-sm {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem 0.65rem 0.65rem 0.25rem;
+}
+@media (max-width: 23rem) {
+  .bc-method summary {
+    gap: 0.6rem;
+  }
+  .bc-icon:not(.bc-icon-sm) {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
 }
 .bc-name {
   display: grid;
@@ -586,10 +632,21 @@
   }
 }
 .bc-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--bc-display);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
+}
+.bc-ec h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.bc-ec .bc-icon {
+  background: rgb(255 255 255 / 0.75);
 }
 .bc-cell {
   padding: 0.6rem 0;

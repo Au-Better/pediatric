@@ -8,6 +8,7 @@
 // Only types are imported here; the content comes in as an argument.
 
 import type { GroupId, Line, Method, Rate, Source, WishId } from "../../data/contraception";
+import { methodIcon } from "./methodIcons";
 
 export interface GuideContent {
   GROUPS: { id: GroupId; title: string; about: string }[];
@@ -129,6 +130,7 @@ export function renderContraceptionGuide(content: GuideContent, options: RenderO
     return `
     <details class="bc-method" id="bc-m-${m.id}" data-method="${m.id}" data-wishes="${m.wishes.join(" ")}">
       <summary>
+        <span class="bc-icon" aria-hidden="true">${methodIcon(m.id)}</span>
         <span class="bc-name"><strong>${esc(m.name)}</strong><small>${esc(m.tagline)}</small></span>
         ${flipNumber(m, "bc-num-tile")}
         <span class="bc-open ts-dot" aria-hidden="true">${CHEVRON}</span>
@@ -176,14 +178,15 @@ export function renderContraceptionGuide(content: GuideContent, options: RenderO
     return m;
   };
   const story = [
-    { tone: "deep", rate: content.NO_METHOD, title: "No birth control", text: "get pregnant within a year." },
-    { tone: "warm", rate: byId("condom").typical, title: "Condoms, as people really use them", text: "get pregnant within a year." },
-    { tone: "honey", rate: byId("implant").typical, title: "The implant", text: "gets pregnant within a year." },
+    { tone: "deep", rate: content.NO_METHOD, title: "No birth control", text: "get pregnant within a year.", icon: "" },
+    { tone: "warm", rate: byId("condom").typical, title: "Condoms, as people really use them", text: "get pregnant within a year.", icon: "condom" },
+    { tone: "honey", rate: byId("implant").typical, title: "The implant", text: "gets pregnant within a year.", icon: "implant" },
   ]
     .map((s, i) => {
       const r = rateParts(s.rate);
       return `
       <li class="bc-story bc-story-${s.tone}" style="--i:${i}">
+        ${s.icon ? `<span class="bc-story-icon" aria-hidden="true">${methodIcon(s.icon, 'width="64" height="64"')}</span>` : ""}
         <p class="bc-story-title">${esc(s.title)}</p>
         <p class="bc-story-num"><b>${esc(r.big)}</b><span>${esc(r.unit)}</span></p>
         <p class="bc-story-text">${esc(s.text)}</p>
@@ -213,7 +216,7 @@ export function renderContraceptionGuide(content: GuideContent, options: RenderO
     const slot = DEFAULT_COMPARE.indexOf(m.id);
     return `
       <div class="bc-col" data-col="${m.id}"${slot >= 0 ? ` data-slot="${slot}"` : ""}>
-        <h4>${esc(m.name)}</h4>
+        <h4><span class="bc-icon bc-icon-sm" aria-hidden="true">${methodIcon(m.id, 'width="18" height="18"')}</span>${esc(m.name)}</h4>
         ${compareRows.map((r) => `<div class="bc-cell"><span class="bc-clabel">${esc(r.label)}</span>${r.cell(m)}</div>`).join("")}
       </div>`;
   }).join("");
@@ -236,7 +239,7 @@ export function renderContraceptionGuide(content: GuideContent, options: RenderO
     .map(
       (o) => `
       <li class="bc-ec">
-        <h3>${esc(o.name)}</h3>
+        <h3><span class="bc-icon bc-icon-sm" aria-hidden="true">${methodIcon(/IUD/.test(o.name) ? "copperIud" : "popPill", 'width="18" height="18"')}</span>${esc(o.name)}</h3>
         <p class="bc-ec-when"><b>${esc(o.when)}</b><span>${esc(o.get)}</span></p>
         ${list(o.lines)}
       </li>`,

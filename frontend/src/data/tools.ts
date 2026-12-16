@@ -211,7 +211,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-14",
+    contentUpdated: "2026-12-15",
     onToolsPage: true,
     citations: () =>
       CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
