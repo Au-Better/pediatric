@@ -588,47 +588,94 @@
   display: none;
 }
 /* On a phone the grid stays pinned at the top and the text cards slide up from below and pass
-   under it, never over it: the grid sits above the cards on an opaque background.
-   Keeping the grid still while the page scrolls: the pinned box gets its own layer
-   (translateZ), so Safari moves the drawn grid as one picture instead of redrawing 10,000 tiny
-   squares at a slightly different spot on every frame, which made them shimmer. The caption keeps
-   room for three lines, so a longer caption never pushes the grid down. The script also sizes the
-   grid so each square is a whole number of screen pixels. */
+   under it, never over it: the grid sits above the cards on an opaque background. Its height
+   comes from its width, which uses svh (the screen's height with Safari's bars showing), so it
+   never changes while the bars shrink and grow during a scroll. Short captions sit on the
+   graphic; every step's caption is laid in the same spot, so the tallest one sets the height and
+   a step change never moves the grid. The squares are a canvas picture (ScrollGrid.astro says
+   why), and steps change only by fading (opacity). */
 .vs .sg-fig {
   position: sticky;
   top: 0;
   z-index: 3;
-  height: 52svh;
   background: var(--color-cream, #f5eee1);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 8px 0 6px;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: transform;
 }
-.vs .sg-cap {
-  margin: 0 0 6px;
+.vs .sg-caps {
+  display: grid;
+  width: min(100%, 30rem);
+  margin: 0 auto 6px;
+  text-align: center;
+}
+.vs .sg-capi {
+  grid-area: 1 / 1;
+  align-self: end;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+.vs .sg-capi.on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.vs .sg-capi p {
+  margin: 0;
+}
+.vs .sg-capwho {
   font-family: Fredoka, sans-serif;
   font-weight: 600;
   font-size: 16px;
   line-height: 1.25;
-  text-align: center;
-  max-width: 28rem;
-  height: 3.75em;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-bottom: 3px !important;
 }
-.vs svg.sg-grid {
-  display: block;
+.vs .sg-key {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.vs .sg-key b {
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  color: var(--accent);
+}
+.vs .sg-key .sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  background: var(--accent);
+}
+.vs .sg-key .sw.none {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.vs .sg-pic {
+  position: relative;
   flex: none;
-  width: min(100%, calc(52svh - 112px));
-  height: auto;
+  width: min(100%, calc(64svh - 140px));
   aspect-ratio: 1;
+}
+.vs .sg-pic canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vs .sg-layer {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.vs .sg-layer.on {
+  opacity: 1;
 }
 .vs .sg-legend {
   margin: 6px 0 0;
@@ -647,31 +694,13 @@
 .vs .sg-legend span.range {
   background: rgb(116 34 42 / 0.4);
 }
-.vs .sg-state {
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.vs .sg-grid[data-state="1"] .sg-state[data-i="1"],
-.vs .sg-grid[data-state="2"] .sg-state[data-i="2"],
-.vs .sg-grid[data-state="3"] .sg-state[data-i="3"],
-.vs .sg-grid[data-state="4"] .sg-state[data-i="4"],
-.vs .sg-grid[data-state="5"] .sg-state[data-i="5"],
-.vs .sg-grid[data-state="6"] .sg-state[data-i="6"],
-.vs .sg-grid[data-state="7"] .sg-state[data-i="7"],
-.vs .sg-grid[data-state="8"] .sg-state[data-i="8"],
-.vs .sg-grid[data-state="9"] .sg-state[data-i="9"],
-.vs .sg-grid[data-state="10"] .sg-state[data-i="10"],
-.vs .sg-grid[data-state="11"] .sg-state[data-i="11"],
-.vs .sg-grid[data-state="12"] .sg-state[data-i="12"] {
-  opacity: 1;
-}
 .vs .sg-steps {
   position: relative;
   z-index: 1;
-  padding: 6svh 0 20svh;
+  padding: 4svh 0 30svh;
 }
 .vs .sg-step {
-  min-height: 48svh;
+  min-height: 44svh;
   display: flex;
   align-items: flex-start;
 }
@@ -721,8 +750,8 @@
     height: 88vh;
     background: transparent;
   }
-  .vs svg.sg-grid {
-    width: min(100%, calc(88vh - 110px));
+  .vs .sg-pic {
+    width: min(100%, calc(88vh - 170px));
   }
   .vs .sg-steps {
     padding: 22vh 0 30vh;
@@ -760,7 +789,9 @@
 /* Motion: the bars grow and the step cards fade only for readers who allow motion, and only in
    browsers that tie animation to scrolling, so nothing waits on a script. */
 @media (prefers-reduced-motion: reduce) {
-  .vs .sg-state,
+  .vs .sg-layer,
+  .vs .sg-capi,
+  .vs .sg-capi.on,
   .vs .sg-card {
     transition: none;
   }

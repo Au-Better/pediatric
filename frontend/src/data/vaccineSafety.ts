@@ -1136,6 +1136,8 @@ export interface DotMark {
   per10k: [number, number];
   /** Bold lead-in, such as "About 3". */
   lead: string;
+  /** The first words of text, said in short: the caption on the scrolling grid, after lead. */
+  short: string;
   text: string;
   src: string[];
   /** The source's own rates, scaled up to each city (data/cities.ts) under the line. */
@@ -1176,6 +1178,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 25 to 34 per 100,000 children = 2.5 to 3.4 per 10,000.
             per10k: [2.5, 3.4],
             lead: "About 3",
+            short: "have a seizure with fever from the shot",
             text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
             src: ["barlow2001"],
             city: [{ rate: [25, 34], per: 100_000 }],
@@ -1184,6 +1187,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 1 per 40,000 doses = 0.25 per 10,000.
             per10k: [0.25, 0.25],
             lead: "Fewer than 1",
+            short: "gets low platelets (ITP) from the shot",
             text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
             src: ["france2008"],
             city: [{ rate: [1, 1], per: 40_000 }],
@@ -1198,6 +1202,7 @@ export const DOT_PANELS: DotPanel[] = [
             // About 1 in 5 = 2,000 per 10,000.
             per10k: [2000, 2000],
             lead: "About 2,000",
+            short: "are hospitalized",
             text: "are hospitalized (about 1 in 5).",
             src: ["cdcMeaslesComplications"],
             city: [{ rate: [1, 1], per: 5 }],
@@ -1212,6 +1217,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 62 of 120 = 51.7%, which CDC gives as 52% = 5,200 per 10,000.
             per10k: [5200, 5200],
             lead: "About 5,200",
+            short: "would be hospitalized",
             text: "would be hospitalized. In 2024, 62 of the 120 children under 5 with measles in the US were (52%).",
             src: ["cdcMeaslesCases"],
             city: [{ rate: [62, 62], per: 120 }],
@@ -1227,6 +1233,7 @@ export const DOT_PANELS: DotPanel[] = [
             // with encephalitis may also be one who dies.
             per10k: [10, 30],
             lead: "About 10 to 30",
+            short: "die",
             text: "die (nearly 1 to 3 of every 1,000). Only deaths are drawn. About 10 get brain swelling (encephalitis), and some of them may be among the children who die.",
             src: ["cdcMeaslesComplications"],
             city: [
@@ -1250,6 +1257,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 1 per 20,000 to 100,000 vaccinated infants = 0.1 to 0.5 per 10,000.
             per10k: [0.1, 0.5],
             lead: "Fewer than 1",
+            short: "gets a bowel blockage from the vaccine",
             text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
             src: ["pinkRotavirus"],
             city: [{ rate: [1, 5], per: 100_000 }],
@@ -1264,6 +1272,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 1 in 85 to 1 in 67 children by age 5 = 117.6 to 149.3 per 10,000.
             per10k: [117.6, 149.3],
             lead: "About 118 to 149",
+            short: "were hospitalized by age 5",
             text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
             src: ["malek2006"],
             city: [{ rate: [1 / 85, 1 / 67], per: 1 }],
@@ -1284,6 +1293,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 26.7 per 100,000 = 2.67 per 10,000.
             per10k: [2.67, 2.67],
             lead: "About 3",
+            short: "had heart inflammation within 21 days",
             text: "had heart inflammation (myocarditis) within 21 days: 26.7 per 100,000. In boys 5 to 11, the same records found none after dose 2.",
             src: ["block2022"],
             city: [{ rate: [26.7, 26.7], per: 100_000 }],
@@ -1298,6 +1308,7 @@ export const DOT_PANELS: DotPanel[] = [
             // 59.0 per 100,000 = 5.9 per 10,000.
             per10k: [5.9, 5.9],
             lead: "About 6",
+            short: "had heart inflammation within 21 days",
             text: "had myocarditis within 21 days: 59.0 per 100,000. Counting myocarditis, inflammation of the lining around the heart (pericarditis) or multisystem inflammatory syndrome (MIS) within 42 days, it was 180.0 per 100,000, about 18 in 10,000.",
             src: ["block2022"],
             city: [
