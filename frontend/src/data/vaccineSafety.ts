@@ -14,6 +14,14 @@
 // numbers (RECENT). Recheck the measles counts in RECENT and DISEASES against CDC's
 // measles cases page whenever the page is updated; they change weekly.
 
+import {
+  ALBUQUERQUE,
+  NEW_YORK,
+  cityFewerThan,
+  citySentence,
+  type CityRate,
+} from "./cities";
+
 export interface Source {
   id: string;
   /** How it's cited, such as "McNeil MM, et al. J Allergy Clin Immunol." or "CDC". */
@@ -51,10 +59,15 @@ export const BOTTOM_LINE = p(
   [
     "Most vaccine reactions are mild, like a sore arm or a low fever, and go away within a few days. Each serious reaction in the ",
     { text: "table in part 2", href: "#vs-rare" },
-    " happens in fewer than 5 of every 10,000 children or doses. The diseases these vaccines prevent put far more children in the hospital, as the grids below show.",
+    ` happens in fewer than 5 of every 10,000 children or doses: ${cityFewerThan(5, 10_000, NEW_YORK)} in a group the size of New York City, and ${cityFewerThan(5, 10_000, ALBUQUERQUE)} in one the size of Albuquerque. The diseases these vaccines prevent put far more children in the hospital, as the grids below show.`,
   ],
-  ["cdcSideEffects", "cdcMeaslesComplications", "malek2006"],
-  "Bottom line.",
+  [
+    "cdcSideEffects",
+    "cdcMeaslesComplications",
+    "malek2006",
+    "censusCities2025",
+  ],
+  "Bottom line:",
 );
 
 export const OPENING: Para[] = [
@@ -162,11 +175,13 @@ export interface RareReaction {
     disease: string;
     text: string;
     src: string[];
+    /** The rates in `text` scaled up to each city (data/cities.ts); left out for counts that aren't rates. */
+    city?: CityRate[];
     /**
      * When one study measured the vaccine and the disease in the same people, its vaccine-side
      * number, shown under `rate` in the table.
      */
-    sameStudy?: { text: string; src: string[] };
+    sameStudy?: { text: string; src: string[]; city: CityRate[] };
   };
 }
 
@@ -199,6 +214,11 @@ export const RARE_REACTIONS: RareReaction[] = [
       disease: "Measles",
       text: "About 1 in 5 unvaccinated people in the US who get measles is hospitalized. About 1 in 1,000 children who get it develop brain swelling (encephalitis), and nearly 1 to 3 of every 1,000 infected children die.",
       src: ["cdcMeaslesComplications"],
+      city: [
+        { rate: [1, 1], per: 5, what: "hospital stays" },
+        { rate: [1, 1], per: 1_000, what: "cases of brain swelling" },
+        { rate: [1, 3], per: 1_000, what: "deaths" },
+      ],
     },
   },
   {
@@ -213,6 +233,8 @@ export const RARE_REACTIONS: RareReaction[] = [
       disease: "Chickenpox",
       text: "Before the vaccine, about 10,500 people a year were hospitalized with chickenpox in the US. Brain swelling (encephalitis) happens in about 1 in 50,000 unvaccinated children who get it.",
       src: ["pinkVaricella"],
+      // The 10,500 hospital stays a year are a count, not a rate, so only brain swelling scales.
+      city: [{ rate: [1, 1], per: 50_000, what: "cases of brain swelling" }],
     },
   },
   {
@@ -252,6 +274,7 @@ export const RARE_REACTIONS: RareReaction[] = [
       disease: "Rubella (MMR also prevents it)",
       text: "Bleeding problems, most often from low platelets, happen in about 1 in 3,000 rubella cases.",
       src: ["pinkRubella"],
+      city: [{ rate: [1, 1], per: 3_000, what: "with bleeding problems" }],
     },
   },
   {
@@ -265,9 +288,23 @@ export const RARE_REACTIONS: RareReaction[] = [
       disease: "COVID-19",
       text: "In the same health records, boys 12-17 had myocarditis in 59.0 per 100,000 within 21 days of infection, and boys 5-11 in 17.6 per 100,000. Counting myocarditis, pericarditis or MIS within 42 days, boys 12-17 had 180.0 per 100,000 after infection.",
       src: ["block2022"],
+      city: [
+        {
+          rate: [59.0, 59.0],
+          per: 100_000,
+          what: "with myocarditis at the rate for boys 12-17",
+        },
+        { rate: [17.6, 17.6], per: 100_000, what: "at the rate for boys 5-11" },
+        {
+          rate: [180.0, 180.0],
+          per: 100_000,
+          what: "with any of the three at the rate for boys 12-17",
+        },
+      ],
       sameStudy: {
         text: "Boys 12-17: 26.7 per 100,000 within 21 days of dose 2. Boys 5-11: none found after dose 2.",
         src: ["block2022"],
+        city: [{ rate: [26.7, 26.7], per: 100_000 }],
       },
     },
   },
@@ -282,9 +319,11 @@ export const RARE_REACTIONS: RareReaction[] = [
       disease: "Flu",
       text: "In the same study, 17.2 hospital admissions for GBS per million health care visits for flu illness.",
       src: ["kwong2013"],
+      city: [{ rate: [17.2, 17.2], per: 1_000_000 }],
       sameStudy: {
         text: "1.03 hospital admissions for GBS per million flu vaccinations (Ontario, all ages, 1993-2011).",
         src: ["kwong2013"],
+        city: [{ rate: [1.03, 1.03], per: 1_000_000 }],
       },
     },
   },
@@ -1099,6 +1138,8 @@ export interface DotMark {
   lead: string;
   text: string;
   src: string[];
+  /** The source's own rates, scaled up to each city (data/cities.ts) under the line. */
+  city: CityRate[];
 }
 
 export interface DotGrid {
@@ -1137,6 +1178,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 3",
             text: "have a seizure with fever (febrile seizure) caused by the shot: 25 to 34 per 100,000 children. They are the squares circled at the top left.",
             src: ["barlow2001"],
+            city: [{ rate: [25, 34], per: 100_000 }],
           },
           {
             // 1 per 40,000 doses = 0.25 per 10,000.
@@ -1144,6 +1186,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "Fewer than 1",
             text: "gets low platelets (ITP) from the shot: 1 per 40,000 doses at 12 to 23 months, so most grids of 10,000 would have none.",
             src: ["france2008"],
+            city: [{ rate: [1, 1], per: 40_000 }],
           },
         ],
       },
@@ -1157,6 +1200,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 2,000",
             text: "are hospitalized (about 1 in 5).",
             src: ["cdcMeaslesComplications"],
+            city: [{ rate: [1, 1], per: 5 }],
           },
         ],
       },
@@ -1170,6 +1214,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 5,200",
             text: "would be hospitalized. In 2024, 62 of the 120 children under 5 with measles in the US were (52%).",
             src: ["cdcMeaslesCases"],
+            city: [{ rate: [62, 62], per: 120 }],
           },
         ],
       },
@@ -1184,6 +1229,10 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 10 to 30",
             text: "die (nearly 1 to 3 of every 1,000). Only deaths are drawn. About 10 get brain swelling (encephalitis), and some of them may be among the children who die.",
             src: ["cdcMeaslesComplications"],
+            city: [
+              { rate: [1, 3], per: 1_000, what: "deaths" },
+              { rate: [1, 1], per: 1_000, what: "cases of brain swelling" },
+            ],
           },
         ],
       },
@@ -1203,6 +1252,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "Fewer than 1",
             text: "gets a bowel blockage (intussusception) caused by the vaccine: 1 per 20,000 to 100,000 vaccinated babies, so most grids of 10,000 would have none.",
             src: ["pinkRotavirus"],
+            city: [{ rate: [1, 5], per: 100_000 }],
           },
         ],
       },
@@ -1216,6 +1266,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 118 to 149",
             text: "were hospitalized with rotavirus by age 5 (1 in 85 to 1 in 67), from 1997 and 2000 hospital records. The lighter squares show the range.",
             src: ["malek2006"],
+            city: [{ rate: [1 / 85, 1 / 67], per: 1 }],
           },
         ],
       },
@@ -1235,6 +1286,7 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 3",
             text: "had heart inflammation (myocarditis) within 21 days: 26.7 per 100,000. In boys 5 to 11, the same records found none after dose 2.",
             src: ["block2022"],
+            city: [{ rate: [26.7, 26.7], per: 100_000 }],
           },
         ],
       },
@@ -1248,12 +1300,30 @@ export const DOT_PANELS: DotPanel[] = [
             lead: "About 6",
             text: "had myocarditis within 21 days: 59.0 per 100,000. Counting myocarditis, inflammation of the lining around the heart (pericarditis) or multisystem inflammatory syndrome (MIS) within 42 days, it was 180.0 per 100,000, about 18 in 10,000.",
             src: ["block2022"],
+            city: [
+              { rate: [59.0, 59.0], per: 100_000, what: "with myocarditis" },
+              {
+                rate: [180.0, 180.0],
+                per: 100_000,
+                what: "with any of the three",
+              },
+            ],
           },
         ],
       },
     ],
   },
 ];
+
+/**
+ * What the city lines mean. Shown under the grids and under the table, since either may be read
+ * first.
+ */
+export const CITY_NOTE = p(
+  `Under each number, the same rate is scaled up to a group as big as the whole population of New York City (${NEW_YORK.population.toLocaleString("en-US")} people) and of Albuquerque (${ALBUQUERQUE.population.toLocaleString("en-US")}), from the Census Bureau's estimates for July 1, 2025. They show what a rate means at the size of a city. They are not counts of children in either city, and a rate per dose is counted as one dose per person.`,
+  ["censusCities2025"],
+  "The city numbers.",
+);
 
 export const DOTS_NOTES: Para[] = [
   p(
@@ -1290,8 +1360,14 @@ export interface ScaleRow {
   shown: string;
   /** True when the source gives only an upper limit ("up to"). */
   upTo?: boolean;
+  /** The source's own rate for the city line, when it is more exact than perMillion. */
+  city?: CityRate;
   src: string[];
 }
+
+/** The rate a "how rare" row (and the same reaction's table row) scales up to each city. */
+export const scaleCity = (r: ScaleRow): CityRate =>
+  r.city ?? { rate: r.perMillion, per: 1_000_000, upTo: r.upTo };
 
 export const SCALE_INTRO = p(
   "Each dot is one rare reaction, placed by how often it happens. Each step to the right is 10 times more common, and the right edge is 1 in 1,000.",
@@ -1369,14 +1445,15 @@ export const SCALE_ROWS: ScaleRow[] = [
     sub: "MMRV as the first dose, compared with separate shots, per million doses",
     perMillion: [435, 435],
     shown: "435 per million",
+    city: { rate: [1, 1], per: 2_300 },
     src: ["klein2010"],
   },
 ];
 
 /** For scale, at the right edge of the chart: measles hospital stays, which fall far past it. */
 export const SCALE_MEASLES = p(
-  "For comparison, about 1 in 5 unvaccinated people in the US who catch measles is hospitalized. That is 200,000 per million, about 200 times past the right edge of this chart. It counts people who caught measles, not doses, so it is a rough comparison.",
-  ["cdcMeaslesComplications"],
+  `For comparison, about 1 in 5 unvaccinated people in the US who catch measles is hospitalized. That is 200,000 per million, about 200 times past the right edge of this chart. It counts people who caught measles, not doses, so it is a rough comparison. ${citySentence([{ rate: [1, 1], per: 5 }])}`,
+  ["cdcMeaslesComplications", "censusCities2025"],
 );
 
 /** One pair of bars from a study that measured the vaccine and the disease in the same people. */
@@ -1386,6 +1463,8 @@ export interface PairChart {
   /** Who and where, and what the two numbers count. */
   sub: string;
   unit: string;
+  /** What the values are out of, for the city lines: 100,000 or 1,000,000. */
+  per: number;
   bars: { label: string; value: number; shown: string }[];
   src: string[];
 }
@@ -1400,6 +1479,7 @@ export const PAIRS: PairChart[] = [
     title: "Heart inflammation (myocarditis) in boys 12 to 17",
     sub: "Same US health records, within 21 days of each",
     unit: "per 100,000 boys",
+    per: 100_000,
     bars: [
       {
         label: "After dose 2 of an mRNA COVID-19 vaccine",
@@ -1415,6 +1495,7 @@ export const PAIRS: PairChart[] = [
     title: "Guillain-Barré syndrome hospital admissions",
     sub: "Ontario, Canada, all ages, 1993-2011. The flu number counts health care visits for flu.",
     unit: "per million",
+    per: 1_000_000,
     bars: [
       { label: "After a flu vaccination", value: 1.03, shown: "1.03" },
       {
@@ -2284,5 +2365,13 @@ export const SOURCES: Source[] = [
     pmid: "43056279",
     doi: "10.15585/mmwr.mm7545a2",
     url: "https://doi.org/10.15585/mmwr.mm7545a2",
+  },
+  {
+    id: "censusCities2025",
+    cite: "US Census Bureau",
+    title:
+      "City and Town Population Totals: 2020-2025 (Vintage 2025 estimates for July 1, 2025)",
+    date: "May 14, 2026",
+    url: "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-total-cities-and-towns.html",
   },
 ];
