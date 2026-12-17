@@ -64,6 +64,7 @@ export default defineType({
           {title: 'Belly pain (scrolling drawing of common causes)', value: 'bellyPain'},
           {title: 'Constipation (scrolling drawing of causes, effects and treatment)', value: 'constipation'},
           {title: 'Where to take your child (medical home, clinics, urgent care, ER; scrolling stick figures)', value: 'careOptions'},
+          {title: 'How doctors think (driving comparison; scrolling cartoon car)', value: 'howDoctorsThink'},
           {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
           {title: 'Birth control comparison', value: 'contraception'},
           {title: 'Teen privacy laws by state', value: 'teenPrivacy'},

@@ -16,6 +16,7 @@ export const MAIN_LAYOUT_TOOLS = [
   "bellyPain",
   "constipation",
   "careOptions",
+  "howDoctorsThink",
   "respiratoryCounter",
   "chipFamilies",
   "chipProviders",

@@ -88,6 +88,7 @@ export interface PageSummary {
     | "bellyPain"
     | "constipation"
     | "careOptions"
+    | "howDoctorsThink"
     | "respiratoryCounter"
     | "teenPrivacy"
     | "chipFamilies"

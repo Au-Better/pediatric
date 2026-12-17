@@ -13,6 +13,7 @@ import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
+import { SOURCES as HOW_DOCTORS_THINK_SOURCES } from "./howDoctorsThink";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -285,6 +286,20 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: true,
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  howDoctorsThink: {
+    kind: "guide",
+    fallbackTitle: "How doctors think",
+    description:
+      "How doctors reach a diagnosis, explained with driving: fast pattern recognition on familiar roads, slowing down when something doesn't fit, checking for red flags, why some illnesses show themselves only over time, how often diagnoses are missed, how parents help as navigators, and why follow-up and return instructions matter, shown with a cartoon car that follows along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-17",
+    // Not on the Interactive Tools page until he decides.
+    onToolsPage: false,
+    citations: () =>
+      HOW_DOCTORS_THINK_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",
