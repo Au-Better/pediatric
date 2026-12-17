@@ -2,70 +2,75 @@
 // The scrolling grid at the top of the vaccine page. One 10,000-square grid stays pinned (beside
 // the text on a computer, above it on a phone) while the reader scrolls past one step for each
 // grid in data/vaccineSafety.ts DOT_PANELS: the vaccine's rare reactions, then what the disease
-// does. Each step's squares are drawn ahead of time (dots.ts) and the script only shows
-// the step on the reading line, so it does no drawing. When the script can't run, the grids show
-// side by side instead (DotGrid.astro), with the same words.
+// does. Short captions sit on the graphic; the full text is in the cards that scroll past.
+//
+// Why a picture and not SVG: on iPhone the pinned grid shook while the page scrolled. Safari can
+// shift a pinned box by a fraction of a pixel while it scrolls, most of all while its address
+// bar shrinks or grows, and an SVG of 10,000 squares about 3 pixels wide is then redrawn, so
+// the squares' edges flicker. Here the squares are painted once into a canvas (a plain picture)
+// at the screen's own pixel size, which Safari moves as a whole and never redraws while
+// scrolling. A step change only fades one picture into another (opacity), and the step is chosen
+// when a card crosses the reading line (IntersectionObserver), not on every scroll frame.
+//
+// When the script can't run, the grids show side by side instead (DotGrid.astro), with the same
+// words.
 import * as v from "../../data/vaccineSafety";
 import type { DotGrid as Grid } from "../../data/vaccineSafety";
 import Cites from "./Cites.astro";
 import DotGrid from "./DotGrid.astro";
 import Paragraph from "./Paragraph.astro";
-import { CELL, COLS, gridLabel, marked, square } from "./dots";
+import { marked, squares } from "./dots";
 import { citySentence } from "../../data/cities";
 
 const steps: { grid: Grid; id: string; panel: string }[] = v.DOT_PANELS.flatMap((panel) =>
   panel.grids.map((grid, i) => ({ grid, id: `vs-sg-${panel.id}-${i}`, panel: panel.title })),
 );
-// The stylesheet shows grids 1 to 12 (vaccine-safety.css, .sg-state); add selectors there for more.
-if (steps.length > 12) throw new Error("ScrollGrid: more than 12 grids; add .sg-state selectors to vaccine-safety.css");
 const drawn = steps.map((s) => ({ ...s, ...marked(s.grid, s.id) }));
-const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =>
-  `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${fill}"/>`;
+// What the script paints for each step: the rectangles from dots.ts, in grid units.
+const paint = JSON.stringify(drawn.map(({ dark, light, ringed }) => ({ dark, light, ringed })));
 ---
 
 <div class="sg" data-scroll-grid>
   <script is:inline>document.currentScript.parentElement.classList.add("sg-js")</script>
+  <script is:inline type="application/json" data-sg-paint set:html={paint} />
   <div class="sg-story">
     <div class="sg-fig" aria-hidden="true">
-      <p class="sg-cap" data-sg-cap>Each square is one child</p>
-      <svg class="sg-grid" viewBox="-24 -24 1048 1048" data-sg-svg data-cell={CELL} data-state="0">
-        <defs>
-          <pattern id="vs-sg-bg" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#3a0f14", 0.13)} />
-          <pattern id="vs-sg-on" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#74222a")} />
-          <pattern id="vs-sg-range" width={CELL} height={CELL} patternUnits="userSpaceOnUse" set:html={square("#74222a", 0.4)} />
-        </defs>
-        <rect x="0" y="0" width={COLS * CELL} height={COLS * CELL} fill="url(#vs-sg-bg)" />
+      <div class="sg-caps">
+        <div class="sg-capi on" data-cap="0">
+          <p class="sg-capwho">Each square is one child</p>
+          <p class="sg-key">10,000 children in all</p>
+        </div>
         {
           drawn.map((d, i) => (
-            <g
-              class="sg-state"
-              data-i={i + 1}
-              set:html={[
-                ...d.dark.map((b) => rect(b, "#ffffff")),
-                ...d.light.map((b) => rect(b, "#ffffff")),
-                ...d.dark.map((b) => rect(b, "url(#vs-sg-on)")),
-                ...d.light.map((b) => rect(b, "url(#vs-sg-range)")),
-                ...d.ringed.map(
-                  (b) =>
-                    `<rect x="${b.x - 9}" y="${b.y - 9}" width="${b.w + 18}" height="${b.h + 18}" rx="14" fill="none" stroke="#74222a" stroke-width="5"/>`,
-                ),
-              ].join("")}
-            />
+            <div class="sg-capi" data-cap={i + 1}>
+              <p class="sg-capwho">{d.grid.who}</p>
+              {d.grid.marks.map((m) => (
+                <p class="sg-key">
+                  <span class:list={["sw", squares(m.per10k[1]) === 0 && "none"]} />
+                  <b>{m.lead}</b> {m.short}
+                </p>
+              ))}
+            </div>
           ))
         }
-      </svg>
+      </div>
+      <div class="sg-pic" data-sg-pic>
+        <canvas class="sg-base" data-sg-base></canvas>
+        <canvas class="sg-layer" data-sg-layer></canvas>
+        <canvas class="sg-layer" data-sg-layer></canvas>
+      </div>
       <p class="sg-legend"><span class="on"></span>Children counted in that step <span class="range"></span>Range</p>
     </div>
     <div class="sg-steps">
-      <div class="sg-step" data-caption="Each square is one child">
+      <div class="sg-step">
         <div class="sg-card">
           <Paragraph para={v.DOTS_INTRO} />
         </div>
       </div>
       {
         drawn.map((d) => (
-          <div class="sg-step" data-caption={d.grid.who}>
-            <div class="sg-card" role="group" aria-label={gridLabel(d.grid)}>
+          <div class="sg-step">
+            <div class="sg-card" role="group" aria-label={`${d.panel}: ${d.grid.who}`}>
               <p class="sg-kicker">{d.panel}</p>
               <p class="sg-who">{d.grid.who}</p>
               {d.grid.marks.map((m) => (
@@ -101,34 +106,115 @@ const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =
 </div>
 
 <script>
-  // Shows the grid for the step whose card sits on the reading line (mid-screen on a computer,
-  // partway down the space under the grid on a phone), and its caption. The squares fade in
-  // unless "reduce motion" is set, which the stylesheet handles.
+  // Paints the grid and shows the step whose card is on the reading line (mid-screen on a
+  // computer, a little way into the space under the grid on a phone).
+  type Box = { x: number; y: number; w: number; h: number };
+  type Paint = { dark: Box[]; light: Box[]; ringed: Box[] };
+  // Grid units, as in dots.ts: 100 by 100 squares of 10 units, with 24 units of margin around.
+  const COLS = 100;
+  const CELL = 10;
+  const PAD = 24;
+  const VIEW = COLS * CELL + 2 * PAD;
+
   const root = document.querySelector<HTMLElement>("[data-scroll-grid]");
-  const svg = root?.querySelector<SVGSVGElement>("[data-sg-svg]");
-  const cap = root?.querySelector<HTMLElement>("[data-sg-cap]");
+  const pic = root?.querySelector<HTMLElement>("[data-sg-pic]");
+  const base = root?.querySelector<HTMLCanvasElement>("[data-sg-base]");
+  const layers = [...(root?.querySelectorAll<HTMLCanvasElement>("[data-sg-layer]") ?? [])];
   const fig = root?.querySelector<HTMLElement>(".sg-fig");
-  if (root && svg && cap && fig) {
-    const steps = [...root.querySelectorAll<HTMLElement>(".sg-step")];
+  const paintEl = root?.querySelector("[data-sg-paint]");
+  if (root && pic && base && fig && paintEl && layers.length === 2) {
+    const paint: Paint[] = JSON.parse(paintEl.textContent || "[]");
+    const caps = [...root.querySelectorAll<HTMLElement>("[data-cap]")];
+    const cards = [...root.querySelectorAll<HTMLElement>(".sg-step > .sg-card")];
     const wide = matchMedia("(min-width: 820px)");
     let cur = -1;
-    let ticking = false;
-    const go = (i: number) => {
-      cur = i;
-      svg.dataset.state = String(i);
-      cap.textContent = steps[i].dataset.caption ?? "";
-      steps.forEach((s, j) => s.classList.toggle("on", j === i));
+    let front = 0;
+    let px = 0;
+    let scale = 1;
+
+    const ctxOf = (c: HTMLCanvasElement) => c.getContext("2d")!;
+    // One rounded square per grid cell inside each box, filled in one go.
+    const squaresIn = (ctx: CanvasRenderingContext2D, boxes: Box[], fill: string) => {
+      ctx.beginPath();
+      for (const b of boxes) {
+        for (let y = b.y; y < b.y + b.h; y += CELL) {
+          for (let x = b.x; x < b.x + b.w; x += CELL) {
+            const sx = (x + 1.5 + PAD) * scale;
+            const sy = (y + 1.5 + PAD) * scale;
+            if (ctx.roundRect) ctx.roundRect(sx, sy, 7 * scale, 7 * scale, 2 * scale);
+            else ctx.rect(sx, sy, 7 * scale, 7 * scale);
+          }
+        }
+      }
+      ctx.fillStyle = fill;
+      ctx.fill();
     };
-    const pick = () => {
-      ticking = false;
-      const vh = innerHeight;
-      const r = fig.getBoundingClientRect();
-      const line = wide.matches ? vh * 0.55 : r.bottom + (vh - r.bottom) * 0.45;
-      let best = 0;
+    const drawBase = () => {
+      const ctx = ctxOf(base);
+      ctx.clearRect(0, 0, px, px);
+      squaresIn(ctx, [{ x: 0, y: 0, w: COLS * CELL, h: COLS * CELL }], "rgba(58, 15, 20, 0.13)");
+    };
+    const drawStep = (c: HTMLCanvasElement, i: number) => {
+      const ctx = ctxOf(c);
+      ctx.clearRect(0, 0, px, px);
+      const p = paint[i - 1];
+      if (!p) return;
+      ctx.fillStyle = "#ffffff";
+      for (const b of [...p.dark, ...p.light]) {
+        ctx.fillRect((b.x + PAD) * scale, (b.y + PAD) * scale, b.w * scale, b.h * scale);
+      }
+      squaresIn(ctx, p.dark, "#74222a");
+      squaresIn(ctx, p.light, "rgba(116, 34, 42, 0.4)");
+      if (p.ringed.length) {
+        ctx.beginPath();
+        for (const b of p.ringed) {
+          const r = [(b.x - 9 + PAD) * scale, (b.y - 9 + PAD) * scale, (b.w + 18) * scale, (b.h + 18) * scale] as const;
+          if (ctx.roundRect) ctx.roundRect(...r, 14 * scale);
+          else ctx.rect(...r);
+        }
+        ctx.strokeStyle = "#74222a";
+        ctx.lineWidth = 5 * scale;
+        ctx.stroke();
+      }
+    };
+    // Sizes the pictures to the screen's own pixels and paints them. Runs again only when the
+    // grid's width changes, never when only the height does (as when Safari's bar shrinks).
+    const size = () => {
+      const dpr = devicePixelRatio || 1;
+      const n = Math.round(pic.clientWidth * dpr);
+      if (!n || n === px) return false;
+      px = n;
+      scale = n / VIEW;
+      for (const c of [base, ...layers]) {
+        c.width = n;
+        c.height = n;
+      }
+      drawBase();
+      drawStep(layers[front], cur);
+      ctxOf(layers[1 - front]).clearRect(0, 0, n, n);
+      return true;
+    };
+    // A step change paints the new step into the hidden picture, then fades it in over the old.
+    const go = (i: number) => {
+      if (i === cur) return;
+      cur = i;
+      const next = 1 - front;
+      drawStep(layers[next], i);
+      layers[next].classList.add("on");
+      layers[front].classList.remove("on");
+      front = next;
+      caps.forEach((c, j) => c.classList.toggle("on", j === i));
+      cards.forEach((c, j) => c.parentElement?.classList.toggle("on", j === i));
+    };
+
+    // The reading line, in pixels from the top of the screen, set when the page lays out and
+    // when the width changes. The card nearest it is the step shown.
+    let line = 0;
+    const nearest = (only?: Set<number>) => {
+      let best = -1;
       let bd = Infinity;
-      steps.forEach((s, i) => {
-        const card = s.firstElementChild;
-        if (!card) return;
+      cards.forEach((card, i) => {
+        if (only && !only.has(i)) return;
         const b = card.getBoundingClientRect();
         const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
         if (d < bd) {
@@ -136,38 +222,44 @@ const rect = (b: { x: number; y: number; w: number; h: number }, fill: string) =
           best = i;
         }
       });
-      if (best !== cur) go(best);
+      return best;
     };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(pick);
-      }
+    const inBand = new Set<number>();
+    let io: IntersectionObserver | undefined;
+    const watch = () => {
+      const vh = innerHeight;
+      const figBottom = wide.matches ? 0 : fig.getBoundingClientRect().height;
+      line = Math.round(wide.matches ? vh * 0.55 : figBottom + (vh - figBottom) * 0.4);
+      io?.disconnect();
+      inBand.clear();
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const i = cards.indexOf(e.target as HTMLElement);
+            if (e.isIntersecting) inBand.add(i);
+            else inBand.delete(i);
+          }
+          if (inBand.size) go(nearest(inBand));
+        },
+        // A band one pixel tall at the reading line.
+        { rootMargin: `-${line}px 0px -${Math.max(0, vh - line - 1)}px 0px` },
+      );
+      cards.forEach((c) => io!.observe(c));
     };
-    // Size the grid so each square spans a whole number of screen pixels. Squares that fall between
-    // pixels are drawn a little differently from their neighbours, and that pattern shimmers when
-    // the page moves. The grid ends up at most half a square wider or narrower than the stylesheet's
-    // size, and never wider than the space beside it.
-    let fitFor = "";
-    const fit = () => {
-      const key = `${innerWidth}x${wide.matches ? innerHeight : 0}x${devicePixelRatio}`;
-      if (key === fitFor) return;
-      fitFor = key;
-      svg.style.width = "";
-      const w = svg.getBoundingClientRect().width;
-      const across = svg.viewBox.baseVal.width / Number(svg.dataset.cell || 10);
-      const dpr = devicePixelRatio || 1;
-      const exact = (w * dpr) / across;
-      let k = Math.round(exact);
-      if ((k * across) / dpr > fig.clientWidth) k = Math.floor(exact);
-      if (k >= 1) svg.style.width = `${(k * across) / dpr}px`;
+
+    let width = innerWidth;
+    const start = () => {
+      size();
+      watch();
+      go(Math.max(0, nearest()));
     };
-    addEventListener("scroll", onScroll, { passive: true });
+    start();
     addEventListener("resize", () => {
-      fit();
-      onScroll();
+      if (innerWidth === width) return;
+      width = innerWidth;
+      start();
     });
-    fit();
-    pick();
+    // Fonts can change the caption's height, which moves the reading line on a phone.
+    document.fonts?.ready.then(() => watch());
   }
 </script>
