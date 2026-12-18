@@ -5,9 +5,10 @@
   // Astro answers page requests; src/worker.ts also runs the weekly CDC pulls on the schedule below.
   "main": "./src/worker.ts",
   // Fridays at 23:00 UTC (4 PM in Albuquerque in winter), after CDC posts its weekly reports.
+  // Cloudflare numbers weekdays from 1 = Sunday, so "5" here would be Thursday: keep "FRI".
   // One schedule for every weekly CDC pull: see src/utils/cdc/weekly.ts.
   "triggers": {
-    "crons": ["0 23 * * 5"]
+    "crons": ["0 23 * * FRI"]
   },
   // Turns off pediatric.jsoens27.workers.dev so the site has one public address.
   // aubetter.org is connected in the Cloudflare dashboard (Workers & Pages → pediatric → Domains)
