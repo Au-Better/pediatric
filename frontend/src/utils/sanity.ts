@@ -88,6 +88,7 @@ export interface PageSummary {
     | "bellyPain"
     | "constipation"
     | "careOptions"
+    | "ebola"
     | "respiratoryCounter"
     | "teenPrivacy"
     | "chipFamilies"
