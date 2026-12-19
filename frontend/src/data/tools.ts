@@ -297,7 +297,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     medical: true,
     // The outbreak numbers are from CDC as of the day in data/ebola.ts (OUTBREAK.asOf).
     contentUpdated: "2026-12-19",
-    onToolsPage: false,
+    onToolsPage: true,
     citations: () =>
       EBOLA_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -378,6 +378,7 @@ export const TOOLS_PAGE_ORDER: ToolId[] = [
   "bellyPain",
   "constipation",
   "careOptions",
+  "ebola",
   "contraception",
   "teenPrivacy",
   "careersRoadmap",
