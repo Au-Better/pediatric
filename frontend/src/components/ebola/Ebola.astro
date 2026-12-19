@@ -16,6 +16,7 @@ const pages = await getPages();
 const hrefOf = (page: PageSummary | undefined): string | null =>
   page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
 const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
+const fluHref = hrefOf(pages.find((p) => p.tool === "fluSeason"));
 
 interface Props {
   /** The page's byline (utils/byline.ts), shown just before the sources. */
@@ -30,7 +31,7 @@ const { byline } = Astro.props;
   <div class="fig" id="eb-fig" aria-hidden="true">
     <div class="stage">
       <svg id="eb-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-        <!-- A parent and child stay on the left. Each scene is a group with the id eb-scene- and the name a step's data-scene uses: start, where, kids, spread, air, signs, travel, call, care, vaccine, baby, talk, all. A new drawing can replace any group; only the ids matter. -->
+        <!-- A parent and child stay on the left. Each scene is a group with the id eb-scene- and the name a step's data-scene uses: start, where, risk, spread, signs, worst, high, low, ages, baby, care, call, talk, all. A new drawing can replace any group; only the ids matter. -->
         <defs>
           <g id="eb-bed">
             <rect class="honl" x="160" y="172" width="14" height="86" rx="4"/>
@@ -62,15 +63,10 @@ const { byline } = Astro.props;
           <text class="sm" x="336" y="122" font-size="11">confirmed cases</text>
         </g>
 
-        <g id="eb-scene-kids" class="scene">
-          <text x="285" y="80" font-size="15">Children under 5</text>
-          <path class="ground" d="M196 236H374"/>
-          <rect class="bar" x="215" y="186" width="54" height="50" rx="4"/>
-          <rect class="bar d" x="300" y="141" width="54" height="95" rx="4"/>
-          <text x="242" y="178" font-size="18">10%</text>
-          <text x="327" y="133" font-size="18">19%</text>
-          <text class="sm" x="242" y="254" font-size="12">of cases</text>
-          <text class="sm" x="327" y="254" font-size="12">of deaths</text>
+        <g id="eb-scene-risk" class="scene">
+          <path class="honl" d="M280 70L340 92V150Q340 205 280 232Q220 205 220 150V92Z"/>
+          <path class="ln thick" d="M252 150L272 170L310 126"/>
+          <text class="sm" x="280" y="254" font-size="13">Very low risk in the US</text>
         </g>
 
         <g id="eb-scene-spread" class="scene">
@@ -85,16 +81,6 @@ const { byline } = Astro.props;
           <circle class="hon" cx="375" cy="181" r="5"/>
         </g>
 
-        <g id="eb-scene-air" class="scene">
-          <path class="wall" d="M232 70H328Q340 70 340 82V98Q340 110 328 110H292L282 122L280 110H232Q220 110 220 98V82Q220 70 232 70Z"/>
-          <text class="sm" x="280" y="95" font-size="12">Not through the air</text>
-          <circle class="hd" cx="210" cy="150" r="12"/>
-          <path class="ln" d="M210 162V210M210 210L198 258M210 210L224 256M210 176L196 198M210 176L226 196"/>
-          <circle class="hd" cx="350" cy="150" r="12"/>
-          <path class="ln" d="M350 162V210M350 210L338 258M350 210L362 258M350 176L336 198M350 176L366 196"/>
-          <path class="dash" d="M244 150Q280 138 316 150M244 172Q280 160 316 172"/>
-        </g>
-
         <g id="eb-scene-signs" class="scene">
           <rect class="wall" x="176" y="96" width="120" height="120" rx="10"/>
           <path class="hon" d="M186 96H286Q296 96 296 106V122H176V106Q176 96 186 96Z"/>
@@ -107,7 +93,22 @@ const { byline } = Astro.props;
           <path class="ln thin" d="M350 108H358M350 128H356M350 148H358M350 168H356M350 188H358"/>
         </g>
 
-        <g id="eb-scene-travel" class="scene">
+        <g id="eb-scene-worst" class="scene">
+          <rect class="wall" x="176" y="170" width="90" height="88"/>
+          <path class="roof" d="M166 174L221 132L276 174Z"/>
+          <rect class="honl" x="186" y="186" width="18" height="16" rx="3"/>
+          <rect class="honl" x="238" y="186" width="18" height="16" rx="3"/>
+          <rect class="honl" x="210" y="222" width="22" height="36" rx="3"/>
+          <rect class="wall" x="330" y="70" width="14" height="62" rx="7"/>
+          <rect class="hon" x="334" y="92" width="6" height="38" rx="3"/>
+          <circle class="hon" cx="337" cy="134" r="10"/>
+          <rect class="wall" x="296" y="160" width="76" height="74" rx="8"/>
+          <path class="hon" d="M304 160H364Q372 160 372 168V178H296V168Q296 160 304 160Z"/>
+          <text x="334" y="212" font-size="24">21</text>
+          <text class="sm" x="334" y="227" font-size="10">days</text>
+        </g>
+
+        <g id="eb-scene-high" class="scene">
           <path class="honl" d="M188 112L174 82H190L212 112Z"/>
           <path class="wall" d="M176 122Q176 110 192 110H318Q340 110 340 122Q340 134 318 134H192Q176 134 176 122Z"/>
           <path class="honl" d="M254 124L224 168H244L292 124Z"/>
@@ -116,10 +117,36 @@ const { byline } = Astro.props;
           <rect class="honl" x="260" y="116" width="10" height="8" rx="2"/>
           <rect class="honl" x="242" y="116" width="10" height="8" rx="2"/>
           <rect class="honl" x="224" y="116" width="10" height="8" rx="2"/>
-          <rect class="wall" x="286" y="170" width="84" height="80" rx="8"/>
-          <path class="hon" d="M294 170H362Q370 170 370 178V190H286V178Q286 170 294 170Z"/>
-          <text x="328" y="228" font-size="26">21</text>
-          <text class="sm" x="328" y="244" font-size="11">days</text>
+          <path class="hon" d="M340 160L384 240H296Z"/>
+          <text x="340" y="230" font-size="40">!</text>
+        </g>
+
+        <g id="eb-scene-low" class="scene">
+          <path class="honl" d="M188 112L174 82H190L212 112Z"/>
+          <path class="wall" d="M176 122Q176 110 192 110H318Q340 110 340 122Q340 134 318 134H192Q176 134 176 122Z"/>
+          <path class="honl" d="M254 124L224 168H244L292 124Z"/>
+          <rect class="honl" x="296" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="278" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="260" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="242" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="224" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="290" y="190" width="70" height="54" rx="8"/>
+          <path class="ln thin" d="M312 190V180H338V190M306 190V244M344 190V244"/>
+          <circle class="wall" cx="356" cy="164" r="16"/>
+          <path class="ln thin" d="M348 164L354 170L365 157"/>
+        </g>
+
+        <g id="eb-scene-ages" class="scene">
+          <path class="honl" d="M166 248Q186 230 212 242Q208 258 186 258Q166 258 166 248Z"/>
+          <circle class="hd" cx="170" cy="242" r="9"/>
+          <circle class="hd" cx="252" cy="206" r="10"/>
+          <path class="ln" d="M252 216V236M252 236L245 258M252 236L259 258M252 222L243 232M252 222L261 232"/>
+          <circle class="hd" cx="332" cy="140" r="13"/>
+          <path class="ln thin" d="M327 143Q332 147 337 143"/>
+          <path class="ln" d="M332 153V206M332 206L320 258M332 206L344 258M332 168L318 192M332 168L346 192"/>
+          <text class="sm" x="188" y="280" font-size="11">Under 1</text>
+          <text class="sm" x="252" y="280" font-size="11">1 to 4</text>
+          <text class="sm" x="332" y="280" font-size="11">5 to 17</text>
         </g>
 
         <g id="eb-scene-call" class="scene">
@@ -141,16 +168,6 @@ const { byline } = Astro.props;
           <path class="honl" d="M322 82H346V118Q334 128 322 118Z"/>
           <path class="hon" d="M334 136C338 142 337 146 334 146C331 146 330 142 334 136Z"/>
           <path class="ln thin" d="M334 124V132M334 150Q334 180 262 192"/>
-        </g>
-
-        <g id="eb-scene-vaccine" class="scene">
-          <path class="wall" d="M252 66H308Q320 66 320 78V98Q320 110 308 110H290L280 122L278 110H252Q240 110 240 98V78Q240 66 252 66Z"/>
-          <text x="280" y="99" font-size="28">?</text>
-          <rect class="wall" x="210" y="150" width="110" height="30" rx="6"/>
-          <rect class="hon" x="214" y="154" width="60" height="22" rx="3"/>
-          <path class="ln thin" d="M240 150V160M260 150V160M280 150V160M300 150V160"/>
-          <path class="ln" d="M320 165H352M352 148V182"/>
-          <path class="ln thin" d="M210 165H176"/>
         </g>
 
         <g id="eb-scene-baby" class="scene">
@@ -198,161 +215,197 @@ const { byline } = Astro.props;
     <div class="step" data-scene="start" data-name="What Ebola is">
       <div class="card">
         <span class="tag">Start here</span>
-        <h2>What's happening</h2>
-        <p>Ebola disease is caused by a small group of viruses found mainly in Africa south of the Sahara. It can be deadly.<Cites ids={["cdcAbout"]} /></p>
-        <p>Since May 2026, one of these viruses, called Bundibugyo virus, has been spreading in the Democratic Republic of the Congo (DRC).<Cites ids={["cdcSituation"]} /> On May 17, 2026, the World Health Organization (WHO) declared it a public health emergency of international concern.<Cites ids={["whoPheic"]} /></p>
-        <div class="flag tip"><strong>In the US:</strong> no cases from this outbreak have been found in the US, and the CDC rates the risk to the American public as low.<Cites ids={["cdcSituation"]} /></div>
+        <h2>What Ebola is</h2>
+        <p>Ebola is a rare but serious illness caused by a virus. It's found mainly in parts of Africa, and it can kill.<Cites ids={["cdcAbout"]} /></p>
+        <p>A large outbreak is happening now in the Democratic Republic of the Congo (DRC), a country in central Africa. It's caused by one type of Ebola virus, called Bundibugyo virus.<Cites ids={["cdcSituation"]} /></p>
+        <div class="flag tip"><strong>For most American families,</strong> the risk is very low. No one in the US has gotten Ebola from this outbreak.<Cites ids={["cdcSituation"]} /></div>
       </div>
     </div>
 
     <div class="step" data-scene="where" data-name="Where it is">
       <div class="card">
         <span class="tag">Where it is</span>
-        <h2>The second-largest Ebola outbreak on record</h2>
-        <p>As of {OUTBREAK.asOf}, there were {OUTBREAK.cases} confirmed cases and {OUTBREAK.deaths} deaths among them.<Cites ids={["cdcSituation"]} /> Almost all of them, {OUTBREAK.drcCases} cases, were in the DRC, most in Ituri and North Kivu provinces in the east.<Cites ids={["cdcSituation", "ecdc"]} /></p>
-        <p>A few cases reached other countries:<Cites ids={["cdcSituation", "ecdc"]} /></p>
-        <ul>
-          <li><strong>Uganda:</strong> 21 cases, the last one confirmed on June 21</li>
-          <li><strong>Kenya:</strong> 9 cases in Nairobi, with no spread in the community</li>
-          <li><strong>Nigeria:</strong> 1 case. Nigeria was declared free of Ebola on December 7.</li>
-          <li><strong>France:</strong> 1 case, a doctor back from humanitarian work</li>
-        </ul>
-        <p>It has spread faster than any Ebola outbreak before it. It passed 1,000 confirmed cases within 40 days, where the 2018 outbreak in the DRC took about 235.<Cites ids={["cdcSituation"]} /> The two earlier outbreaks of this virus, in Uganda in 2007 and the DRC in 2012, had 131 and 62 cases.<Cites ids={["rossow2026"]} /></p>
-        <p>In the DRC, about 430 to 470 new cases were confirmed each week from late November to mid-December, and the real number is likely higher than reported.<Cites ids={["ecdc"]} /></p>
+        <h2>A big outbreak, far away</h2>
+        <p>As of {OUTBREAK.asOf}, more than {OUTBREAK.cases} people had confirmed Ebola, and more than {OUTBREAK.deaths} of them had died. Almost all of them were in the DRC, most in two provinces in the east, Ituri and North Kivu.<Cites ids={["cdcSituation", "ecdc"]} /></p>
+        <p>It's the second-largest Ebola outbreak on record, and it's still growing.<Cites ids={["cdcSituation", "ecdc"]} /></p>
+        <p>A few people carried it to Uganda, Kenya, Nigeria and France. Outside the DRC, none of them are still sick, and no new cases have been found.<Cites ids={["cdcSituation", "ecdc"]} /></p>
       </div>
     </div>
 
-    <div class="step" data-scene="kids" data-name="Young children">
+    <div class="step" data-scene="risk" data-name="Your family's risk">
       <div class="card">
-        <span class="tag">Children</span>
-        <h2>Hardest on the youngest</h2>
-        <p>About half of the people with a confirmed case have died.<Cites ids={["cdcSituation"]} /></p>
-        <p>Young children have fared worst. Among confirmed cases reported through August 5, 2026 with full age records, children under 5 made up 10% of cases but 19% of deaths. About 62 of every 100 children under 5 died, against about 29 of every 100 adults.<Cites ids={["kalmus2026"]} /></p>
-        <p>Earlier outbreaks looked the same. In West Africa in 2014, deaths were highest in children 4 and under, and babies tended to get sick sooner after exposure than older children did.<Cites ids={["who2015"]} /> In Sierra Leone, children with Ebola who died did so quickly, a median of 3 days after they were admitted.<Cites ids={["fitzgerald2016"]} /></p>
+        <span class="tag">Your family's risk</span>
+        <h2>Very low in the US</h2>
+        <p>The CDC rates the risk to Americans as low. It thinks the chance of the outbreak reaching the US is very low, and that if one case did, it would be unlikely to spread here.<Cites ids={["cdcSituation"]} /></p>
+        <p>History backs that up. In 2014 to 2016, Ebola sickened more than 28,000 people in West Africa. In the US, 11 people were treated for it, and only 2 caught it here: nurses caring for a very sick patient. No one caught it out in the community.<Cites ids={["cdcHistory", "chung2015"]} /></p>
+        <p>For a sense of scale, flu killed 280 American children in the 2024 to 2025 season, and most of them weren't fully vaccinated.<Cites ids={["reinhart2025"]} /> For children in the US, flu is a far bigger threat than Ebola. {fluHref ? <>Ways to protect them are on <a href={fluHref}>Flu season</a>.</> : ""}</p>
       </div>
     </div>
 
     <div class="step" data-scene="spread" data-name="How it spreads">
       <div class="card">
         <span class="tag">How it spreads</span>
-        <h2>Through body fluids</h2>
-        <p>Ebola spreads through contact with the body fluids of a person who is sick with it or has died of it:<Cites ids={["cdcAbout"]} /></p>
-        <ul>
-          <li>Blood, vomit, stool, urine, saliva and sweat</li>
-          <li>Breast milk, semen, vaginal fluid and the fluid around a baby before birth</li>
-          <li>Clothes, bedding, needles and medical equipment those fluids have touched</li>
-          <li>The body of someone who died of Ebola, as when it's handled for a funeral or burial</li>
-        </ul>
-        <p>Rarely, people catch it from infected animals, such as bats, monkeys and apes, or from their blood or raw meat.<Cites ids={["cdcAbout"]} /></p>
-        <p>That puts the people caring for the sick at risk. In this outbreak, health workers have been infected, partly because of shortages of protective gear.<Cites ids={["cdcSituation"]} /></p>
+        <h2>Only through body fluids</h2>
+        <div class="pc">
+          <div class="watch">
+            <h3>You can get it from</h3>
+            <ul>
+              <li>Blood, vomit, stool, urine, spit, sweat, breast milk or semen of a person who is sick with Ebola or died of it<Cites ids={["cdcAbout"]} /></li>
+              <li>Things those fluids touched, like bedding, clothes and needles<Cites ids={["cdcAbout"]} /></li>
+              <li>Touching the body of someone who died of it, as at some funerals<Cites ids={["cdcAbout"]} /></li>
+              <li>Rarely, infected bats, monkeys or apes, or their raw meat<Cites ids={["cdcAbout"]} /></li>
+            </ul>
+          </div>
+          <div class="good">
+            <h3>You can't get it from</h3>
+            <ul>
+              <li>The air. It doesn't spread like a cold or flu.<Cites ids={["cdcAbout"]} /></li>
+              <li>Being near someone or passing them in public<Cites ids={["cdcAbout"]} /></li>
+              <li>A person who isn't sick yet. People spread it only once they have symptoms.<Cites ids={["cdcAbout"]} /></li>
+              <li>Someone just because of where they're from or where they've traveled<Cites ids={["cdcHd"]} /></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="step" data-scene="air" data-name="How it doesn't spread">
-      <div class="card">
-        <span class="tag">How it doesn't spread</span>
-        <h2>Not through the air</h2>
-        <p>Ebola doesn't spread through the air, so you can't catch it by being near someone or passing them in a public place. A person can spread it only once they have symptoms.<Cites ids={["cdcAbout"]} /></p>
-        <p>Where someone is from, or where they've traveled, doesn't make them a risk by itself. What matters is contact with the body fluids of a person who is sick.<Cites ids={["cdcHd", "cdcAbout"]} /></p>
-        <p>The CDC judges the chance of this outbreak spreading to the US as very low. If a case were found here, the CDC expects little spread, because of the public health system and infection control measures.<Cites ids={["cdcSituation", "richard2026"]} /></p>
-      </div>
-    </div>
-
-    <div class="step" data-scene="signs" data-name="Signs to know">
+    <div class="step" data-scene="signs" data-name="Signs">
       <div class="card">
         <span class="tag">Signs</span>
         <h2>What it looks like</h2>
-        <p>Symptoms start 2 to 21 days after contact with the virus, most often after 8 to 10 days.<Cites ids={["cdcSigns"]} /></p>
-        <p>First come fever, aches, a bad headache, weakness, a sore throat and not wanting to eat, which can look like malaria, flu or typhoid. After 4 or 5 days, vomiting, diarrhea, belly pain and unexplained bleeding can follow, along with chest pain, trouble breathing, confusion, red eyes, a rash, hiccups or seizures.<Cites ids={["cdcSigns"]} /></p>
-        <p>Bleeding doesn't always happen. Among 18 patients treated in Uganda this year, all had a fever and 3 had bleeding.<Cites ids={["mutegeki2026"]} /></p>
-        <p>In West Africa in 2014, most babies under 1 with Ebola had a fever (92%). Children reported pain less often than adults did, perhaps partly because young children can't describe it.<Cites ids={["who2015"]} /></p>
+        <p>Signs start 2 to 21 days after contact with the virus, usually after 8 to 10 days.<Cites ids={["cdcSigns"]} /></p>
+        <p>It starts like many illnesses: fever, aches, a bad headache, tiredness, a sore throat and not wanting to eat. A few days later come vomiting, diarrhea and belly pain, and sometimes bleeding that has no clear cause.<Cites ids={["cdcSigns"]} /></p>
+        <p>Bleeding often doesn't happen. Of 18 patients treated in Uganda in 2026, all had a fever but only 3 bled.<Cites ids={["mutegeki2026"]} /></p>
       </div>
     </div>
 
-    <div class="step" data-scene="travel" data-name="After travel">
+    <div class="step" data-scene="worst" data-name="The likeliest worst case">
+      <div class="card">
+        <span class="tag">The likeliest worst case</span>
+        <h2>What it would really look like here</h2>
+        <p>The worst case most likely to touch an American family is a traveler who gets sick after arriving in the US. That happened once, in Dallas in 2014.<Cites ids={["chevalier2014"]} /></p>
+        <ul>
+          <li>A man who had arrived from Liberia went to an emergency room with fever and belly pain, was sent home, and came back 3 days later. He died.<Cites ids={["chevalier2014"]} /></li>
+          <li>Two nurses who cared for him in the hospital caught it, even wearing protective gear. Both recovered.<Cites ids={["chung2015", "cdcHistory"]} /></li>
+          <li>Health workers watched 179 people who had been near him or the nurses for 21 days. All 179 were asked to limit where they went, and 7 were quarantined. No one else got Ebola.<Cites ids={["chung2015"]} /></li>
+        </ul>
+        <p>So if it happened near you, the likeliest effect on your family is a call from the health department, daily temperature checks and staying close to home for up to 21 days, and only if you'd been close to the sick person.<Cites ids={["chung2015"]} /></p>
+        <p>A more common worry is a child with a fever after a trip to Africa. That's far more likely to be something else, like malaria. About 2,000 people a year are diagnosed with malaria in the US, mostly after travel.<Cites ids={["cdcMalaria"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="high" data-name="Travel: high-risk places">
       <div class="card">
         <span class="tag">Travel</span>
-        <h2>If your family has traveled</h2>
-        <p>The US has rules for travelers who were in the DRC, Uganda or South Sudan in the last 21 days:<Cites ids={["cdcTravelers", "cdcSituation"]} /></p>
-        <ul>
-          <li>Anyone who was in the DRC can't board a flight to the US.</li>
-          <li>Travelers who aren't US citizens or nationals and were in Uganda or South Sudan can't enter the US. US citizens and nationals coming from there land at Washington Dulles, Atlanta or New York JFK for health screening.</li>
-          <li>Since the night of November 3, everyone on an international flight to the US signs a statement that they haven't been in the DRC in the last 21 days.</li>
+        <h2>Going to a high-risk place</h2>
+        <p>The CDC's travel advice for the DRC and Uganda:<Cites ids={["cdcSituation", "cdcNotice"]} /></p>
+        <ul class="sum">
+          <li><strong>Ituri and North Kivu (DRC):</strong> avoid all travel, unless it's for aid or emergency work.</li>
+          <li><strong>Haut-Uélé and Tshopo (DRC):</strong> think twice about trips that aren't essential.</li>
+          <li><strong>The rest of the DRC, and Uganda:</strong> take extra care.</li>
         </ul>
-        <p>For 21 days after leaving those countries, watch for a fever of 100.4°F (38°C) or higher, headache, body aches, a rash, weakness, a sore throat, diarrhea, vomiting, belly pain, or unexplained bleeding or bruising. Follow your health department's instructions, and tell them before any trip. The CDC asks travelers to stay in the US and avoid international and cruise travel during those 21 days.<Cites ids={["cdcTravelers"]} /></p>
+        <p>Coming home has rules. Anyone who was in the DRC in the last 21 days can't board a flight to the US, so plan to spend 21 days somewhere else first. US citizens coming from Uganda or South Sudan must land at Washington Dulles, Atlanta or New York JFK for screening, and other travelers from there can't enter.<Cites ids={["cdcTravelers", "cdcNotice"]} /></p>
+        <p>If you must go:<Cites ids={["cdcNotice"]} /></p>
+        <ul>
+          <li>Get travel insurance that covers medical evacuation.</li>
+          <li>Stay away from sick people, clinics and traditional healers, funerals and dead bodies.</li>
+          <li>Avoid bats, monkeys and wild animal meat, and caves and mines where bats live.</li>
+          <li>Watch everyone in your family for 21 days after you leave.</li>
+        </ul>
+        <p>There's no vaccine or proven medicine for this type of Ebola, so avoiding contact is the main protection.<Cites ids={["cdcNotice"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="low" data-name="Travel: everywhere else">
+      <div class="card">
+        <span class="tag">Travel</span>
+        <h2>Going anywhere else</h2>
+        <p>Kenya has the lowest level of Ebola travel notice: take your usual precautions. No other country has an Ebola travel notice.<Cites ids={["cdcSituation"]} /> Every passenger on an international flight to the US signs a statement that they haven't been in the DRC in the last 21 days.<Cites ids={["cdcSituation"]} /></p>
+        <p>Other illnesses are a bigger risk on most trips abroad:</p>
+        <ul>
+          <li><strong>Measles:</strong> babies 6 to 11 months old can get an early dose of the MMR vaccine before international travel. Older children, teens and adults who aren't protected need 2 doses, at least 28 days apart. Protection is best when both are done at least 2 weeks before you leave.<Cites ids={["cdcMeasles"]} /></li>
+          <li><strong>Malaria:</strong> the risk is highest in Africa south of the Sahara. Prevention can include bug spray, treated bed nets and medicine, which is best bought before you go.<Cites ids={["cdcMalaria"]} /></li>
+        </ul>
+        <p>A fever during travel, or in the year after, can be malaria. See a doctor right away and say where you've been.<Cites ids={["cdcMalaria"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="ages" data-name="By age">
+      <div class="card">
+        <span class="tag">By age</span>
+        <h2>What it means for your kids</h2>
+        <p>These differences matter only if a child is exposed. In the US, that's very unlikely.<Cites ids={["cdcSituation"]} /></p>
+        <ul class="sum">
+          <li><strong>Babies under 1:</strong> they get sick sooner after exposure than older children.<Cites ids={["who2015"]} /> The one licensed Ebola vaccine isn't approved below 12 months, and it isn't proven against this virus anyway.<Cites ids={["whoVaccines"]} /> Most in West Africa had a fever.<Cites ids={["who2015"]} /></li>
+          <li><strong>Toddlers and preschoolers (1 to 4):</strong> the hardest hit. In this outbreak, children under 5 were 10% of cases but 19% of deaths. About 62 of every 100 died, against about 29 of every 100 adults.<Cites ids={["kalmus2026"]} /> They can't always tell you what hurts, so fever may be the first sign you notice.<Cites ids={["who2015"]} /></li>
+          <li><strong>School-age children and teens:</strong> in West Africa, children 10 to 15 had the lowest death rate of any age group.<Cites ids={["who2015"]} /> Teens can describe how they feel, so ask. Mission or volunteer trips to Ituri or North Kivu fall under the CDC's advice to avoid all travel.<Cites ids={["cdcNotice"]} /></li>
+        </ul>
+        <p>Children in the US don't need an Ebola vaccine. The CDC recommends the licensed vaccine only for adults 18 and older who could be exposed to the virus.<Cites ids={["cdcAbout"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="baby" data-name="Breastfeeding">
+      <div class="card">
+        <span class="tag">Breastfeeding</span>
+        <h2>Keep breastfeeding</h2>
+        <p>For almost every mother in the US, nothing changes. The advice to stop applies only to a mother who has Ebola, may have it, or recently had it.<Cites ids={["cdcBreastfeeding"]} /></p>
+        <p>If a mother has or may have Ebola:<Cites ids={["whoBreastfeeding", "cdcBreastfeeding"]} /></p>
+        <ul>
+          <li>She stops breastfeeding right away and gets tested.</li>
+          <li>Her baby is fed formula and watched for 21 days.</li>
+          <li>She can pump to stay comfortable, but the milk is thrown away safely.</li>
+          <li>She starts again only after two tests of her milk, 24 hours apart, show no virus.</li>
+        </ul>
+        <p>A woman who gets pregnant after recovering can breastfeed.<Cites ids={["cdcBreastfeeding"]} /> Ebola during pregnancy raises the risk of miscarriage and early labor.<Cites ids={["whoBreastfeeding"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="care" data-name="Treatment and vaccines">
+      <div class="card">
+        <span class="tag">Treatment and vaccines</span>
+        <h2>No proven medicine yet</h2>
+        <p>No medicine or vaccine is approved for this type of Ebola.<Cites ids={["whoPartners", "whoVaccines"]} /> Good care early on, like fluids and medicines for symptoms, improves the chance of surviving.<Cites ids={["cdcNotice", "cdcAbout"]} /></p>
+        <p>Studies in the DRC are testing two medicines, an antibody called MBP134 and the antiviral remdesivir, in patients of any age.<Cites ids={["whoPartners"]} /> Another study is testing vaccines, including Ervebo, which protects against a different type of Ebola. The WHO advises using it against this virus only in studies, because it's not known whether it works.<Cites ids={["whoVaccines", "whoErvebo"]} /></p>
       </div>
     </div>
 
     <div class="step" data-scene="call" data-name="If your child gets sick">
       <div class="card">
-        <span class="tag">If your child gets sick</span>
-        <h2>Call before you go</h2>
-        <p>If your child gets sick within 21 days of being in one of those countries:<Cites ids={["cdcTravelers"]} /></p>
+        <span class="tag">If your child gets sick after travel</span>
+        <h2>Call before you go in</h2>
+        <p>If your child gets sick within 21 days of being in the DRC, Uganda or South Sudan:<Cites ids={["cdcTravelers"]} /></p>
         <ul>
-          <li>Keep your child in a room away from others, with their own bathroom if you can.</li>
-          <li>Call your local health department. Tell them where your child traveled and what symptoms they have, and follow their advice.</li>
+          <li>Keep your child away from others, with their own bathroom if you can.</li>
+          <li>Call your local health department. Say where your child traveled and what symptoms they have.</li>
           <li>Call ahead before going to a clinic or emergency room, so they can get ready.</li>
-          <li>If your child needs urgent care and you can't reach the health department, call a doctor. If you can't reach one, call 911 and describe the symptoms and the travel.</li>
+          <li>If you can't reach anyone and need help fast, call 911 and tell them about the travel.</li>
         </ul>
-        <p>Don't put off care. Doctors decide about Ebola testing from your child's symptoms and what they were exposed to, not from travel alone, and treating a child who wasn't exposed as an Ebola case can delay care for common travel illnesses like malaria or typhoid.<Cites ids={["cdcHd"]} /></p>
+        <p>Don't put off care. Doctors decide about Ebola testing from your child's symptoms and what they were exposed to, not from travel alone. A sick child still needs to be checked for common illnesses like malaria or typhoid.<Cites ids={["cdcHd"]} /></p>
         <div class="flag"><strong>Emergency?</strong> Call 911 and tell them where your child has traveled.<Cites ids={["cdcTravelers"]} /></div>
         <p>For a sick child who hasn't traveled, see {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
       </div>
     </div>
 
-    <div class="step" data-scene="care" data-name="Treatment">
-      <div class="card">
-        <span class="tag">Treatment</span>
-        <h2>Care that keeps the body going</h2>
-        <p>No treatment is approved for Bundibugyo virus.<Cites ids={["whoPartners"]} /> Care supports the body while it fights the virus: fluids and salts, medicines for blood pressure, vomiting, diarrhea, fever and pain, and treatment of other infections.<Cites ids={["cdcAbout"]} /></p>
-        <p>Early care may matter. In Uganda this year, 18 of 20 people with a confirmed case recovered. The doctors there thought patients coming in promptly may be part of why. Everyone treated in their unit also got the antiviral remdesivir, so it's hard to know what helped.<Cites ids={["mutegeki2026"]} /></p>
-        <p>Since July 2, 2026, a trial in the DRC has been testing an antibody treatment called MBP134 and the antiviral remdesivir, alone and together, in patients of any age.<Cites ids={["whoPartners"]} /></p>
-        <p>For a different Ebola virus, the Zaire species, two antibody treatments are approved in the US, Inmazeb and Ebanga.<Cites ids={["cdcAbout"]} /> In a 2018 to 2019 trial against that virus in the DRC, two antibody treatments cut the share of patients who died within 28 days from about 1 in 2 to about 1 in 3, compared with an older antibody treatment.<Cites ids={["mulangu2019"]} /></p>
-      </div>
-    </div>
-
-    <div class="step" data-scene="vaccine" data-name="Vaccines">
-      <div class="card">
-        <span class="tag">Vaccines</span>
-        <h2>No vaccine yet for this virus</h2>
-        <p>There's no licensed vaccine for Bundibugyo virus.<Cites ids={["whoVaccines"]} /></p>
-        <p>The one licensed Ebola vaccine, Ervebo, is for the Zaire species, for ages 12 months and up.<Cites ids={["whoVaccines"]} /> In a large trial in Guinea in 2015, none of the people vaccinated right away got Ebola from 10 days after vaccination on.<Cites ids={["henao2017"]} /></p>
-        <p>Whether it protects against Bundibugyo virus isn't known. The antibodies it makes work less well against this virus, and some vaccinated people have been infected, so the WHO advises using it against this virus only in research studies.<Cites ids={["whoErvebo"]} /> A trial in the DRC that began in October 2026 is testing Ervebo, and two newer vaccines, one from the University of Oxford and the Serum Institute of India and one from Moderna, were chosen to join it.<Cites ids={["whoVaccines"]} /></p>
-        <p>In the US, the CDC recommends Ervebo only for adults 18 and older who could be exposed to the virus.<Cites ids={["cdcAbout"]} /></p>
-      </div>
-    </div>
-
-    <div class="step" data-scene="baby" data-name="Babies and survivors">
-      <div class="card">
-        <span class="tag">Babies and survivors</span>
-        <h2>Breastfeeding and recovery</h2>
-        <p>A mother who has Ebola, or may have it, shouldn't breastfeed. A mother who recently recovered shouldn't either, because no one knows when the virus leaves breast milk. She can pump and have her milk tested. A woman who gets pregnant after recovering can breastfeed.<Cites ids={["cdcBreastfeeding"]} /></p>
-        <p>The virus can stay in semen long after recovery. In Sierra Leone, its genetic material was found in some survivors up to 16 to 18 months after they left treatment.<Cites ids={["deen2017"]} /> The CDC advises avoiding a survivor's semen until tests show the virus is gone.<Cites ids={["cdcAbout"]} /></p>
-        <p>Survivors can have lasting problems, such as tiredness, joint and muscle pain, eye and vision problems, hearing problems, memory loss, depression and anxiety.<Cites ids={["cdcSigns"]} /></p>
-      </div>
-    </div>
-
-    <div class="step" data-scene="talk" data-name="Talking with your child">
+    <div class="step" data-scene="talk" data-name="If your child is worried">
       <div class="card">
         <span class="tag">If your child is worried</span>
         <h2>Talking about it</h2>
         <p>The American Academy of Pediatrics suggests:<Cites ids={["aapNews"]} /></p>
         <ul>
-          <li>Start by asking what your child has heard, what questions they have and how they feel.</li>
-          <li>Keep young children away from news and videos that replay frightening images.</li>
-          <li>Give young children simple, accurate answers, clear enough that they aren't left confused.</li>
-          <li>With older children and teens, explain how far away it is and that people are working to stop it.</li>
-          <li>Let them know it's okay to be bothered by it, and that your family supports each other.</li>
+          <li>Ask what your child has heard and how they feel.</li>
+          <li>Keep young children away from frightening news and videos.</li>
+          <li>Give young children simple, true answers.</li>
+          <li>Tell older children how far away it is, and that people are working to stop it.</li>
         </ul>
-        <p>Facts that can help: there are no cases from this outbreak in the US, Ebola doesn't spread through the air, and a person can't spread it before they're sick.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
+        <p>Facts that help: no one in the US has gotten Ebola from this outbreak, and it doesn't spread through the air.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
       </div>
     </div>
 
     <div class="step" data-scene="all" data-name="Bottom line">
       <div class="card bl">
         <span class="tag">In short</span>
-        <p class="lead"><strong>Bottom line:</strong> Ebola is spreading fast in the DRC, but the risk to children in the US is low. It spreads through the body fluids of someone who is sick with it or has died of it, not through the air.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
-        <p>If your child was in the DRC, Uganda or South Sudan in the last 21 days and gets a fever, keep them apart from others and call your health department, or your doctor, before going in.<Cites ids={["cdcTravelers"]} /></p>
+        <p class="lead"><strong>Bottom line:</strong> Ebola is spreading in the DRC, but the risk to families in the US is very low. It spreads only through the body fluids of someone who is sick with it, not through the air.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
+        <p>Avoid travel to the outbreak areas. If your child gets a fever within 21 days of being there, keep them apart from others and call your health department before going in.<Cites ids={["cdcNotice", "cdcTravelers"]} /></p>
         <p class="asof">Outbreak numbers on this page are from the CDC as of {OUTBREAK.asOf}, and they change every week.<Cites ids={["cdcSituation"]} /></p>
       </div>
     </div>

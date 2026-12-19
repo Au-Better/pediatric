@@ -62,7 +62,7 @@
 .eb .card.go { background: var(--red-t); }
 .eb .card.go h2 { color: var(--red); }
 .eb .card.go li::marker { color: var(--red); }
-/* Two side-by-side panels (for example, what spreads it and what doesn't). */
+/* Two panels: how Ebola spreads ("watch") and how it doesn't ("good"). */
 .eb .pc { display: grid; gap: 12px; margin-top: 14px; }
 .eb .pc > div { border-radius: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem); padding: 12px 14px 8px; font-size: 16px; }
 .eb .pc .good { background: var(--hon-l); }
@@ -101,8 +101,7 @@
 #eb-art .scene.on { opacity: 1; transform: none; }
 #eb-art .virus { fill: none; stroke: var(--hon); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
 #eb-art .virus-o { fill: none; stroke: #a8771b; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
-#eb-art .bar { fill: var(--hon); stroke: #a8771b; stroke-width: 2; }
-#eb-art .bar.d { fill: var(--fill); stroke: var(--fill); }
+#eb-art .thick { stroke-width: 7; }
 #eb-art text.sm { font-weight: 700; }
 #eb-art .beacon { animation: eb-blink 1.2s ease-in-out infinite; }
 @keyframes eb-blink { 50% { opacity: 0.25; } }

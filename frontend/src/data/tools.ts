@@ -291,7 +291,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Ebola",
     description:
-      "Ebola for families in the US: the 2026 Bundibugyo virus outbreak in the Democratic Republic of the Congo and how big it is, why young children fare worst, how Ebola spreads and doesn't, the signs, US travel rules and what to do if a child gets sick after travel, treatment and vaccine trials, breastfeeding, and talking with children about it, shown with stick-figure drawings that follow along as you scroll, with sources.",
+      "Ebola for families in the US, in plain words: the 2026 outbreak in the Democratic Republic of the Congo, the real (very low) risk to American families, how Ebola spreads and doesn't, the signs, the likeliest worst case here, travel to high-risk and low-risk places, what it means for babies, young children and teens, breastfeeding, treatment and vaccine studies, and what to do if a child gets sick after travel, shown with stick-figure drawings that follow along as you scroll, with sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
