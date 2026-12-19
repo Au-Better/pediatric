@@ -1,0 +1,435 @@
+---
+// The Ebola page for families, a scrolling page built like "Where to take your child"
+// (components/care/CareOptions.astro) and shown on the Studio page whose "Interactive tool" is
+// "Ebola". The title and intro come from the Studio. Below them a stick-figure drawing stays
+// pinned (beside the text on a computer, above it on a phone) while the reader scrolls; each step's
+// data-scene names the scene drawn beside it (the group #eb-scene-NAME in the svg). Sources are in
+// data/ebola.ts and are numbered in the order listed there; the outbreak totals come from OUTBREAK
+// in the same file. Links to other pages are found by their Studio page, so they follow a page if
+// it moves; a link to a page that isn't live is left as plain text.
+import Cites from "./Cites.astro";
+import { OUTBREAK, SOURCES } from "../../data/ebola";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+---
+
+<div class="eb mx-auto max-w-6xl px-5 pb-16" data-ebola>
+  <p class="eb-cue">Scroll down to follow along.</p>
+  <div class="eb-story">
+  <div class="fig" id="eb-fig" aria-hidden="true">
+    <div class="stage">
+      <svg id="eb-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+        <!-- A parent and child stay on the left. Each scene is a group with the id eb-scene- and the name a step's data-scene uses: start, where, kids, spread, air, signs, travel, call, care, vaccine, baby, talk, all. A new drawing can replace any group; only the ids matter. -->
+        <defs>
+          <g id="eb-bed">
+            <rect class="honl" x="160" y="172" width="14" height="86" rx="4"/>
+            <rect class="wall" x="170" y="200" width="150" height="24" rx="6"/>
+            <path class="ln thin" d="M178 224V258M312 224V258"/>
+            <rect class="wall" x="178" y="186" width="34" height="16" rx="7"/>
+            <circle class="hd" cx="196" cy="184" r="13"/>
+            <path class="ln thin" d="M191 188Q196 185 201 188"/>
+            <path class="honl" d="M208 202C232 184 292 184 318 202Z"/>
+          </g>
+        </defs>
+
+        <path class="ground" d="M10 260H390"/>
+
+        <g id="eb-scene-start" class="scene">
+          <circle class="wall" cx="280" cy="140" r="78"/>
+          <path class="honl" d="M330 190L342 178L388 228L376 240Z"/>
+          <path class="virus-o" d="M232 184C228 152 252 150 262 132C274 112 266 96 286 88C306 80 328 92 324 114C321 130 302 134 296 120"/>
+          <path class="virus" d="M232 184C228 152 252 150 262 132C274 112 266 96 286 88C306 80 328 92 324 114C321 130 302 134 296 120"/>
+          <text x="250" y="254" font-size="14">Ebola virus</text>
+        </g>
+
+        <g id="eb-scene-where" class="scene">
+          <path class="roof" d="M160 230Q170 192 210 198Q240 162 280 184Q320 172 340 202Q380 210 372 240Q330 256 280 250Q220 262 180 252Q156 248 160 230Z"/>
+          <path class="hon" d="M232 210C214 188 206 174 206 160A26 26 0 0 1 258 160C258 174 250 188 232 210Z"/>
+          <circle class="wall" cx="232" cy="160" r="9"/>
+          <rect class="wall" x="282" y="70" width="108" height="66" rx="10"/>
+          <text x="336" y="100" font-size="21">{OUTBREAK.cases}</text>
+          <text class="sm" x="336" y="122" font-size="11">confirmed cases</text>
+        </g>
+
+        <g id="eb-scene-kids" class="scene">
+          <text x="285" y="80" font-size="15">Children under 5</text>
+          <path class="ground" d="M196 236H374"/>
+          <rect class="bar" x="215" y="186" width="54" height="50" rx="4"/>
+          <rect class="bar d" x="300" y="141" width="54" height="95" rx="4"/>
+          <text x="242" y="178" font-size="18">10%</text>
+          <text x="327" y="133" font-size="18">19%</text>
+          <text class="sm" x="242" y="254" font-size="12">of cases</text>
+          <text class="sm" x="327" y="254" font-size="12">of deaths</text>
+        </g>
+
+        <g id="eb-scene-spread" class="scene">
+          <use href="#eb-bed"/>
+          <path class="honl" d="M236 148C246 160 244 168 236 168C228 168 226 160 236 148Z"/>
+          <path class="honl" d="M258 130C268 142 266 150 258 150C250 150 248 142 258 130Z"/>
+          <path class="honl" d="M280 148C290 160 288 168 280 168C272 168 270 160 280 148Z"/>
+          <circle class="hd" cx="354" cy="132" r="13"/>
+          <path class="ln thin" d="M349 136Q354 140 359 136"/>
+          <path class="ln" d="M354 145V200M354 200L342 258M354 200L366 258M354 160L332 178M354 160L374 180"/>
+          <circle class="hon" cx="330" cy="179" r="5"/>
+          <circle class="hon" cx="375" cy="181" r="5"/>
+        </g>
+
+        <g id="eb-scene-air" class="scene">
+          <path class="wall" d="M232 70H328Q340 70 340 82V98Q340 110 328 110H292L282 122L280 110H232Q220 110 220 98V82Q220 70 232 70Z"/>
+          <text class="sm" x="280" y="95" font-size="12">Not through the air</text>
+          <circle class="hd" cx="210" cy="150" r="12"/>
+          <path class="ln" d="M210 162V210M210 210L198 258M210 210L224 256M210 176L196 198M210 176L226 196"/>
+          <circle class="hd" cx="350" cy="150" r="12"/>
+          <path class="ln" d="M350 162V210M350 210L338 258M350 210L362 258M350 176L336 198M350 176L366 196"/>
+          <path class="dash" d="M244 150Q280 138 316 150M244 172Q280 160 316 172"/>
+        </g>
+
+        <g id="eb-scene-signs" class="scene">
+          <rect class="wall" x="176" y="96" width="120" height="120" rx="10"/>
+          <path class="hon" d="M186 96H286Q296 96 296 106V122H176V106Q176 96 186 96Z"/>
+          <path class="ln thin" d="M200 88V104M272 88V104"/>
+          <text x="236" y="170" font-size="28">2–21</text>
+          <text class="sm" x="236" y="196" font-size="14">days</text>
+          <rect class="wall" x="330" y="90" width="20" height="124" rx="10"/>
+          <rect class="hon" x="336" y="130" width="8" height="88" rx="4"/>
+          <circle class="hon" cx="340" cy="222" r="16"/>
+          <path class="ln thin" d="M350 108H358M350 128H356M350 148H358M350 168H356M350 188H358"/>
+        </g>
+
+        <g id="eb-scene-travel" class="scene">
+          <path class="honl" d="M188 112L174 82H190L212 112Z"/>
+          <path class="wall" d="M176 122Q176 110 192 110H318Q340 110 340 122Q340 134 318 134H192Q176 134 176 122Z"/>
+          <path class="honl" d="M254 124L224 168H244L292 124Z"/>
+          <rect class="honl" x="296" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="278" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="260" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="242" y="116" width="10" height="8" rx="2"/>
+          <rect class="honl" x="224" y="116" width="10" height="8" rx="2"/>
+          <rect class="wall" x="286" y="170" width="84" height="80" rx="8"/>
+          <path class="hon" d="M294 170H362Q370 170 370 178V190H286V178Q286 170 294 170Z"/>
+          <text x="328" y="228" font-size="26">21</text>
+          <text class="sm" x="328" y="244" font-size="11">days</text>
+        </g>
+
+        <g id="eb-scene-call" class="scene">
+          <rect class="wall" x="200" y="96" width="78" height="150" rx="14"/>
+          <rect class="honl" x="210" y="114" width="58" height="104" rx="6"/>
+          <path class="ln thin" d="M230 105H248"/>
+          <circle class="hd" cx="239" cy="150" r="14"/>
+          <path class="ln thin" d="M233 153Q239 159 245 153"/>
+          <path class="ln" d="M217 204Q239 170 261 204"/>
+          <path class="ln thin" d="M292 142Q302 158 292 174M304 134Q318 158 304 182"/>
+          <path class="wall" d="M312 66H376Q388 66 388 78V94Q388 106 376 106H340L330 118L330 106H312Q300 106 300 94V78Q300 66 312 66Z"/>
+          <text class="sm" x="344" y="91" font-size="12">Call first</text>
+        </g>
+
+        <g id="eb-scene-care" class="scene">
+          <use href="#eb-bed"/>
+          <path class="ln" d="M346 76V258M330 258H362"/>
+          <path class="ln thin" d="M334 82H346"/>
+          <path class="honl" d="M322 82H346V118Q334 128 322 118Z"/>
+          <path class="hon" d="M334 136C338 142 337 146 334 146C331 146 330 142 334 136Z"/>
+          <path class="ln thin" d="M334 124V132M334 150Q334 180 262 192"/>
+        </g>
+
+        <g id="eb-scene-vaccine" class="scene">
+          <path class="wall" d="M252 66H308Q320 66 320 78V98Q320 110 308 110H290L280 122L278 110H252Q240 110 240 98V78Q240 66 252 66Z"/>
+          <text x="280" y="99" font-size="28">?</text>
+          <rect class="wall" x="210" y="150" width="110" height="30" rx="6"/>
+          <rect class="hon" x="214" y="154" width="60" height="22" rx="3"/>
+          <path class="ln thin" d="M240 150V160M260 150V160M280 150V160M300 150V160"/>
+          <path class="ln" d="M320 165H352M352 148V182"/>
+          <path class="ln thin" d="M210 165H176"/>
+        </g>
+
+        <g id="eb-scene-baby" class="scene">
+          <circle class="hd" cx="300" cy="120" r="14"/>
+          <path class="ln thin" d="M294 123Q300 129 306 123"/>
+          <path class="ln" d="M300 134V200M300 200L286 258M300 200L314 258M300 150L276 172L300 178"/>
+          <path class="honl" d="M264 170Q284 158 306 172Q298 190 276 186Q262 182 264 170Z"/>
+          <circle class="hd" cx="270" cy="162" r="9"/>
+          <rect class="wall" x="350" y="176" width="24" height="50" rx="8"/>
+          <path class="hon" d="M355 176Q362 156 369 176Z"/>
+          <rect class="honl" x="353" y="198" width="18" height="25" rx="5"/>
+        </g>
+
+        <g id="eb-scene-talk" class="scene">
+          <path class="wall" d="M156 66H286Q298 66 298 78V108Q298 120 286 120H178L110 142L156 120Q144 120 144 108V78Q144 66 156 66Z"/>
+          <text class="sm" x="221" y="90" font-size="13">What have you</text>
+          <text class="sm" x="221" y="108" font-size="13">heard about it?</text>
+          <path class="wall" d="M146 152H206Q216 152 216 162V176Q216 186 206 186H160L118 198L142 186Q136 186 136 176V162Q136 152 146 152Z"/>
+          <path class="hon" d="M176 182C168 176 163 171 167 166C170 162 175 164 176 167C177 164 182 162 185 166C189 171 184 176 176 182Z"/>
+        </g>
+
+        <g id="eb-scene-all" class="scene">
+          <rect class="wall" x="215" y="152" width="150" height="106"/>
+          <path class="roof" d="M203 158L290 96L377 158Z"/>
+          <rect class="honl" x="230" y="170" width="30" height="26" rx="3"/>
+          <rect class="honl" x="320" y="170" width="30" height="26" rx="3"/>
+          <rect class="honl" x="275" y="206" width="30" height="52" rx="3"/>
+          <path class="hon" d="M290 192C280 184 274 178 279 172C283 167 289 170 290 174C291 170 297 167 301 172C306 178 300 184 290 192Z"/>
+        </g>
+
+        <g id="eb-family">
+          <circle class="hd" cx="62" cy="148" r="14"/>
+          <path class="ln thin" d="M56 151Q62 157 68 151"/>
+          <path class="ln" d="M62 162V214M62 214L48 258M62 214L76 258M62 176L44 204M62 176L88 202"/>
+          <circle class="hd" cx="100" cy="194" r="10"/>
+          <path class="ln thin" d="M96 196Q100 200 104 196"/>
+          <path class="ln" d="M100 204V234M100 234L91 258M100 234L109 258M100 212L88 202M100 212L112 226"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cap"><span id="eb-cap"><b>Ebola</b></span><span class="dots" id="eb-dots"></span></div>
+  </div>
+
+  <div class="steps" id="eb-steps">
+    <div class="step" data-scene="start" data-name="What Ebola is">
+      <div class="card">
+        <span class="tag">Start here</span>
+        <h2>What's happening</h2>
+        <p>Ebola disease is caused by a small group of viruses found mainly in Africa south of the Sahara. It can be deadly.<Cites ids={["cdcAbout"]} /></p>
+        <p>Since May 2026, one of these viruses, called Bundibugyo virus, has been spreading in the Democratic Republic of the Congo (DRC).<Cites ids={["cdcSituation"]} /> On May 17, 2026, the World Health Organization (WHO) declared it a public health emergency of international concern.<Cites ids={["whoPheic"]} /></p>
+        <div class="flag tip"><strong>In the US:</strong> no cases from this outbreak have been found in the US, and the CDC rates the risk to the American public as low.<Cites ids={["cdcSituation"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="where" data-name="Where it is">
+      <div class="card">
+        <span class="tag">Where it is</span>
+        <h2>The second-largest Ebola outbreak on record</h2>
+        <p>As of {OUTBREAK.asOf}, there were {OUTBREAK.cases} confirmed cases and {OUTBREAK.deaths} deaths among them.<Cites ids={["cdcSituation"]} /> Almost all of them, {OUTBREAK.drcCases} cases, were in the DRC, most in Ituri and North Kivu provinces in the east.<Cites ids={["cdcSituation", "ecdc"]} /></p>
+        <p>A few cases reached other countries:<Cites ids={["cdcSituation", "ecdc"]} /></p>
+        <ul>
+          <li><strong>Uganda:</strong> 21 cases, the last one confirmed on June 21</li>
+          <li><strong>Kenya:</strong> 9 cases in Nairobi, with no spread in the community</li>
+          <li><strong>Nigeria:</strong> 1 case. Nigeria was declared free of Ebola on December 7.</li>
+          <li><strong>France:</strong> 1 case, a doctor back from humanitarian work</li>
+        </ul>
+        <p>It has spread faster than any Ebola outbreak before it. It passed 1,000 confirmed cases within 40 days, where the 2018 outbreak in the DRC took about 235.<Cites ids={["cdcSituation"]} /> The two earlier outbreaks of this virus, in Uganda in 2007 and the DRC in 2012, had 131 and 62 cases.<Cites ids={["rossow2026"]} /></p>
+        <p>In the DRC, about 430 to 470 new cases were confirmed each week from late November to mid-December, and the real number is likely higher than reported.<Cites ids={["ecdc"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="kids" data-name="Young children">
+      <div class="card">
+        <span class="tag">Children</span>
+        <h2>Hardest on the youngest</h2>
+        <p>About half of the people with a confirmed case have died.<Cites ids={["cdcSituation"]} /></p>
+        <p>Young children have fared worst. Among confirmed cases reported through August 5, 2026 with full age records, children under 5 made up 10% of cases but 19% of deaths. About 62 of every 100 children under 5 died, against about 29 of every 100 adults.<Cites ids={["kalmus2026"]} /></p>
+        <p>Earlier outbreaks looked the same. In West Africa in 2014, deaths were highest in children 4 and under, and babies tended to get sick sooner after exposure than older children did.<Cites ids={["who2015"]} /> In Sierra Leone, children with Ebola who died did so quickly, a median of 3 days after they were admitted.<Cites ids={["fitzgerald2016"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="spread" data-name="How it spreads">
+      <div class="card">
+        <span class="tag">How it spreads</span>
+        <h2>Through body fluids</h2>
+        <p>Ebola spreads through contact with the body fluids of a person who is sick with it or has died of it:<Cites ids={["cdcAbout"]} /></p>
+        <ul>
+          <li>Blood, vomit, stool, urine, saliva and sweat</li>
+          <li>Breast milk, semen, vaginal fluid and the fluid around a baby before birth</li>
+          <li>Clothes, bedding, needles and medical equipment those fluids have touched</li>
+          <li>The body of someone who died of Ebola, as when it's handled for a funeral or burial</li>
+        </ul>
+        <p>Rarely, people catch it from infected animals, such as bats, monkeys and apes, or from their blood or raw meat.<Cites ids={["cdcAbout"]} /></p>
+        <p>That puts the people caring for the sick at risk. In this outbreak, health workers have been infected, partly because of shortages of protective gear.<Cites ids={["cdcSituation"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="air" data-name="How it doesn't spread">
+      <div class="card">
+        <span class="tag">How it doesn't spread</span>
+        <h2>Not through the air</h2>
+        <p>Ebola doesn't spread through the air, so you can't catch it by being near someone or passing them in a public place. A person can spread it only once they have symptoms.<Cites ids={["cdcAbout"]} /></p>
+        <p>Where someone is from, or where they've traveled, doesn't make them a risk by itself. What matters is contact with the body fluids of a person who is sick.<Cites ids={["cdcHd", "cdcAbout"]} /></p>
+        <p>The CDC judges the chance of this outbreak spreading to the US as very low. If a case were found here, the CDC expects little spread, because of the public health system and infection control measures.<Cites ids={["cdcSituation", "richard2026"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="signs" data-name="Signs to know">
+      <div class="card">
+        <span class="tag">Signs</span>
+        <h2>What it looks like</h2>
+        <p>Symptoms start 2 to 21 days after contact with the virus, most often after 8 to 10 days.<Cites ids={["cdcSigns"]} /></p>
+        <p>First come fever, aches, a bad headache, weakness, a sore throat and not wanting to eat, which can look like malaria, flu or typhoid. After 4 or 5 days, vomiting, diarrhea, belly pain and unexplained bleeding can follow, along with chest pain, trouble breathing, confusion, red eyes, a rash, hiccups or seizures.<Cites ids={["cdcSigns"]} /></p>
+        <p>Bleeding doesn't always happen. Among 18 patients treated in Uganda this year, all had a fever and 3 had bleeding.<Cites ids={["mutegeki2026"]} /></p>
+        <p>In West Africa in 2014, most babies under 1 with Ebola had a fever (92%). Children reported pain less often than adults did, perhaps partly because young children can't describe it.<Cites ids={["who2015"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="travel" data-name="After travel">
+      <div class="card">
+        <span class="tag">Travel</span>
+        <h2>If your family has traveled</h2>
+        <p>The US has rules for travelers who were in the DRC, Uganda or South Sudan in the last 21 days:<Cites ids={["cdcTravelers", "cdcSituation"]} /></p>
+        <ul>
+          <li>Anyone who was in the DRC can't board a flight to the US.</li>
+          <li>Travelers who aren't US citizens or nationals and were in Uganda or South Sudan can't enter the US. US citizens and nationals coming from there land at Washington Dulles, Atlanta or New York JFK for health screening.</li>
+          <li>Since the night of November 3, everyone on an international flight to the US signs a statement that they haven't been in the DRC in the last 21 days.</li>
+        </ul>
+        <p>For 21 days after leaving those countries, watch for a fever of 100.4°F (38°C) or higher, headache, body aches, a rash, weakness, a sore throat, diarrhea, vomiting, belly pain, or unexplained bleeding or bruising. Follow your health department's instructions, and tell them before any trip. The CDC asks travelers to stay in the US and avoid international and cruise travel during those 21 days.<Cites ids={["cdcTravelers"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="call" data-name="If your child gets sick">
+      <div class="card">
+        <span class="tag">If your child gets sick</span>
+        <h2>Call before you go</h2>
+        <p>If your child gets sick within 21 days of being in one of those countries:<Cites ids={["cdcTravelers"]} /></p>
+        <ul>
+          <li>Keep your child in a room away from others, with their own bathroom if you can.</li>
+          <li>Call your local health department. Tell them where your child traveled and what symptoms they have, and follow their advice.</li>
+          <li>Call ahead before going to a clinic or emergency room, so they can get ready.</li>
+          <li>If your child needs urgent care and you can't reach the health department, call a doctor. If you can't reach one, call 911 and describe the symptoms and the travel.</li>
+        </ul>
+        <p>Don't put off care. Doctors decide about Ebola testing from your child's symptoms and what they were exposed to, not from travel alone, and treating a child who wasn't exposed as an Ebola case can delay care for common travel illnesses like malaria or typhoid.<Cites ids={["cdcHd"]} /></p>
+        <div class="flag"><strong>Emergency?</strong> Call 911 and tell them where your child has traveled.<Cites ids={["cdcTravelers"]} /></div>
+        <p>For a sick child who hasn't traveled, see {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="care" data-name="Treatment">
+      <div class="card">
+        <span class="tag">Treatment</span>
+        <h2>Care that keeps the body going</h2>
+        <p>No treatment is approved for Bundibugyo virus.<Cites ids={["whoPartners"]} /> Care supports the body while it fights the virus: fluids and salts, medicines for blood pressure, vomiting, diarrhea, fever and pain, and treatment of other infections.<Cites ids={["cdcAbout"]} /></p>
+        <p>Early care may matter. In Uganda this year, 18 of 20 people with a confirmed case recovered. The doctors there thought patients coming in promptly may be part of why. Everyone treated in their unit also got the antiviral remdesivir, so it's hard to know what helped.<Cites ids={["mutegeki2026"]} /></p>
+        <p>Since July 2, 2026, a trial in the DRC has been testing an antibody treatment called MBP134 and the antiviral remdesivir, alone and together, in patients of any age.<Cites ids={["whoPartners"]} /></p>
+        <p>For a different Ebola virus, the Zaire species, two antibody treatments are approved in the US, Inmazeb and Ebanga.<Cites ids={["cdcAbout"]} /> In a 2018 to 2019 trial against that virus in the DRC, two antibody treatments cut the share of patients who died within 28 days from about 1 in 2 to about 1 in 3, compared with an older antibody treatment.<Cites ids={["mulangu2019"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="vaccine" data-name="Vaccines">
+      <div class="card">
+        <span class="tag">Vaccines</span>
+        <h2>No vaccine yet for this virus</h2>
+        <p>There's no licensed vaccine for Bundibugyo virus.<Cites ids={["whoVaccines"]} /></p>
+        <p>The one licensed Ebola vaccine, Ervebo, is for the Zaire species, for ages 12 months and up.<Cites ids={["whoVaccines"]} /> In a large trial in Guinea in 2015, none of the people vaccinated right away got Ebola from 10 days after vaccination on.<Cites ids={["henao2017"]} /></p>
+        <p>Whether it protects against Bundibugyo virus isn't known. The antibodies it makes work less well against this virus, and some vaccinated people have been infected, so the WHO advises using it against this virus only in research studies.<Cites ids={["whoErvebo"]} /> A trial in the DRC that began in October 2026 is testing Ervebo, and two newer vaccines, one from the University of Oxford and the Serum Institute of India and one from Moderna, were chosen to join it.<Cites ids={["whoVaccines"]} /></p>
+        <p>In the US, the CDC recommends Ervebo only for adults 18 and older who could be exposed to the virus.<Cites ids={["cdcAbout"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="baby" data-name="Babies and survivors">
+      <div class="card">
+        <span class="tag">Babies and survivors</span>
+        <h2>Breastfeeding and recovery</h2>
+        <p>A mother who has Ebola, or may have it, shouldn't breastfeed. A mother who recently recovered shouldn't either, because no one knows when the virus leaves breast milk. She can pump and have her milk tested. A woman who gets pregnant after recovering can breastfeed.<Cites ids={["cdcBreastfeeding"]} /></p>
+        <p>The virus can stay in semen long after recovery. In Sierra Leone, its genetic material was found in some survivors up to 16 to 18 months after they left treatment.<Cites ids={["deen2017"]} /> The CDC advises avoiding a survivor's semen until tests show the virus is gone.<Cites ids={["cdcAbout"]} /></p>
+        <p>Survivors can have lasting problems, such as tiredness, joint and muscle pain, eye and vision problems, hearing problems, memory loss, depression and anxiety.<Cites ids={["cdcSigns"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="talk" data-name="Talking with your child">
+      <div class="card">
+        <span class="tag">If your child is worried</span>
+        <h2>Talking about it</h2>
+        <p>The American Academy of Pediatrics suggests:<Cites ids={["aapNews"]} /></p>
+        <ul>
+          <li>Start by asking what your child has heard, what questions they have and how they feel.</li>
+          <li>Keep young children away from news and videos that replay frightening images.</li>
+          <li>Give young children simple, accurate answers, clear enough that they aren't left confused.</li>
+          <li>With older children and teens, explain how far away it is and that people are working to stop it.</li>
+          <li>Let them know it's okay to be bothered by it, and that your family supports each other.</li>
+        </ul>
+        <p>Facts that can help: there are no cases from this outbreak in the US, Ebola doesn't spread through the air, and a person can't spread it before they're sick.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="all" data-name="Bottom line">
+      <div class="card bl">
+        <span class="tag">In short</span>
+        <p class="lead"><strong>Bottom line:</strong> Ebola is spreading fast in the DRC, but the risk to children in the US is low. It spreads through the body fluids of someone who is sick with it or has died of it, not through the air.<Cites ids={["cdcSituation", "cdcAbout"]} /></p>
+        <p>If your child was in the DRC, Uganda or South Sudan in the last 21 days and gets a fever, keep them apart from others and call your health department, or your doctor, before going in.<Cites ids={["cdcTravelers"]} /></p>
+        <p class="asof">Outbreak numbers on this page are from the CDC as of {OUTBREAK.asOf}, and they change every week.<Cites ids={["cdcSituation"]} /></p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  {byline && <Fragment set:html={byline} />}
+  <section class="eb-sources" aria-labelledby="eb-src-h">
+    <h2 id="eb-src-h">Sources</h2>
+    <ol>
+      {SOURCES.map((s) => (
+        <li id={`eb-src-${s.id}`}>
+          {s.cite} <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. {s.date}.
+          {s.pmid && ` PMID ${s.pmid}.`}
+          {s.doi && ` DOI ${s.doi}.`}
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Picks the step whose card sits on the reading line (mid-screen on a computer, or partway down
+  // the space under the drawing on a phone) and shows the scene that step names. With "reduce
+  // motion" set, the drawing switches without fading.
+  const root = document.querySelector<HTMLElement>("[data-ebola]");
+  const svg = root?.querySelector<SVGSVGElement>("#eb-art");
+  const fig = root?.querySelector<HTMLElement>("#eb-fig");
+  const cap = root?.querySelector<HTMLElement>("#eb-cap");
+  const dots = root?.querySelector<HTMLElement>("#eb-dots");
+  if (root && svg && fig && cap && dots) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".step")];
+    const wide = matchMedia("(min-width: 820px)");
+    let cur = -1;
+    let ticking = false;
+
+    dots.innerHTML = steps.map(() => "<i></i>").join("");
+    const dotEls = [...dots.children];
+
+    const go = (i: number) => {
+      cur = i;
+      const s = steps[i];
+      const scene = s.dataset.scene ?? "";
+      for (const g of svg.querySelectorAll<SVGElement>(".scene")) {
+        g.classList.toggle("on", g.id === `eb-scene-${scene}`);
+      }
+      const b = document.createElement("b");
+      b.textContent = s.dataset.name || "Ebola";
+      cap.replaceChildren(b);
+      dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.5 : r.bottom + (vh - r.bottom) * 0.42;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { cur = -1; onScroll(); });
+    go(0);
+    onScroll();
+  }
+</script>

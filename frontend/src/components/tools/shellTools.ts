@@ -3,8 +3,8 @@
 // and stay in the site's main layout with its menu (ContentPage.astro), such as the Research
 // page's five research reviews, the medicine cabinet cards, the flu season guide, the respiratory
 // vaccines page, the families' vaccine side effects page, the scrolling belly pain, constipation
-// and "where to take your child" pages, the respiratory virus counter and the four Medicaid and
-// CHIP pages.
+// and "where to take your child" pages, the Ebola page, the respiratory virus counter and the
+// four Medicaid and CHIP pages.
 import type { ToolId } from "../../data/tools";
 
 export const MAIN_LAYOUT_TOOLS = [
@@ -16,6 +16,7 @@ export const MAIN_LAYOUT_TOOLS = [
   "bellyPain",
   "constipation",
   "careOptions",
+  "ebola",
   "respiratoryCounter",
   "chipFamilies",
   "chipProviders",
