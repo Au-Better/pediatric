@@ -13,6 +13,7 @@ import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
+import { SOURCES as EBOLA_SOURCES } from "./ebola";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -285,6 +286,20 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     onToolsPage: true,
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  ebola: {
+    kind: "guide",
+    fallbackTitle: "Ebola",
+    description:
+      "Ebola for families in the US, in plain words: the 2026 outbreak in the Democratic Republic of the Congo, the real (very low) risk to American families, how Ebola spreads and doesn't, the signs, the likeliest worst case here, travel to high-risk and low-risk places, what it means for babies, young children and teens, breastfeeding, treatment and vaccine studies, and what to do if a child gets sick after travel, shown with stick-figure drawings that follow along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    // The outbreak numbers are from CDC as of the day in data/ebola.ts (OUTBREAK.asOf).
+    contentUpdated: "2026-12-19",
+    onToolsPage: false,
+    citations: () =>
+      EBOLA_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",

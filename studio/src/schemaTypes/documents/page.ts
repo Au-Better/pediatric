@@ -64,6 +64,7 @@ export default defineType({
           {title: 'Belly pain (scrolling drawing of common causes)', value: 'bellyPain'},
           {title: 'Constipation (scrolling drawing of causes, effects and treatment)', value: 'constipation'},
           {title: 'Where to take your child (medical home, clinics, urgent care, ER; scrolling stick figures)', value: 'careOptions'},
+          {title: 'Ebola (for families: the 2026 outbreak, how it spreads, signs, travel; scrolling stick figures)', value: 'ebola'},
           {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
           {title: 'Birth control comparison', value: 'contraception'},
           {title: 'Teen privacy laws by state', value: 'teenPrivacy'},
