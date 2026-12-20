@@ -2,11 +2,13 @@
 import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
+import { sharePageProps } from "../utils/sharePage";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 
 interface Props extends HeadProps {
@@ -32,6 +34,9 @@ const { inverted = false, pages, sickKidButton = true, stylesheets = [], ...head
 
 // The "My kid is sick" button in the bottom right corner, on most pages (utils/sickKidButton.ts).
 const sickKidHref = sickKidButton ? sickKidButtonHref(Astro.url.pathname, pages) : undefined;
+
+// "Share this page" at the foot of the page, above the footer (components/SharePage.astro).
+const share = sharePageProps(Astro.url.pathname, head);
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -113,6 +118,8 @@ const visualEditingEnabled =
       <main class="isolate flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- "Share this page": sends the page to family and friends (components/SharePage.astro). -->
+      {share && <SharePage {...share} tone={inverted ? "inverted" : "main"} />}
       <!-- The footer: the copyright line and a link to the terms of use, the same on every page,
            tools included (components/SiteFooter.astro). -->
       <SiteFooter inverted={inverted} pages={pages} />

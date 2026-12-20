@@ -32,6 +32,8 @@ const html = bylineBefore(
 </div>
 
 <script>
+  import { copyText, openShareSheet, pageAddress } from "../../utils/share";
+
   const root = document.querySelector<HTMLElement>("[data-medicine-cabinet]");
   if (root) {
     const equalize = () => {
@@ -55,23 +57,16 @@ const html = bylineBefore(
         if (card) toggle(card, !card.classList.contains("open"));
       });
     });
+    // Each card's Share sends a link that opens that card, the same way as the "Share this page"
+    // button at the foot of every page (utils/share.ts): the device's share sheet, or else the
+    // link is copied (or shown, where copying isn't allowed).
     root.querySelectorAll<HTMLButtonElement>(".share").forEach((b) => {
-      b.addEventListener("click", () => {
+      b.addEventListener("click", async () => {
         const note = b.nextElementSibling;
-        const url = `${location.href.split("#")[0]}#${b.dataset.id}`;
+        const url = `${pageAddress()}#${b.dataset.id}`;
         const title = `${b.dataset.name} | What's in my medicine cabinet`;
-        const show = () => {
-          if (note) note.textContent = url;
-        };
-        if (navigator.share) {
-          navigator.share({ title, url }).catch((e) => {
-            if (e && e.name !== "AbortError") show();
-          });
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(() => {
-            if (note) note.textContent = "Link copied";
-          }, show);
-        } else show();
+        if ((await openShareSheet({ title, url })) !== "unavailable" || !note) return;
+        note.textContent = (await copyText(url)) ? "Link copied" : url;
       });
     });
     equalize();
