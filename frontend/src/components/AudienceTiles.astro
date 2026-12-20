@@ -1,0 +1,35 @@
+---
+// The two buttons into the site's halves, "Medical professional" and "Parent, family member, or
+// patient", as on the home page, with the home page's wording from the Studio's Site settings.
+// The About page ends with them, so a visitor who has just read about Au Better can go straight on.
+import ArrowDot from "./ArrowDot.astro";
+import { getSiteSettings } from "../utils/sanity";
+
+interface Props {
+  /** The heading above the buttons. */
+  heading: string;
+}
+const { heading } = Astro.props;
+const settings = await getSiteSettings();
+const medicalLabel = settings?.medicalButtonLabel || "Medical professional";
+const familyLabel = settings?.familyButtonLabel || "Parent, family member, or patient";
+---
+
+<nav class="mt-12" aria-labelledby="audience-tiles-heading">
+  <h2
+    id="audience-tiles-heading"
+    class="mb-4 font-display text-2xl font-bold leading-tight text-ink md:text-3xl"
+  >
+    {heading}
+  </h2>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <a href="/families" class="au-tile flex-1 text-xl sm:text-2xl">
+      <span>{familyLabel}</span>
+      <ArrowDot />
+    </a>
+    <a href="/medical-professionals" class="au-tile flex-1 text-xl sm:text-2xl">
+      <span>{medicalLabel}</span>
+      <ArrowDot />
+    </a>
+  </div>
+</nav>

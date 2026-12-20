@@ -4,14 +4,19 @@
 // styles/global.css), with an arrow mark at its end. The Studio's "Menu button style" picks one
 // column (the default) or a two-column grid.
 //
+// - Folder pages ("I want to learn more about", "Education") get no tile of their own: their
+//   pages are listed here in their place (see data/siteSections.ts and utils/sections.ts).
+// - The families' main page sorts its pages under headings ("When your child is sick",
+//   "Medicines and vaccines" and so on), set in data/siteSections.ts.
 // - A page that isn't written yet (the "Under development… check back soon" page, see
 //   isUnderDevelopment) gets no button, so visitors don't land on a dead end. Its button appears
 //   by itself once the page has real content and is published.
 // - The sick child guide ("My kid is sick. What do I do?") always comes first, because a parent
-//   with a sick child shouldn't have to look for it. The other buttons keep their usual order.
-//   Its tile glows rosewood, like the main button on a tool's screen, so it stands out.
+//   with a sick child shouldn't have to look for it. Its tile glows rosewood, like the main
+//   button on a tool's screen, so it stands out.
 import ArrowDot from "./ArrowDot.astro";
-import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
+import { pagePath, type PageSummary } from "../utils/sanity";
+import { buttonLabel, menuGroups } from "../utils/sections";
 
 interface Props {
   page: PageSummary;
@@ -19,36 +24,45 @@ interface Props {
 }
 
 const { page, pages } = Astro.props;
-const children = pages
-  .filter((p) => p.parentId === page._id && !isUnderDevelopment(p, pages))
-  .map((p, index) => ({ p, index }))
-  .sort((a, b) => urgency(a.p) - urgency(b.p) || a.index - b.index)
-  .map(({ p }) => p);
-
-function urgency(p: PageSummary): number {
-  return p.tool === "sickChild" ? 0 : 1;
-}
+const groups = menuGroups(page, pages);
 const menuIsGrid = page.menuStyle === "grid";
+const headingId = (index: number) => `menu-group-${index}`;
 ---
 
 {
-  children.length > 0 && (
-    <nav
-      class:list={["mt-10 gap-3", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}
-      aria-label={`${page.title} sections`}
-    >
-      {children.map((child) => (
-        <a
-          href={pagePath(child, pages)}
-          class:list={[
-            "au-tile",
-            child.tool === "sickChild" && "au-tile-main",
-            menuIsGrid ? "py-4 pr-3 pl-4 text-lg sm:pl-6 sm:text-xl" : "text-xl sm:text-2xl",
-          ]}
+  groups.length > 0 && (
+    <nav class="mt-10" aria-label={`${page.title} sections`}>
+      {groups.map((group, index) => (
+        <section
+          class:list={[group.heading && "mt-10 first:mt-0"]}
+          aria-labelledby={group.heading ? headingId(index) : undefined}
         >
-          <span>{child.title}</span>
-          <ArrowDot />
-        </a>
+          {group.heading && (
+            <h2
+              id={headingId(index)}
+              class="mb-4 font-display text-2xl font-bold leading-tight text-ink md:text-3xl"
+            >
+              {group.heading}
+            </h2>
+          )}
+          <div class:list={["gap-3", menuIsGrid ? "grid grid-cols-2" : "flex flex-col"]}>
+            {group.pages.map((child) => (
+              <a
+                href={pagePath(child, pages)}
+                class:list={[
+                  "au-tile",
+                  child.tool === "sickChild" && "au-tile-main",
+                  menuIsGrid
+                    ? "py-4 pr-3 pl-4 text-lg sm:pl-6 sm:text-xl"
+                    : "text-xl sm:text-2xl",
+                ]}
+              >
+                <span>{buttonLabel(child)}</span>
+                <ArrowDot />
+              </a>
+            ))}
+          </div>
+        </section>
       ))}
     </nav>
   )

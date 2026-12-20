@@ -2,11 +2,13 @@
 // Every page made in the Studio, found by its web address (such as /families/learn/vaccines).
 // A page with an interactive tool opens in the tools' own layout (components/tools/ToolPage.astro);
 // every other page, and a reading page listed in components/tools/shellTools.ts, opens in the
-// site's main layout (components/ContentPage.astro).
+// site's main layout (components/ContentPage.astro). A folder page sends visitors to the main page
+// above it.
 import ContentPage from "../components/ContentPage.astro";
 import ToolPage from "../components/tools/ToolPage.astro";
 import { opensInToolShell } from "../components/tools/shellTools";
 import { getPages, pagePath } from "../utils/sanity";
+import { isFolderPage, shownParent } from "../utils/sections";
 
 const pages = await getPages();
 const path = `/${Astro.params.slug ?? ""}`;
@@ -14,6 +16,14 @@ const page = pages.find((p) => pagePath(p, pages) === path);
 
 if (!page) {
   return Astro.rewrite("/404");
+}
+// A folder page ("I want to learn more about", "Education") has no page of its own: its pages are
+// listed on the main page above it (see data/siteSections.ts), so its address sends visitors
+// there. A temporary (302) redirect is used, as for /medical-careers, because the Studio's tree
+// can change.
+if (isFolderPage(page)) {
+  const above = shownParent(page, pages);
+  return Astro.redirect(above ? pagePath(above, pages) : "/", 302);
 }
 const tool = page.tool;
 ---

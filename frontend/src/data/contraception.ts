@@ -743,7 +743,7 @@ export const TALKING: { title: string; lines: Line[] }[] = [
     title: "Privacy for teens",
     lines: [
       {
-        text: "Whether a teen can get birth control without a parent depends on the state. As of August 2026, 23 states and DC explicitly allow it, 16 allow it in some situations, and 2 require a parent's consent. Ask the clinic what applies where you live.",
+        text: "Whether a teen can get birth control without a parent depends on the state. As of August 2026, 23 states and DC explicitly allow it, 16 allow it in some situations, and 2 require a parent's consent. Ask the clinic what applies where you live, or look up your state in [[teenPrivacy|Teen privacy laws by state]].",
         src: ["guttmacherMinors"],
       },
       {

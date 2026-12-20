@@ -10,6 +10,7 @@ import {
   type Opinion,
   type PageSummary,
 } from "./sanity";
+import { isFolderPage, shownParent } from "./sections";
 
 export const SITE_NAME = "Au Better";
 /** The site's main address, with no slash at the end. Matches `site` in astro.config.mjs. */
@@ -163,21 +164,26 @@ export function pageUpdatedDay(page: PageSummary): string | undefined {
   return latestDay([page._updatedAt ? siteDay(page._updatedAt) : undefined, tool?.contentUpdated]);
 }
 
-/** The Studio pages that search engines and AI tools should know about: every built page. */
+/**
+ * The Studio pages that search engines and AI tools should know about: every built page, apart
+ * from folder pages, whose addresses only send visitors on (see data/siteSections.ts).
+ */
 export function listedPages(pages: PageSummary[]): PageSummary[] {
-  return pages.filter((page) => !isUnderDevelopment(page, pages));
+  return pages.filter((page) => !isUnderDevelopment(page, pages) && !isFolderPage(page));
 }
 
-/** A page and the pages above it, from the top of the site down, for breadcrumbs. */
+/**
+ * A page and the pages above it, from the top of the site down, for breadcrumbs. Folder pages are
+ * skipped, as visitors never see them (see data/siteSections.ts).
+ */
 export function pageTrail(page: PageSummary, pages: PageSummary[]): PageSummary[] {
-  const byId = new Map(pages.map((p) => [p._id, p]));
   const trail: PageSummary[] = [];
   const seen = new Set<string>();
   let current: PageSummary | undefined = page;
   while (current && !seen.has(current._id)) {
     seen.add(current._id);
     trail.unshift(current);
-    current = current.parentId ? byId.get(current.parentId) : undefined;
+    current = shownParent(current, pages);
   }
   return trail;
 }

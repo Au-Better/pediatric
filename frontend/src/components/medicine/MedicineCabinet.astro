@@ -10,9 +10,21 @@ import { bylineBefore } from "../../utils/byline";
 interface Props {
   /** The page's byline (utils/byline.ts), shown just before the sources. */
   byline?: string;
+  /** The children's dose calculator's address, linked from the note at the top, if it's published. */
+  doseCalculatorHref?: string;
 }
-const { byline } = Astro.props;
-const html = bylineBefore(CABINET_HTML, '<section id="sources" class="sources"', byline);
+const { byline, doseCalculatorHref } = Astro.props;
+// The note at the top points parents to the dose calculator for acetaminophen and ibuprofen,
+// where {{DOSE_CALCULATOR}} stands in data/medicineCabinet.ts. Without a published calculator page
+// the sentence is left out.
+const doseSentence = doseCalculatorHref
+  ? ` For liquid acetaminophen and ibuprofen, the <a href="${doseCalculatorHref.replace(/"/g, "&quot;")}">children's dose calculator</a> finds a dose by your child's weight.`
+  : "";
+const html = bylineBefore(
+  CABINET_HTML.replace("{{DOSE_CALCULATOR}}", doseSentence),
+  '<section id="sources" class="sources"',
+  byline,
+);
 ---
 
 <div class="mc mx-auto max-w-3xl px-5 pb-16" data-medicine-cabinet>
