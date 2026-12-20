@@ -16,12 +16,37 @@
 // Crawlers and scripts are left out of those counts. Their page views are tallied
 // separately in the "skipped" table, by reason and network, so it's easy to see
 // what was left out and to check that no real people were.
+//
+// Bursts of one-page visits from many countries at once, with no link from another
+// website, are left out too, and tallied in "skipped" with the reason "burst". To
+// see a burst, a new visitor whose first page has no link from another website is
+// held for an hour before being counted (see visitBursts.ts).
 import { randomHex, sha256Hex, visitsDb, type D1Database } from "./d1";
 import { isDataCenter } from "./dataCenters";
+import {
+  forgetOldHeldViews,
+  holdView,
+  settleHeldViews,
+  type VisitFacts,
+} from "./visitBursts";
 import { countOwnVisit, OWN_VISITS_PATH } from "./ownVisits";
 import { siteDay, siteTime } from "./siteTime";
 import { deviceHeaders, visitDevice, type VisitDevice } from "./visitDevice";
 import { UNKNOWN_SOURCE, visitSource, type VisitSource } from "./visitSources";
+
+/**
+ * Deletes a finished day's visitor codes from `table`, except for a day that still
+ * has views held by the burst rule: those are counted later and need that day's
+ * codes. So codes are deleted when the day is over, or about an hour later.
+ */
+function forgetFinishedDays(db: D1Database, table: string, day: string) {
+  return db
+    .prepare(
+      `DELETE FROM ${table} WHERE day < ?1
+       AND day NOT IN (SELECT day FROM held_views WHERE settled = 0 AND day IS NOT NULL)`,
+    )
+    .bind(day);
+}
 
 /** Crawlers, link previews, monitors and scripts: not people. */
 const NOT_A_PERSON =
@@ -165,13 +190,17 @@ export async function countPageView(
   else await countSkipped(request, kind);
 }
 
-/** Adds one page view (and the visitor, if new today) to today's totals. */
+/**
+ * Adds one page view (and the visitor, if new today) to today's totals, or holds
+ * it for the burst rule (visitBursts.ts), which counts it about an hour later.
+ */
 export async function countVisit(request: Request, url: URL): Promise<void> {
   const db = visitsDb();
   if (!db) return;
 
   // The day and hour come from the same moment, so they always agree.
-  const { day, hour } = siteTime();
+  const now = Date.now();
+  const { day, hour } = siteTime(new Date(now));
   const [, saltResult] = await db.batch([
     db
       .prepare(
@@ -186,6 +215,64 @@ export async function countVisit(request: Request, url: URL): Promise<void> {
   const ip = request.headers.get("cf-connecting-ip") ?? "";
   const userAgent = request.headers.get("user-agent") ?? "";
   const hash = await sha256Hex(`${salt}|${ip}|${userAgent}`);
+
+  const facts: VisitFacts = {
+    day,
+    hour,
+    hash,
+    path: cleanPath(url.pathname),
+    place: visitPlace(request),
+    source: visitSource(request.headers.get("referer"), url.hostname),
+    device: visitDevice(deviceHeaders(request)),
+  };
+
+  // If the hold can't be reached, count the view at once, as before the burst rule.
+  let held = false;
+  try {
+    held = await holdView(db, now, facts, networkLabel(request));
+  } catch (error) {
+    console.error("Burst hold failed", error);
+  }
+  if (!held) await recordVisit(db, facts);
+
+  // Count anyone held long enough. The schedule in worker.ts does this too, every
+  // five minutes, so held views are counted even when nobody visits.
+  try {
+    await settleHeldViews(db, now, recordVisit);
+  } catch (error) {
+    console.error("Burst settle failed", error);
+  }
+}
+
+/**
+ * Counts held views that have waited long enough, deletes old held rows, and
+ * deletes visitor codes of finished days. Run every five minutes (worker.ts).
+ */
+export async function settleVisits(now: number = Date.now()): Promise<void> {
+  const db = visitsDb();
+  if (!db) return;
+  await settleHeldViews(db, now, recordVisit);
+  await forgetOldHeldViews(db, now);
+  const day = siteDay(new Date(now));
+  await db.batch([
+    forgetFinishedDays(db, "visitors", day),
+    forgetFinishedDays(db, "location_visitors", day),
+    forgetFinishedDays(db, "source_visitors", day),
+    forgetFinishedDays(db, "detail_visitors", day),
+    db.prepare("DELETE FROM salts WHERE day < ?1").bind(day),
+  ]);
+}
+
+/**
+ * Adds one page view to every total: the day, the page, the place, the source and
+ * the visit details. The visitor counts once a day (once a day per place and per
+ * source), by their code. Used for views counted at once and for held views.
+ */
+export async function recordVisit(
+  db: D1Database,
+  facts: VisitFacts,
+): Promise<void> {
+  const { day, hour, hash, path, place, source, device } = facts;
 
   await db.batch([
     db
@@ -204,13 +291,11 @@ export async function countVisit(request: Request, url: URL): Promise<void> {
         `INSERT INTO pages (day, path, views) VALUES (?1, ?2, 1)
          ON CONFLICT(day, path) DO UPDATE SET views = views + 1`,
       )
-      .bind(day, cleanPath(url.pathname)),
-    // Yesterday's salt and hashes are no longer needed: forget them.
-    db.prepare("DELETE FROM visitors WHERE day < ?1").bind(day),
+      .bind(day, path),
+    // Finished days' codes are no longer needed: forget them.
+    forgetFinishedDays(db, "visitors", day),
     db.prepare("DELETE FROM salts WHERE day < ?1").bind(day),
   ]);
-
-  const place = visitPlace(request);
 
   // Places are counted separately, so a problem here never loses the totals above.
   try {
@@ -221,26 +306,14 @@ export async function countVisit(request: Request, url: URL): Promise<void> {
 
   // Sources too, so a problem here never loses the totals or places above.
   try {
-    await countSource(
-      db,
-      day,
-      hash,
-      visitSource(request.headers.get("referer"), url.hostname),
-    );
+    await countSource(db, day, hash, source);
   } catch (error) {
     console.error("Visitor source counter failed", error);
   }
 
   // Details too, so a problem here never loses anything above.
   try {
-    await countDetails(
-      db,
-      day,
-      hour,
-      hash,
-      place,
-      visitDevice(deviceHeaders(request)),
-    );
+    await countDetails(db, day, hour, hash, place, device);
   } catch (error) {
     console.error("Visitor detail counter failed", error);
   }
@@ -296,8 +369,8 @@ async function countDetails(
          VALUES (?1, ?2, ?3, ?4, ?5)`,
       )
       .bind(day, hash, country, region, city),
-    // Yesterday's detail hashes are no longer needed: forget them.
-    db.prepare("DELETE FROM detail_visitors WHERE day < ?1").bind(day),
+    // Finished days' detail codes are no longer needed: forget them.
+    forgetFinishedDays(db, "detail_visitors", day),
   ]);
 }
 
@@ -326,8 +399,8 @@ async function countPlace(
                        WHERE day = ?1 AND country = ?2 AND region = ?3 AND city = ?4)`,
       )
       .bind(day, country, region, city),
-    // Yesterday's per-place hashes are no longer needed: forget them.
-    db.prepare("DELETE FROM location_visitors WHERE day < ?1").bind(day),
+    // Finished days' per-place codes are no longer needed: forget them.
+    forgetFinishedDays(db, "location_visitors", day),
   ]);
 }
 
@@ -378,8 +451,8 @@ async function countSource(
                        WHERE day = ?1 AND kind = ?2 AND source = ?3)`,
       )
       .bind(day, kind, name),
-    // Yesterday's per-source hashes are no longer needed: forget them.
-    db.prepare("DELETE FROM source_visitors WHERE day < ?1").bind(day),
+    // Finished days' per-source codes are no longer needed: forget them.
+    forgetFinishedDays(db, "source_visitors", day),
   ]);
 }
 
