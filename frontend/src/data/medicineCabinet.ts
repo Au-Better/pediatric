@@ -10,7 +10,7 @@
 // 2026. WHEN YOU CHANGE THESE FACTS, SET contentUpdated FOR medicineCabinet IN data/tools.ts.
 
 export const CABINET_HTML = `
-  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you. Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Help at <span class="call">1-800-222-1222</span>.</p>
+  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you.{{DOSE_CALCULATOR}} Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Help at <span class="call">1-800-222-1222</span>.</p>
 
   <section id="in" aria-labelledby="in-h">
     <h2 id="in-h">In my cabinet</h2>

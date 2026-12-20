@@ -9,7 +9,8 @@
 // own once published, and like /llms.txt it isn't served while "Show the site in search engines"
 // is off in the Studio's Site settings.
 import type { APIRoute } from "astro";
-import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
+import { TOOLS } from "../data/tools";
+import { TOOLS_PAGE_ORDER } from "../data/siteSections";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
 import { portableTextToMarkdown } from "../utils/markdown";
 import { bylineDay } from "../utils/pageHead";
@@ -133,7 +134,7 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `Address: ${canonicalUrl("/interactive-tools")}`,
     "",
-    "All of Au Better's interactive tools in one place:",
+    "All of Au Better's interactive tools and guides in one place:",
     "",
     // The same tools, in the same order, as the Interactive Tools page shows.
     ...TOOLS_PAGE_ORDER.flatMap((id) => {

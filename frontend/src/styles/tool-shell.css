@@ -172,6 +172,10 @@
 .ts-back {
   justify-self: start;
 }
+/* The site menu (components/SiteMenu.astro) sits at the right end of the bar. */
+.ts-menu {
+  justify-self: end;
+}
 /* The back arrow nudges left when pointed at, as if to say "this way". */
 .ts-back svg {
   transition: translate 0.2s var(--ts-ease);

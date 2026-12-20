@@ -54,8 +54,6 @@ export interface ToolInfo {
   medical?: boolean;
   /** YYYY-MM-DD: the day the tool's facts or wording in the code last changed. See the note above. */
   contentUpdated: string;
-  /** Listed on the Interactive Tools page. */
-  onToolsPage: boolean;
   /** The sources the tool lists on its page, when that list is the same for every visitor. */
   citations?: () => ToolCitation[];
 }
@@ -72,7 +70,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "EducationalApplication",
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
     citations: () =>
       Object.values(careersSources).map((s) => ({
         name: s.title,
@@ -89,7 +86,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-13",
-    onToolsPage: true,
     citations: () =>
       [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
   },
@@ -101,7 +97,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
   },
   billTracker: {
     kind: "app",
@@ -111,7 +106,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-14",
-    onToolsPage: true,
   },
   creditCardGuide: {
     kind: "app",
@@ -121,7 +115,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-14",
-    onToolsPage: true,
   },
   bankAccountsGuide: {
     kind: "guide",
@@ -131,7 +124,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-14",
-    onToolsPage: true,
   },
   retirementGuide: {
     kind: "guide",
@@ -141,7 +133,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
   },
   researchReviews: {
     kind: "guide",
@@ -152,7 +143,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "EducationalApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: false,
     citations: () =>
       REVIEW_REFERENCES.map((r) => ({
         name: r.title,
@@ -169,7 +159,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
     citations: () =>
       SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -181,8 +170,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-20",
   },
   fluSeason: {
     kind: "guide",
@@ -193,7 +181,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: false,
     citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryVaccines: {
@@ -205,7 +192,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: false,
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -217,8 +203,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-20",
     citations: () =>
       CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -231,7 +216,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: true,
     citations: () =>
       TEEN_PRIVACY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -244,7 +228,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
     citations: () =>
       VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -257,7 +240,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -270,7 +252,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
     citations: () =>
       CONSTIPATION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -283,7 +264,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-15",
-    onToolsPage: true,
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -297,7 +277,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     medical: true,
     // The outbreak numbers are from CDC as of the day in data/ebola.ts (OUTBREAK.asOf).
     contentUpdated: "2026-12-19",
-    onToolsPage: true,
     citations: () =>
       EBOLA_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -311,7 +290,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     medical: true,
     // The numbers change every week on their own; this date is for the page's wording and code.
     contentUpdated: "2026-12-14",
-    onToolsPage: false,
     citations: () => [
       ...Object.values(COUNTER_DATA_SOURCES).map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
       ...COUNTER_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -326,7 +304,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
     citations: coverageCitations("medicaidFamilies"),
   },
   chipFamilies: {
@@ -338,7 +315,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
     citations: coverageCitations("chipFamilies"),
   },
   medicaidProviders: {
@@ -350,7 +326,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
     citations: coverageCitations("medicaidProviders"),
   },
   chipProviders: {
@@ -362,29 +337,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     contentUpdated: "2026-12-16",
-    onToolsPage: false,
     citations: coverageCitations("chipProviders"),
   },
 };
-
-/**
- * The tools in the order the Interactive Tools page shows them. That page splits them by audience
- * (families first, then medical professionals) and keeps this order within each group, so the
- * sick child guide stays at the top for parents.
- */
-export const TOOLS_PAGE_ORDER: ToolId[] = [
-  "sickChild",
-  "doseCalculator",
-  "bellyPain",
-  "constipation",
-  "careOptions",
-  "ebola",
-  "contraception",
-  "teenPrivacy",
-  "careersRoadmap",
-  "paycheckBreakdown",
-  "billTracker",
-  "creditCardGuide",
-  "bankAccountsGuide",
-  "retirementGuide",
-];

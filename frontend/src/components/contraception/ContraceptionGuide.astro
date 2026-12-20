@@ -11,7 +11,15 @@ const pages = await getPages();
 const terms = pages.find((p) => p.slug === "terms-of-use");
 const termsHref = terms && !isUnderDevelopment(terms, pages) ? pagePath(terms, pages) : null;
 
-const rendered = renderContraceptionGuide(content, { termsHref });
+// The teen privacy laws page, linked from the "Privacy for teens" lines once it's published.
+const teenPrivacy = pages.find((p) => p.tool === "teenPrivacy");
+const teenPrivacyHref =
+  teenPrivacy && !isUnderDevelopment(teenPrivacy, pages) ? pagePath(teenPrivacy, pages) : null;
+
+const rendered = renderContraceptionGuide(content, {
+  termsHref,
+  pageHrefs: { teenPrivacy: teenPrivacyHref },
+});
 
 interface Props {
   /** The page's byline (utils/byline.ts), shown just before the sources. */

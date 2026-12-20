@@ -1,6 +1,7 @@
 // What /llms.txt and /llms-full.txt share: the order the site's pages are listed in, and the few
 // sentences about Au Better that both start with.
 import type { PageSummary } from "./sanity";
+import { shownParent } from "./sections";
 import { listedPages } from "./seo";
 
 /** The site's built Studio pages, grouped the way /llms.txt and /llms-full.txt list them. */
@@ -15,13 +16,19 @@ export function siteOutline(pages: PageSummary[]): SiteOutline {
   const listed = listedPages(pages);
   const listedIds = new Set(listed.map((p) => p._id));
 
+  // The page each page sits under as visitors see it: past folder pages (see utils/sections.ts).
+  const shownParentId = new Map(listed.map((p) => [p._id, shownParent(p, pages)?._id]));
+
   // A page's built pages below it, in the order the site shows them.
   const descendants = (parent: PageSummary): PageSummary[] =>
     listed
-      .filter((p) => p.parentId === parent._id)
+      .filter((p) => shownParentId.get(p._id) === parent._id)
       .flatMap((child) => [child, ...descendants(child)]);
 
-  const topLevel = listed.filter((p) => !p.parentId || !listedIds.has(p.parentId));
+  const topLevel = listed.filter((p) => {
+    const parentId = shownParentId.get(p._id);
+    return !parentId || !listedIds.has(parentId);
+  });
   return {
     sections: topLevel
       .map((page) => ({ page, below: descendants(page) }))

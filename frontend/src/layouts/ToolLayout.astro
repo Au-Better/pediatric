@@ -2,8 +2,8 @@
 // The interactive tools' own layout: the "tool shell". Every Studio page with an interactive tool
 // opens in it (see components/tools/ToolPage.astro), apart from the rest of the site's layout
 // (Layout.astro). It is built for phones first and kept to as little as possible: a back arrow
-// and the Au Better logo in the top middle, a slowly moving background, the tool, and the site's
-// footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
+// and the Au Better logo in the top middle, the site menu at the top right, a slowly moving
+// background, the tool, and the site's footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
 //
 // The <head> is the same SiteHead as every other page, so search engines, AI tools and link
 // previews see a tool page exactly as they did before it moved into this layout.
@@ -12,6 +12,7 @@ import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
@@ -97,7 +98,9 @@ const visualEditingEnabled =
         <a href="/" class="ts-logo" aria-label="Au Better home">
           <img src={logoHeader} alt="" width="164" height="192" class="au-logo" />
         </a>
-        <span aria-hidden="true"></span>
+        <!-- The site menu, the same as on every other page, so both halves of the site are one tap
+             away from any tool. -->
+        <div class="ts-menu"><SiteMenu shell /></div>
       </header>
       {sickKidHref && <SickKidButton href={sickKidHref} tone="shell" />}
       <!-- overflow-x-clip: nothing in a tool can make the page scroll sideways on a phone. -->

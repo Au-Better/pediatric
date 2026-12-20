@@ -1,25 +1,36 @@
 ---
-// The site menu: a three-line button at the top right of every page that opens a small panel
-// of links. To add a page to the menu, add a line to `links` below.
+// The site menu: a three-line button at the top right of every page, the interactive tools'
+// pages included (layouts/ToolLayout.astro), that opens a small panel of links. It leads to both
+// halves of the site from anywhere, so no page is a dead end. To add a page to the menu, add a
+// line to `links` below.
 // The Opinion link shows only once the Studio has a published opinion piece, so until then the
 // menu doesn't lead to the "Under development" page (see hasOpinions in utils/sanity.ts).
+// The two halves' addresses are written here, as in utils/sickKidButton.ts; if either main page
+// is ever moved in the Studio, update them too.
 import { hasOpinions } from "../utils/sanity";
 
 const showOpinion = await hasOpinions();
 const links = [
-  { label: "About", href: "/about" },
+  { label: "For families", href: "/families" },
+  { label: "For medical professionals", href: "/medical-professionals" },
   { label: "Interactive Tools", href: "/interactive-tools" },
   ...(showOpinion ? [{ label: "Opinion", href: "/opinion" }] : []),
+  { label: "About", href: "/about" },
 ];
 
 interface Props {
   /** True on a page with the site's colours turned around (red page, cream text): see Layout. */
   inverted?: boolean;
+  /** True in the interactive tools' header, where the button is drawn in ink, like the back arrow. */
+  shell?: boolean;
 }
-const { inverted = false } = Astro.props;
+const { inverted = false, shell = false } = Astro.props;
 
-// Marks the link to the page being viewed, so screen readers announce "current page".
+// Marks the link to the page being viewed, so screen readers announce "current page", and the
+// link to the half of the site it's in, so they announce "current" there.
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentFor = (href: string): "page" | "true" | undefined =>
+  currentPath === href ? "page" : currentPath.startsWith(`${href}/`) ? "true" : undefined;
 ---
 
 <div class="site-menu relative" data-site-menu>
@@ -29,7 +40,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       "flex h-12 w-12 cursor-pointer items-center justify-center rounded-[1.25rem_1.25rem_1.25rem_0.45rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
       inverted
         ? "text-cream hover:bg-cream/15 focus-visible:outline-cream"
-        : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
+        : shell
+          ? "text-ink hover:bg-blush-strong focus-visible:outline-ink"
+          : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
     ]}
     aria-label="Menu"
     aria-expanded="false"
@@ -73,9 +86,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
                 "block rounded-[1.25rem_1.25rem_1.25rem_0.45rem] px-5 py-3 font-display text-xl font-semibold whitespace-nowrap no-underline transition-colors focus-visible:outline-none",
                 inverted
                   ? "text-cream hover:bg-cream hover:text-brand-red-dark focus-visible:bg-cream focus-visible:text-brand-red-dark"
-                  : "text-ink hover:bg-blush-strong focus-visible:bg-blush-strong aria-[current=page]:bg-blush",
+                  : "text-ink hover:bg-blush-strong focus-visible:bg-blush-strong aria-[current]:bg-blush",
               ]}
-              aria-current={currentPath === link.href ? "page" : undefined}
+              aria-current={currentFor(link.href)}
             >
               {link.label}
             </a>
