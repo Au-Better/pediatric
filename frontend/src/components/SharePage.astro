@@ -1,0 +1,109 @@
+---
+// "Share this page": a button at the foot of every page that people may want to pass on, in the
+// site's main layout (Layout.astro) and the interactive tools' layout (ToolLayout.astro) alike,
+// just above the footer. Tapping it opens the phone's or computer's own share sheet, so a parent
+// can send the page to family and friends by text, email or any app they already use. Only the
+// page's title and its https://aubetter.org address are passed, so Messages and other apps show
+// the page's link preview (title, short description and picture, set in SiteHead.astro).
+//
+// Where a browser has no share sheet (Firefox on a computer, for one), the button opens a small
+// panel instead: the link to copy, a "Copy link" button and an "Email it" link that starts an
+// email with the page's title and address filled in.
+//
+// It all runs on the visitor's own device (utils/share.ts): no share service, script, cookie or
+// log, so the privacy policy needs no change for it. Its look is in styles/global.css (.au-share).
+import { shareIcon } from "./icons";
+
+interface Props {
+  /** The page's main address, such as https://aubetter.org/families/learn/flu-season. */
+  url: string;
+  /** The page's title, such as "Flu season — Au Better": the subject line of an email. */
+  title: string;
+  /** What the button says. */
+  label?: string;
+  /** The smaller line under it, saying who it might go to. */
+  sub?: string;
+  /**
+   * Its colours: "main" for the site's cream pages, "inverted" for the red Opinion pages, and
+   * "shell" for the interactive tools' own layout.
+   */
+  tone: "main" | "inverted" | "shell";
+}
+
+const {
+  url,
+  title,
+  label = "Share this page",
+  sub = "Send it to family and friends",
+  tone,
+} = Astro.props;
+const mailto = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+// One id per page is enough: a page has one share band.
+const panelId = "au-share-panel";
+---
+
+<section class={`au-share au-share-${tone}`} aria-label="Share" data-share-page data-title={title}>
+  <button type="button" class="au-share-btn" data-share-open>
+    <span class="au-share-mark" set:html={shareIcon('width="22" height="22"')} />
+    <span class="au-share-words">
+      <span class="au-share-label">{label}</span>
+      <span class="au-share-sub">{sub}</span>
+    </span>
+  </button>
+  <div class="au-share-panel" id={panelId} hidden>
+    <label class="au-share-field">
+      <span>Link to this page</span>
+      <input type="text" readonly value={url} data-share-link />
+    </label>
+    <div class="au-share-actions">
+      <button type="button" class="au-share-act" data-share-copy>Copy link</button>
+      <a class="au-share-act" href={mailto}>Email it</a>
+    </div>
+    <p class="au-share-status" role="status" data-share-status></p>
+  </div>
+</section>
+
+<script>
+  import { copyText, openShareSheet, pageAddress } from "../utils/share";
+
+  document.querySelectorAll<HTMLElement>("[data-share-page]").forEach((band) => {
+    const open = band.querySelector<HTMLButtonElement>("[data-share-open]");
+    const panel = band.querySelector<HTMLElement>(".au-share-panel");
+    const link = band.querySelector<HTMLInputElement>("[data-share-link]");
+    const copy = band.querySelector<HTMLButtonElement>("[data-share-copy]");
+    const status = band.querySelector<HTMLElement>("[data-share-status]");
+    if (!open || !panel || !link || !copy || !status) return;
+
+    const showPanel = (show: boolean) => {
+      panel.hidden = !show;
+      // The button only opens and closes the panel where there is no share sheet, so only then
+      // does it say so to screen readers.
+      open.setAttribute("aria-controls", panel.id);
+      open.setAttribute("aria-expanded", String(show));
+      if (!show) status.textContent = "";
+    };
+
+    open.addEventListener("click", async () => {
+      // A second tap closes the panel again.
+      if (!panel.hidden) return showPanel(false);
+      const result = await openShareSheet({
+        title: band.dataset.title || document.title,
+        url: pageAddress(),
+      });
+      if (result === "unavailable") showPanel(true);
+    });
+
+    // Tapping the link selects all of it, ready to copy by hand.
+    link.addEventListener("focus", () => link.select());
+
+    copy.addEventListener("click", async () => {
+      if (await copyText(link.value)) {
+        status.textContent = "Link copied. Paste it into a text or email.";
+      } else {
+        link.focus();
+        link.select();
+        status.textContent = "The link is selected. Copy it with your device's copy command.";
+      }
+    });
+  });
+</script>

@@ -10,12 +10,14 @@
 import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
+import { sharePageProps } from "../utils/sharePage";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 // The tool shell's stylesheet is linked in the <head> below rather than imported, so only tool
 // pages download it (see styles/guideStylesheets.ts for why).
@@ -37,6 +39,9 @@ const { backHref, backLabel, pages, stylesheets = [], ...head } = Astro.props;
 // The "My kid is sick" button in the bottom right corner, on most tools but not the sick child
 // guide itself or the tools for clinicians (utils/sickKidButton.ts).
 const sickKidHref = sickKidButtonHref(Astro.url.pathname, pages);
+
+// "Share this page" at the foot of the tool, above the footer (components/SharePage.astro).
+const share = sharePageProps(Astro.url.pathname, head);
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -107,6 +112,8 @@ const visualEditingEnabled =
       <main class="flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- "Share this page", as on every other page (components/SharePage.astro). -->
+      {share && <SharePage {...share} tone="shell" />}
       <!-- The same footer as every other page, with the link to the terms of use. -->
       <SiteFooter pages={pages} />
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
