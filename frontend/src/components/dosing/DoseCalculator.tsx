@@ -127,8 +127,9 @@ export default function DoseCalculator({
             </p>
             <Warning>
               <strong>Under 3 months with a temperature of 100.4°F (38°C) or higher?</strong> Call
-              the doctor now. If you can’t reach one, go to the emergency room. Take the temperature
-              in the bottom (rectally), which gives the most accurate reading at this age.
+              the doctor now, day or night, or go to the emergency room if you can’t reach anyone
+              right away. Take the temperature in the bottom (rectally), which gives the most accurate
+              reading at this age.
             </Warning>
             {startOverButton}
           </>

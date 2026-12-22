@@ -301,7 +301,7 @@ const { byline } = Astro.props;
         </ul>
         <h3>Call the doctor now, day or night</h3>
         <ul>
-          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher.<Cites ids={["aapFeverBaby"]} /></li>
+          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.<Cites ids={["aapFeverBaby", "aapWhereToGo"]} /></li>
           <li>Bad throat pain on one side, a muffled voice, or trouble opening the mouth.<Cites ids={["medlinePta"]} /></li>
           <li>Redness or swelling behind the ear, or the ear starts to stick out.<Cites ids={["medlineMastoid"]} /></li>
         </ul>
@@ -309,7 +309,7 @@ const { byline } = Astro.props;
         <ul>
           <li>A sore throat and fever without a cough or runny nose in a child 3 or older. This is when a strep test makes the most sense.<Cites ids={["shulman2012", "cdcStrep"]} /></li>
           <li>Ear pain that's severe or has lasted 48 hours, a temperature of 102.2°F (39°C) or higher, or fluid draining from the ear.<Cites ids={["lieberthal2013"]} /></li>
-          <li>Any ear pain in a baby under 6 months.<Cites ids={["lieberthal2013"]} /></li>
+          <li>Ear pain in a baby under 6 months. The AAP's ear infection guideline covers only children 6 months and older, so younger babies need a doctor's exam.<Cites ids={["lieberthal2013"]} /></li>
           <li>A cold that isn't getting better after 10 days, gets worse after getting better, or brings a fever of 102.2°F (39°C) with thick mucus for 3 days in a row.<Cites ids={["wald2013"]} /></li>
           <li>A fever that has lasted 5 days or more.<Cites ids={["nice143"]} /></li>
         </ul>
@@ -321,9 +321,9 @@ const { byline } = Astro.props;
       <div class="card bl">
         <span class="tag">The answer</span>
         <h2>So does my child need antibiotics?</h2>
-        <p>If your child is under 2 or 3 years old, it's highly unlikely to be strep throat, and most kids just need supportive care: help feeling better while their body clears the virus.<Cites ids={["shulman2012", "hersh2013"]} /></p>
+        <p>If your child is under 2 or 3 years old, it's unlikely to be strep throat, and most kids just need supportive care: help feeling better while their body clears the virus.<Cites ids={["shulman2012", "hersh2013"]} /></p>
         <ul>
-          <li><strong>Saline and suction:</strong> 2 to 3 drops of salt water (saline) in each nostril, then suction with a bulb or have your child blow. Do it whenever they can't breathe through their nose, and before feeds and sleep for a baby.<Cites ids={["aapCoughCold"]} /> {cabinetHref ? <>Saline is in <a href={cabinetHref}>What's in my medicine cabinet</a>.</> : ""}</li>
+          <li><strong>Saline and suction:</strong> 2 to 3 drops of salt water (saline) in each nostril, then suction with a bulb or have your child blow. Do it whenever they can't breathe through their nose, and before feeds for a baby.<Cites ids={["aapCoughCold"]} /> {cabinetHref ? <>Saline is in <a href={cabinetHref}>What's in my medicine cabinet</a>.</> : ""}</li>
           <li><strong>Fluids:</strong> plenty to drink. It thins the mucus.<Cites ids={["aapCoughCold"]} /></li>
           <li><strong>A humidifier</strong> if the air at home is dry.<Cites ids={["aapCoughCold"]} /></li>
           <li><strong>Honey for a cough,</strong> 2 to 5 mL (½ to 1 teaspoon), from age 1. Never give honey before 1 year: it can cause infant botulism.<Cites ids={["aapCoughCold"]} /></li>
@@ -333,10 +333,10 @@ const { byline } = Astro.props;
         <h3>When antibiotics do help</h3>
         <ul>
           <li><strong>Strep throat confirmed by a test:</strong> amoxicillin or penicillin, usually for 10 days. Your child can go back to school or child care once they have no fever and have had 12 to 24 hours of the antibiotic.<Cites ids={["cdcStrep"]} /></li>
-          <li><strong>Some ear infections:</strong> doctors treat a severe ear infection in any child 6 months or older, and an infection in both ears from 6 months to 2 years. For a milder one in one ear, or a milder one in a child 2 or older, the doctor may suggest waiting 2 to 3 days to see if it clears.<Cites ids={["lieberthal2013", "hoberman2011"]} /></li>
-          <li><strong>A sinus infection:</strong> a cold that lasts more than 10 days without getting better, gets worse after getting better, or starts with a high fever and thick mucus.<Cites ids={["wald2013"]} /></li>
+          <li><strong>Some ear infections:</strong> doctors treat a severe ear infection, or one with fluid draining from the ear, in any child 6 months or older, and an infection in both ears from 6 months to 2 years. For a milder one in one ear, or a milder one in a child 2 or older, the doctor may suggest waiting 2 to 3 days to see if it clears. If you wait, the doctor will tell you to start antibiotics if your child gets worse or isn't better in 2 to 3 days.<Cites ids={["lieberthal2013", "hoberman2011"]} /></li>
+          <li><strong>A sinus infection:</strong> doctors treat one that starts with a high fever and thick mucus, or a cold that gets worse after getting better. For a cold that just lingers past 10 days without getting better, they may treat it or wait 3 more days.<Cites ids={["wald2013"]} /></li>
         </ul>
-        <p>Flu is a virus, so antibiotics don't treat it, but flu medicine (an antiviral) can. The AAP recommends offering it to children under 5, so call in the first day or two.<Cites ids={["aapFlu2627", "cdcAntivirals"]} /> {fluHref ? <>More is on <a href={fluHref}>Flu season</a>.</> : ""}</p>
+        <p>Flu is a virus, so antibiotics don't treat it, but flu medicine (an antiviral) can. The AAP recommends offering it to children under 5. It works best when started early, so call as soon as flu symptoms start, and still call if it has been more than 2 days.<Cites ids={["aapFlu2627", "cdcAntivirals"]} /> {fluHref ? <>More is on <a href={fluHref}>Flu season</a>.</> : ""}</p>
         <p class="lead"><strong>Bottom line:</strong> antibiotics don't help colds, strep throat is rare under 3, and ear infections in babies and toddlers are the main exception. If you think it's an ear infection, have the doctor look at the eardrum.<Cites ids={["kenealy2025", "shulman2012", "lieberthal2013"]} /></p>
       </div>
     </div>

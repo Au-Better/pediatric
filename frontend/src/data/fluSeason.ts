@@ -105,6 +105,10 @@ export const HIGH_RISK: { intro: FluLine; groups: FluLine[]; note: FluLine } = {
       text: "Children with a **weak immune system** from an illness like cancer or HIV, or from medicines like chemotherapy or long-term steroids.",
       src: ["cdcHighRisk"],
     },
+    {
+      text: "Children with **obesity**. The AAP counts a body mass index (BMI) at or above the 95th percentile for age and sex. Ask the doctor whether your child's weight counts.",
+      src: ["aapHcChronicFlu", "cdcHighRisk"],
+    },
     { text: "Children and teens who take **aspirin every day** for a medical condition.", src: ["cdcHighRisk"] },
     { text: "Teens who are **pregnant**, and for 2 weeks after.", src: ["cdcHighRisk"] },
     {
@@ -141,7 +145,7 @@ export const VACCINE = {
   babies: [
     {
       text: "Babies under 6 months are too young for the vaccine, so they rely on the people around them being vaccinated. A flu shot during pregnancy protects the baby after birth too, and it's safe while breastfeeding.",
-      src: ["aapHcFlu2627", "cdcHighRisk"],
+      src: ["aapHcFlu2627", "cdcVax2627"],
     },
   ] satisfies FluLine[],
   /** The two-dose rule, shown as a small decision. */
@@ -252,8 +256,8 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Can the shot cause a fever seizure?",
     a: [
       {
-        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
-        src: ["contempPeds2026", "aapFlu2627", "pcvVis"],
+        text: "Rarely. Children 6 months to 4 years have a small extra risk in the first day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
+        src: ["flucelvaxLabel", "aapFlu2627", "pcvVis"],
       },
     ],
   },
@@ -333,7 +337,7 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["aapFlu2627", "cdcAntiviralsHcp"],
   },
   {
-    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. The doctor doesn't need to wait for a flu test result.",
+    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. For a child in the hospital, the hospital team decides. The doctor doesn't need to wait for a flu test result.",
     src: ["cdcAntivirals", "cdcAntiviralsHcp", "aapFlu2627"],
   },
   {
@@ -346,7 +350,7 @@ export const ANTIVIRALS: FluLine[] = [
   },
   {
     text: "If someone at home is at high risk, the doctor may treat your other children who are sick too, or give a preventive dose to a high-risk child who was exposed.",
-    src: ["aapFlu2627", "contempPeds2026"],
+    src: ["aapFlu2627"],
   },
 ];
 
@@ -382,8 +386,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "Not alert, or not interacting with you while awake.", src: ["cdcSymptoms"] },
       {
-        text: "A seizure. After a first seizure, get your child seen promptly, by calling 911 or seeing a doctor.",
-        src: ["cdcSymptoms", "cdcSeizure"],
+        text: "A seizure. For a first seizure, call 911 or go to the emergency room.",
+        src: ["cdcSymptoms", "cdcSeizure", "aapWhereToGo"],
       },
       { text: "Fever above 104°F (40°C) that doesn't come down with fever medicine.", src: ["cdcSymptoms"] },
       {
@@ -392,8 +396,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "A long-term condition getting worse, like an asthma flare.", src: ["cdcSymptoms"] },
       {
-        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone.",
-        src: ["cdcSymptoms", "aapWhenToCall"],
+        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+        src: ["cdcSymptoms", "aapWhenToCall", "aapWhereToGo"],
       },
     ],
   },
@@ -436,7 +440,7 @@ const FLU_SOURCES: Source[] = [
     id: "aapFlu2627",
     cite: "Committee on Infectious Diseases. American Academy of Pediatrics policy statement. Pediatrics. 2026;158(5):e2026078778.",
     title: "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
-    date: "November 2026 (online August 2026)",
+    date: "November 2026 (online August 10, 2026)",
     pmid: "42572140",
     doi: "10.1542/peds.2026-078778",
     url: "https://doi.org/10.1542/peds.2026-078778",
@@ -449,11 +453,18 @@ const FLU_SOURCES: Source[] = [
     url: "https://www.healthychildren.org/English/news/Pages/aap-(influenza)-flu-prevention-recommendations-for-2026-27.aspx",
   },
   {
-    id: "contempPeds2026",
-    cite: "Contemporary Pediatrics (summary of the AAP policy statement).",
-    title: "AAP updates 2026-2027 pediatric influenza vaccine and antiviral recommendations",
-    date: "August 20, 2026, updated September 8, 2026",
-    url: "https://www.contemporarypediatrics.com/view/aap-updates-2026-2027-pediatric-influenza-vaccine-antiviral-recommendations",
+    id: "aapHcChronicFlu",
+    cite: "American Academy of Pediatrics. HealthyChildren.org.",
+    title: "Flu: how to protect children & teens with chronic health conditions",
+    date: "Last updated January 23, 2026",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/chronic/Pages/flu-a-guide-for-parents-of-children-or-adolescents-with-chronic-health-conditions.aspx",
+  },
+  {
+    id: "flucelvaxLabel",
+    cite: "Seqirus Inc. Prescribing information.",
+    title: "Flucelvax (influenza vaccine) injectable suspension, 2026–2027 formula",
+    date: "Revised July 2026",
+    url: "https://labeling.seqirus.com/PI/US/FLUCELVAX/EN/FLUCELVAX-Prescribing-Information.pdf",
   },
   {
     id: "leonard2026",
@@ -524,7 +535,7 @@ const FLU_SOURCES: Source[] = [
     id: "cdcAntiviralsHcp",
     cite: "Centers for Disease Control and Prevention.",
     title: "Influenza antiviral medications: summary for clinicians",
-    date: "Last updated March 10, 2026",
+    date: "Last updated December 18, 2026",
     url: "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
   },
   {
@@ -572,6 +583,7 @@ const SHARED_SOURCE_IDS = [
   "aapCoughCold",
   "aapDehydration",
   "oduwole2018",
+  "aapWhereToGo",
   "cdcSeizure",
   "chopDistress",
 ];

@@ -48,6 +48,7 @@ import {
   moneyCents,
   panel,
   parseMoney,
+  SourceList,
 } from "./ui";
 
 const MONTHS = [
@@ -70,7 +71,7 @@ type Editing = { mode: "new" } | { mode: "edit"; id: string } | null;
 export default function BillTracker({
   children,
 }: {
-  /** The page's byline, passed in by ToolPage.astro and shown at the foot (this tool has no sources). */
+  /** The page's byline, passed in by ToolPage.astro and shown at the foot, just before the sources. */
   children?: ReactNode;
 }) {
   const [data, setData] = useState<TrackerData>(EMPTY);
@@ -336,6 +337,7 @@ export default function BillTracker({
           />
         )}
         {children}
+        <SourceList ids={["edRiseFactSheet"]} />
       </div>
     </div>
   );
@@ -570,10 +572,12 @@ function BillCard({
                 This payment doesn’t cover the monthly interest
               </strong>
               , so by this simple math the balance would grow. On the federal
-              Repayment Assistance Plan (from July 1, 2026) the government
-              covers interest your payment doesn’t, so the balance doesn’t
-              grow; on some other income-driven plans it can. Ask your
-              servicer how interest works on yours.
+              Repayment Assistance Plan (from July 1, 2026), if you pay on
+              time, interest your payment doesn’t cover is waived and the
+              government lowers your principal by up to $50, so your balance
+              still goes down each month; on some other income-driven plans
+              the balance can grow. Ask your servicer how interest works on
+              yours.
             </>
           )}
           {p.kind === "none" && "."}
