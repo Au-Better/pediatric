@@ -8,7 +8,6 @@ import {
   FAMILY_GROUPS,
   FOLDER_PAGE_IDS,
   MORE_TOPICS_HEADING,
-  type RoomId,
   type ToolGroup,
 } from "../data/siteSections";
 import { isUnderDevelopment, type PageSummary } from "./sanity";
@@ -48,8 +47,6 @@ export function shownChildren(page: PageSummary, pages: PageSummary[]): PageSumm
 /** One heading's buttons on a main page. A group with no heading leads the list. */
 export interface PageGroup {
   heading?: string;
-  /** The room of the home page's house that opens this group (see data/siteSections.ts). */
-  room?: RoomId;
   pages: PageSummary[];
 }
 
@@ -66,7 +63,6 @@ function intoGroups(
   const placed = new Set<PageSummary>();
   const sorted: PageGroup[] = groups.map((group) => ({
     heading: group.heading,
-    room: group.room,
     pages: group.tools.flatMap((tool) => {
       const found = list.filter((p) => p.tool === tool && !placed.has(p));
       found.forEach((p) => placed.add(p));

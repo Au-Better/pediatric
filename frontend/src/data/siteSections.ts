@@ -19,51 +19,31 @@ export const CLINICIANS_PAGE_ID = "page-medical-professionals";
 /** Studio pages that are only folders: their pages are listed on the main page above them. */
 export const FOLDER_PAGE_IDS: readonly string[] = ["page-families-learn", "page-medical-education"];
 
-/** The rooms of the house on the home page (components/home), one for each group of pages. */
-export type RoomId = "sick" | "medicine" | "season" | "teens" | "insurance";
-
 /** A group of pages under one heading. A group with no heading leads the list. */
 export interface ToolGroup {
   heading?: string;
   tools: ToolId[];
-  /**
-   * The room of the home page's house that opens this group. A group without one is on the
-   * families' main page but not on the home page: the first group, whose pages the home page
-   * places itself, and Match Day.
-   */
-  room?: RoomId;
 }
 
-/** The families' main page, the home page and their part of Interactive Tools, in this order. */
+/** The families' main page and their part of Interactive Tools, in this order. */
 export const FAMILY_GROUPS: ToolGroup[] = [
   { tools: ["sickChild", "doseCalculator"] },
   {
     heading: "When your child is sick",
-    room: "sick",
     tools: ["bellyPain", "strepColdEar", "constipation", "careOptions"],
   },
   {
     heading: "Medicines and vaccines",
-    room: "medicine",
     tools: ["medicineCabinet", "vaccineSafety", "respiratoryVaccines"],
   },
-  {
-    heading: "This season",
-    room: "season",
-    tools: ["fluSeason", "respiratoryCounter", "ebola"],
-  },
-  {
-    heading: "For teens",
-    room: "teens",
-    tools: ["contraception", "teenPrivacy", "careersRoadmap"],
-  },
-  {
-    heading: "Health insurance",
-    room: "insurance",
-    tools: ["medicaidFamilies", "chipFamilies"],
-  },
+  { heading: "This season", tools: ["fluSeason", "respiratoryCounter", "ebola"] },
+  { heading: "For teens", tools: ["contraception", "teenPrivacy", "careersRoadmap"] },
+  { heading: "Health insurance", tools: ["medicaidFamilies", "chipFamilies"] },
   { heading: "For parents of medical students", tools: ["matchDay"] },
 ];
+
+/** Families' pages the home page leaves out. They stay on the main page and Interactive Tools. */
+export const HOME_LEFT_OUT: ToolId[] = ["matchDay"];
 
 /** The heading for families' pages that none of the groups above names. */
 export const MORE_TOPICS_HEADING = "More topics";

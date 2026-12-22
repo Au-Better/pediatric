@@ -1,54 +1,46 @@
 ---
-// The home page, for families: a greeting and a house, with "My kid is sick" as the large button
-// in its roof and rooms that open the families' pages. Medical professionals have a small button
-// of their own in the site menu (components/SiteMenu.astro).
+// The home page, for families: a greeting with the "My kid is sick" button, a picture tile for
+// each of eight pages (components/home/homeArt.ts) and the other family pages as plain buttons,
+// so every page is one tap away. Medical professionals have a small button of their own in the
+// site menu (components/SiteMenu.astro).
 //
-// The greeting and the line under it are the Studio's Site settings. The rooms are the groups of
-// data/siteSections.ts, and the pages in them follow the Studio, so a new, renamed or unpublished
-// page changes here by itself, as it does on the families' main page.
+// The greeting and its two lines are the Studio's Site settings. The pages follow the Studio and
+// data/siteSections.ts, so a new, renamed or unpublished page changes here by itself, as it does
+// on the families' main page.
 import Layout from "../layouts/Layout.astro";
 import homeCss from "../styles/home.css?url";
-import { renderHome, type HomeLink, type HomeRoom } from "../components/home/renderHome";
-import { FAMILIES_PAGE_ID } from "../data/siteSections";
-import type { ToolId } from "../data/tools";
-import { getPages, getSiteSettings, isUnderDevelopment, pagePath } from "../utils/sanity";
+import { PICTURE_TILES } from "../components/home/homeArt";
+import { renderHome } from "../components/home/renderHome";
+import { FAMILIES_PAGE_ID, HOME_LEFT_OUT } from "../data/siteSections";
+import { getPages, getSiteSettings, pagePath } from "../utils/sanity";
 import { buttonLabel, menuGroups } from "../utils/sections";
 import { SITE_DESCRIPTION, SITE_NAME } from "../utils/seo";
-import { siteDay } from "../utils/siteTime";
 
 const [settings, pages] = await Promise.all([getSiteSettings(), getPages()]);
 
-const linkTo = (tool: ToolId, label?: string): HomeLink | undefined => {
-  const page = pages.find((p) => p.tool === tool);
-  return page && !isUnderDevelopment(page, pages)
-    ? { label: label ?? buttonLabel(page), href: pagePath(page, pages) }
-    : undefined;
-};
-const dose = linkTo("doseCalculator");
-
+// Every published families' page, in the order of their main page.
 const families = pages.find((p) => p._id === FAMILIES_PAGE_ID);
-const rooms: HomeRoom[] = (families ? menuGroups(families, pages) : []).flatMap((group) => {
-  if (!group.room) return [];
-  const links = group.pages.map((p) => ({ label: buttonLabel(p), href: pagePath(p, pages) }));
-  return [
-    {
-      id: group.room,
-      heading: group.heading ?? "",
-      // The dose calculator leads the bathroom's list, with the medicines.
-      links: group.room === "medicine" && dose ? [dose, ...links] : links,
-    },
-  ];
+const listed = (families ? menuGroups(families, pages) : [])
+  .flatMap((group) => group.pages)
+  .filter((p) => !p.tool || !HOME_LEFT_OUT.includes(p.tool));
+const sick = listed.find((p) => p.tool === "sickChild");
+const tiles = PICTURE_TILES.flatMap(({ tool, name, tone, art }) => {
+  const page = listed.find((p) => p.tool === tool);
+  return page ? [{ label: name, href: pagePath(page, pages), tone, art }] : [];
 });
+const pictured = PICTURE_TILES.map((t) => t.tool);
 
 const html = renderHome({
   headline: settings?.splashHeadline || "Hey there!",
   intro:
     settings?.splashIntro ||
     "Au Better serves the most important yet most vulnerable members of our community: our children. So we can help you better, where should we start?",
-  sick: linkTo("sickChild", "My kid is sick"),
-  rooms,
+  sick: sick && { label: "My kid is sick", href: pagePath(sick, pages) },
+  tiles,
+  more: listed
+    .filter((p) => p !== sick && !(p.tool && pictured.includes(p.tool)))
+    .map((p) => ({ label: buttonLabel(p), href: pagePath(p, pages) })),
   familiesHref: families ? pagePath(families, pages) : "/families",
-  winter: ["12", "01", "02"].includes(siteDay().slice(5, 7)),
 });
 ---
 
