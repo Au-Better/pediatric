@@ -66,6 +66,7 @@ export default defineType({
           {title: 'Where to take your child (medical home, clinics, urgent care, ER; scrolling stick figures)', value: 'careOptions'},
           {title: 'Ebola (for families: the 2026 outbreak, how it spreads, signs, travel; scrolling stick figures)', value: 'ebola'},
           {title: 'Strep throat, cold or ear infection (for families: head and neck drawing; scrolling)', value: 'strepColdEar'},
+          {title: 'Match Day (picture guide for parents of medical students)', value: 'matchDay'},
           {title: 'Respiratory virus counter (flu, RSV, COVID-19 this season)', value: 'respiratoryCounter'},
           {title: 'Birth control comparison', value: 'contraception'},
           {title: 'Teen privacy laws by state', value: 'teenPrivacy'},
