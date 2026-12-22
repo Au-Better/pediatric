@@ -16,6 +16,7 @@ const hrefOf = (page: PageSummary | undefined): string | null =>
   page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
 const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
 const cabinetHref = hrefOf(pages.find((p) => p.tool === "medicineCabinet"));
+const constipationHref = hrefOf(pages.find((p) => p.tool === "constipation"));
 
 interface Props {
   /** The page's byline (utils/byline.ts), shown just before the sources. */
@@ -184,7 +185,7 @@ const { byline } = Astro.props;
         <span class="tag">Large bowel (colon)</span>
         <h2>Constipation</h2>
         <p>In one study of children 4 and older seen by their primary care doctor, constipation was the most common cause of sudden belly pain, found in about half.<Cites ids={["loeningBaucke2007"]} /> The pain can be strong and can sit anywhere in the belly, so where it hurts doesn't rule it out.<Cites ids={["norbedo2017"]} /></p>
-        <p>Polyethylene glycol (MiraLAX) is the first choice to soften stool.<Cites ids={["gordon2026", "leungHon2021"]} /> Ask your child's doctor for the dose. It's in {cabinetHref ? <a href={cabinetHref}>What's in my medicine cabinet</a> : "What's in my medicine cabinet"}.</p>
+        <p>Polyethylene glycol (MiraLAX) is the first choice to soften stool.<Cites ids={["gordon2026", "leungHon2021"]} /> Ask your child's doctor for the dose. It's in {cabinetHref ? <a href={cabinetHref}>What's in my medicine cabinet</a> : "What's in my medicine cabinet"}.{constipationHref && <> <a href={constipationHref}>More on constipation in children</a></>}</p>
         <div class="flag call"><strong>Call the doctor</strong> if the belly is very swollen, or your child isn't growing well.<Cites ids={["leungHon2021"]} /></div>
       </div>
     </div>

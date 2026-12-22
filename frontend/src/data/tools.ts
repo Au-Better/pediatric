@@ -168,7 +168,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "What's in my medicine cabinet",
     description:
-      "The short list of medicines and supplies a pediatrician keeps at home for kids, why the plain store-brand version is enough, side effects to look out for, medicines not to mix them with, prices at Costco, Walmart and Amazon, and five common products left out on purpose.",
+      "The short list of medicines and supplies a pediatric resident keeps at home for kids, why the plain store-brand version is enough, side effects to look out for, medicines not to mix them with, prices at Costco, Walmart and Amazon, and five common products left out on purpose.",
     audience: "families",
     category: "HealthApplication",
     medical: true,

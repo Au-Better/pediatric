@@ -114,7 +114,11 @@ const moneyFlowLinks = showsMoneyFlow
 
         {page.tool === "researchReviews" && <ResearchReviews byline={byline} />}
         {page.tool === "medicineCabinet" && (
-          <MedicineCabinet doseCalculatorHref={toolHref("doseCalculator")} byline={byline} />
+          <MedicineCabinet
+            doseCalculatorHref={toolHref("doseCalculator")}
+            constipationHref={toolHref("constipation")}
+            byline={byline}
+          />
         )}
         {page.tool === "fluSeason" && <FluSeason byline={byline} />}
         {page.tool === "respiratoryVaccines" && <RespiratoryVaccines byline={byline} />}
