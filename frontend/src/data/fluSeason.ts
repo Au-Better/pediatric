@@ -134,6 +134,10 @@ export const VACCINE = {
       src: ["aapFlu2627", "cdcVax2627"],
     },
     {
+      text: "If your child has had a severe allergic reaction to a flu vaccine or one of its ingredients, or Guillain-Barré syndrome within 6 weeks of one, talk to the doctor before any flu vaccine. An egg allergy is fine.",
+      src: ["aapFlu2627", "cdcVax2627"],
+    },
+    {
       text: "Flu isn't the only shot for this time of year. RSV protection for babies, the COVID-19 vaccine and the pneumococcal vaccine are together on one page.",
       link: { to: "respiratoryVaccines", text: "RSV, flu, COVID-19 and pneumonia shots" },
     },
@@ -160,8 +164,8 @@ export const VACCINE = {
     } satisfies FluLine,
     notes: [
       {
-        text: "The 2 earlier vaccines can be from different seasons. If you're not sure how many your child has had, ask their doctor.",
-        src: ["cdcVax2627"],
+        text: "The 2 earlier vaccines can be from different seasons. If you're not sure how many your child has had, ask their doctor. If no one can find a record, your child needs 2 doses this season.",
+        src: ["cdcVax2627", "aapFlu2627"],
       },
       {
         text: "If your child turns 9 between the two doses, they still need the second one.",
@@ -189,6 +193,8 @@ export const VACCINE = {
     intro: "Choose the shot instead if your child:",
     lines: [
       { text: "Is under 2.", src: ["cdcVax2627"] },
+      { text: "Is pregnant.", src: ["aapFlu2627", "cdcVax2627"] },
+      { text: "Is allergic to gelatin.", src: ["aapFlu2627"] },
       {
         text: "Is 2 to 4 and has asthma, or has wheezed in the past 12 months.",
         src: ["cdcVax2627"],
@@ -209,8 +215,8 @@ export const VACCINE = {
       },
     ] satisfies FluLine[],
     after: {
-      text: "Children 5 and older with asthma may be able to have the spray. Ask their doctor.",
-      src: ["cdcVax2627"],
+      text: "Children 5 and older with asthma, or children with another long-term condition such as heart, lung, kidney, liver, blood, nerve or metabolic disease, may be able to have the spray. Ask their doctor first.",
+      src: ["aapFlu2627", "cdcVax2627"],
     } satisfies FluLine,
   },
   home: {
@@ -258,6 +264,10 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
       {
         text: "Rarely. Children 6 months to 4 years have a small extra risk in the first day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
         src: ["flucelvaxLabel", "aapFlu2627", "pcvVis"],
+      },
+      {
+        text: "A past seizure, including a fever seizure, isn't a reason to skip the flu vaccine.",
+        src: ["aapFlu2627"],
       },
     ],
   },
@@ -329,7 +339,7 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["cdcAntivirals", "malosh2018"],
   },
   {
-    text: "**Call the doctor in the first day or two** if your child is under 5, has a condition on the high-risk list, or seems very sick. The AAP recommends offering these children flu medicine as soon as possible.",
+    text: "**Call the doctor as soon as flu symptoms start** if your child is under 5, has a condition on the high-risk list, or seems very sick, and still call if it has been more than 2 days. The AAP recommends flu medicine for these children, started as soon as possible.",
     src: ["aapFlu2627", "cdcAntivirals"],
   },
   {
@@ -345,11 +355,11 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["cdcAntivirals"],
   },
   {
-    text: "**Baloxavir (Xofluza)** is a single dose for children 5 and older who aren't in the hospital. A generic version is new this season.",
-    src: ["cdcAntivirals", "aapHcFlu2627"],
+    text: "**Baloxavir (Xofluza)** is a single dose for children 5 and older who aren't in the hospital. The FDA approved a generic version for this season, but pharmacies may not have it yet.",
+    src: ["cdcAntivirals", "aapFlu2627", "aapHcFlu2627"],
   },
   {
-    text: "If someone at home is at high risk, the doctor may treat your other children who are sick too, or give a preventive dose to a high-risk child who was exposed.",
+    text: "If someone at home is at high risk or is a baby under 6 months, the doctor may treat your other children who get sick too. If a high-risk child was around someone with flu and isn't well protected by a flu vaccine this season, the doctor may give medicine to prevent it. It has to start within 2 days, and it isn't usually given to babies under 3 months.",
     src: ["aapFlu2627"],
   },
 ];
