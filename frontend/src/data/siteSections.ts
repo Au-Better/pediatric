@@ -28,7 +28,10 @@ export interface ToolGroup {
 /** The families' main page and their part of Interactive Tools, in this order. */
 export const FAMILY_GROUPS: ToolGroup[] = [
   { tools: ["sickChild", "doseCalculator"] },
-  { heading: "When your child is sick", tools: ["bellyPain", "constipation", "careOptions"] },
+  {
+    heading: "When your child is sick",
+    tools: ["bellyPain", "strepColdEar", "constipation", "careOptions"],
+  },
   {
     heading: "Medicines and vaccines",
     tools: ["medicineCabinet", "vaccineSafety", "respiratoryVaccines"],
