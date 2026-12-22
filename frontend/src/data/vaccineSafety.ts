@@ -345,8 +345,8 @@ export const RARE_TABLE_NOTES: Para[] = [
     ["kwong2013"],
   ),
   p(
-    "In January 2026, FDA told flu vaccine makers to add a warning to their labels: a small increase in febrile seizures in the first day after a standard-dose flu shot in children 6 months to 4 years, about 1 extra per 22,600 doses of the trivalent shot.",
-    ["fdaFluSeizureLabel2026", "lloyd2025"],
+    "In January 2026, FDA told flu vaccine makers to add a warning to their labels: a small increase in febrile seizures in the first day after a standard-dose flu shot in children 6 months to 4 years, about 1 extra per 22,600 doses of the trivalent shot. A past seizure, including a fever seizure, isn't a reason to skip the flu vaccine.",
+    ["fdaFluSeizureLabel2026", "lloyd2025", "aapFlu2627"],
     "Flu shot by itself.",
   ),
 ];
@@ -1960,6 +1960,16 @@ export const SOURCES: Source[] = [
     pmid: "40845790",
     doi: "10.1016/j.vaccine.2025.127614",
     url: "https://doi.org/10.1016/j.vaccine.2025.127614",
+  },
+  {
+    id: "aapFlu2627",
+    cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5):e2026078778.",
+    title:
+      "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
+    date: "November 2026 (online August 10, 2026)",
+    pmid: "42572140",
+    doi: "10.1542/peds.2026-078778",
+    url: "https://doi.org/10.1542/peds.2026-078778",
   },
   {
     id: "cdcRotavirusSafety",

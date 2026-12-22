@@ -619,6 +619,7 @@ export const ALSO: RvLine[] = [
   {
     text: "You or your doctor can report any problem after a vaccine to the Vaccine Adverse Event Reporting System (VAERS) at vaers.hhs.gov.",
     src: ["pcvVis"],
+    link: { to: "vaccines", text: "Vaccine side effects, by the numbers" },
   },
 ];
 
