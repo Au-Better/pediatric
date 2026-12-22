@@ -106,7 +106,7 @@ const moneyFlowLinks = showsMoneyFlow
             <PageMenu page={page} pages={pages} />
             {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
             <PageBody page={page} part="body" />
-            {/* The About page ends with the two buttons into the site, so it isn't a dead end. */}
+            {/* The About page ends with the button to the families' pages, so it isn't a dead end. */}
             {page.slug === "about" && !page.parentId && <AudienceTiles heading="Where to start" />}
             {reviewedDay && !page.tool && <Byline day={reviewedDay} />}
           </div>

@@ -134,7 +134,7 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `Address: ${canonicalUrl("/interactive-tools")}`,
     "",
-    "All of Au Better's interactive tools and guides in one place:",
+    "Au Better's interactive tools and guides for families, in one place:",
     "",
     // The same tools, in the same order, as the Interactive Tools page shows.
     ...TOOLS_PAGE_ORDER.flatMap((id) => {

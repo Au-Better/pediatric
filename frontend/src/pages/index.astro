@@ -30,11 +30,16 @@ const tiles = PICTURE_TILES.flatMap(({ tool, name, tone, art }) => {
 });
 const pictured = PICTURE_TILES.map((t) => t.tool);
 
+// The question under the greeting used to offer two halves of the site to choose from. Until the
+// Studio's Site settings have the new words, that old question is shown as the new one.
+const intro = (
+  settings?.splashIntro ||
+  "Au Better serves the most important yet most vulnerable members of our community: our children. So we can help you better, where should we start?"
+).replace("which best describes you?", "where should we start?");
+
 const html = renderHome({
   headline: settings?.splashHeadline || "Hey there!",
-  intro:
-    settings?.splashIntro ||
-    "Au Better serves the most important yet most vulnerable members of our community: our children. So we can help you better, where should we start?",
+  intro,
   sick: sick && { label: "My kid is sick", href: pagePath(sick, pages) },
   tiles,
   more: listed
