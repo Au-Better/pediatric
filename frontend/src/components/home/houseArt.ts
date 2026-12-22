@@ -1,22 +1,9 @@
-// The house on the home page (renderHome.ts), as SVG strings: a cutaway of a family's home where
-// each room leads to one group of the families' pages. Same cartoon style as the site's other
+// The house on the home page (renderHome.ts), as SVG strings: a family's home cut open, where
+// each room leads to one group of the families' pages. Every room is its own picture, so the
+// house is two rooms wide on a phone and four on a computer. Same cartoon style as the site's other
 // drawings: rosewood lines, honey and cream fills, never black. Colours come from the classes in
 // styles/home.css, so the picture can turn from day to night; skin and hair are set per person.
 import { person } from "../matchDay/matchDayArt";
-import type { RoomId } from "../../data/siteSections";
-
-/** The drawing's size. The room buttons laid over it are placed in the same units. */
-export const HOUSE = { w: 400, h: 448 } as const;
-
-/** Where each room's button sits over the drawing: left, top, width, height. */
-export const ROOM_BOX: Record<RoomId, [number, number, number, number]> = {
-  sick: [30, 130, 180, 120],
-  medicine: [210, 130, 160, 120],
-  season: [0, 372, 400, 76],
-  teens: [30, 250, 160, 120],
-  insurance: [190, 250, 180, 120],
-  match: [104, 56, 192, 74],
-};
 
 /** The cat, sitting on (x, y). It shows only in the room whose light is on. */
 const cat = (x: number, y: number, flip = false) =>
@@ -29,17 +16,18 @@ const lamp = (x: number, y: number, drop: number, floor: number) =>
 const windowPane = (x: number, y: number, w: number, h: number) =>
   `<rect class="pane" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path class="fine" d="M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}"/>`;
 
-/** One room: its walls, what is in it, the cat, and the dark that lifts when its light is on. */
-const room = (id: RoomId, shape: string, inside: string, light = "") =>
-  `<g class="room r-${id}"><clipPath id="hh-in-${id}"><path d="${shape}"/></clipPath><g clip-path="url(#hh-in-${id})"><path class="wall" d="${shape}"/>${light}${inside}<path class="dim" d="${shape}"/></g><path class="edge" d="${shape}"/></g>`;
-
-const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
+/** One room: its wall, what is in it, the cat, and the dark that falls when another is picked. */
+const room = (x: number, y: number, inside: string, light: string) => {
+  const all = `x="${x - 40}" y="${y - 40}" width="250" height="200"`;
+  // "slice" keeps the floor in view and trims the edges if a room is a little wider or taller.
+  return `<svg class="hh-art" viewBox="${x} ${y} 170 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><rect class="wall" ${all}/>${light}${inside}<rect class="dim" ${all}/></svg>`;
+};
 
 /** The bedroom: a child in bed with a thermometer, a bear, and a parent close by. */
 const bedroom = room(
-  "sick",
-  box(30, 130, 180, 120),
-  windowPane(121, 147, 28, 30) +
+  35,
+  130,
+  windowPane(125, 147, 28, 30) +
     person({ x: 186, y: 249, s: 0.76, skin: "c", hair: "dark", cut: "bun", wear: "wine", hands: [[-30, -44], [17, -34]] }) +
     `<path class="wood" d="M44 192q0 -6 6 -6t6 6v56h-12z"/><rect class="pillow" x="55" y="211" width="36" height="17" rx="7"/>` +
     `<circle class="skin" fill="#d9a27e" cx="80" cy="205" r="12.500"/><path fill="#3a1a14" d="M67.500 205Q66 191 80 191Q94 191 92.500 205Q88 197 81 197Q72 197 67.500 205Z"/><circle class="cheek" cx="73.500" cy="209" r="2.600"/><circle class="cheek" cx="87" cy="209" r="2.600"/><path class="fine thin" d="M73.500 204.500q2 1.600 4 0M82.500 204.500q2 1.600 4 0"/><path class="glass" d="M80.500 210.500L95 203l1.800 3.400L82 213.500z"/>` +
@@ -52,9 +40,9 @@ const bedroom = room(
 
 /** The bathroom: an open medicine cabinet, a sink, and a child showing off a bandage. */
 const bathroom = room(
-  "medicine",
-  box(210, 130, 160, 120),
-  `<path class="tile" d="M212 208H368M212 229H368M232 208V250M254 208V250M276 208V250M298 208V250M320 208V250M342 208V250"/>` +
+  206,
+  130,
+  `<path class="tile" d="M160 208H420M160 229H420M210 208V250M232 208V250M254 208V250M276 208V250M298 208V250M320 208V250M342 208V250M364 208V250M386 208V250"/>` +
     `<g transform="translate(0 6)"><rect class="case" x="312" y="160" width="44" height="44" rx="4"/><path class="door-o" d="M312 160L297 154V198L312 204Z"/><path class="fine" d="M313 182H355"/>` +
     `<rect class="b-hon" x="318" y="169" width="8" height="12" rx="2"/><rect class="b-wine" x="329" y="167" width="8" height="14" rx="2"/><rect class="b-paper" x="340" y="171" width="11" height="10" rx="2"/><rect class="b-paper" x="318" y="190" width="14" height="12" rx="2"/><path class="wine-ln" d="M325 192.500v7M321.500 196h7"/><rect class="b-hon" x="337" y="188" width="9" height="14" rx="2"/></g>` +
     `<path class="paper" d="M308 218H360Q359 232 344 233H324Q309 232 308 218Z"/><path class="paper" d="M327 233h14l2 16h-18z"/><path class="fine" d="M334 218v-6q0 -4 -7 -4"/>` +
@@ -67,8 +55,8 @@ const bathroom = room(
 
 /** The teenager's room: headphones, a phone, music, and a lock on the door. */
 const teenRoom = room(
-  "teens",
-  box(30, 250, 160, 120),
+  24,
+  250,
   `<path class="door" d="M150 296q0 -4 4 -4h24q4 0 4 4v73h-32z"/><circle class="hon" cx="156" cy="334" r="2.200"/><path class="fine" d="M162 313v-3.500a4 4 0 0 1 8 0V313"/><rect class="hon" x="159" y="313" width="14" height="11" rx="2.500"/>` +
     `<rect class="b-paper" x="42" y="284" width="26" height="32" rx="2" transform="rotate(-4 55 300)"/><path class="heart" d="M55 309Q45 301 48.500 296Q52 292.500 55 297Q58 292.500 61.500 296Q65 301 55 309Z"/>` +
     person({ x: 104, y: 379, s: 0.8, skin: "a", hair: "brown", cut: "long", wear: "rose", hands: [[-5, -41], [6, -41]] }) +
@@ -81,8 +69,8 @@ const teenRoom = room(
 
 /** The kitchen: a parent with a health insurance card, forms on the table, a mug, a fridge. */
 const kitchen = room(
-  "insurance",
-  box(190, 250, 180, 120),
+  200,
+  250,
   `<path class="fridge" d="M331 294q0 -5 5 -5h24q5 0 5 5v75h-34z"/><path class="fine" d="M331 320H365M337 304v8M337 327v12"/><rect class="b-paper" x="344" y="327" width="15" height="18" rx="1.500"/><path class="wine-ln" d="M347.500 339v-5l4 -3.500l4 3.500v5z"/><circle class="hon" cx="351.500" cy="327" r="2"/>` +
     `<circle class="b-paper" cx="222" cy="300" r="10"/><path class="fine thin" d="M222 293.500V300L226.500 302.500"/>` +
     person({ x: 262, y: 379, s: 0.84, skin: "b", hair: "brown", cut: "short", wear: "blush", glasses: true, hands: [[-18, -39], [32, -60]] }) +
@@ -92,42 +80,39 @@ const kitchen = room(
   lamp(318, 250, 10, 370),
 );
 
-/** The attic, for parents of medical students: a white coat, a cap on a trunk, moving boxes. */
-const attic = room(
-  "match",
-  "M200 24L362 130H38Z",
-  `<path class="fine" d="M153 84V129M143 129h20M145 90q8 -5 16 0"/><path class="paper" d="M147 91q6 -4 12 0l8 6l-3 25h-22l-3 -25z"/><path class="fine thin" d="M149 91l4 11l4 -11M153 102v20"/><path class="steth" d="M147.500 93q-1 13 5 13t6 -8"/>` +
-    `<path class="wood" d="M176 111q0 -7 7 -7h38q7 0 7 7v18h-52z"/><path class="fine" d="M176 114h52"/><rect class="hon" x="197" y="110" width="10" height="9" rx="2"/>` +
-    `<g class="cap"><path class="b-wine" d="M191 95v7q11 6 22 0v-7z"/><path class="b-wine" d="M202 85l22 8.500l-22 8.500l-22 -8.500z"/><path class="tassel" d="M202 93.500l15 2.500v9"/></g>` +
-    `<path class="carton" d="M240 108h32v21h-32z"/><path class="fine" d="M252 108v7h8v-7"/>` +
-    cat(287, 129, true),
-);
+/** The roof, stretched to the house's width; its lines keep their thickness. */
+export const roof =
+  '<svg class="hh-roof" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M13 3H87Q88.500 3 89 6L99 92Q99.400 97 97.500 97H2.500Q.600 97 1 92L11 6Q11.500 3 13 3Z"/></svg>';
 
-/** Snowflakes over the whole picture in winter, always in the same places. */
-const flakes = [[24, 96], [70, 24], [118, 40], [290, 20], [382, 60], [388, 180], [14, 210], [388, 300], [12, 330], [150, 14], [258, 44], [344, 26]]
-  .map(([x, y], i) => `<circle class="flake f${i % 3}" cx="${x}" cy="${y}" r="${i % 2 ? 2.4 : 3.2}"/>`)
-  .join("");
+export const chimney =
+  '<svg class="hh-chimney" viewBox="0 0 44 110" aria-hidden="true" focusable="false"><path class="puff" d="M22 24q-8 -5 0 -11t0 -9"/><path class="brick" d="M8 38h28v80h-28z"/><path class="brick" d="M4 31h36v10h-36z"/></svg>';
 
-/** The front yard, for this season's pages: a snowman in winter, a ball and a tree otherwise. */
-const yard = (winter: boolean) => {
+/**
+ * The front yard, for this season's pages: a child with a snowman in winter, or with a ball
+ * under a tree the rest of the year.
+ */
+export const yard = (winter: boolean) => {
   const kid = person({ x: 188, y: 443, s: 0.62, skin: "c", hair: "dark", cut: "short", wear: "honey", mouth: "open", hands: [[-24, -74], [25, -44]] });
   const things = winter
-    ? `<g><circle class="snow" cx="266" cy="427" r="16"/><circle class="snow" cx="266" cy="403" r="11"/><path class="twig" d="M252 422l-14 -9M280 422l13 -11"/><circle class="eye" cx="262" cy="401" r="1.400"/><circle class="eye" cx="270" cy="401" r="1.400"/><path class="carrot" d="M266 404l9 2l-9 2z"/><path class="scarf" d="M256.500 411q9.500 5 19 0M272 413l3 10"/><path class="b-wine" d="M257 394h18v-3h-4v-8h-10v8h-4z"/></g>` +
+    ? `<g><circle class="snow" cx="246" cy="427" r="16"/><circle class="snow" cx="246" cy="403" r="11"/><path class="twig" d="M232 422l-14 -9M260 422l13 -11"/><circle class="eye" cx="242" cy="401" r="1.400"/><circle class="eye" cx="250" cy="401" r="1.400"/><path class="carrot" d="M246 404l9 2l-9 2z"/><path class="scarf" d="M236.500 411q9.500 5 19 0M252 413l3 10"/><path class="b-wine" d="M237 394h18v-3h-4v-8h-10v8h-4z"/></g>` +
       // The child's wool hat and scarf.
       `<path class="hat" d="M177.500 386.500Q178 375.500 188 375.500Q198 375.500 198.500 386.500Z"/><circle class="snow" cx="188" cy="374.500" r="3"/><path class="scarf" d="M180.500 402q7.500 4 15 0M193.500 403.500l3 8.500"/>`
-    : `<path class="wood" d="M263 414h8v22h-8z"/><path class="leafy" d="M267 383q15 0 16 12q8 4 3 13q-6 9 -19 8q-13 1 -19 -8q-5 -9 3 -13q1 -12 16 -12z"/><circle class="b-wine" cx="222" cy="432" r="8"/><path class="fine thin" d="M215 429q7 4 14 0"/>`;
-  const shape = "M-4 386Q14 368 60 367H330Q380 367 404 380V452H-4Z";
-  return `<g class="room r-season${winter ? " winter" : ""}"><path class="ground" d="${shape}"/>${kid}${things}${cat(330, 436, true)}<path class="pine" d="M372 386l13 20h-6l11 17h-36l11 -17h-6zM368 423h8v9h-8z"/><path class="dim" d="${shape}"/></g>`;
+    : `<path class="wood" d="M242 414h8v28h-8z"/><path class="leafy" d="M246 380q15 0 16 12q8 4 3 14q-6 10 -19 9q-13 1 -19 -9q-5 -10 3 -14q1 -12 16 -12z"/><circle class="b-wine" cx="216" cy="434" r="8"/><path class="fine thin" d="M209 431q7 4 14 0"/>`;
+  return `<svg class="hh-art" viewBox="158 368 184 80" aria-hidden="true" focusable="false">${kid}${things}${cat(290, 442, true)}<path class="pine" d="M320 394l13 20h-6l11 17h-36l11 -17h-6zM316 431h8v11h-8z"/></svg>`;
 };
 
-/** The whole picture. Decorative: the rooms' buttons over it carry the words. */
-export function house(winter: boolean): string {
-  return `<svg class="hh-art" viewBox="0 0 ${HOUSE.w} ${HOUSE.h}" aria-hidden="true" focusable="false">
-<g class="by-night"><path class="star" d="M22 150l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2zM112 22l1.600 4l4 1.600l-4 1.600l-1.600 4l-1.600 -4l-4 -1.600l4 -1.600zM372 118l1.600 4l4 1.600l-4 1.600l-1.600 4l-1.600 -4l-4 -1.600l4 -1.600zM262 16l1.600 4l4 1.600l-4 1.600l-1.600 4l-1.600 -4l-4 -1.600l4 -1.600z"/></g>
-<g class="by-day"><path class="cloud" d="M92 62q-10 0 -10 -8t10 -8q3 -10 14 -8q12 -5 16 6q11 0 11 9t-10 9zM346 118q-8 0 -8 -6t8 -7q3 -8 12 -6q9 -3 12 5q9 1 9 8t-8 6z"/></g>
-<path class="chimney" d="M304 96V46h26v66z"/><path class="chimney" d="M300 40h34v9h-34z"/><g class="smoke"><path class="puff" d="M317 32q-8 -5 0 -11t0 -11"/></g>
-${attic}${bedroom}${bathroom}${teenRoom}${kitchen}
-<path class="roof" d="M200 8L388 131q3 9 -8 8L200 25L20 139q-11 1 -8 -8Z"/>
-${yard(winter)}${winter ? `<g class="flakes">${flakes}</g>` : ""}
-</svg>`;
+/** Each room's picture. The yard is drawn apart, since it runs the width of the page. */
+export const ROOM_ART = { sick: bedroom, medicine: bathroom, teens: teenRoom, insurance: kitchen };
+
+/** Clouds by day, stars by night and, in winter, snow: placed by percent across and pixels down. */
+export function skyBits(winter: boolean): string {
+  const at = (cls: string, list: [number, number][], inside = "") =>
+    list.map(([x, y], i) => `<i class="${cls} n${i % 3}" style="left:${x}%;top:${y}px">${inside}</i>`).join("");
+  const star = '<svg viewBox="0 0 14 14"><path d="M7 0l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2z"/></svg>';
+  const cloud = '<svg viewBox="0 0 60 30"><path d="M10 28q-10 0 -10 -8t10 -8q3 -10 14 -8q12 -5 16 6q18 0 18 10t-10 8z"/></svg>';
+  return (
+    at("hh-cloud by-day", [[24, 16], [58, 8]], cloud) +
+    at("hh-star by-night", [[19, 20], [35, 12], [50, 24], [66, 10], [91, 34], [3, 118]], star) +
+    (winter ? at("hh-flake", [[4, 74], [15, 60], [28, 34], [43, 14], [57, 30], [72, 20], [86, 16], [95, 62], [98, 130], [1, 170]]) : "")
+  );
 }

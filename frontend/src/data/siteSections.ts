@@ -20,16 +20,16 @@ export const CLINICIANS_PAGE_ID = "page-medical-professionals";
 export const FOLDER_PAGE_IDS: readonly string[] = ["page-families-learn", "page-medical-education"];
 
 /** The rooms of the house on the home page (components/home), one for each group of pages. */
-export type RoomId = "sick" | "medicine" | "season" | "teens" | "insurance" | "match";
+export type RoomId = "sick" | "medicine" | "season" | "teens" | "insurance";
 
 /** A group of pages under one heading. A group with no heading leads the list. */
 export interface ToolGroup {
   heading?: string;
   tools: ToolId[];
   /**
-   * The room of the home page's house that opens this group. The first group has none: its pages
-   * are the two large buttons above the house. A group added without a room is on the families'
-   * main page but not in the house.
+   * The room of the home page's house that opens this group. A group without one is on the
+   * families' main page but not on the home page: the first group, whose pages the home page
+   * places itself, and Match Day.
    */
   room?: RoomId;
 }
@@ -62,7 +62,7 @@ export const FAMILY_GROUPS: ToolGroup[] = [
     room: "insurance",
     tools: ["medicaidFamilies", "chipFamilies"],
   },
-  { heading: "For parents of medical students", room: "match", tools: ["matchDay"] },
+  { heading: "For parents of medical students", tools: ["matchDay"] },
 ];
 
 /** The heading for families' pages that none of the groups above names. */

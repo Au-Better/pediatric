@@ -1,7 +1,7 @@
 ---
-// The home page, for families: a greeting, the two buttons a worried parent needs first ("My kid
-// is sick" and the dose calculator), and a house whose rooms open the families' pages. Medical
-// professionals have a small button of their own in the site menu (components/SiteMenu.astro).
+// The home page, for families: a greeting and a house, with "My kid is sick" as the large button
+// in its roof and rooms that open the families' pages. Medical professionals have a small button
+// of their own in the site menu (components/SiteMenu.astro).
 //
 // The greeting and the line under it are the Studio's Site settings. The rooms are the groups of
 // data/siteSections.ts, and the pages in them follow the Studio, so a new, renamed or unpublished
@@ -34,7 +34,7 @@ const rooms: HomeRoom[] = (families ? menuGroups(families, pages) : []).flatMap(
     {
       id: group.room,
       heading: group.heading ?? "",
-      // The dose calculator is also in the bathroom, with the medicines, where a parent may look.
+      // The dose calculator leads the bathroom's list, with the medicines.
       links: group.room === "medicine" && dose ? [dose, ...links] : links,
     },
   ];
@@ -46,7 +46,6 @@ const html = renderHome({
     settings?.splashIntro ||
     "Au Better serves the most important yet most vulnerable members of our community: our children. So we can help you better, where should we start?",
   sick: linkTo("sickChild", "My kid is sick"),
-  dose,
   rooms,
   familiesHref: families ? pagePath(families, pages) : "/families",
   winter: ["12", "01", "02"].includes(siteDay().slice(5, 7)),

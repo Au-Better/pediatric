@@ -1,46 +1,31 @@
-// The house on the home page: picking a room turns on its light and shows its pages, the sky
-// follows the visitor's own clock (and the sun or moon switches it), and the floating "My kid is
-// sick" button waits until the large one has scrolled away. Nothing is stored or sent anywhere.
+// The house on the home page: picking a room lights it, dims the others and opens its pages under
+// it (picking it again closes them), the sky follows the visitor's own clock (and the sun or moon
+// switches it), and the floating "My kid is sick" button waits until the large one has scrolled
+// away. Nothing is stored or sent anywhere.
 export function setUpHome(home: HTMLElement): void {
-  const tabs = [...home.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-  const panels = [...home.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const rooms = [...home.querySelectorAll<HTMLButtonElement>(".hh-room")];
+  const panelOf = (room: HTMLButtonElement) =>
+    home.querySelector<HTMLElement>(`#room-${room.dataset.room}`);
 
-  const pick = (tab: HTMLButtonElement, bringIntoView: boolean) => {
-    const room = tab.dataset.room ?? "";
-    home.dataset.room = room;
-    for (const t of tabs) {
-      t.setAttribute("aria-selected", String(t === tab));
-      t.tabIndex = t === tab ? 0 : -1;
-    }
-    for (const p of panels) p.hidden = p.id !== `room-${room}`;
-    // On a phone the pages are under the house: bring them up if they are off the screen.
-    if (bringIntoView) {
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      home
-        .querySelector(`#room-${room}`)
-        ?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  const pick = (picked: HTMLButtonElement | undefined) => {
+    home.dataset.room = picked?.dataset.room ?? "";
+    for (const room of rooms) {
+      room.setAttribute("aria-expanded", String(room === picked));
+      const panel = panelOf(room);
+      if (panel) panel.hidden = room !== picked;
     }
   };
 
-  for (const tab of tabs) {
-    tab.addEventListener("click", () => pick(tab, true));
-    // The usual keys for tabs: arrows move and choose, Home and End jump to the ends.
-    tab.addEventListener("keydown", (event) => {
-      const now = tabs.indexOf(tab);
-      const moves: Record<string, number | undefined> = {
-        ArrowRight: now + 1,
-        ArrowDown: now + 1,
-        ArrowLeft: now - 1,
-        ArrowUp: now - 1,
-        Home: 0,
-        End: tabs.length - 1,
-      };
-      const next = moves[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      const to = tabs[(next + tabs.length) % tabs.length];
-      to.focus({ preventScroll: true });
-      pick(to, false);
+  for (const room of rooms) {
+    room.addEventListener("click", () => {
+      if (home.dataset.room === room.dataset.room) return pick(undefined);
+      const before = room.getBoundingClientRect().top;
+      pick(room);
+      // A list that closes above this room would pull it up the screen: keep it where it was.
+      scrollBy({ top: room.getBoundingClientRect().top - before, behavior: "instant" });
+      // Then bring the list up if it is off the bottom of the screen.
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panelOf(room)?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
     });
   }
 
