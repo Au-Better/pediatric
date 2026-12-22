@@ -83,7 +83,7 @@ const F = {
   keepEnds:
     "Coverage can end sooner if your child turns 19, moves to another state, or you ask to end it.[[sho25001]] A parent losing Medicaid doesn't end a child's coverage.",
   keepLonger:
-    "A few states keep young children enrolled longer. New Mexico, for one, keeps children up to age 6 enrolled through December 2029. CMS said in July 2025 it would stop approving waivers like these.[[ccfWebinar,nmWaiver,kffWaivers]]",
+    "A few states keep young children enrolled longer. New Mexico, for one, keeps children up to age 6 enrolled through December 2029. CMS said in July 2025 it would stop approving waivers like these.[[ccfWebinar,nmCms,kffWaivers]]",
   renew:
     "Renewal comes once a year. **Open every letter from your state** and answer by the date it gives. Keep your address, phone and email up to date with the state: from January 1, 2027, states must check addresses regularly.[[wftc]]",
   unwinding:
@@ -93,7 +93,7 @@ const F = {
   postpartum:
     "Coverage after birth lasts **12 months** in every state except Arkansas, where it lasts 60 days.[[kffPostpartum,ccfPostpartum,wisconsin,axios]]",
   newborn:
-    "A baby born to a parent on Medicaid is enrolled from birth without a separate application.[[healthyChildren]] In New Mexico, that coverage lasts 12 months from the month of birth.[[nmPamphlet]]",
+    "A baby born to a parent on Medicaid is covered from birth until their first birthday, without an application, in every state.[[healthyChildren,cfr435117]]",
   apply: [
     "**Apply any time.** There's no open enrollment period.[[healthcareGov]]",
     "You don't need to know which program fits. Apply through your state's Medicaid agency, or at <<https://www.healthcare.gov/medicaid-chip/childrens-health-insurance-program/|HealthCare.gov>>, which sends your information to your state if anyone in your household looks eligible.[[healthcareGov]]",
@@ -265,7 +265,7 @@ ${body}
       "Continuous eligibility",
       ul([
         "Since January 1, 2024, children under 19 in Medicaid and CHIP keep coverage for **12 months** after enrollment or renewal, whatever happens to family income.[[sho25001]]",
-        "It ends early only if the child turns 19, the family asks, the child moves out of state or dies, eligibility was granted in error or by fraud, or the child loses satisfactory immigration status. A CHIP child who becomes eligible for Medicaid moves to Medicaid.[[sho25001]]",
+        "It ends early only if the child turns 19, the family asks, the child moves out of state or dies, or eligibility was granted in error or by fraud. A Medicaid child who loses satisfactory immigration status keeps coverage for emergency services only; a child in separate CHIP who loses satisfactory immigration status and isn't eligible for Medicaid is disenrolled. A CHIP child who becomes eligible for Medicaid moves to Medicaid.[[sho25001]]",
         "During the 12 months, CHIP can't end coverage for unpaid premiums (afterward, only with a grace period of at least 30 days), and a CHIP child who gains other insurance stays enrolled.[[sho25001]]",
         "States must recheck eligibility before a child's 19th birthday.[[sho25001]]",
         "Seven states (Hawaii, Minnesota, New Mexico, New York, North Carolina, Oregon and Washington) keep young children, mostly up to age 6, enrolled longer under section 1115 waivers. CMS stopped approving new or renewed waivers like these in July 2025, so they end on their own dates: New York in March 2027, Oregon in September 2027, New Mexico in December 2029.[[ccfWebinar,kffWaivers]]",
@@ -290,7 +290,7 @@ ${body}
 
   function vaccinesClinicians() {
     return p(
-      "**Vaccines for Children (VFC)**: children enrolled in a separate CHIP program count as insured and don't qualify for VFC vaccine; use private stock and bill the CHIP plan, which must cover age-appropriate vaccines. Children enrolled in Medicaid, including CHIP run as part of Medicaid, qualify for VFC.[[vfc,chipBenefits]]",
+      "**Vaccines for Children (VFC)**: children enrolled in a separate CHIP program count as insured and don't qualify for VFC vaccine; use private stock and bill the CHIP plan, which must cover age-appropriate vaccines.[[vfc,vfcOps,chipBenefits]] Children enrolled in Medicaid, including CHIP run as part of Medicaid, qualify for VFC.[[vfc,vfcOps]]",
     );
   }
 
@@ -300,7 +300,7 @@ ${body}
       "clipboard",
       "Enrolling, billing and signing children up",
       ul([
-        "Clinicians who order, refer or prescribe for Medicaid or CHIP patients must be enrolled with the state program, even if they don't bill it.[[cfr455,cfr457990]]",
+        "Clinicians who order or refer for Medicaid or CHIP patients must be enrolled with the state program, even if they don't bill it.[[cfr455,cfr457990]]",
         "In managed care, the state must screen and enroll every network provider and revalidate them periodically.[[cfr438]]",
         "Check the program and plan at each visit. In a state that combines Medicaid and separate CHIP, siblings of different ages can be in different programs, with different benefits and cost sharing.[[kffChild,chipBenefits]]",
         "**Presumptive eligibility**: states can let qualified entities, such as clinics, community organizations and schools, enroll children who appear eligible right away, while the full application is decided.[[pe]]",
@@ -358,7 +358,7 @@ ${body}
       `Top income limits for children as a percent of the poverty line, January 2026, including the 5-point income disregard. "Medicaid" includes CHIP run as part of Medicaid. For a family of four in 2026, every 10 points is about ${four(10)} a year.[[kffChild,fpl2026]]`,
     );
     const check = p(
-      "Medicaid.gov's own table, which leaves out the disregard, matches these figures after subtracting 5 points in every state except Arizona, Iowa, North Dakota, Oregon and Tennessee, where limits have changed since; the Iowa and North Dakota changes of April 1, 2026 are confirmed on the states' own pages.[[mgovLevels,iowa2026,nd2026]]",
+      "Medicaid.gov's own table, which leaves out the disregard, matches these figures after subtracting 5 points in every state except Arizona, Iowa, North Dakota, Oregon and Tennessee, where limits have changed since December 2023; Iowa's and North Dakota's own pages confirm the current figures.[[mgovLevels,iowa2026,nd2026]]",
       "pc-note",
     );
     return section(
@@ -379,7 +379,7 @@ ${body}
           "Medicaid is **Turquoise Care**, which began July 1, 2024, with four managed care organizations: Blue Cross and Blue Shield of New Mexico, Molina Healthcare of New Mexico, Presbyterian Health Plan and UnitedHealthcare Community Plan of New Mexico.[[nmTurquoise]]",
           "CHIP is part of Medicaid. Children under 6: Medicaid to 200% of the poverty line (category 400), 200 to 240% (402), CHIP 240 to 300% (420). Ages 6 to 18: Medicaid to 138% (401), 138 to 190% (403), CHIP 190 to 240% (421). Children in the CHIP categories can't have private insurance.[[nmPamphlet]]",
           "Pregnancy: Medicaid to 250% of the poverty line (category 301). Newborns of mothers on New Mexico Medicaid at birth are covered for 12 months (category 031).[[nmPamphlet]]",
-          "The state's section 1115 waiver, renewed July 25, 2024, runs through December 31, 2029, and includes longer continuous enrollment for young children. CMS's November 2, 2026 letter applies the October 2026 immigrant coverage limits to that expanded continuous eligibility.[[nmWaiver,ccfWebinar,nmCms]]",
+          "The state's section 1115 waiver was renewed July 25, 2024.[[nmWaiver]] It runs through December 31, 2029, and includes longer continuous enrollment for young children.[[nmCms,ccfWebinar]] CMS's November 2, 2026 letter applies the October 2026 immigrant coverage limits to that expanded continuous eligibility.[[nmCms]]",
           "Families apply at yes.nm.gov or 1-800-283-4465.[[nmTurquoise]]",
         ]),
         "pc-nm",
@@ -549,7 +549,7 @@ ${section(
   "layers",
   "How states run CHIP",
   ul([
-    `States can run CHIP as part of Medicaid (Medicaid expansion CHIP, or M-CHIP), as a separate program, or both.[[macpacChip]] In KFF's January 2026 table, ${MEDICAID_ONLY.length} states (counting DC) cover CHIP children only through Medicaid, ${COMBINED.length} combine the two, and Connecticut and Washington run separate CHIP only.[[kffChild]]`,
+    `States can run CHIP as part of Medicaid (Medicaid expansion CHIP, or M-CHIP), as a separate program, or both.[[vfcOps]] In KFF's January 2026 table, ${MEDICAID_ONLY.length} states (counting DC) cover CHIP children only through Medicaid, ${COMBINED.length} combine the two, and Connecticut and Washington run separate CHIP only.[[kffChild]]`,
     "**M-CHIP**: children have Medicaid cards, the Medicaid benefit package including EPSDT, and Medicaid rules.[[chipBenefits]]",
     "**Separate CHIP**: its own benefit package (benchmark, benchmark-equivalent or Secretary-approved), premiums and copays allowed, and only for children without other health insurance.[[chipBenefits,chipCost,cfr457310]]",
     "In a combination state, the separate program covers children just above the Medicaid limit, and the limits differ by age.[[kffChild]]",

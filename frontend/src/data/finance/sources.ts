@@ -36,6 +36,12 @@ export const financeSources = {
     url: "https://www.irs.gov/taxtopics/tc751",
     accessed: READ,
   },
+  irsTc560: {
+    publisher: "IRS",
+    title: "Topic no. 560, Additional Medicare tax",
+    url: "https://www.irs.gov/taxtopics/tc560",
+    accessed: "2026-12-22",
+  },
   ssaWageBase2026: {
     publisher: "Social Security Administration (Federal Register)",
     title:
@@ -143,12 +149,19 @@ export const financeSources = {
     url: "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
     accessed: "2026-12-12",
   },
+  irsNotice202605: {
+    publisher: "IRS",
+    title:
+      "Notice 2026-05, Expanded availability of health savings accounts under the One, Big, Beautiful Bill Act (issued Dec. 9, 2025)",
+    url: "https://www.irs.gov/pub/irs-drop/n-26-05.pdf",
+    accessed: "2026-12-22",
+  },
   caFtb1001: {
     publisher: "California Franchise Tax Board",
     title:
-      "Publication 1001 (2024), Supplemental Guidelines to California Adjustments: health savings accounts",
-    url: "https://www.ftb.ca.gov/forms/2024/2024-1001-publication.pdf",
-    accessed: "2026-12-14",
+      "Publication 1001 (2025), Supplemental Guidelines to California Adjustments: health savings accounts",
+    url: "https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf",
+    accessed: "2026-12-22",
   },
   irsP969: {
     publisher: "IRS",
@@ -164,6 +177,12 @@ export const financeSources = {
     url: "https://www.irs.gov/retirement-plans/how-much-salary-can-you-defer-if-youre-eligible-for-more-than-one-retirement-plan",
     accessed: READ,
   },
+  irs457Excess: {
+    publisher: "IRS",
+    title: "Issue snapshot: 457(b) plans, correction of excess deferrals",
+    url: "https://www.irs.gov/retirement-plans/457b-plans-correction-of-excess-deferrals",
+    accessed: "2026-12-22",
+  },
   irsNonGov457: {
     publisher: "IRS",
     title: "Non-governmental 457(b) deferred compensation plans",
@@ -173,7 +192,7 @@ export const financeSources = {
   irsP5036: {
     publisher: "IRS",
     title:
-      "Publication 5036, Retirement Plan Distributions: Exceptions to 10% Additional Tax",
+      "Publication 5036 (Rev. 10-2012), Retirement Plan Distributions: Exceptions to 10% Additional Tax",
     url: "https://www.irs.gov/pub/irs-pdf/p5036.pdf",
     accessed: READ,
   },
@@ -238,12 +257,27 @@ export const financeSources = {
     url: "https://www.federalreserve.gov/supervisionreg/savings-deposits-frequently-asked-questions.htm",
     accessed: READ,
   },
+  // Student loans
+  edRiseFactSheet: {
+    publisher: "US Department of Education",
+    title:
+      "Fact Sheet: Trump Administration Implements Student Loan Provisions of the Working Families Tax Cuts Act (Apr. 30, 2026)",
+    url: "https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf",
+    accessed: "2026-12-22",
+  },
   // Credit cards (each issuer's own page)
   chaseSapphirePreferred: {
     publisher: "Chase",
     title: "Chase Sapphire Preferred Credit Card",
     url: "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
     accessed: READ,
+  },
+  chaseHyattTransfer: {
+    publisher: "Chase (press release)",
+    title:
+      "Meet the New Chase Sapphire Preferred: Earn More Than Ever, Same $95 Annual Fee (June 15, 2026)",
+    url: "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+    accessed: "2026-12-22",
   },
   chaseSapphireReserve: {
     publisher: "Chase",
@@ -271,7 +305,7 @@ export const financeSources = {
   },
   capitalOneVentureX: {
     publisher: "Capital One",
-    title: "All About the Capital One Venture X Card",
+    title: "All About the Capital One Venture X Card (Sept. 8, 2026)",
     url: "https://www.capitalone.com/learn-grow/more-than-money/all-about-venture-x/",
     accessed: READ,
   },

@@ -224,9 +224,9 @@ export const sources = {
   },
   healioAbpTwoYear: {
     publisher: "Healio",
-    title: "American Board of Pediatrics approves shorter fellowship path for subspecialties (April 28, 2026)",
+    title: "American Board of Pediatrics approves shorter fellowship path for subspecialties (Jason Laday, April 29, 2026)",
     url: "https://www.healio.com/news/rheumatology/20260428/american-board-of-pediatrics-approves-shorter-fellowship-path-for-subspecialties",
-    accessed: "2026-12-14",
+    accessed: "2026-12-22",
   },
   fsmbLicensure: {
     publisher: "Federation of State Medical Boards (FSMB)",

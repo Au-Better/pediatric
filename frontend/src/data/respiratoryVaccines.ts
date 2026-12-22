@@ -85,7 +85,7 @@ export const AGES: RvAge[] = [
       {
         vaccine: "flu",
         text: "A **flu shot** during pregnancy protects the baby after birth too, since babies can't have their own until 6 months.",
-        src: ["aapHcFlu2627", "cdcHighRisk"],
+        src: ["aapHcFlu2627", "cdcVax2627"],
       },
     ],
   },
@@ -264,7 +264,7 @@ export const VACCINES: RvVaccine[] = [
         lines: [
           {
             text: "In real-world studies, nirsevimab lowered a baby's chance of a hospital stay for RSV by **about 80%**, and of intensive care by about 75% to 80%. Clesrovimab lowered hospital stays by 84% in its main study.",
-            src: ["aapRsvTech", "lee2025", "sumsuzzman2025"],
+            src: ["aapRsvTech", "lee2025", "sumsuzzman2025", "enflonsiaLabel"],
           },
           {
             text: "The vaccine in pregnancy lowered severe RSV illness in babies by 82% in the first 3 months and 69% in the first 6 months.",
@@ -359,8 +359,8 @@ export const VACCINES: RvVaccine[] = [
             src: ["cdcMyths"],
           },
           {
-            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure the day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
-            src: ["contempPeds2026"],
+            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure in the first day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
+            src: ["flucelvaxLabel", "aapFluPolicy"],
           },
         ],
       },
@@ -585,8 +585,8 @@ export const AFTER: RvLine[] = [
 /** Call the doctor. */
 export const CALL_DOCTOR: RvLine[] = [
   {
-    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call now, day or night.",
-    src: ["aapWhenToCall"],
+    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+    src: ["aapWhenToCall", "aapWhereToGo"],
   },
   { text: "A baby 3 to 5 months with a temperature of 101°F (38.3°C) or higher.", src: ["aapFeverBaby"] },
   {
@@ -604,8 +604,8 @@ export const CALL_911: RvLine[] = [
     link: { to: "sickChild", text: "What to do for an allergic reaction", hash: "sk-em-allergy" },
   },
   {
-    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. Any first seizure needs to be seen promptly.",
-    src: ["cdcSeizure", "aapFeverBaby"],
+    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. For any first seizure, call 911 or go to the emergency room.",
+    src: ["cdcSeizure", "aapFebrileSeizures", "aapWhereToGo"],
     link: { to: "sickChild", text: "What to do during a seizure", hash: "sk-em-seizure" },
   },
 ];
@@ -679,9 +679,9 @@ const OWN_SOURCES: Source[] = [
   },
   {
     id: "aapFluPolicy",
-    cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
+    cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5):e2026078778.",
     title: "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
-    date: "November 2026",
+    date: "November 2026 (online August 10, 2026)",
     pmid: "42572140",
     doi: "10.1542/peds.2026-078778",
     url: "https://doi.org/10.1542/peds.2026-078778",
@@ -694,11 +694,11 @@ const OWN_SOURCES: Source[] = [
     url: "https://www.healthychildren.org/English/news/Pages/aap-(influenza)-flu-prevention-recommendations-for-2026-27.aspx",
   },
   {
-    id: "contempPeds2026",
-    cite: "Contemporary Pediatrics (summary of the AAP policy statement).",
-    title: "AAP updates 2026-2027 pediatric influenza vaccine and antiviral recommendations",
-    date: "August 20, 2026, updated September 8, 2026",
-    url: "https://www.contemporarypediatrics.com/view/aap-updates-2026-2027-pediatric-influenza-vaccine-antiviral-recommendations",
+    id: "flucelvaxLabel",
+    cite: "Seqirus Inc. Prescribing information.",
+    title: "Flucelvax (influenza vaccine) injectable suspension, 2026–2027 formula",
+    date: "Revised July 2026",
+    url: "https://labeling.seqirus.com/PI/US/FLUCELVAX/EN/FLUCELVAX-Prescribing-Information.pdf",
   },
   {
     id: "leonard2026",
@@ -724,13 +724,6 @@ const OWN_SOURCES: Source[] = [
     url: "https://www.cdc.gov/flu/prevention/misconceptions.html",
   },
   {
-    id: "cdcHighRisk",
-    cite: "Centers for Disease Control and Prevention.",
-    title: "People at increased risk for flu complications",
-    date: "Last reviewed September 11, 2024",
-    url: "https://www.cdc.gov/flu/highrisk/index.htm",
-  },
-  {
     id: "fdaFluMist",
     cite: "US Food and Drug Administration.",
     title: "FDA approves nasal spray influenza vaccine for self- or caregiver-administration",
@@ -740,21 +733,21 @@ const OWN_SOURCES: Source[] = [
   {
     id: "cdcRsvInfants",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for RSV immunization of infants and young children",
+    title: "RSV immunization guidance for infants and young children",
     date: "Last updated August 18, 2025",
     url: "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html",
   },
   {
     id: "cdcRsvParents",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Protecting infants from RSV",
+    title: "Immunizations to protect infants",
     date: "Last updated August 18, 2025",
     url: "https://www.cdc.gov/rsv/vaccines/protect-infants.html",
   },
   {
     id: "cdcRsvPregnant",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for RSV vaccination during pregnancy",
+    title: "RSV vaccine guidance for pregnant women",
     date: "Last updated August 30, 2024",
     url: "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html",
   },
@@ -776,10 +769,10 @@ const OWN_SOURCES: Source[] = [
   },
   {
     id: "beyfortusLabel",
-    cite: "US Food and Drug Administration. Prescribing information.",
+    cite: "Sanofi Vaccines US Inc. Prescribing information (DailyMed).",
     title: "Beyfortus (nirsevimab-alip) injection",
-    date: "Revised February 2024",
-    url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761328s007lbl.pdf",
+    date: "Revised June 2026",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f08fa60-f674-432d-801b-1f9514bd9b39",
   },
   {
     id: "enflonsiaLabel",
@@ -791,21 +784,21 @@ const OWN_SOURCES: Source[] = [
   {
     id: "cdcCovidRoutine",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for routine COVID-19 vaccination",
+    title: "2026–2027 COVID-19 vaccination guidance for people who are not immunocompromised",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html",
   },
   {
     id: "cdcCovidSafety",
     cite: "Centers for Disease Control and Prevention.",
-    title: "COVID-19 vaccine safety considerations",
+    title: "Safety considerations for COVID-19 vaccines",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/safety-considerations.html",
   },
   {
     id: "cdcCovidImpl",
     cite: "Centers for Disease Control and Prevention.",
-    title: "COVID-19 vaccine implementation considerations",
+    title: "Implementation guidance (COVID-19 vaccines)",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/implementation.html",
   },
@@ -877,10 +870,17 @@ const OWN_SOURCES: Source[] = [
     date: "Last updated July 25, 2024",
     url: "https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html",
   },
+  {
+    id: "aapFebrileSeizures",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Febrile seizures in children",
+    date: "Last updated December 5, 2025",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+  },
 ];
 
 /** Sources shared with the "My kid is sick" page, by id. */
-const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "cdcSeizure"];
+const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "aapWhereToGo", "cdcSeizure"];
 
 export const SOURCES: Source[] = [
   ...OWN_SOURCES,

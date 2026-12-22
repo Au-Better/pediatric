@@ -114,7 +114,9 @@ export default function RetirementGuide({
                 Only with HSA-eligible coverage: a high-deductible health plan,
                 or, starting in 2026, a bronze or catastrophic plan of the kind
                 sold to individuals through the Marketplace (an employer’s
-                bronze plan doesn’t count unless it is also high-deductible).
+                group bronze plan doesn’t count unless it is also
+                high-deductible; an individual coverage HRA, or ICHRA, can pay
+                for an individual bronze plan).
                 Paying for direct primary care, up to $150 a month ($300 for a
                 family), no longer rules you out. Money goes in before tax
                 (through payroll it also skips Social Security and Medicare
@@ -206,7 +208,7 @@ export default function RetirementGuide({
               </thead>
               <tbody>
                 <LimitRow
-                  label="403(b), 401(k), each 457(b): your own contributions"
+                  label="403(b) or 401(k) (one shared limit); 457(b) (a separate limit, shared by all your 457(b) plans): your own contributions"
                   values={LIMITS.map((l) => money(l.deferral))}
                 />
                 <LimitRow
@@ -304,12 +306,14 @@ export default function RetirementGuide({
             ...now.cite,
             ...next.cite,
             "irs457Separate",
+            "irs457Excess",
             "irsNonGov457",
             "irsRolloverChart",
             "irsP5036",
             "irsI8606",
             "irsTc424",
             "irsHsaObbba",
+            "irsNotice202605",
             "caFtb1001",
           ]}
         />
