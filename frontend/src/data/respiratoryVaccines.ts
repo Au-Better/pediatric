@@ -359,7 +359,7 @@ export const VACCINES: RvVaccine[] = [
             src: ["cdcMyths"],
           },
           {
-            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure the day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
+            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure in the first day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
             src: ["flucelvaxLabel", "aapFluPolicy"],
           },
         ],

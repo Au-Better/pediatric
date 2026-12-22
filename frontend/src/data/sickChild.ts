@@ -64,7 +64,7 @@ export const CALL_911: Line[] = [
   },
   {
     text: "Has a seizure that won't stop, or trouble breathing after one. See \"Seizures\" below.",
-    src: ["cdcSeizure", "aapFeverBaby"],
+    src: ["cdcSeizure", "aapFebrileSeizures"],
   },
   { text: "Is in danger right now." },
 ];

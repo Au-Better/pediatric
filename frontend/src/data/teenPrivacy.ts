@@ -797,7 +797,7 @@ export const STATES: StateEntry[] = [
     changes: [
       {
         when: "December 15, 2026",
-        what: "HB 162 was signed. From March 16, 2027, doctors must give parents a state information sheet on parents' access to children's medical records.",
+        what: "HB 162 was signed. It takes effect March 16, 2027. The state then has 6 months to post an information sheet on parents' access to children's medical records, which doctors must give parents each year.",
         s: ["ohHB162"],
       },
     ],
@@ -907,7 +907,7 @@ export const STATES: StateEntry[] = [
     abortion: { k: "consent", ban: true, t: "A parent's consent is required, but abortion is banned in Tennessee." },
     records: {
       l: "parent",
-      t: "Since May 5, 2026, parents can see records of care a teen consented to alone, including STI, birth control, prenatal and substance use care, unless access would put the teen in danger (§ 68-11-304).",
+      t: "Since May 5, 2026, parents can see records of care a teen consented to alone, including STI, birth control, prenatal and substance use care, unless a clinician who has to report abuse believes that seeing them is likely to put the teen in danger (§ 68-11-304).",
       s: ["tnTccy", "tnTma"],
     },
     changes: [
@@ -1383,9 +1383,9 @@ export const SOURCES: Source[] = [
   {
     id: "tnTma",
     cite: "Tennessee Medical Association.",
-    title: "Laws passed in 2026: what you need to know (Public Chapter 883, parental access to minors' medical records)",
-    date: "May 26, 2026; updated September 14, 2026",
-    url: "https://members.tnmed.org/news/Details/laws-passed-in-2026-what-you-need-to-know-334133",
+    title: "Final PC 883 (SB 259) parent access to minor children records summary",
+    date: "No publication date; law effective May 5, 2026",
+    url: "https://tennesseemedicalassociation.growthzoneapp.com/ap/CloudFile/Download/rklvJ5zp",
   },
   {
     id: "nmFamilyPlanning",

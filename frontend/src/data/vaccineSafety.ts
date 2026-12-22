@@ -153,8 +153,8 @@ export const COMMON_AFTER: Para[] = [
     "Fainting in preteens and teens.",
   ),
   p(
-    "Call your child's doctor right away if you see hives, trouble breathing, extreme irritability, a fever above 104°F, or a rash all over the body. Also tell the doctor about large swelling at the shot site before the next dose. If your child has trouble breathing or swelling of the face or throat, call 911 instead.",
-    ["aapSideEffects", "cdcAdverseReactions"],
+    "Call 911 if your child has trouble breathing or swelling of the face or throat. Call your child's doctor right away if you see hives, extreme irritability, a fever above 104°F, or a rash all over the body. Also tell the doctor about large swelling at the shot site before the next dose.",
+    ["cdcAdverseReactions", "aapSideEffects"],
     "When to call.",
   ),
 ];

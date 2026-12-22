@@ -203,7 +203,7 @@ export const SOURCES: Source[] = [
     id: "aapFlu2627",
     cite: "Committee on Infectious Diseases. American Academy of Pediatrics policy statement. Pediatrics. 2026;158(5):e2026078778.",
     title: "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
-    date: "November 2026 (online August 2026)",
+    date: "November 2026 (online August 10, 2026)",
     pmid: "42572140",
     doi: "10.1542/peds.2026-078778",
     url: "https://doi.org/10.1542/peds.2026-078778",

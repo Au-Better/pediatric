@@ -403,7 +403,7 @@ export const METHODS: Method[] = [
       BREAST,
     ),
     checkFirst: CHC_CHECK.concat({
-      text: "Your weight is higher. Both US patches (Xulane and Twirla) are labeled not for people with a BMI of 30 or more. Twirla may work less well from a BMI of 25, and Xulane at 198 pounds or more.",
+      text: "Your weight is higher. The Xulane and Twirla labels both say the patch isn't for people with a BMI of 30 or more. Twirla may work less well from a BMI of 25, and Xulane at 198 pounds or more.",
       src: ["xulaneLabel", "twirlaLabel"],
     }),
     afterStopping: QUICK_RETURN,

@@ -256,7 +256,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Can the shot cause a fever seizure?",
     a: [
       {
-        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
+        text: "Rarely. Children 6 months to 4 years have a small extra risk in the first day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
         src: ["flucelvaxLabel", "aapFlu2627", "pcvVis"],
       },
     ],
