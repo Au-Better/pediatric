@@ -1,8 +1,9 @@
 ---
 // The site menu: a three-line button at the top right of every page, the interactive tools'
-// pages included (layouts/ToolLayout.astro), that opens a small panel of links. It leads to both
-// halves of the site from anywhere, so no page is a dead end. To add a page to the menu, add a
-// line to `links` below.
+// pages included (layouts/ToolLayout.astro), that opens a small panel of links, so no page is a
+// dead end. To add a page to the menu, add a line to `links` below.
+// The site is for families first: the medical professionals' half has one small button of its own
+// at the foot of the menu, "For clinicians", which is the way in from every page.
 // The Opinion link shows only once the Studio has a published opinion piece, so until then the
 // menu doesn't lead to the "Under development" page (see hasOpinions in utils/sanity.ts).
 // The two halves' addresses are written here, as in utils/sickKidButton.ts; if either main page
@@ -12,7 +13,6 @@ import { hasOpinions } from "../utils/sanity";
 const showOpinion = await hasOpinions();
 const links = [
   { label: "For families", href: "/families" },
-  { label: "For medical professionals", href: "/medical-professionals" },
   { label: "Interactive Tools", href: "/interactive-tools" },
   ...(showOpinion ? [{ label: "Opinion", href: "/opinion" }] : []),
   { label: "About", href: "/about" },
@@ -25,6 +25,8 @@ interface Props {
   shell?: boolean;
 }
 const { inverted = false, shell = false } = Astro.props;
+
+const clinicians = { label: "For clinicians", href: "/medical-professionals" };
 
 // Marks the link to the page being viewed, so screen readers announce "current page", and the
 // link to the half of the site it's in, so they announce "current" there.
@@ -96,10 +98,82 @@ const currentFor = (href: string): "page" | "true" | undefined =>
         ))
       }
     </ul>
+    <a
+      href={clinicians.href}
+      class:list={["site-menu-clinicians", inverted && "is-inverted"]}
+      aria-current={currentFor(clinicians.href)}
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+        ><path
+          d="M6 3.500H4.500V9a4.500 4.500 0 0 0 9 0V3.500H12M9 13.500V16a4.500 4.500 0 0 0 9 0v-2.500"
+        ></path><circle cx="18" cy="11.500" r="2"></circle></svg
+      >
+      {clinicians.label}
+    </a>
   </nav>
 </div>
 
 <style>
+  /* The small button to the medical professionals' half, set apart under the menu's links. */
+  .site-menu-clinicians {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: 0.5rem 0.75rem 0.75rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.7rem;
+    border: 2px solid transparent; /* shows only in high-contrast modes */
+    border-radius: 1rem 1rem 1rem 0.35rem;
+    background: rgb(116 34 42 / 0.09);
+    color: #74222a;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      border-radius 0.35s;
+  }
+  .site-menu-clinicians:hover {
+    border-radius: 1rem 0.35rem 1rem 1rem;
+    background: rgb(116 34 42 / 0.17);
+  }
+  .site-menu-clinicians:focus-visible {
+    outline: 3px solid #74222a;
+    outline-offset: 2px;
+  }
+  .site-menu-clinicians[aria-current] {
+    background: #74222a;
+    color: #fff;
+  }
+  .site-menu-clinicians.is-inverted {
+    background: rgb(245 238 225 / 0.16);
+    color: #f5eee1;
+  }
+  .site-menu-clinicians.is-inverted:hover {
+    background: rgb(245 238 225 / 0.28);
+  }
+  .site-menu-clinicians.is-inverted:focus-visible {
+    outline-color: #f5eee1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu-clinicians {
+      transition: none;
+    }
+  }
+
   /* When the menu is open, the three lines turn into an X so it reads as "close". */
   .site-menu-line {
     transform-box: fill-box;

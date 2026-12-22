@@ -42,12 +42,15 @@ export const FAMILY_GROUPS: ToolGroup[] = [
   { heading: "For parents of medical students", tools: ["matchDay"] },
 ];
 
+/** Families' pages the home page leaves out. They stay on the main page and Interactive Tools. */
+export const HOME_LEFT_OUT: ToolId[] = ["matchDay"];
+
 /** The heading for families' pages that none of the groups above names. */
 export const MORE_TOPICS_HEADING = "More topics";
 
 /**
- * The medical professionals' part of Interactive Tools, in this order. Their main page lists the
- * same pages, with the finance tools behind the Finances button.
+ * The medical professionals' tools, in the order their main page lists them, with the finance
+ * tools behind its Finances button. They aren't on the Interactive Tools page.
  */
 export const CLINICIAN_GROUPS: ToolGroup[] = [
   { tools: ["researchReviews", "medicaidProviders", "chipProviders"] },
@@ -71,7 +74,5 @@ export const BUTTON_LABELS: Partial<Record<ToolId, string>> = {
   bellyPain: "Belly pain: where does it hurt?",
 };
 
-/** Every tool and guide in the order the Interactive Tools page and /llms-full.txt list them. */
-export const TOOLS_PAGE_ORDER: ToolId[] = [...FAMILY_GROUPS, ...CLINICIAN_GROUPS].flatMap(
-  (group) => group.tools,
-);
+/** The families' tools and guides in the order the Interactive Tools page and /llms-full.txt list them. */
+export const TOOLS_PAGE_ORDER: ToolId[] = FAMILY_GROUPS.flatMap((group) => group.tools);

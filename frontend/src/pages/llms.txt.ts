@@ -73,7 +73,7 @@ export const GET: APIRoute = async ({ url }) => {
     line(
       "Interactive Tools",
       "/interactive-tools",
-      "All of Au Better's interactive tools in one place.",
+      "Au Better's interactive tools and guides for families, in one place.",
     ),
     ...standalone.map(pageLine),
     "",
