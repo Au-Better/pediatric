@@ -1,0 +1,444 @@
+/*
+ * The home page for families (components/home): the greeting, two large buttons, and the house
+ * whose rooms light up. Colours are the site's one palette (styles/global.css) and the softer
+ * drawing tones the other picture pages use. Loaded only on the home page.
+ *
+ * Contrast: oxblood on a room's sign is 15 to 1, white on the lit sign 9 to 1 or more, white on
+ * the red button 5.8 to 1 at its lightest.
+ */
+.hh {
+  --line: var(--color-rosewood);
+  --hon: var(--color-honey);
+  --hon-l: var(--color-honey-light);
+  --paper: var(--color-cream-light);
+  --rose: #ecc9bd;
+  --wine: #9c4a50;
+  --sky: #f6dccf;
+  --glass: #fbeee6;
+  --lit: #fbe5a9;
+  --unlit: #faece1;
+  --smoke: #fffaf2;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0.5rem 0 1rem;
+}
+.hh[data-time="night"] {
+  --sky: #5b1a23;
+  --glass: #7d3038;
+  --unlit: #d29a86;
+  --smoke: #a8646a;
+}
+.hh h1,
+.hh h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.05;
+}
+.hh p,
+.hh ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* The greeting and the two buttons a worried parent needs first. */
+.hh-hello {
+  padding: 0 1.25rem 1.5rem;
+  text-align: center;
+}
+.hh-hello h1 {
+  font-size: clamp(3.4rem, 17vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand-red);
+}
+.hh-hello > p {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.hh-better {
+  display: inline-block;
+  rotate: -3deg;
+  font-family: var(--font-display);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand-red);
+}
+.hh-first {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+.hh-sick {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.25rem;
+  padding: 0.8rem 1.25rem;
+  border: 2px solid transparent; /* shows only in high-contrast modes */
+  border-radius: var(--au-shape-lg);
+  color: #fff;
+  background: linear-gradient(135deg, #c8151f 0%, #ba121b 50%, #9a0e16 100%) 0% 0% / 160% 160%;
+  box-shadow:
+    0 0.7rem 1.5rem -0.6rem rgb(110 10 16 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius 0.35s var(--au-ease),
+    background-position 0.4s var(--au-ease),
+    scale 0.15s;
+}
+.hh-sick:hover {
+  border-radius: var(--au-shape-lg-on);
+  background-position: 100% 100%;
+}
+.hh-sick:active {
+  scale: 0.98;
+}
+.hh-sick:focus-visible {
+  outline: 3px solid var(--color-brand-red-dark);
+  outline-offset: 3px;
+}
+.hh-sick svg {
+  flex: none;
+}
+.hh-sick small {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.hh-dose {
+  font-size: 1.25rem;
+}
+.hh-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.hh-with-icon svg {
+  flex: none;
+  color: var(--color-rosewood);
+}
+/* The floating button waits while the large one is on the screen. */
+.sick-kid.is-waiting {
+  visibility: hidden;
+}
+
+/* The picture: edge to edge on a phone, a leaf-shaped panel on a computer. */
+.hh-scene {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 400 / 448;
+  max-width: 36rem;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--sky);
+  transition: background-color 0.6s;
+}
+.hh-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A room's button covers the room; its sign is the name on it. */
+.hh-room {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 1.2cqw;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hh .hh-room:active {
+  scale: none;
+}
+.hh-room-match {
+  justify-content: center;
+  padding-top: 0;
+}
+.hh-room-season {
+  padding: 3.4cqw 0 0 5cqw;
+}
+.hh-sign {
+  padding: 0.18em 0.6em;
+  border: 0.4cqw solid var(--color-rosewood);
+  border-radius: 0.7em 0.7em 0.7em 0.25em;
+  background: var(--color-cream-light);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: max(0.8125rem, 3.7cqw);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-radius 0.35s var(--au-ease);
+}
+.hh-room:hover .hh-sign {
+  border-radius: 0.7em 0.25em 0.7em 0.7em;
+  background: var(--color-honey-light);
+}
+.hh-room[aria-selected="true"] .hh-sign {
+  background: var(--color-rosewood);
+  color: #fff;
+}
+.hh-room:focus-visible {
+  outline: none;
+}
+.hh-room:focus-visible .hh-sign {
+  outline: 3px solid var(--color-honey);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--color-ink);
+}
+.hh-sky {
+  position: absolute;
+  top: 2.5cqw;
+  left: 2.5cqw;
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, 13cqw);
+  height: max(2.75rem, 13cqw);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem 1rem 1rem 0.35rem;
+  background: none;
+  color: var(--color-rosewood);
+  cursor: pointer;
+}
+.hh-sky svg {
+  display: block;
+  width: max(2rem, 10cqw);
+  height: auto;
+  fill: var(--color-honey);
+}
+.hh[data-time="night"] .hh-sky {
+  color: var(--color-honey-light);
+}
+.hh[data-time="night"] .hh-sky svg {
+  fill: var(--color-honey-light);
+}
+.hh-sky:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+.hh[data-time="day"] .by-night,
+.hh[data-time="night"] .by-day {
+  display: none;
+}
+
+/* The pages in the lit room. */
+.hh-panels {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+.hh .hh-hint {
+  margin-bottom: 1.1rem;
+  font-size: 1.0625rem;
+  color: rgb(58 15 20 / 0.8);
+}
+.hh-panel {
+  /* Room under it, so a short phone screen never hides the last page behind the red button. */
+  scroll-margin-bottom: 5.5rem;
+}
+.hh-panel h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.hh-panel ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  list-style: none;
+}
+.hh-panel .au-tile {
+  padding-block: 0.7rem;
+  font-size: 1.1875rem;
+}
+.hh .hh-all {
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+}
+.hh-all a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-weight: 700;
+  color: var(--color-rosewood);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hh-all a:focus-visible {
+  outline: 3px solid var(--color-rosewood);
+  outline-offset: 2px;
+}
+
+/* On a computer the words sit beside the house, and the lit room's pages under the greeting. */
+@media (min-width: 900px) {
+  .hh {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.12fr);
+    column-gap: 3.5rem;
+    padding: 0.5rem 2.5rem 2rem;
+  }
+  .hh-hello {
+    padding: 0;
+    text-align: left;
+  }
+  .hh-hello h1 {
+    font-size: clamp(4.5rem, 8vw, 6.5rem);
+  }
+  .hh-hello > p,
+  .hh-first {
+    margin-inline: 0;
+  }
+  .hh-scene {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: start;
+    width: 100%;
+    max-width: none;
+    border-radius: 2.4rem 2.4rem 2.4rem 0.8rem;
+  }
+  .hh-panels {
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem 0 0;
+  }
+}
+
+/* The drawing. */
+.hh-art .ln,
+.hh-art .fine { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hh-art .thin { stroke-width: 1.5; }
+.hh-art .leg { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.hh-art .body,
+.hh-art .skin { stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .sleeve-o { fill: none; stroke: var(--line); stroke-width: 10.5; stroke-linecap: round; }
+.hh-art .sleeve { fill: none; stroke-width: 6; stroke-linecap: round; }
+.hh-art .eye { fill: var(--color-ink); }
+.hh-art .mouth { fill: var(--line); }
+.hh-art .hon,
+.hh-art .b-hon { fill: var(--hon); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .b-wine { fill: var(--wine); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .b-paper,
+.hh-art .paper,
+.hh-art .pillow,
+.hh-art .glass { fill: var(--paper); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .wall { fill: var(--unlit); transition: fill 0.35s; }
+.hh-art .edge { fill: none; stroke: var(--line); stroke-width: 4.5; stroke-linejoin: round; }
+.hh-art .roof { fill: var(--wine); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.hh-art .chimney { fill: var(--rose); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.hh-art .puff { fill: none; stroke: var(--smoke); stroke-width: 5; stroke-linecap: round; }
+.hh-art .cloud { fill: var(--paper); }
+.hh-art .star { fill: var(--hon-l); }
+.hh-art .pane { fill: var(--glass); stroke: var(--line); stroke-width: 2.5; }
+.hh-art .shade { fill: var(--wine); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .wood { fill: #dcb07a; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .carton { fill: #dcb07a; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .blanket { fill: var(--hon); stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .patch { fill: none; stroke: #c98f35; stroke-width: 2; }
+.hh-art .bear { fill: #c98f5f; stroke: var(--line); stroke-width: 1.8; }
+.hh-art .cheek { fill: #e0705f; opacity: 0.75; }
+.hh-art .tile { fill: none; stroke: rgb(116 34 42 / 0.16); stroke-width: 1.5; }
+.hh-art .case { fill: #fff; stroke: var(--line); stroke-width: 2.4; }
+.hh-art .door-o { fill: var(--rose); stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .wine-ln { fill: none; stroke: var(--wine); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hh-art .band { fill: var(--rose); stroke: var(--line); stroke-width: 1.6; }
+.hh-art .door { fill: var(--rose); stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .heart { fill: var(--wine); }
+.hh-art .phone { fill: var(--color-ink); stroke: var(--rose); stroke-width: 1.2; }
+.hh-art .phones { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.hh-art .bag { fill: var(--wine); stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .note { fill: none; stroke: var(--wine); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .note-d { fill: var(--wine); }
+.hh-art .fridge { fill: #fff; stroke: var(--line); stroke-width: 2.4; }
+.hh-art .mug { fill: var(--wine); stroke: var(--line); stroke-width: 2; }
+.hh-art .steth { fill: none; stroke: var(--wine); stroke-width: 2; stroke-linecap: round; }
+.hh-art .tassel { fill: none; stroke: var(--hon); stroke-width: 2.2; stroke-linecap: round; }
+.hh-art .ground { fill: var(--hon-l); stroke: var(--line); stroke-width: 3; }
+.hh-art .winter .ground { fill: #fffdf9; }
+.hh-art .snow { fill: #fff; stroke: var(--line); stroke-width: 2.4; }
+.hh-art .twig { fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; }
+.hh-art .carrot { fill: var(--hon); stroke: var(--hon); stroke-width: 2; stroke-linejoin: round; }
+.hh-art .scarf { fill: none; stroke: var(--wine); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.hh-art .hat { fill: var(--wine); stroke: var(--line); stroke-width: 2.2; stroke-linejoin: round; }
+.hh-art .pine { fill: var(--wine); stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hh-art .leafy { fill: var(--rose); stroke: var(--line); stroke-width: 2.4; }
+.hh-art .flake { fill: #fff; }
+.hh-art .fur { fill: #c98f35; stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
+.hh-art .tail { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+
+/* The lights. A room is dim until it is picked: a little by day, a lot by night. */
+.hh-art .dim { fill: #5b1a23; opacity: 0.05; transition: opacity 0.35s; }
+.hh[data-time="night"] .hh-art .dim { opacity: 0.42; }
+.hh-art .beam { fill: #fff6d6; opacity: 0; transition: opacity 0.35s; }
+.hh-art .cat { opacity: 0; transition: opacity 0.35s; }
+.hh[data-room="sick"] .r-sick .wall,
+.hh[data-room="medicine"] .r-medicine .wall,
+.hh[data-room="season"] .r-season .wall,
+.hh[data-room="teens"] .r-teens .wall,
+.hh[data-room="insurance"] .r-insurance .wall,
+.hh[data-room="match"] .r-match .wall { fill: var(--lit); }
+.hh[data-room="sick"] .r-sick .beam,
+.hh[data-room="medicine"] .r-medicine .beam,
+.hh[data-room="season"] .r-season .beam,
+.hh[data-room="teens"] .r-teens .beam,
+.hh[data-room="insurance"] .r-insurance .beam,
+.hh[data-room="match"] .r-match .beam,
+.hh[data-room="sick"] .r-sick .cat,
+.hh[data-room="medicine"] .r-medicine .cat,
+.hh[data-room="season"] .r-season .cat,
+.hh[data-room="teens"] .r-teens .cat,
+.hh[data-room="insurance"] .r-insurance .cat,
+.hh[data-room="match"] .r-match .cat { opacity: 1; }
+.hh[data-room="sick"] .r-sick .dim,
+.hh[data-room="medicine"] .r-medicine .dim,
+.hh[data-room="season"] .r-season .dim,
+.hh[data-room="teens"] .r-teens .dim,
+.hh[data-room="insurance"] .r-insurance .dim,
+.hh[data-room="match"] .r-match .dim,
+.hh[data-time="night"][data-room="sick"] .r-sick .dim,
+.hh[data-time="night"][data-room="medicine"] .r-medicine .dim,
+.hh[data-time="night"][data-room="season"] .r-season .dim,
+.hh[data-time="night"][data-room="teens"] .r-teens .dim,
+.hh[data-time="night"][data-room="insurance"] .r-insurance .dim,
+.hh[data-time="night"][data-room="match"] .r-match .dim { opacity: 0; }
+
+/* Small signs of life in the lit room, the smoke and the snow. */
+@keyframes hh-sway { 50% { transform: translateY(-3px) rotate(4deg); } }
+@keyframes hh-drift { from { transform: translateY(-14px); opacity: 0; } 25%, 75% { opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+@keyframes hh-puff { from { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-6px); opacity: 0; } }
+.hh-art .notes,
+.hh-art .cap,
+.hh-art .steam,
+.hh-art .puff,
+.hh-art .flake { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh[data-room="teens"] .notes,
+  .hh[data-room="match"] .cap { animation: hh-sway 1.6s ease-in-out infinite; }
+  .hh[data-room="insurance"] .steam { animation: hh-puff 2.4s ease-in-out infinite; }
+  .hh-art .puff { animation: hh-puff 5s ease-in-out infinite; }
+  .hh-art .flake { animation: hh-drift 7s linear infinite; }
+  .hh-art .f1 { animation-duration: 9s; animation-delay: -4s; }
+  .hh-art .f2 { animation-duration: 8s; animation-delay: -2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh *,
+  .hh { transition: none !important; }
+}

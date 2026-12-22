@@ -127,7 +127,7 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `Address: ${canonicalUrl("/")}`,
     "",
-    `The home page asks visitors which of Au Better's two audiences they belong to, and sends them to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}) or [${linkText(familyLabel)}](${canonicalUrl("/families")}).`,
+    `The home page is for families and leads to [${linkText(familyLabel)}](${canonicalUrl("/families")}). The site menu has a button to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}).`,
     "",
     ...sections.flatMap(({ page, below }) => [page, ...below].flatMap((p) => [pageText(p), ""])),
     "## Interactive Tools",

@@ -1,60 +1,69 @@
 ---
-import ArrowDot from "../components/ArrowDot.astro";
+// The home page, for families: a greeting, the two buttons a worried parent needs first ("My kid
+// is sick" and the dose calculator), and a house whose rooms open the families' pages. Medical
+// professionals have a small button of their own in the site menu (components/SiteMenu.astro).
+//
+// The greeting and the line under it are the Studio's Site settings. The rooms are the groups of
+// data/siteSections.ts, and the pages in them follow the Studio, so a new, renamed or unpublished
+// page changes here by itself, as it does on the families' main page.
 import Layout from "../layouts/Layout.astro";
-import { getSiteSettings } from "../utils/sanity";
+import homeCss from "../styles/home.css?url";
+import { renderHome, type HomeLink, type HomeRoom } from "../components/home/renderHome";
+import { FAMILIES_PAGE_ID } from "../data/siteSections";
+import type { ToolId } from "../data/tools";
+import { getPages, getSiteSettings, isUnderDevelopment, pagePath } from "../utils/sanity";
+import { buttonLabel, menuGroups } from "../utils/sections";
 import { SITE_DESCRIPTION, SITE_NAME } from "../utils/seo";
+import { siteDay } from "../utils/siteTime";
 
-const settings = await getSiteSettings();
+const [settings, pages] = await Promise.all([getSiteSettings(), getPages()]);
 
-const headline = settings?.splashHeadline || "Hey there!";
-const intro =
-  settings?.splashIntro ||
-  "Au Better serves the most important yet most vulnerable members of our community: our children. Which of these best describes you? It helps us point you to the right place.";
-const medicalLabel = settings?.medicalButtonLabel || "Medical professional";
-const familyLabel = settings?.familyButtonLabel || "Parent, family member, or patient";
+const linkTo = (tool: ToolId, label?: string): HomeLink | undefined => {
+  const page = pages.find((p) => p.tool === tool);
+  return page && !isUnderDevelopment(page, pages)
+    ? { label: label ?? buttonLabel(page), href: pagePath(page, pages) }
+    : undefined;
+};
+const dose = linkTo("doseCalculator");
 
-// Split out the lowercase word "better" so it can be set in the playful display face.
-const introParts = intro.split(/(better)/);
+const families = pages.find((p) => p._id === FAMILIES_PAGE_ID);
+const rooms: HomeRoom[] = (families ? menuGroups(families, pages) : []).flatMap((group) => {
+  if (!group.room) return [];
+  const links = group.pages.map((p) => ({ label: buttonLabel(p), href: pagePath(p, pages) }));
+  return [
+    {
+      id: group.room,
+      heading: group.heading ?? "",
+      // The dose calculator is also in the bathroom, with the medicines, where a parent may look.
+      links: group.room === "medicine" && dose ? [dose, ...links] : links,
+    },
+  ];
+});
+
+const html = renderHome({
+  headline: settings?.splashHeadline || "Hey there!",
+  intro:
+    settings?.splashIntro ||
+    "Au Better serves the most important yet most vulnerable members of our community: our children. So we can help you better, where should we start?",
+  sick: linkTo("sickChild", "My kid is sick"),
+  dose,
+  rooms,
+  familiesHref: families ? pagePath(families, pages) : "/families",
+  winter: ["12", "01", "02"].includes(siteDay().slice(5, 7)),
+});
 ---
 
 <Layout
-  title="Au Better — Tools and guides for families and medical professionals"
+  pages={pages}
+  stylesheets={[homeCss]}
+  title="Au Better — Children's health guides and tools for families"
   description={SITE_DESCRIPTION}
   page={{ name: SITE_NAME }}
 >
-  <section
-    class="mx-auto flex min-h-[70dvh] max-w-3xl flex-col items-center justify-center px-5 py-12 text-center"
-  >
-    <h1 class="au-rise font-display text-7xl font-bold leading-none text-brand-red md:text-9xl">
-      {headline}
-    </h1>
-    <p class="mt-8 max-w-2xl text-xl leading-relaxed md:text-2xl">
-      {
-        introParts.map((part) =>
-          part === "better" ? (
-            <span class="inline-block -rotate-3 font-display text-[1.3em] font-bold text-brand-red">
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )
-      }
-    </p>
-    <!--
-      The two choices are the site's leaf-shaped tiles (see .au-tile in styles/global.css), the
-      same as every menu and tool. Side by side, they stretch to the same height. The bright red
-      greeting above is the home page's one brand moment.
-    -->
-    <div class="au-rise au-rise-2 mt-10 flex w-full max-w-xl flex-col gap-3 text-left sm:flex-row">
-      <a href="/medical-professionals" class="au-tile flex-1 text-2xl">
-        <span>{medicalLabel}</span>
-        <ArrowDot />
-      </a>
-      <a href="/families" class="au-tile flex-1 text-2xl">
-        <span>{familyLabel}</span>
-        <ArrowDot />
-      </a>
-    </div>
-  </section>
+  <Fragment set:html={html} />
 </Layout>
+
+<script>
+  import { setUpHome } from "../components/home/homeClient";
+  document.querySelectorAll<HTMLElement>("[data-home]").forEach(setUpHome);
+</script>
