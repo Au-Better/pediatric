@@ -1,0 +1,428 @@
+---
+// "Strep throat, cold or ear infection?", the scrolling page for families that tells the three
+// apart by where each lives in the head and neck, shown on the Studio page whose "Interactive
+// tool" is "Strep throat, cold or ear infection". The title and intro come from the Studio. Below
+// them a drawing of a child's head and neck stays pinned (beside the text on a computer, above it
+// on a phone) while the reader scrolls. Each step names its scene (data-scene: the group
+// #sce-scene-NAME, whose extras fade in) and the parts that light up (data-parts: the ids
+// sce-NAME in the head). A scene marked data-alone hides the head. Sources are in
+// data/strepColdEar.ts and are numbered in the order listed there. Links to other pages are found
+// by their Studio page, so they follow a page if it moves; a link to a page that isn't live is
+// left as plain text.
+import Cites from "./Cites.astro";
+import { SOURCES } from "../../data/strepColdEar";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
+const fluHref = hrefOf(pages.find((p) => p.tool === "fluSeason"));
+const cabinetHref = hrefOf(pages.find((p) => p.tool === "medicineCabinet"));
+const doseHref = hrefOf(pages.find((p) => p.tool === "doseCalculator"));
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+---
+
+<div class="sce mx-auto max-w-6xl px-5 pb-16" data-strep-cold-ear>
+  <p class="sce-cue">Scroll down to follow the drawing.</p>
+  <div class="sce-story">
+  <div class="fig" id="sce-fig" aria-hidden="true">
+    <div class="stage">
+      <svg id="sce-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet">
+        <!-- A child's head and neck, facing left, cut away to show the inside. The parts steps can light up have the ids sce-nose, sce-adenoids, sce-throat, sce-tonsils, sce-nodes, sce-etube, sce-middle, sce-drum. Scenes: start, map, cold, strep, ear, tubes, apart, ages, worse, care. A new drawing can replace any group; only the ids matter. -->
+        <g id="sce-head">
+          <path class="wall" d="M206 16C156 14 118 36 110 80L108 100L92 126Q86 136 96 140L102 142Q104 150 102 156Q99 160 102 164Q100 170 104 176Q104 194 112 202Q124 214 148 212L156 336H290L288 254Q330 214 334 142Q336 84 302 48Q268 16 206 16Z"/>
+          <path class="ln thin" d="M184 18Q172 4 188 2Q200 2 196 12"/>
+          <path class="ln thin" d="M122 96Q130 102 138 96"/>
+          <path class="ln thin" d="M118 84Q128 78 140 82"/>
+          <path id="sce-nose" class="cav part" d="M98 138Q104 118 132 112L182 110Q196 114 198 130V150Q150 154 104 152Z"/>
+          <path class="ln thin" d="M128 124Q154 120 178 124M126 138Q154 134 180 138"/>
+          <path id="sce-throat" class="cav part" d="M196 116Q216 112 220 136L218 220L216 336H196L198 224Q198 196 194 182L198 150Z"/>
+          <path id="sce-adenoids" class="tissue part" d="M212 117Q224 124 220 142Q211 140 207 130Q205 121 212 117Z"/>
+          <path class="ln thin" d="M104 154H198"/>
+          <path class="cav" d="M106 162Q150 156 196 162V188Q150 196 108 186Z"/>
+          <path class="tissue" d="M112 184Q138 164 174 166Q194 170 196 188Q156 196 112 186Z"/>
+          <ellipse id="sce-tonsils" class="tissue part" cx="204" cy="176" rx="7" ry="13"/>
+          <path class="cav" d="M176 234Q188 228 196 234V336H178Z"/>
+          <path class="ln thin" d="M178 250H196M178 266H196M178 282H196M178 298H196M178 314H196"/>
+          <g id="sce-nodes" class="part"><circle class="tissue" cx="230" cy="214" r="6"/><circle class="tissue" cx="244" cy="226" r="5.5"/><circle class="tissue" cx="230" cy="236" r="5"/></g>
+          <path class="wall" d="M266 100C292 88 310 110 304 136C300 152 292 158 288 172C284 184 268 186 264 176"/>
+          <path class="ln thin" d="M276 114C290 112 294 128 286 138"/>
+          <path class="cav" d="M272 134L258 130L258 144L272 144Z"/>
+          <path id="sce-drum" class="ln part" d="M258 128V146"/>
+          <circle id="sce-middle" class="tissue part" cx="248" cy="137" r="9"/>
+          <path class="tube-o" d="M240 141Q229 146 218 142"/>
+          <path id="sce-etube" class="tube part" d="M240 141Q229 146 218 142"/>
+        </g>
+
+        <g id="sce-scene-start" class="scene"></g>
+
+        <g id="sce-scene-map" class="scene">
+          <text x="52" y="112">Nose</text><path class="lead" d="M66 116L104 132"/>
+          <text x="160" y="70">Adenoids</text><path class="lead" d="M170 76L210 120"/>
+          <text x="276" y="66">Middle ear</text><path class="lead" d="M268 72L251 127"/>
+          <text x="216" y="34">Eustachian tube</text><path class="lead" d="M222 40L229 141"/>
+          <text class="l" x="238" y="190">Tonsil</text><path class="lead" d="M236 186L212 178"/>
+          <text class="l" x="252" y="256">Neck glands</text>
+          <text class="l" x="228" y="300">Throat</text><path class="lead" d="M226 296L214 296"/>
+        </g>
+
+        <g id="sce-scene-cold" class="scene">
+          <g transform="translate(140 130)"><circle class="hon" r="4.5"/><path class="bug" d="M0 -8V-5M0 5V8M-8 0H-5M5 0H8M-5.5 -5.5L-3.8 -3.8M5.5 5.5L3.8 3.8M-5.5 5.5L-3.8 3.8M5.5 -5.5L3.8 -3.8"/></g>
+          <g transform="translate(168 132)"><circle class="hon" r="4.5"/><path class="bug" d="M0 -8V-5M0 5V8M-8 0H-5M5 0H8M-5.5 -5.5L-3.8 -3.8M5.5 5.5L3.8 3.8M-5.5 5.5L-3.8 3.8M5.5 -5.5L3.8 -3.8"/></g>
+          <g transform="translate(207 160)"><circle class="hon" r="4.5"/><path class="bug" d="M0 -8V-5M0 5V8M-8 0H-5M5 0H8M-5.5 -5.5L-3.8 -3.8M5.5 5.5L3.8 3.8M-5.5 5.5L-3.8 3.8M5.5 -5.5L3.8 -3.8"/></g>
+          <g transform="translate(206 214)"><circle class="hon" r="4.5"/><path class="bug" d="M0 -8V-5M0 5V8M-8 0H-5M5 0H8M-5.5 -5.5L-3.8 -3.8M5.5 5.5L3.8 3.8M-5.5 5.5L-3.8 3.8M5.5 -5.5L3.8 -3.8"/></g>
+          <path class="hon" d="M98 150C104 160 103 166 98 166C93 166 92 160 98 150Z"/>
+          <text x="50" y="60">Achoo!</text>
+        </g>
+
+        <g id="sce-scene-strep" class="scene">
+          <circle class="spot" cx="202" cy="170" r="2.3"/>
+          <circle class="spot" cx="206" cy="178" r="2.6"/>
+          <circle class="spot" cx="201" cy="184" r="2"/>
+          <circle class="hon" cx="230" cy="214" r="8"/>
+          <circle class="hon" cx="244" cy="226" r="7.5"/>
+          <circle class="hon" cx="230" cy="236" r="7"/>
+          <text x="60" y="60">Ouch!</text>
+        </g>
+
+        <g id="sce-scene-ear" class="scene">
+          <circle class="hon" cx="248" cy="137" r="9"/>
+          <path class="honln" d="M258 128Q265 137 258 146"/>
+          <text x="236" y="48">Fluid trapped</text>
+          <text x="236" y="62">behind the eardrum</text>
+          <path class="lead" d="M244 68L248 126"/>
+        </g>
+
+        <g id="sce-scene-tubes" class="scene" data-alone>
+          <path class="wall" d="M70 70C40 70 24 96 24 128C24 168 46 196 80 200L84 238H150L152 196C178 180 186 150 182 120C176 86 150 70 110 70Z"/>
+          <path class="ln thin" d="M40 116Q46 120 52 116"/>
+          <path class="ln thin" d="M27 128Q20 134 28 138"/>
+          <path class="ln thin" d="M144 118C160 114 166 130 160 144C156 152 150 154 146 150"/>
+          <circle class="tissue" cx="136" cy="134" r="7"/>
+          <path class="tube-o" d="M130 138L88 146"/><path class="tube" style="stroke: var(--hon)" d="M130 138L88 146"/>
+          <text x="104" y="262">Baby or toddler</text>
+          <text class="sm" x="104" y="278" font-size="11">shorter, narrower, flatter</text>
+          <path class="wall" d="M262 30C222 30 204 62 204 106C204 160 226 196 262 204L266 250H346L346 198C378 176 388 140 384 102C378 56 344 30 300 30Z"/>
+          <path class="ln thin" d="M224 90Q232 96 240 90"/>
+          <path class="ln thin" d="M206 102L196 124Q194 130 204 130"/>
+          <path class="ln thin" d="M342 84C362 78 372 98 364 116C358 128 352 132 346 128"/>
+          <circle class="tissue" cx="334" cy="104" r="7"/>
+          <path class="tube-o" d="M328 110L274 150"/><path class="tube" d="M328 110L274 150"/>
+          <text x="300" y="276">Grown-up</text>
+          <text class="sm" x="300" y="292" font-size="11">longer, wider, steeper</text>
+        </g>
+
+        <g id="sce-scene-apart" class="scene">
+          <text x="52" y="112">Cold</text><path class="lead" d="M66 116L104 132"/>
+          <text class="l" x="238" y="190">Strep</text><path class="lead" d="M236 186L212 178"/>
+          <text x="276" y="66">Ear infection</text><path class="lead" d="M268 72L251 127"/>
+        </g>
+
+        <g id="sce-scene-ages" class="scene" data-alone>
+          <rect class="honl" x="40" y="150" width="66" height="40" rx="8"/>
+          <rect class="hon" x="150" y="150" width="220" height="40" rx="8"/>
+          <text x="73" y="175">Rare</text>
+          <text x="260" y="175">Most strep throat</text>
+          <path class="ln thin" d="M40 206H370M40 200V212M106 200V212M150 200V212M260 200V212M370 200V212"/>
+          <text class="sm" x="40" y="226" font-size="11">0</text>
+          <text class="sm" x="106" y="226" font-size="11">3</text>
+          <text class="sm" x="150" y="226" font-size="11">5</text>
+          <text class="sm" x="260" y="226" font-size="11">10</text>
+          <text class="sm" x="370" y="226" font-size="11">15</text>
+          <text x="205" y="248">Age in years</text>
+          <circle class="hd" cx="73" cy="100" r="10"/>
+          <path class="ln" d="M73 110V124M73 124L66 138M73 124L80 138M73 114L64 122M73 114L82 122"/>
+          <circle class="hd" cx="260" cy="58" r="12"/>
+          <path class="ln" d="M260 70V104M260 104L250 136M260 104L270 136M260 80L246 96M260 80L274 96"/>
+        </g>
+
+        <g id="sce-scene-worse" class="scene" data-alone>
+          <rect class="wall" x="150" y="66" width="86" height="168" rx="14"/>
+          <rect class="honl" x="160" y="86" width="66" height="118" rx="6"/>
+          <path class="ln thin" d="M182 76H204"/>
+          <path class="redln" d="M193 112V154"/>
+          <circle class="red" cx="193" cy="174" r="5"/>
+          <path class="ln thin" d="M250 126Q262 146 250 166M264 116Q282 146 264 176"/>
+          <text x="193" y="262">Get seen</text>
+        </g>
+
+        <g id="sce-scene-care" class="scene" data-alone>
+          <path class="honl" d="M70 120Q70 90 96 90Q122 90 122 120Q122 160 96 168Q70 160 70 120Z"/>
+          <path class="wall" d="M90 168H102V214Q96 222 90 214Z"/>
+          <text class="sm" x="96" y="244" font-size="11">Suction bulb</text>
+          <rect class="wall" x="156" y="110" width="52" height="104" rx="10"/>
+          <rect class="wall" x="170" y="84" width="24" height="28" rx="4"/>
+          <path class="wall" d="M176 84L182 60L188 84Z"/>
+          <rect class="honl" x="162" y="140" width="40" height="40" rx="5"/>
+          <text class="sm" x="182" y="164" font-size="11">salt</text>
+          <text class="sm" x="182" y="244" font-size="11">Saline drops</text>
+          <path class="wall" d="M236 130H292L285 214H243Z"/>
+          <path class="honl" d="M239 160H289L285 214H243Z"/>
+          <path class="ln thin" d="M272 130L280 92"/>
+          <text class="sm" x="264" y="244" font-size="11">Fluids</text>
+          <rect class="wall" x="330" y="132" width="20" height="10" rx="3"/>
+          <path class="hon" d="M326 142H354Q360 142 360 150V206Q360 214 352 214H328Q320 214 320 206V150Q320 142 326 142Z"/>
+          <text class="sm" x="340" y="182" font-size="11">honey</text>
+          <text class="sm" x="340" y="244" font-size="11">Honey, 1 year+</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cap"><span id="sce-cap"><b>Inside the head and neck</b></span><span class="dots" id="sce-dots"></span></div>
+  </div>
+
+  <div class="steps" id="sce-steps">
+    <div class="step" data-scene="start" data-parts="" data-name="Inside the head and neck">
+      <div class="card">
+        <span class="tag">Start here</span>
+        <h2>Three illnesses, one connected space</h2>
+        <p>Inside your child's head, the nose, the throat and the middle ear all connect. A cold, strep throat and an ear infection each settle in a different part of that space, and that's how doctors tell them apart.</p>
+        <p>They're treated differently too. Antibiotics don't help a cold. Strep throat is treated with them. Ear infections sometimes are, depending on the child's age and how bad the infection is.<Cites ids={["hersh2013"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="map" data-parts="" data-name="The map">
+      <div class="card">
+        <span class="tag">The map</span>
+        <h2>What's in there</h2>
+        <ul class="sum">
+          <li><strong>Nose:</strong> the airway behind the nostrils. Its wet lining makes mucus.</li>
+          <li><strong>Adenoids:</strong> a pad of germ-fighting tissue high in the back of the nose.</li>
+          <li><strong>Eustachian tube:</strong> a thin tube from the back of the nose to the middle ear, which lets fluid drain out of the ear.<Cites ids={["aapEar"]} /></li>
+          <li><strong>Middle ear:</strong> a small air space behind the eardrum.</li>
+          <li><strong>Tonsils:</strong> two pads of germ-fighting tissue, one on each side of the back of the throat.</li>
+          <li><strong>Neck glands (lymph nodes):</strong> small lumps along the neck that swell when they're fighting an infection.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step" data-scene="cold" data-parts="nose adenoids throat" data-name="A cold">
+      <div class="card">
+        <span class="tag">A cold</span>
+        <h2>A cold fills the whole airway</h2>
+        <p>A cold is a virus that infects the lining of the nose and throat. More than 200 viruses can cause one.<Cites ids={["cdcCold"]} /> Because it spreads along the whole airway, it brings many symptoms at once:<Cites ids={["cdcCold"]} /></p>
+        <ul>
+          <li>Runny or stuffy nose, and sneezing</li>
+          <li>Cough</li>
+          <li>A mild sore throat</li>
+          <li>Sometimes a fever</li>
+        </ul>
+        <p>Thick yellow or green mucus is common partway through a cold. It doesn't mean your child needs antibiotics, and antibiotics don't help colds.<Cites ids={["kenealy2025"]} /></p>
+        <p>Colds last longer than most people expect. In 9 of 10 children, cold symptoms are gone by about 15 days, and a cough by about 25 days.<Cites ids={["thompson2013"]} /></p>
+        <p>Young children catch a lot of them. In one study, children 6 months to 3 years old had about 5 colds a year.<Cites ids={["chonmaitree2008"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="strep" data-parts="tonsils throat nodes" data-name="Strep throat">
+      <div class="card">
+        <span class="tag">Strep throat</span>
+        <h2>Strep throat stays in the throat</h2>
+        <p>Strep throat is an infection of the throat and tonsils with bacteria called group A strep. It's most common in children 5 to 15 years old, mostly from late fall to spring.<Cites ids={["cdcStrep", "shulman2012"]} /></p>
+        <p>The usual signs:<Cites ids={["cdcStrep"]} /></p>
+        <ul>
+          <li>A sore throat that starts suddenly, and pain when swallowing</li>
+          <li>Fever</li>
+          <li>Red, swollen tonsils, sometimes with white patches</li>
+          <li>Swollen glands in the front of the neck</li>
+          <li>Tiny red spots on the roof of the mouth</li>
+          <li>Sometimes a headache, belly pain or vomiting, or a red rash (scarlet fever)</li>
+        </ul>
+        <div class="flag tip"><strong>What strep usually doesn't cause:</strong> a cough, runny nose, hoarse voice, mouth sores or pink eye. Those point to a virus.<Cites ids={["cdcStrep", "shulman2012"]} /></div>
+        <p>Even a doctor can't tell strep throat just by looking. It takes a quick swab of the throat, and doctors swab when strep is likely.<Cites ids={["linder2025"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="ear" data-parts="etube middle drum" data-name="An ear infection">
+      <div class="card">
+        <span class="tag">An ear infection</span>
+        <h2>An ear infection sits behind the eardrum</h2>
+        <p>An ear infection usually starts with a cold. The cold swells the eustachian tube, fluid gets trapped in the middle ear, and germs grow in it.<Cites ids={["lieberthal2013", "aapEar"]} /> In one study of children 6 months to 3 years old, more than 1 in 3 colds led to an ear infection.<Cites ids={["chonmaitree2008"]} /></p>
+        <p>Signs include ear pain, fever, trouble sleeping, trouble hearing and fluid draining from the ear.<Cites ids={["aapEar"]} /> Tugging at the ear isn't a reliable sign by itself: many babies do it to soothe themselves or play.<Cites ids={["aapEar"]} /></p>
+        <p>Only a look at the eardrum can tell. An infected eardrum bulges out from the pus behind it.<Cites ids={["lieberthal2013", "aapEar"]} /></p>
+        <p>Fluid can also sit behind the eardrum after a cold without an infection. That isn't an ear infection, and antibiotics don't treat it.<Cites ids={["rosenfeld2016"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="tubes" data-parts="" data-name="Why little kids get so many">
+      <div class="card">
+        <span class="tag">Why little kids get so many</span>
+        <h2>A shorter, flatter tube</h2>
+        <p>A young child's eustachian tube is shorter, narrower and more level than an adult's, so fluid in the middle ear has a harder time draining. Their immune systems are still building up, too.<Cites ids={["aapEar"]} /></p>
+        <p>In a study that followed children from 6 months to 3 years old, about 1 in 4 had an ear infection by their first birthday and 6 in 10 by their third. Ear infections were most common between 6 and 12 months old.<Cites ids={["kaur2017"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="apart" data-parts="nose tonsils middle" data-name="Telling them apart">
+      <div class="card">
+        <span class="tag">Side by side</span>
+        <h2>Telling them apart</h2>
+        <ul class="sum">
+          <li><strong>A cold:</strong> runny nose, sneezing and cough, at any age. It gets better on its own.<Cites ids={["cdcCold", "kenealy2025"]} /></li>
+          <li><strong>Strep throat:</strong> a sudden sore throat and fever without a cough or runny nose, mostly at 5 to 15 years old. It takes a throat swab, and it's treated with antibiotics.<Cites ids={["cdcStrep"]} /></li>
+          <li><strong>An ear infection:</strong> ear pain or fussiness, often a few days into a cold, mostly in babies and toddlers. It takes a look at the eardrum, and some are treated with antibiotics.<Cites ids={["aapEar", "lieberthal2013", "kaur2017"]} /></li>
+        </ul>
+        <p>A child can have two at once. An ear infection often comes on top of a cold.<Cites ids={["chonmaitree2008"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="ages" data-parts="" data-name="Strep under 2">
+      <div class="card">
+        <span class="tag">Under 2</span>
+        <h2>Why children under 2 almost never need antibiotics for strep throat</h2>
+        <p>Strep throat is mostly an illness of school-age children. Under 3, it's uncommon, and the classic sudden sore throat with fever is rare.<Cites ids={["shulman2012", "cdcStrep"]} /></p>
+        <p>When strep bacteria do make a baby or toddler sick, it usually looks like a cold that drags on: a runny nose with thick mucus, a low fever, crankiness and a poor appetite.<Cites ids={["cdcStrep"]} /></p>
+        <p>Strep bacteria can also live in a child's throat without making them sick, so finding them doesn't always mean they're the cause.<Cites ids={["shulman2012", "amir1994"]} /></p>
+        <p>The main reason doctors treat strep throat is to prevent rheumatic fever, which can damage the heart. Rheumatic fever is very rare under 3. In one large US count, only 5 of every 100 cases were in children under 5.<Cites ids={["shulman2012"]} /></p>
+        <p>So doctors don't usually test children under 3 for strep. One exception is a sick toddler whose older brother or sister has strep.<Cites ids={["shulman2012", "linder2025"]} /></p>
+        <div class="flag tip"><strong>In the American Academy of Pediatrics' words,</strong> "babies rarely need to be treated for strep throat."<Cites ids={["aapBabyStrep"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="worse" data-parts="" data-name="Signs that can't wait">
+      <div class="card">
+        <span class="tag">When to get seen</span>
+        <h2>Signs that can't wait</h2>
+        <h3 class="urgent">Call 911</h3>
+        <ul>
+          <li>Your child is struggling to breathe, or their lips or face look blue or gray.<Cites ids={["chopDistress"]} /></li>
+        </ul>
+        <h3 class="urgent">Go to the emergency room now</h3>
+        <ul>
+          <li>Drooling, or can't swallow their own spit.<Cites ids={["medlineRpa", "medlinePta"]} /></li>
+          <li>Harsh, noisy breathing in, or the skin pulls in between the ribs with each breath.<Cites ids={["medlineRpa"]} /></li>
+          <li>A stiff neck, or trouble turning the head.<Cites ids={["medlineRpa", "nice143"]} /></li>
+          <li>Very sleepy and hard to wake.<Cites ids={["nice143"]} /></li>
+        </ul>
+        <h3>Call the doctor now, day or night</h3>
+        <ul>
+          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher.<Cites ids={["aapFeverBaby"]} /></li>
+          <li>Bad throat pain on one side, a muffled voice, or trouble opening the mouth.<Cites ids={["medlinePta"]} /></li>
+          <li>Redness or swelling behind the ear, or the ear starts to stick out.<Cites ids={["medlineMastoid"]} /></li>
+        </ul>
+        <h3>Call the doctor today</h3>
+        <ul>
+          <li>A sore throat and fever without a cough or runny nose in a child 3 or older. This is when a strep test makes the most sense.<Cites ids={["shulman2012", "cdcStrep"]} /></li>
+          <li>Ear pain that's severe or has lasted 48 hours, a temperature of 102.2°F (39°C) or higher, or fluid draining from the ear.<Cites ids={["lieberthal2013"]} /></li>
+          <li>Any ear pain in a baby under 6 months.<Cites ids={["lieberthal2013"]} /></li>
+          <li>A cold that isn't getting better after 10 days, gets worse after getting better, or brings a fever of 102.2°F (39°C) with thick mucus for 3 days in a row.<Cites ids={["wald2013"]} /></li>
+          <li>A fever that has lasted 5 days or more.<Cites ids={["nice143"]} /></li>
+        </ul>
+        <p>For other worries, see {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="care" data-parts="" data-name="Does my child need antibiotics?">
+      <div class="card bl">
+        <span class="tag">The answer</span>
+        <h2>So does my child need antibiotics?</h2>
+        <p>If your child is under 2 or 3 years old, it's highly unlikely to be strep throat, and most kids just need supportive care: help feeling better while their body clears the virus.<Cites ids={["shulman2012", "hersh2013"]} /></p>
+        <ul>
+          <li><strong>Saline and suction:</strong> 2 to 3 drops of salt water (saline) in each nostril, then suction with a bulb or have your child blow. Do it whenever they can't breathe through their nose, and before feeds and sleep for a baby.<Cites ids={["aapCoughCold"]} /> {cabinetHref ? <>Saline is in <a href={cabinetHref}>What's in my medicine cabinet</a>.</> : ""}</li>
+          <li><strong>Fluids:</strong> plenty to drink. It thins the mucus.<Cites ids={["aapCoughCold"]} /></li>
+          <li><strong>A humidifier</strong> if the air at home is dry.<Cites ids={["aapCoughCold"]} /></li>
+          <li><strong>Honey for a cough,</strong> 2 to 5 mL (½ to 1 teaspoon), from age 1. Never give honey before 1 year: it can cause infant botulism.<Cites ids={["aapCoughCold"]} /></li>
+          <li><strong>Pain and fever medicine:</strong> acetaminophen, or ibuprofen from 6 months. Under 6 months, ask the doctor first.<Cites ids={["aapFever2011", "aapFeverBaby"]} /> {doseHref ? <><a href={doseHref}>Find the dose</a>.</> : ""}</li>
+          <li><strong>No cough and cold medicines under 4.</strong> From 4 to 6, give them only if the doctor says to.<Cites ids={["aapCoughCold"]} /></li>
+        </ul>
+        <h3>When antibiotics do help</h3>
+        <ul>
+          <li><strong>Strep throat confirmed by a test:</strong> amoxicillin or penicillin, usually for 10 days. Your child can go back to school or child care once they have no fever and have had 12 to 24 hours of the antibiotic.<Cites ids={["cdcStrep"]} /></li>
+          <li><strong>Some ear infections:</strong> doctors treat a severe ear infection in any child 6 months or older, and an infection in both ears from 6 months to 2 years. For a milder one in one ear, or a milder one in a child 2 or older, the doctor may suggest waiting 2 to 3 days to see if it clears.<Cites ids={["lieberthal2013", "hoberman2011"]} /></li>
+          <li><strong>A sinus infection:</strong> a cold that lasts more than 10 days without getting better, gets worse after getting better, or starts with a high fever and thick mucus.<Cites ids={["wald2013"]} /></li>
+        </ul>
+        <p>Flu is a virus, so antibiotics don't treat it, but flu medicine (an antiviral) can. The AAP recommends offering it to children under 5, so call in the first day or two.<Cites ids={["aapFlu2627", "cdcAntivirals"]} /> {fluHref ? <>More is on <a href={fluHref}>Flu season</a>.</> : ""}</p>
+        <p class="lead"><strong>Bottom line:</strong> antibiotics don't help colds, strep throat is rare under 3, and ear infections in babies and toddlers are the main exception. If you think it's an ear infection, have the doctor look at the eardrum.<Cites ids={["kenealy2025", "shulman2012", "lieberthal2013"]} /></p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  {byline && <Fragment set:html={byline} />}
+  <section class="sce-sources" aria-labelledby="sce-src-h">
+    <h2 id="sce-src-h">Sources</h2>
+    <ol>
+      {SOURCES.map((s) => (
+        <li id={`sce-src-${s.id}`}>
+          {s.cite} <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. {s.date}.
+          {s.pmid && ` PMID ${s.pmid}.`}
+          {s.doi && ` DOI ${s.doi}.`}
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Picks the step whose card sits on the reading line (mid-screen on a computer, or partway down
+  // the space under the drawing on a phone), lights up the parts it names and shows its scene.
+  // A scene marked data-alone hides the head. With "reduce motion" set, the drawing switches
+  // without fading.
+  const root = document.querySelector<HTMLElement>("[data-strep-cold-ear]");
+  const svg = root?.querySelector<SVGSVGElement>("#sce-art");
+  const fig = root?.querySelector<HTMLElement>("#sce-fig");
+  const cap = root?.querySelector<HTMLElement>("#sce-cap");
+  const dots = root?.querySelector<HTMLElement>("#sce-dots");
+  if (root && svg && fig && cap && dots) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".step")];
+    const wide = matchMedia("(min-width: 820px)");
+    let cur = -1;
+    let ticking = false;
+
+    dots.innerHTML = steps.map(() => "<i></i>").join("");
+    const dotEls = [...dots.children];
+
+    const go = (i: number) => {
+      cur = i;
+      const s = steps[i];
+      const scene = s.dataset.scene ?? "";
+      const parts = (s.dataset.parts ?? "").split(" ").filter(Boolean);
+      let alone = false;
+      for (const g of svg.querySelectorAll<SVGElement>(".scene")) {
+        const on = g.id === `sce-scene-${scene}`;
+        g.classList.toggle("on", on);
+        if (on && g.hasAttribute("data-alone")) alone = true;
+      }
+      svg.classList.toggle("alone", alone);
+      for (const p of svg.querySelectorAll<SVGElement>(".part")) {
+        p.classList.toggle("lit", parts.includes(p.id.replace(/^sce-/, "")));
+      }
+      const b = document.createElement("b");
+      b.textContent = s.dataset.name || "Inside the head and neck";
+      cap.replaceChildren(b);
+      dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.5 : r.bottom + (vh - r.bottom) * 0.42;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { cur = -1; onScroll(); });
+    go(0);
+    onScroll();
+  }
+</script>

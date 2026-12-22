@@ -14,6 +14,7 @@ import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
 import { SOURCES as EBOLA_SOURCES } from "./ebola";
+import { SOURCES as STREP_COLD_EAR_SOURCES } from "./strepColdEar";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -279,6 +280,18 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     contentUpdated: "2026-12-19",
     citations: () =>
       EBOLA_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  strepColdEar: {
+    kind: "guide",
+    fallbackTitle: "Strep throat, cold or ear infection?",
+    description:
+      "How to tell a cold, strep throat and an ear infection apart by where each one lives in a child's head and neck, why strep throat is rare and almost never needs antibiotics under age 2, why babies and toddlers get so many ear infections, signs that can't wait, and when antibiotics do and don't help, shown with a drawing that follows along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-21",
+    citations: () =>
+      STREP_COLD_EAR_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",

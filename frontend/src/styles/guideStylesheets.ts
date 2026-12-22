@@ -16,6 +16,7 @@ import bellyPain from "./belly-pain.css?url";
 import constipation from "./constipation.css?url";
 import careOptions from "./care-options.css?url";
 import ebola from "./ebola.css?url";
+import strepColdEar from "./strep-cold-ear.css?url";
 import fluSeason from "./flu-season.css?url";
 import publicCoverage from "./public-coverage.css?url";
 import medicineCabinet from "./medicine-cabinet.css?url";
@@ -32,6 +33,7 @@ export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   constipation: [constipation],
   careOptions: [careOptions],
   ebola: [ebola],
+  strepColdEar: [strepColdEar],
   fluSeason: [fluSeason],
   medicineCabinet: [medicineCabinet],
   researchReviews: [researchReviews],
