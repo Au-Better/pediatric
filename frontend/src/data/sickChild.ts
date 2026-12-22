@@ -73,8 +73,8 @@ export const CALL_911: Line[] = [
 export const AGE_NOTES: Record<AgeId, Line[]> = {
   u3m: [
     {
-      text: "A temperature of 100.4°F (38°C) or higher is a reason to call the doctor now, day or night, even if your baby seems fine. If you can't reach anyone, go to the emergency room.",
-      src: ["aapWhenToCall", "aapFebrileInfant", "nice143"],
+      text: "Is their temperature 100.4°F (38°C) or higher? Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away. Do this even if your baby seems fine.",
+      src: ["aapWhenToCall", "aapFebrileInfant", "aapWhereToGo", "nice143"],
     },
     {
       text: "Take the temperature in the bottom (rectal). It's the most accurate way at this age. Don't use an ear thermometer before 6 months.",
@@ -171,9 +171,9 @@ export const SYMPTOMS: Symptom[] = [
     ],
     callToday: [
       {
-        text: "Your baby is under 3 months with a temperature of 100.4°F (38°C) or higher. Call now, day or night.",
+        text: "Your baby is under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
         ages: ["u3m"],
-        src: ["aapWhenToCall", "aapFebrileInfant"],
+        src: ["aapWhenToCall", "aapFebrileInfant", "aapWhereToGo"],
       },
       {
         text: "Temperature 101°F (38.3°C) or higher.",
@@ -210,9 +210,9 @@ export const SYMPTOMS: Symptom[] = [
     ],
     erNow: [
       {
-        text: "Under 3 months with a fever and you can't reach the doctor.",
+        text: "Under 3 months with a temperature of 100.4°F (38°C) or higher, and you can't reach the doctor right away.",
         ages: ["u3m"],
-        src: ["aapWhenToCall", "nice143"],
+        src: ["aapWhereToGo", "nice143"],
       },
       {
         text: "Very sleepy and hard to wake, doesn't stay awake, or doesn't respond to you like usual.",
@@ -781,8 +781,8 @@ export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] =
     title: "Seizures",
     lines: [
       {
-        text: "If this is your child's first seizure, get them seen promptly, whether that means calling 911 or seeing a doctor.",
-        src: ["cdcSeizure", "aapFeverBaby"],
+        text: "If this is your child's first seizure, call 911 or go to the emergency room.",
+        src: ["cdcSeizure", "aapWhereToGo"],
       },
       {
         text: "Call 911 if a seizure lasts longer than 5 minutes. The CDC and the American Academy of Pediatrics both say this.",
@@ -1290,6 +1290,13 @@ export const SOURCES: Source[] = [
     title: "Treating dehydration with electrolyte solution",
     date: "Last updated February 6, 2023",
     url: "https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/Treating-Dehydration-with-Electrolyte-Solution.aspx",
+  },
+  {
+    id: "aapWhereToGo",
+    cite: "American Academy of Pediatrics Section on Urgent Care Medicine. HealthyChildren.org.",
+    title: "Urgent care, ER or pediatrician? A parent guide",
+    date: "Last updated May 14, 2026",
+    url: "https://www.healthychildren.org/English/family-life/health-management/Pages/Urgent-Care-ER-or-Pediatrician-A-Parent-Guide.aspx",
   },
   {
     id: "cdcSeizure",

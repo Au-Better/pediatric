@@ -585,8 +585,8 @@ export const AFTER: RvLine[] = [
 /** Call the doctor. */
 export const CALL_DOCTOR: RvLine[] = [
   {
-    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call now, day or night.",
-    src: ["aapWhenToCall"],
+    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+    src: ["aapWhenToCall", "aapWhereToGo"],
   },
   { text: "A baby 3 to 5 months with a temperature of 101°F (38.3°C) or higher.", src: ["aapFeverBaby"] },
   {
@@ -604,8 +604,8 @@ export const CALL_911: RvLine[] = [
     link: { to: "sickChild", text: "What to do for an allergic reaction", hash: "sk-em-allergy" },
   },
   {
-    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. Any first seizure needs to be seen promptly.",
-    src: ["cdcSeizure", "aapFebrileSeizures"],
+    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. For any first seizure, call 911 or go to the emergency room.",
+    src: ["cdcSeizure", "aapFebrileSeizures", "aapWhereToGo"],
     link: { to: "sickChild", text: "What to do during a seizure", hash: "sk-em-seizure" },
   },
 ];
@@ -880,7 +880,7 @@ const OWN_SOURCES: Source[] = [
 ];
 
 /** Sources shared with the "My kid is sick" page, by id. */
-const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "cdcSeizure"];
+const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "aapWhereToGo", "cdcSeizure"];
 
 export const SOURCES: Source[] = [
   ...OWN_SOURCES,

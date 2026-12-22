@@ -446,12 +446,12 @@ const { byline } = Astro.props;
           <li>Severe belly pain, with pain when the belly is pressed</li>
           <li>Vomiting or diarrhea that goes on and on, or a child too weak or drowsy to drink</li>
           <li>Purple or bruise-like spots that aren't from an injury, or blistering or peeling skin</li>
-          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher</li>
           <li>Fever with any of these: trouble breathing, a stiff neck and sensitivity to light, vomiting that keeps any fluids from staying down, or being very hard to wake</li>
         </ul>
         <p>This list comes from the AAP.<Cites ids={["aapWhereToGo"]} /> For a true emergency, go to the ER or call 911. A child who is seriously ill or hurt is safer going by ambulance.<Cites ids={["aapEmergency"]} /></p>
-        <p>After a first seizure, get your child seen promptly, by calling 911 or seeing a doctor.<Cites ids={["cdcSeizure"]} /></p>
-        <p>More warning signs, including fever in young babies, are on {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
+        <p>For a first seizure, call 911 or go to the ER.<Cites ids={["cdcSeizure", "aapWhereToGo"]} /></p>
+        <p>For a baby under 3 months with a temperature of 100.4°F (38°C) or higher, call the doctor now, day or night, or go to the ER if you can't reach anyone right away.<Cites ids={["aapWhenToCall", "aapWhereToGo"]} /></p>
+        <p>More warning signs are on {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
       </div>
     </div>
 

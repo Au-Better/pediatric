@@ -184,6 +184,13 @@ export const SOURCES: Source[] = [
     url: "https://doi.org/10.1542/peds.2019-0568",
   },
   {
+    id: "aapWhenToCall",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "When to call the pediatrician (fever)",
+    date: "Last updated December 2, 2022",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+  },
+  {
     id: "cdcSeizure",
     cite: "Centers for Disease Control and Prevention.",
     title: "First aid for seizures",

@@ -285,7 +285,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Strep throat, cold or ear infection?",
     description:
-      "How to tell a cold, strep throat and an ear infection apart by where each one lives in a child's head and neck, why strep throat is rare and almost never needs antibiotics under age 2, why babies and toddlers get so many ear infections, signs that can't wait, and when antibiotics do and don't help, shown with a drawing that follows along as you scroll, with sources.",
+      "How to tell a cold, strep throat and an ear infection apart by where each one lives in a child's head and neck, why strep throat is uncommon and almost never needs antibiotics under age 2, why babies and toddlers get so many ear infections, signs that can't wait, and when antibiotics do and don't help, shown with a drawing that follows along as you scroll, with sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,

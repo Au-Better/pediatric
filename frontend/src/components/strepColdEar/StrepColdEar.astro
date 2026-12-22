@@ -301,7 +301,7 @@ const { byline } = Astro.props;
         </ul>
         <h3>Call the doctor now, day or night</h3>
         <ul>
-          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher.<Cites ids={["aapFeverBaby"]} /></li>
+          <li>A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.<Cites ids={["aapFeverBaby", "aapWhereToGo"]} /></li>
           <li>Bad throat pain on one side, a muffled voice, or trouble opening the mouth.<Cites ids={["medlinePta"]} /></li>
           <li>Redness or swelling behind the ear, or the ear starts to stick out.<Cites ids={["medlineMastoid"]} /></li>
         </ul>
@@ -321,7 +321,7 @@ const { byline } = Astro.props;
       <div class="card bl">
         <span class="tag">The answer</span>
         <h2>So does my child need antibiotics?</h2>
-        <p>If your child is under 2 or 3 years old, it's highly unlikely to be strep throat, and most kids just need supportive care: help feeling better while their body clears the virus.<Cites ids={["shulman2012", "hersh2013"]} /></p>
+        <p>If your child is under 2 or 3 years old, it's unlikely to be strep throat, and most kids just need supportive care: help feeling better while their body clears the virus.<Cites ids={["shulman2012", "hersh2013"]} /></p>
         <ul>
           <li><strong>Saline and suction:</strong> 2 to 3 drops of salt water (saline) in each nostril, then suction with a bulb or have your child blow. Do it whenever they can't breathe through their nose, and before feeds for a baby.<Cites ids={["aapCoughCold"]} /> {cabinetHref ? <>Saline is in <a href={cabinetHref}>What's in my medicine cabinet</a>.</> : ""}</li>
           <li><strong>Fluids:</strong> plenty to drink. It thins the mucus.<Cites ids={["aapCoughCold"]} /></li>

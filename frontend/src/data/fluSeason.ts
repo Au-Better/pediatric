@@ -337,7 +337,7 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["aapFlu2627", "cdcAntiviralsHcp"],
   },
   {
-    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. The doctor doesn't need to wait for a flu test result.",
+    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. For a child in the hospital, the hospital team decides. The doctor doesn't need to wait for a flu test result.",
     src: ["cdcAntivirals", "cdcAntiviralsHcp", "aapFlu2627"],
   },
   {
@@ -386,8 +386,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "Not alert, or not interacting with you while awake.", src: ["cdcSymptoms"] },
       {
-        text: "A seizure. After a first seizure, get your child seen promptly, by calling 911 or seeing a doctor.",
-        src: ["cdcSymptoms", "cdcSeizure"],
+        text: "A seizure. For a first seizure, call 911 or go to the emergency room.",
+        src: ["cdcSymptoms", "cdcSeizure", "aapWhereToGo"],
       },
       { text: "Fever above 104°F (40°C) that doesn't come down with fever medicine.", src: ["cdcSymptoms"] },
       {
@@ -396,8 +396,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "A long-term condition getting worse, like an asthma flare.", src: ["cdcSymptoms"] },
       {
-        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone.",
-        src: ["cdcSymptoms", "aapWhenToCall"],
+        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+        src: ["cdcSymptoms", "aapWhenToCall", "aapWhereToGo"],
       },
     ],
   },
@@ -583,6 +583,7 @@ const SHARED_SOURCE_IDS = [
   "aapCoughCold",
   "aapDehydration",
   "oduwole2018",
+  "aapWhereToGo",
   "cdcSeizure",
   "chopDistress",
 ];

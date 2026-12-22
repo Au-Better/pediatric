@@ -152,6 +152,13 @@ export const SOURCES: Source[] = [
     url: "https://www.nice.org.uk/guidance/ng143",
   },
   {
+    id: "aapWhereToGo",
+    cite: "American Academy of Pediatrics Section on Urgent Care Medicine. HealthyChildren.org.",
+    title: "Urgent care, ER or pediatrician? A parent guide",
+    date: "Last updated May 14, 2026",
+    url: "https://www.healthychildren.org/English/family-life/health-management/Pages/Urgent-Care-ER-or-Pediatrician-A-Parent-Guide.aspx",
+  },
+  {
     id: "aapFeverBaby",
     cite: "American Academy of Pediatrics, HealthyChildren.org.",
     title: "Fever and your baby",
