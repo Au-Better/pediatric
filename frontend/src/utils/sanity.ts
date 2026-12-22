@@ -90,6 +90,7 @@ export interface PageSummary {
     | "careOptions"
     | "ebola"
     | "strepColdEar"
+    | "matchDay"
     | "respiratoryCounter"
     | "teenPrivacy"
     | "chipFamilies"

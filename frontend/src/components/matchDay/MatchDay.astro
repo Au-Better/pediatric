@@ -1,0 +1,27 @@
+---
+// "What is Match Day?", a picture guide for parents of medical students, shown on the Studio page
+// whose "Interactive tool" is "Match Day". The title and intro come from the Studio; the page is
+// built by renderMatchDay.ts, with dates, numbers and sources in data/matchDay.ts.
+import { renderMatchDay } from "./renderMatchDay";
+import { getPages, isUnderDevelopment, pagePath } from "../../utils/sanity";
+import { bylineBefore } from "../../utils/byline";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+
+const pages = await getPages();
+const careers = pages.find((p) => p.tool === "careersRoadmap");
+const careersHref = careers && !isUnderDevelopment(careers, pages) ? pagePath(careers, pages) : null;
+const html = bylineBefore(renderMatchDay({ careersHref }), "<!--byline-->", byline);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setUpMatchDay } from "./matchDayClient";
+  document.querySelectorAll<HTMLElement>("[data-match-day]").forEach(setUpMatchDay);
+</script>

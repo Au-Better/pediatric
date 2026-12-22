@@ -15,6 +15,7 @@ import BellyPain from "./belly/BellyPain.astro";
 import Constipation from "./constipation/Constipation.astro";
 import CareOptions from "./care/CareOptions.astro";
 import Ebola from "./ebola/Ebola.astro";
+import MatchDay from "./matchDay/MatchDay.astro";
 import StrepColdEar from "./strepColdEar/StrepColdEar.astro";
 import CoverageGuide from "./coverage/CoverageGuide.astro";
 import { isCoverageTool } from "./coverage/renderCoverage";
@@ -125,6 +126,7 @@ const moneyFlowLinks = showsMoneyFlow
         {page.tool === "careOptions" && <CareOptions byline={byline} />}
         {page.tool === "ebola" && <Ebola byline={byline} />}
         {page.tool === "strepColdEar" && <StrepColdEar byline={byline} />}
+        {page.tool === "matchDay" && <MatchDay byline={byline} />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter byline={byline} />}
         {coverageTool && <CoverageGuide tool={coverageTool} byline={byline} />}
 

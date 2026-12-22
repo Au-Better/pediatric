@@ -15,6 +15,7 @@ import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
 import { SOURCES as EBOLA_SOURCES } from "./ebola";
 import { SOURCES as STREP_COLD_EAR_SOURCES } from "./strepColdEar";
+import { SOURCES as MATCH_DAY_SOURCES } from "./matchDay";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
 import { SOURCES as SICK_CHILD_SOURCES } from "./sickChild";
@@ -292,6 +293,18 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     contentUpdated: "2026-12-22",
     citations: () =>
       STREP_COLD_EAR_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  matchDay: {
+    kind: "guide",
+    fallbackTitle: "What is Match Day?",
+    description:
+      "A picture guide to Match Day for parents of medical students: where it fits on the road to becoming a doctor, how students and hospitals are paired, the 2027 dates (matched or not on Monday, March 15; where on Friday, March 19, at noon Eastern), how many students match, what happens if yours doesn't, and what to say, with sources.",
+    audience: "families",
+    category: "EducationalApplication",
+    // The dates are for the 2027 Match and need updating every spring: see data/matchDay.ts.
+    contentUpdated: "2026-12-21",
+    citations: () =>
+      MATCH_DAY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryCounter: {
     kind: "guide",
