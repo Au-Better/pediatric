@@ -98,6 +98,14 @@ export const SOURCES: Source[] = [
     url: "https://pubmed.ncbi.nlm.nih.gov/25412069/",
   },
   {
+    id: "yacisin2015",
+    cite: "Yacisin K, Balter S, Fine A, et al. MMWR Morb Mortal Wkly Rep.",
+    title: "Ebola virus disease in a humanitarian aid worker: New York City, October 2014",
+    date: "April 3, 2015",
+    pmid: "25837242",
+    url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6412a3.htm",
+  },
+  {
     id: "cdcMalaria",
     cite: "US Centers for Disease Control and Prevention (CDC).",
     title: "Malaria and travelers for U.S. residents",
@@ -181,7 +189,7 @@ export const SOURCES: Source[] = [
   {
     id: "aapNews",
     cite: "Schonfeld D; American Academy of Pediatrics. HealthyChildren.org.",
-    title: "Talking to children about tragedies and other news events",
+    title: "How to talk with kids about tragedies & other traumatic news events",
     date: "Last updated August 28, 2025",
     url: "https://www.healthychildren.org/English/family-life/Media/Pages/Talking-to-Children-About-Tragedies-and-Other-News-Events.aspx",
   },

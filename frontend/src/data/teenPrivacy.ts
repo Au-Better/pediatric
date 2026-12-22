@@ -121,7 +121,7 @@ export const STATES: StateEntry[] = [
     asOf: "April 2026",
     note: "Adulthood starts at 19 in Alabama. From 16, a minor can consent to most care (§ 22-8-4).",
     c: { l: "any", t: "Any minor can consent (§ 22-8-6)." },
-    s: { l: "any", t: "Any minor can consent to STI care and HIV testing (§ 22-8-6). Providers may tell parents." },
+    s: { l: "any", t: "Any minor can consent to STI care (§ 22-8-6). From 12, a teen can also consent to testing and care for HIV and the other infections the state lists as sexually transmitted (§ 22-11A-19). Providers may tell parents." },
     p: { l: "any", t: "Any minor can consent (§ 22-8-6)." },
     m: {
       l: "age",
@@ -423,7 +423,10 @@ export const STATES: StateEntry[] = [
       t: "Any minor can consent, and parents aren't told without the teen's OK (§ 125.33). Since July 1, 2026, a parent can also consent to treatment over the teen's objection (§ 601.1).",
     },
     abortion: { k: "notice", t: "A parent must be told 48 hours ahead (§ 135L.3)." },
-    records: { l: "provider", t: NO_RECORDS_RULE },
+    records: {
+      l: "provider",
+      t: "Substance use care a teen sought alone stays private from parents without the teen's OK (§ 125.33). Otherwise, there's no special state rule, and under HIPAA the provider uses professional judgment about what a parent sees.",
+    },
     changes: [
       {
         when: "July 1, 2026",
@@ -693,7 +696,7 @@ export const STATES: StateEntry[] = [
     name: "New Mexico",
     asOf: "July 2026",
     note: "From 14, a minor who lives apart from parents or is a parent can consent to other health care too (§ 24-7A-6.2).",
-    c: { l: "any", t: "Any minor can consent, with no conditions (§ 24-8-5).", s: ["nmFamilyPlanning"] },
+    c: { l: "any", t: "Any minor can consent, and clinics can't add prerequisites such as a parent's consent (§ 24-8-5).", s: ["nmFamilyPlanning"] },
     s: {
       l: "any",
       t: "Any minor can consent (§ 24-1-9). Results go only to the teen or a legal representative (§ 24-1-9.4).",
@@ -788,13 +791,13 @@ export const STATES: StateEntry[] = [
     abortion: { k: "consent", t: "A parent's consent is required (§ 2919.121)." },
     records: {
       l: "teen",
-      t: "A parent isn't the personal representative for care a teen consented to alone (§ 3798.01). A law signed December 15, 2026 (HB 162) changes parents' access to electronic records; its final wording and start date weren't confirmed for this page.",
+      t: "A parent isn't the personal representative for care a teen consented to alone (§ 3798.01). A law signed December 15, 2026 (HB 162, in effect March 16, 2027) has the state post an information sheet on parents' access to a child's records and has doctors give it to parents once a year. It doesn't change who can see what.",
       s: ["ohHB162"],
     },
     changes: [
       {
         when: "December 15, 2026",
-        what: "HB 162, about parents' access to children's electronic health records, was signed.",
+        what: "HB 162 was signed. From March 16, 2027, doctors must give parents a state information sheet on parents' access to children's medical records.",
         s: ["ohHB162"],
       },
     ],
@@ -905,13 +908,13 @@ export const STATES: StateEntry[] = [
     records: {
       l: "parent",
       t: "Since May 5, 2026, parents can see records of care a teen consented to alone, including STI, birth control, prenatal and substance use care, unless access would put the teen in danger (§ 68-11-304).",
-      s: ["tnPress"],
+      s: ["tnTccy", "tnTma"],
     },
     changes: [
       {
         when: "May 5, 2026",
         what: "Public Chapter 883 gave parents access to records of care their teen consented to alone.",
-        s: ["tnPress"],
+        s: ["tnTccy", "tnTma"],
       },
     ],
   },
@@ -950,7 +953,7 @@ export const STATES: StateEntry[] = [
     abortion: { k: "both", t: "A parent's notice and consent are required. Courts have blocked the state's bans." },
     records: {
       l: "parent",
-      t: "Since May 6, 2026, parents get full access to a child's electronic records. Exceptions include STI and pregnancy care a teen consented to and court orders. The compendium reports that the law doesn't cover private physician offices.",
+      t: "Since May 6, 2026, parents have a right to a child's medical records, including care the teen got alone. The exceptions are a court order, a teen who is emancipated or married, terminated parental rights, and sexual assault counseling records (§ 26B-2-244). The compendium reports that the law doesn't cover private physician offices.",
       s: ["utHB259"],
     },
     changes: [
@@ -1105,7 +1108,7 @@ export const FEDERAL: { title: string; lines: Line[] }[] = [
     lines: [
       {
         text: "Federal rules (the 21st Century Cures Act) require providers to share electronic health information on request, but allow exceptions to protect privacy and prevent harm. That is why many systems limit what a parent's portal shows for teens.",
-        src: ["infoBlocking", "sahm2026"],
+        src: ["infoBlocking", "infoBlockingRule", "sahm2026"],
       },
     ],
   },
@@ -1244,6 +1247,13 @@ export const SOURCES: Source[] = [
     url: "https://www.healthit.gov/topic/information-blocking",
   },
   {
+    id: "infoBlockingRule",
+    cite: "Code of Federal Regulations.",
+    title: "45 CFR Part 171, Subpart B: Exceptions, including 171.201 (preventing harm) and 171.202 (privacy)",
+    date: "Up to date as of October 22, 2026",
+    url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-D/part-171/subpart-B",
+  },
+  {
     id: "ferpa",
     cite: "US Departments of Education and Health and Human Services.",
     title: "Joint Guidance on the Application of FERPA and HIPAA to Student Health Records",
@@ -1261,16 +1271,16 @@ export const SOURCES: Source[] = [
   },
   {
     id: "sahm2026",
-    cite: "Carlson J, et al. Society for Adolescent Health and Medicine. J Adolesc Health.",
-    title: "Adolescent confidentiality and the electronic health record (position paper)",
-    date: "April 2026;78(4):679-684",
+    cite: "Carlson JL; Society for Adolescent Health and Medicine. J Adolesc Health.",
+    title: "Management of Adolescent and Young Adult Sensitive Health Information Within the Electronic Health Record: A Position Paper of the Society for Adolescent Health and Medicine",
+    date: "April 2026;78(4):679-684 (online February 6, 2026)",
     pmid: "41649436",
     doi: "10.1016/j.jadohealth.2026.01.005",
     url: "https://doi.org/10.1016/j.jadohealth.2026.01.005",
   },
   {
     id: "aap2019",
-    cite: "American Academy of Pediatrics. Pediatrics.",
+    cite: "Webber EC, Brick D, Scibilia JP, Dehnel P; AAP Council on Clinical Information Technology, Committee on Medical Liability and Risk Management, Section on Telehealth Care. Pediatrics.",
     title: "Electronic Communication of the Health Record and Information With Pediatric Patients and Their Guardians (policy statement)",
     date: "July 2019;144(1):e20191359",
     pmid: "31209162",
@@ -1279,9 +1289,9 @@ export const SOURCES: Source[] = [
   },
   {
     id: "jama2026",
-    cite: "JAMA Health Forum.",
+    cite: "Brown HL, Underhill K, Gradus JL, Nelson KM. JAMA Health Forum.",
     title: "History of Minor Consent Laws for Mental Health Treatment in the US",
-    date: "2026",
+    date: "April 3, 2026;7(4):e260927",
     pmid: "42030053",
     doi: "10.1001/jamahealthforum.2026.0927",
     url: "https://doi.org/10.1001/jamahealthforum.2026.0927",
@@ -1316,10 +1326,10 @@ export const SOURCES: Source[] = [
   },
   {
     id: "ohHB162",
-    cite: "Ohio House of Representatives.",
-    title: "House Bill 162 (136th General Assembly)",
-    date: "Status as of December 2026",
-    url: "https://www.ohiohouse.gov/legislation/136/hb162",
+    cite: "Ohio General Assembly.",
+    title: "Substitute House Bill 162 (136th General Assembly), as enrolled, with status",
+    date: "Signed December 15, 2026; effective March 16, 2027",
+    url: "https://www.legislature.ohio.gov/legislation/136/hb162",
   },
   {
     id: "ctPA2528",
@@ -1364,11 +1374,18 @@ export const SOURCES: Source[] = [
     url: "https://legis.la.gov/Legis/BillInfo.aspx?i=250662",
   },
   {
-    id: "tnPress",
-    cite: "Tennessee House Republican Caucus.",
-    title: "Rep. Michele Reneau passes legislation strengthening parental rights in health care",
-    date: "April 2026",
-    url: "https://tnhousegop.org/press-releases/2026/04/rep-michele-reneau-passes-legislation-strengthening-parental-rights-in-health-care/",
+    id: "tnTccy",
+    cite: "Tennessee Commission on Children and Youth.",
+    title: "2026 Tracked and Passed Legislation (HB 853/SB 259, Public Chapter 883, effective May 5, 2026)",
+    date: "Report date July 8, 2026",
+    url: "https://www.tn.gov/content/dam/tn/tccy/documents/legislative/2026-session/2026PassedLegisalation.pdf",
+  },
+  {
+    id: "tnTma",
+    cite: "Tennessee Medical Association.",
+    title: "Laws passed in 2026: what you need to know (Public Chapter 883, parental access to minors' medical records)",
+    date: "May 26, 2026; updated September 14, 2026",
+    url: "https://members.tnmed.org/news/Details/laws-passed-in-2026-what-you-need-to-know-334133",
   },
   {
     id: "nmFamilyPlanning",

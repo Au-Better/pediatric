@@ -124,8 +124,8 @@ export const AGE_NOTES: Record<AgeId, Line[]> = {
       link: { to: "doseCalculator", text: "Find the dose" },
     },
     {
-      text: "Cough and cold medicines are allowed at this age, but studies show they help little. If you use one, check that it doesn't also contain acetaminophen you're already giving.",
-      src: ["aapCoughCold", "smith2014", "dart2009"],
+      text: "Cough and cold medicines are allowed at this age, but there's little good evidence that they help. If you use one, check that it doesn't also contain acetaminophen you're already giving.",
+      src: ["aapCoughCold", "smith2014"],
     },
     {
       text: "For teens: private (confidential) care is part of good health care, and the American Academy of Pediatrics supports it. Your teen can ask their doctor what stays between them.",
@@ -193,7 +193,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Fever of 5 days or more, even if your child seems better. Some illnesses, like Kawasaki disease, start this way.",
         ages: NOT_U3M,
-        src: ["nice143", "mccrindle2017"],
+        src: ["nice143", "jone2024", "mccrindle2017"],
       },
       {
         text: "Temperature goes above 104°F (40°C) again and again.",
@@ -323,7 +323,7 @@ export const SYMPTOMS: Symptom[] = [
     ],
     home: [
       {
-        text: "Honey, 2 to 5 mL (½ to 1 teaspoon) at bedtime, may ease a night cough and help your child sleep a little better. Corn syrup works if you have no honey.",
+        text: "Honey, 2 to 5 mL (½ to 1 teaspoon) at bedtime, may ease a night cough and help your child sleep a little better. If you have no honey, you can try corn syrup, though it hasn't been tested the way honey has.",
         ages: FROM_1Y,
         src: ["aapCoughCold", "oduwole2018", "paul2007"],
       },
@@ -403,7 +403,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Sore throat and fever without a cough or runny nose. This is when a strep test makes the most sense.",
         ages: ["y1to5", "y6up"],
-        src: ["shulman2012"],
+        src: ["shulman2012", "linder2026"],
       },
       {
         text: "Severe sore throat with a fever.",
@@ -445,7 +445,7 @@ export const SYMPTOMS: Symptom[] = [
     ],
     callToday: [
       {
-        text: "Your baby is younger than 6 months.",
+        text: "Your baby is younger than 6 months. The AAP's ear infection guideline covers only children 6 months and older, so a younger baby needs a doctor's exam.",
         ages: UNDER_6M,
         src: ["lieberthal2013"],
       },
@@ -755,7 +755,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Fever for 5 days or more, especially with a rash, red eyes, red cracked lips, or swollen hands and feet.",
         ages: NOT_U3M,
-        src: ["mccrindle2017", "nice143"],
+        src: ["jone2024", "mccrindle2017", "nice143"],
       },
     ],
     erNow: [
@@ -785,8 +785,8 @@ export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] =
         src: ["cdcSeizure", "aapFeverBaby"],
       },
       {
-        text: "Guidance differs on how long to wait for a seizure to stop. The CDC says to call 911 if a seizure lasts longer than 5 minutes. The AAP says to call 911 if a seizure with fever doesn't stop within 15 minutes. If you're unsure, call sooner.",
-        src: ["cdcSeizure", "aapFeverBaby"],
+        text: "Call 911 if a seizure lasts longer than 5 minutes. The CDC and the American Academy of Pediatrics both say this.",
+        src: ["cdcSeizure", "aapFebrileSeizures"],
       },
       {
         text: "Call 911 if your child has trouble breathing during or after a seizure.",
@@ -796,11 +796,11 @@ export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] =
         text: "Fever can cause a seizure in children 6 months to 5 years old. Most last less than a minute and cause no lasting harm.",
         ages: ["m6to11", "y1to5"],
         ageLabel: "6 months to 5 years",
-        src: ["aapFeverBaby"],
+        src: ["aapFeverBaby", "aapFebrileSeizures"],
       },
       {
         text: "Even if a seizure stops on its own, tell your child's doctor promptly.",
-        src: ["aapFeverBaby"],
+        src: ["aapFeverBaby", "aapFebrileSeizures"],
       },
     ],
   },
@@ -1042,7 +1042,7 @@ export const SOURCES: Source[] = [
     id: "aapFebrileInfant",
     cite: "Pantell RH, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
     title: "Evaluation and management of well-appearing febrile infants 8 to 60 days old",
-    date: "August 2021",
+    date: "August 2021 (correction published 2021)",
     pmid: "34281996",
     doi: "10.1542/peds.2021-052228",
     url: "https://doi.org/10.1542/peds.2021-052228",
@@ -1069,7 +1069,7 @@ export const SOURCES: Source[] = [
     id: "kenealy2025",
     cite: "Kenealy T, Arroll B. Cochrane Database of Systematic Reviews.",
     title: "Antibiotics for the common cold and acute purulent rhinitis",
-    date: "November 24, 2025",
+    date: "November 24, 2025 (evidence searched to 2013)",
     pmid: "41277585",
     doi: "10.1002/14651858.CD000247.pub4",
     url: "https://doi.org/10.1002/14651858.CD000247.pub4",
@@ -1133,7 +1133,7 @@ export const SOURCES: Source[] = [
     id: "lieberthal2013",
     cite: "Lieberthal AS, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
     title: "The diagnosis and management of acute otitis media",
-    date: "March 2013",
+    date: "March 2013 (correction published 2014)",
     pmid: "23439909",
     doi: "10.1542/peds.2012-3488",
     url: "https://doi.org/10.1542/peds.2012-3488",
@@ -1142,25 +1142,43 @@ export const SOURCES: Source[] = [
     id: "shulman2012",
     cite: "Shulman ST, et al. Infectious Diseases Society of America guideline. Clinical Infectious Diseases.",
     title: "Diagnosis and management of group A streptococcal pharyngitis: 2012 update",
-    date: "November 15, 2012",
+    date: "November 15, 2012 (correction published 2014)",
     pmid: "22965026",
     doi: "10.1093/cid/cis629",
     url: "https://doi.org/10.1093/cid/cis629",
   },
   {
+    id: "linder2026",
+    cite: "Linder JA, et al. Infectious Diseases Society of America guideline. Clinical Infectious Diseases.",
+    title: "2025 guideline update on group A streptococcal pharyngitis: risk assessment using clinical scoring systems in children and adults",
+    date: "August 24, 2026",
+    pmid: "41343363",
+    doi: "10.1093/cid/ciaf668",
+    url: "https://doi.org/10.1093/cid/ciaf668",
+  },
+  {
     id: "ralston2014",
     cite: "Ralston SL, et al. American Academy of Pediatrics clinical practice guideline. Pediatrics.",
     title: "The diagnosis, management, and prevention of bronchiolitis",
-    date: "November 2014",
+    date: "November 2014 (correction published 2015)",
     pmid: "25349312",
     doi: "10.1542/peds.2014-2742",
     url: "https://doi.org/10.1542/peds.2014-2742",
   },
   {
+    id: "jone2024",
+    cite: "Jone PN, et al. American Heart Association scientific statement. Circulation.",
+    title: "Update on diagnosis and management of Kawasaki disease",
+    date: "December 3, 2024; online November 13, 2024 (corrections published 2025)",
+    pmid: "39534969",
+    doi: "10.1161/CIR.0000000000001295",
+    url: "https://doi.org/10.1161/CIR.0000000000001295",
+  },
+  {
     id: "mccrindle2017",
     cite: "McCrindle BW, et al. American Heart Association scientific statement. Circulation.",
     title: "Diagnosis, treatment, and long-term management of Kawasaki disease",
-    date: "April 25, 2017",
+    date: "April 25, 2017 (correction published 2019)",
     pmid: "28356445",
     doi: "10.1161/CIR.0000000000000484",
     url: "https://doi.org/10.1161/CIR.0000000000000484",
@@ -1239,6 +1257,13 @@ export const SOURCES: Source[] = [
     url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-And-Your-Baby.aspx",
   },
   {
+    id: "aapFebrileSeizures",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Febrile seizures in children",
+    date: "Last updated December 5, 2025",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+  },
+  {
     id: "aapCoughCold",
     cite: "American Academy of Pediatrics, HealthyChildren.org.",
     title: "Coughs and colds: medicines or home remedies?",
@@ -1248,14 +1273,14 @@ export const SOURCES: Source[] = [
   {
     id: "aapCroup",
     cite: "American Academy of Pediatrics, HealthyChildren.org.",
-    title: "Croup treatment",
+    title: "Croup in young children",
     date: "Last updated May 10, 2024",
     url: "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Croup-Treatment.aspx",
   },
   {
     id: "aapDehydration",
     cite: "American Academy of Pediatrics, HealthyChildren.org.",
-    title: "Dehydration",
+    title: "Signs of dehydration in infants and children",
     date: "Last updated September 24, 2019",
     url: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/dehydration.aspx",
   },
@@ -1270,7 +1295,7 @@ export const SOURCES: Source[] = [
     id: "cdcSeizure",
     cite: "Centers for Disease Control and Prevention.",
     title: "First aid for seizures",
-    date: "Last reviewed February 8, 2024",
+    date: "Last reviewed February 8, 2024; updated May 15, 2024",
     url: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
   },
   {
@@ -1406,7 +1431,7 @@ export const SOURCES: Source[] = [
     id: "cyfdReport",
     cite: "New Mexico Children, Youth and Families Department.",
     title: "Report abuse and neglect",
-    date: "No date given on the page (read December 2026)",
+    date: "Page last modified June 3, 2024 (read December 2026)",
     url: "https://www.cyfd.nm.gov/report-abuse-and-neglect/",
   },
   {
@@ -1427,7 +1452,7 @@ export const SOURCES: Source[] = [
     id: "poisonHelp",
     cite: "Health Resources and Services Administration (HRSA).",
     title: "The Poison Help line",
-    date: "No date given on the page (read December 2026)",
+    date: "Page last modified January 8, 2025 (read December 2026)",
     url: "https://poisonhelp.hrsa.gov/the-poison-help-line/index.html",
   },
 ];

@@ -53,7 +53,7 @@ export const SOURCES: Source[] = [
     id: "benninga2016",
     cite: "Benninga MA, Faure C, Hyman PE, St James Roberts I, Schechter NL, Nurko S. Gastroenterology.",
     title: "Childhood functional gastrointestinal disorders: neonate/toddler (Rome IV)",
-    date: "February 15, 2016",
+    date: "May 2016 (online February 15, 2016)",
     pmid: "27144631",
     doi: "10.1053/j.gastro.2016.02.016",
     url: "https://doi.org/10.1053/j.gastro.2016.02.016",
@@ -135,7 +135,7 @@ export const SOURCES: Source[] = [
     id: "cdcHoney",
     cite: "Centers for Disease Control and Prevention.",
     title: "Foods and drinks to avoid or limit (infant and toddler nutrition)",
-    date: "Reviewed April 14, 2026",
+    date: "Last updated December 11, 2026",
     url: "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
   },
   {
@@ -163,5 +163,14 @@ export const SOURCES: Source[] = [
     date: "May 15, 2016",
     pmid: "27175718",
     url: "https://pubmed.ncbi.nlm.nih.gov/27175718/",
+  },
+  {
+    id: "filion2025",
+    cite: "Filion L, Beaunoyer M, Miron MC, et al. Paediatr Child Health.",
+    title: "Infant malrotation with midgut volvulus: a retrospective review of clinical presentation and delays in care at a Canadian tertiary paediatric centre",
+    date: "September 2025 (online August 9, 2025)",
+    pmid: "41049711",
+    doi: "10.1093/pch/pxaf042",
+    url: "https://doi.org/10.1093/pch/pxaf042",
   },
 ];

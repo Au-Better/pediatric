@@ -30,7 +30,7 @@ export const SOURCES: Source[] = [
     id: "mgovLevels",
     cite: "Centers for Medicare & Medicaid Services. Medicaid.gov.",
     title: "Medicaid, Children's Health Insurance Program, & Basic Health Program eligibility levels",
-    date: `No date given; ${READ}`,
+    date: `As of December 1, 2023; ${READ}`,
     url: "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
   },
   {
@@ -133,6 +133,13 @@ export const SOURCES: Source[] = [
     date: "Last reviewed August 27, 2026",
     url: "https://www.cdc.gov/vaccines-for-children/hcp/program-eligibility/",
   },
+  {
+    id: "vfcOps",
+    cite: "Centers for Disease Control and Prevention.",
+    title: "Vaccines for Children Program operations guide",
+    date: "For July 1, 2026 to June 30, 2027",
+    url: "https://cdc.gov/vaccines-for-children/media/pdfs/2026/07/vfc-ops-guide-508.pdf",
+  },
   // Staying covered
   {
     id: "sho25001",
@@ -190,6 +197,13 @@ export const SOURCES: Source[] = [
     title: "Medicaid and the Children's Health Insurance Program (CHIP): facts for families",
     date: "Last updated February 23, 2026",
     url: "https://www.healthychildren.org/English/family-life/health-management/health-insurance/Pages/medicaid-and-childrens-health-insurance-program-chip-facts-for-families.aspx",
+  },
+  {
+    id: "cfr435117",
+    cite: "Code of Federal Regulations. 42 CFR 435.117.",
+    title: "Deemed newborn children",
+    date: `Legal Information Institute, ${READ}`,
+    url: "https://www.law.cornell.edu/cfr/text/42/435.117",
   },
   {
     id: "pe",
@@ -259,7 +273,7 @@ export const SOURCES: Source[] = [
   {
     id: "axios",
     cite: "Golden A. Axios Northwest Arkansas.",
-    title: "Arkansas is the last state without one-year postpartum Medicaid",
+    title: "Advocates push to extend postpartum Medicaid",
     date: "August 21, 2026",
     url: "https://www.axios.com/local/nw-arkansas/2026/08/21/advocates-push-extend-postpartum-medicaid",
   },
@@ -423,7 +437,6 @@ export const STATES: StateLimits[] = [
     medicaid: [305, 172, 172],
     chip: 307,
     chipFromAge1: true,
-    note: "Limits raised April 1, 2026.",
   },
   { code: "KS", name: "Kansas", medicaid: [171, 154, 138], chip: 255 },
   { code: "KY", name: "Kentucky", medicaid: same(218) },
@@ -451,9 +464,8 @@ export const STATES: StateLimits[] = [
   {
     code: "ND",
     name: "North Dakota",
-    medicaid: [152, 152, 138],
-    chip: 205,
-    note: "Limits changed April 1, 2026.",
+    medicaid: same(205),
+    note: "CHIP is part of Medicaid.",
   },
   { code: "OH", name: "Ohio", medicaid: same(211) },
   { code: "OK", name: "Oklahoma", medicaid: same(210) },

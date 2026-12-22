@@ -132,6 +132,7 @@ export const TAX_YEARS = {
     sources: [
       "irsTax2026",
       "irsTc751",
+      "irsTc560",
       "ssaWageBase2026",
       "irsTc424",
       "irsP15b",
@@ -184,6 +185,7 @@ export const TAX_YEARS = {
     sources: [
       "irsTax2027",
       "irsTc751",
+      "irsTc560",
       "ssaWageBase2027",
       "irsTc424",
       "irsP15b",

@@ -153,8 +153,8 @@ export const COMMON_AFTER: Para[] = [
     "Fainting in preteens and teens.",
   ),
   p(
-    "Call your child's doctor right away if you see hives, trouble breathing, extreme irritability, a fever above 104°F, or a rash all over the body. Also tell the doctor about large swelling at the shot site before the next dose.",
-    ["aapSideEffects"],
+    "Call your child's doctor right away if you see hives, trouble breathing, extreme irritability, a fever above 104°F, or a rash all over the body. Also tell the doctor about large swelling at the shot site before the next dose. If your child has trouble breathing or swelling of the face or throat, call 911 instead.",
+    ["aapSideEffects", "cdcAdverseReactions"],
     "When to call.",
   ),
 ];
@@ -186,7 +186,8 @@ export interface RareReaction {
 }
 
 export const RARE_INTRO = p(
-  "Serious reactions are rare, and the ones below are the best-measured. These rates come from large studies that compared vaccinated children with the same children at other times or with unvaccinated children, which is how a real link is found. They are not VAERS counts. The last column shows the same kind of harm from the disease the vaccine prevents.",
+  "Serious reactions are rare, and the ones below are the best-measured. Most of these rates come from large health-record studies that compared vaccinated children with the same children at other times or with other children, which is how a real link is found. The heart-inflammation rate is the exception: it counts VAERS reports that CDC doctors confirmed, so the true rate may be higher, and the health-records study in the last column found more. The last column shows the same kind of harm from the disease the vaccine prevents.",
+  ["oster2022", "block2022"],
 );
 
 export const RARE_REACTIONS: RareReaction[] = [
@@ -240,8 +241,8 @@ export const RARE_REACTIONS: RareReaction[] = [
   {
     id: "febrileSeizureFlu",
     reaction: "Febrile seizure",
-    vaccine: "Flu shot given the same day as PCV or DTaP, ages 6-23 months",
-    rate: "Up to 30 extra per 100,000 children",
+    vaccine: "Flu shot given the same day as PCV and DTaP, ages 6-23 months (2006-2011 data)",
+    rate: "Up to 30 extra per 100,000 children (the highest estimate, for all three on one day)",
     onset: "Day of or day after",
     src: ["duffy2016"],
     withoutVaccine: {
@@ -256,7 +257,7 @@ export const RARE_REACTIONS: RareReaction[] = [
     vaccine: "Rotavirus",
     rate: "About 1 in 20,000 to 1 in 100,000 US infants",
     onset: "Within a week of dose 1 or 2",
-    src: ["cdcRotavirusSafety"],
+    src: ["cdcRotavirusSafety", "cdcRotavirusVaccination"],
     withoutVaccine: {
       disease: "Rotavirus",
       text: "Before the vaccine, rotavirus caused 55,000 to 70,000 hospital stays and 20 to 60 deaths a year in US children under 5.",
@@ -343,6 +344,11 @@ export const RARE_TABLE_NOTES: Para[] = [
     "The Guillain-Barré study is from Ontario, Canada, and includes people of all ages, not only children.",
     ["kwong2013"],
   ),
+  p(
+    "In January 2026, FDA told flu vaccine makers to add a warning to their labels: a small increase in febrile seizures in the first day after a standard-dose flu shot in children 6 months to 4 years, about 1 extra per 22,600 doses of the trivalent shot.",
+    ["fdaFluSeizureLabel2026", "lloyd2025"],
+    "Flu shot by itself.",
+  ),
 ];
 
 export const RARE_AFTER = p(
@@ -428,7 +434,7 @@ export const WHAT_IT_LOOKS_LIKE: { title: string; paras: Para[] }[] = [
         ["kracalik2022"],
       ),
       p(
-        "In CDC's review of the 2024-2025 shots, reports of myocarditis were below the rate expected without vaccination.",
+        "In CDC's review of VAERS reports after the 2024-2025 shots (all ages), 6 reports met the definition of myocarditis, and the reporting rate was below the usual background rate. VAERS misses many cases, so this is reassuring but not a measured rate.",
         ["romanson2026"],
       ),
     ],
@@ -453,7 +459,7 @@ export const VAERS_INTRO: Para[] = [
     ["vaersAbout", "cdcVaers"],
   ),
   p(
-    "It spots patterns. When reports of one problem pile up after one vaccine, CDC and FDA call it a signal and test it in larger studies that compare vaccinated and unvaccinated people. The rates in part 2 come from those larger studies.",
+    "It spots patterns. When reports of one problem pile up after one vaccine, CDC and FDA call it a signal and test it in larger studies that compare vaccinated and unvaccinated people. The rates in part 2 come mostly from those larger studies.",
     ["cdcVaers"],
     "What VAERS is good for.",
   ),
@@ -555,7 +561,7 @@ export const VAERS_REVIEWS: VaersReview[] = [
 export const VAERS_AFTER: Para[] = [
   p(
     '"Serious" in VAERS means the report described death, a life-threatening illness, a hospital stay or longer stay, lasting disability, or a birth defect. It is a label for the report, not proof the vaccine caused it. Most reports in each review involved other vaccines given the same day too (for example, 93.3% of the PCV20 reports).',
-    ["vaersGuide", "moro2026"],
+    ["cdcVaers", "vaersFaq", "moro2026"],
   ),
   p(
     [
@@ -573,19 +579,19 @@ export const VAERS_AFTER: Para[] = [
 
 /** The HRSA monthly report the VICP numbers come from. */
 export const VICP_REPORT = {
-  asOf: "Nov. 1, 2026",
+  asOf: "Dec. 1, 2026",
   sourceId: "hrsaVicpReport",
 };
 
 /** Program totals since Oct. 1, 1988, from VICP_REPORT. */
 export const VICP_TOTALS = {
-  filed: 30_424,
-  adjudicated: 26_982,
-  compensated: 13_557,
-  dismissed: 13_425,
-  awards: 5_045_810_644.84,
-  attorneyFees: 448_166_552.4,
-  outlays: 5_715_678_388.1,
+  filed: 30_613,
+  adjudicated: 27_103,
+  compensated: 13_638,
+  dismissed: 13_465,
+  awards: 5_057_932_388.34,
+  attorneyFees: 452_184_915.19,
+  outlays: 5_733_628_734.31,
 };
 
 export interface VicpVaccineRow {
@@ -631,7 +637,7 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     court: 13,
     settlement: 104,
     compensated: 142,
-    dismissed: 125,
+    dismissed: 127,
   },
   {
     vaccine: "DTaP",
@@ -704,10 +710,10 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     hrsaName: "Pneumococcal Conjugate",
     shown: true,
     doses: 371_374_550,
-    concession: 88,
+    concession: 91,
     court: 18,
-    settlement: 121,
-    compensated: 227,
+    settlement: 122,
+    compensated: 231,
     dismissed: 122,
   },
   {
@@ -719,7 +725,7 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     court: 16,
     settlement: 118,
     compensated: 172,
-    dismissed: 183,
+    dismissed: 184,
   },
   {
     vaccine: "MMRV",
@@ -737,10 +743,10 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     hrsaName: "Varicella",
     shown: true,
     doses: 155_446_100,
-    concession: 15,
+    concession: 16,
     court: 7,
     settlement: 41,
-    compensated: 63,
+    compensated: 64,
     dismissed: 33,
   },
   {
@@ -759,33 +765,33 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     hrsaName: "Influenza",
     shown: true,
     doses: 2_714_400_000,
-    concession: 3258,
-    court: 382,
-    settlement: 4839,
-    compensated: 8479,
-    dismissed: 1439,
+    concession: 3276,
+    court: 390,
+    settlement: 4853,
+    compensated: 8519,
+    dismissed: 1457,
   },
   {
     vaccine: "Tdap",
     hrsaName: "Tdap",
     shown: true,
     doses: 406_747_693,
-    concession: 394,
+    concession: 400,
     court: 36,
-    settlement: 645,
-    compensated: 1075,
-    dismissed: 230,
+    settlement: 646,
+    compensated: 1082,
+    dismissed: 236,
   },
   {
     vaccine: "HPV",
     hrsaName: "HPV",
     shown: true,
     doses: 177_457_602,
-    concession: 69,
+    concession: 70,
     court: 17,
     settlement: 145,
-    compensated: 231,
-    dismissed: 671,
+    compensated: 232,
+    dismissed: 672,
   },
   {
     vaccine: "Meningococcal",
@@ -796,7 +802,7 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     court: 6,
     settlement: 61,
     compensated: 99,
-    dismissed: 37,
+    dismissed: 38,
   },
   {
     vaccine: "DT",
@@ -950,18 +956,18 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     court: 7,
     settlement: 81,
     compensated: 119,
-    dismissed: 31,
+    dismissed: 32,
   },
   {
     vaccine: "Tetanus",
     hrsaName: "Tetanus",
     shown: false,
     doses: 3_836_052,
-    concession: 48,
-    court: 4,
+    concession: 49,
+    court: 5,
     settlement: 91,
-    compensated: 143,
-    dismissed: 28,
+    compensated: 145,
+    dismissed: 29,
   },
   {
     vaccine: "Unqualified Vaccine",
@@ -972,7 +978,7 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
     court: 0,
     settlement: 3,
     compensated: 3,
-    dismissed: 65,
+    dismissed: 66,
   },
   {
     vaccine: "Unspecified",
@@ -993,11 +999,11 @@ export const VICP_SINCE_2006: VicpVaccineRow[] = [
  */
 export const VICP_SINCE_2006_TOTALS = {
   doses: 5_651_995_481,
-  concession: 4140,
-  court: 564,
-  settlement: 6607,
-  compensated: 11_311,
-  dismissed: 4012,
+  concession: 4170,
+  court: 573,
+  settlement: 6623,
+  compensated: 11_366,
+  dismissed: 4044,
 };
 
 export const VICP_NOT_PROOF = p(
@@ -1017,7 +1023,7 @@ export const VICP_TABLE_NOTES: Para[] = [
 ];
 
 export const VICP_COVERED = p(
-  "Vaccines CDC recommends for routine use in children or pregnant women: diphtheria, tetanus, whooping cough, Hib, hepatitis A and B, HPV, seasonal flu, measles, mumps, rubella, meningococcal, pneumococcal conjugate, polio, rotavirus and chickenpox. COVID-19 vaccine claims go to a different program, the Countermeasures Injury Compensation Program (CICP). HRSA's list does not mention RSV products.",
+  "HRSA's list of covered vaccines (vaccines CDC has recommended for routine use in children or pregnant women that also carry a federal excise tax): diphtheria, tetanus, whooping cough, Hib, hepatitis A and B, HPV, seasonal flu, measles, mumps, rubella, meningococcal, pneumococcal conjugate, polio, rotavirus and chickenpox. COVID-19 vaccine claims go to a different program, the Countermeasures Injury Compensation Program (CICP). HRSA's list does not mention RSV products.",
   ["hrsaCovered"],
   "Which vaccines are covered.",
 );
@@ -1105,13 +1111,13 @@ export const FILING_STEPS: Para[] = [
   ),
   p(
     "HHS doctors review the medical records and make a recommendation, the Department of Justice files a legal report, and a court-appointed special master decides whether to compensate and how much, often after a hearing.",
-    ["hrsaHowToFile"],
+    ["hrsaVicp"],
     "Review and decision.",
   ),
 ];
 
 export const FILING_AFTER = p(
-  "Most families use a lawyer. The court generally pays reasonable attorneys' fees and costs if the claim was filed in good faith with a reasonable basis, even when the claim is dismissed. VICP's phone number is 1-800-338-2382. A VAERS report and a VICP claim are separate; filing one does not file the other.",
+  "Families can hire a lawyer. Even if the claim is dismissed, the court may order HHS to pay reasonable attorneys' fees and costs when the claim was filed in good faith and was reasonable. VICP's phone number is 1-800-338-2382. A VAERS report and a VICP claim are separate; filing one does not file the other.",
   ["hrsaVicp", "hrsaHowToFile"],
 );
 
@@ -1443,7 +1449,7 @@ export const SCALE_ROWS: ScaleRow[] = [
   {
     id: "febrileSeizureFlu",
     label: "Seizure with fever",
-    sub: "Flu shot the same day as PCV or DTaP, ages 6 to 23 months, per million children",
+    sub: "Flu shot the same day as PCV and DTaP, ages 6 to 23 months, per million children",
     perMillion: [300, 300],
     shown: "up to 300 per million",
     upTo: true,
@@ -1597,7 +1603,7 @@ export const DECLINES_AFTER = p(
 export const MEASLES_YEARS: { year: string; cases: number; note?: string }[] = [
   { year: "2024", cases: 285 },
   { year: "2025", cases: 2289 },
-  { year: "2026", cases: 7828, note: "as of December 10" },
+  { year: "2026", cases: 9210, note: "as of December 17" },
 ];
 export const MEASLES_YEARS_SRC = ["cdcMeaslesCases"];
 
@@ -1637,7 +1643,7 @@ export const DISEASES: DiseaseRow[] = [
       src: ["pinkMeasles", "cdcMeaslesCases"],
     },
     since: {
-      text: "Cases fell more than 95%. 2,289 cases in 2025, and 7,828 in 2026 as of December 10.",
+      text: "Cases fell more than 95%. 2,289 cases in 2025, and 9,210 in 2026 as of December 17.",
       src: ["pinkMeasles", "cdcMeaslesCases"],
     },
   },
@@ -1816,8 +1822,8 @@ export const DISEASES: DiseaseRow[] = [
       text: "CDC's reference gives no count from before the vaccines.",
     },
     since: {
-      text: "Cases have fallen each year since a peak in the late 1990s; 329 cases in 2018.",
-      src: ["pinkMeningococcal"],
+      text: "Cases fell for about 20 years after a peak in the late 1990s (329 in 2018), but have risen sharply since 2021: 463 cases in 2025 (preliminary), with much of the rise from serogroup Y.",
+      src: ["pinkMeningococcal", "cdcMeningococcalSurv"],
     },
   },
   {
@@ -1846,17 +1852,17 @@ export const RECENT_INTRO = p(
 
 export const RECENT: Para[] = [
   p(
-    "CDC counted 7,828 cases and 44 new outbreaks in 2026 as of December 10, up from 2,289 cases in 2025. CDC lists 17 measles-associated deaths in 2026 as of its December 11 update, counted under the national case definition. In 2024, 40% of the 285 people with measles were hospitalized (52% of children under 5), and 89% were unvaccinated or had unknown vaccination status.",
+    "CDC counted 9,210 cases and 44 new outbreaks in 2026 as of December 17, up from 2,289 cases in 2025. CDC lists 22 measles-associated deaths in 2026 as of its December 18 update, counted under the national case definition. In 2024, 40% of the 285 people with measles were hospitalized (52% of children under 5), and 89% were unvaccinated or had unknown vaccination status.",
     ["cdcMeaslesCases"],
     "Measles.",
   ),
   p(
-    "CDC counted 290 children who died of flu in the 2024-25 season as of February 14, 2026, the most in one season since reporting began in 2004, outside the 2009-10 pandemic. In CDC's report on the first 280 of them, the median age was 7, 44% had no underlying medical condition, and 89% of the 208 eligible children with known vaccination status were not fully vaccinated. As of CDC's October 9, 2026 report, 198 children had died in the 2025-26 season.",
-    ["cdcBurden2425", "reinhart2025", "fluview2026w39"],
+    "CDC counted 290 children who died of flu in the 2024-25 season as of February 14, 2026, the most in one season since reporting began in 2004, outside the 2009-10 pandemic. In CDC's report on the first 280 of them, the median age was 7, 44% had no underlying medical condition, and 89% of the 208 eligible children with known vaccination status were not fully vaccinated. As of CDC's December 18, 2026 report, 206 children had died in the 2025-26 season, and 25 so far in the 2026-27 season.",
+    ["cdcBurden2425", "reinhart2025", "fluview2026w49"],
     "Flu.",
   ),
   p(
-    "In surveillance sites in 7 US states from 2016 to 2024, 4% of people with pertussis were hospitalized, but 62% of babies under 2 months were. Of those hospitalized babies, 39% needed intensive care and 88% had no underlying medical condition. Seven hospitalized patients died, mostly young babies and older adults. Among children 2 months to 17 years, not being up to date on pertussis vaccines was linked to 2.4 times the risk of hospitalization.",
+    "In surveillance sites in 7 US states from 2016 to 2024, 4% of people with pertussis were hospitalized, but 62% of babies under 2 months were. Of those hospitalized babies, 39% needed intensive care and 88% had no underlying medical condition. Seven hospitalized patients died: 3 babies under 1 year and 4 adults over 60. Among children 2 months to 17 years, not being up to date on pertussis vaccines was linked to 2.4 times the risk of hospitalization.",
     ["rosenblum2026"],
     "Whooping cough.",
   ),
@@ -1936,6 +1942,24 @@ export const SOURCES: Source[] = [
     pmid: "27273711",
     doi: "10.1542/peds.2016-0320",
     url: "https://doi.org/10.1542/peds.2016-0320",
+  },
+  {
+    id: "fdaFluSeizureLabel2026",
+    cite: "US Food and Drug Administration (CBER)",
+    title:
+      "Safety labeling change notification for Fluzone (letter to Sanofi Pasteur; FDA sent similar letters to other flu vaccine makers)",
+    date: "January 9, 2026",
+    url: "https://www.fda.gov/media/190543/download",
+  },
+  {
+    id: "lloyd2025",
+    cite: "Lloyd PC, et al. Vaccine.",
+    title:
+      "Safety monitoring of health outcomes following influenza vaccination during the 2023-2024 season among U.S. Commercially-insured individuals aged 6 months through 64 years: Self-controlled case series analyses",
+    date: "September 17, 2025",
+    pmid: "40845790",
+    doi: "10.1016/j.vaccine.2025.127614",
+    url: "https://doi.org/10.1016/j.vaccine.2025.127614",
   },
   {
     id: "cdcRotavirusSafety",
@@ -2022,7 +2046,7 @@ export const SOURCES: Source[] = [
     cite: "Kracalik I, et al. Lancet Child Adolesc Health.",
     title:
       "Outcomes at least 90 days since onset of myocarditis after mRNA COVID-19 vaccination in adolescents and young adults in the USA: a follow-up surveillance study",
-    date: "November 2022",
+    date: "November 2022; corrections December 2022 and January 2023 (figure labels only)",
     pmid: "36152650",
     doi: "10.1016/S2352-4642(22)00244-9",
     url: "https://doi.org/10.1016/S2352-4642(22)00244-9",
@@ -2087,7 +2111,7 @@ export const SOURCES: Source[] = [
   },
   {
     id: "anyalechi2026",
-    cite: "Anyalechi GE, et al. Vaccine.",
+    cite: "Anyalechi EG, et al. Vaccine.",
     title:
       "Safety of seasonal inactivated influenza vaccines in children 6 months-17 years of age in the Vaccine Adverse Events Reporting System (VAERS) 2018-2023: before, during, and after the COVID-19 pandemic public health emergency",
     date: "May 10, 2026",
@@ -2138,15 +2162,15 @@ export const SOURCES: Source[] = [
     id: "hrsaVicpReport",
     cite: "HRSA",
     title:
-      "National Vaccine Injury Compensation Program Data Report (data Oct. 1, 1988 to Nov. 1, 2026)",
-    date: "Updated November 1, 2026",
-    url: "https://www.hrsa.gov/sites/default/files/hrsa/vicp/vicp-stats-11-01-26.pdf",
+      "National Vaccine Injury Compensation Program Data Report (data Oct. 1, 1988 to Dec. 1, 2026)",
+    date: "Updated December 1, 2026",
+    url: "https://www.hrsa.gov/sites/default/files/hrsa/vicp/vicp-stats-12-01-26.pdf",
   },
   {
     id: "hrsaCovered",
     cite: "HRSA",
     title: "Covered Vaccines",
-    date: "Reviewed November 2026",
+    date: "Reviewed December 2026",
     url: "https://www.hrsa.gov/vaccine-compensation/covered-vaccines",
   },
   {
@@ -2271,7 +2295,7 @@ export const SOURCES: Source[] = [
     id: "cdcMeaslesCases",
     cite: "CDC",
     title: "Measles Cases and Outbreaks",
-    date: "Updated December 11, 2026",
+    date: "Updated December 18, 2026",
     url: "https://www.cdc.gov/measles/data-research/index.html",
   },
   {
@@ -2345,6 +2369,13 @@ export const SOURCES: Source[] = [
     url: "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-14-meningococcal-disease.html",
   },
   {
+    id: "cdcMeningococcalSurv",
+    cite: "CDC",
+    title: "Meningococcal Disease Surveillance and Trends",
+    date: "Updated October 27, 2026",
+    url: "https://www.cdc.gov/meningococcal/php/surveillance/index.html",
+  },
+  {
     id: "pinkHpv",
     cite: "CDC, Pink Book",
     title: "Chapter 11: Human Papillomavirus",
@@ -2352,12 +2383,12 @@ export const SOURCES: Source[] = [
     url: "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-11-human-papillomavirus.html",
   },
   {
-    id: "fluview2026w39",
+    id: "fluview2026w49",
     cite: "CDC, FluView",
     title:
-      "Weekly US Influenza Surveillance Report: Key Updates for Week 39, ending October 3, 2026",
-    date: "October 9, 2026",
-    url: "https://www.cdc.gov/fluview/surveillance/2026-week-39.html",
+      "Weekly US Influenza Surveillance Report: Key Updates for Week 49, ending December 12, 2026",
+    date: "December 18, 2026",
+    url: "https://www.cdc.gov/fluview/surveillance/2026-week-49.html",
   },
   {
     id: "rosenblum2026",

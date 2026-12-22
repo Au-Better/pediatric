@@ -82,7 +82,8 @@ export default function CardGuide({
               Points are often worth the most when moved to airline or hotel
               partners, and least as cash or gift cards. Transfer rates differ
               by card and can change (in 2026 Chase moved Sapphire Preferred
-              transfers to Hyatt from 1:1 to 4 points for 3), and an issuer’s
+              transfers to Hyatt from 1:1 to 4 points for 3, from Oct 1 for
+              existing cardholders), and an issuer’s
               own travel site can sometimes match a transfer for a given trip.
             </li>
             <li>
@@ -153,7 +154,10 @@ export default function CardGuide({
         </ul>
 
         {children}
-        <SourceList ids={CARDS.map((c) => c.source)} heading="Issuer pages" />
+        <SourceList
+          ids={[...CARDS.map((c) => c.source), "chaseHyattTransfer"]}
+          heading="Issuer pages"
+        />
       </div>
     </div>
   );

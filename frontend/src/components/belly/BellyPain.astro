@@ -110,8 +110,8 @@ const { byline } = Astro.props;
       <div class="card">
         <span class="tag">Outside the belly</span>
         <h2>Sometimes it isn't the belly at all</h2>
-        <p>Infections of the airways and lungs, such as pneumonia, can cause belly pain in school-age children.<Cites ids={["reust2016"]} /> In toddlers, so can an ear infection.<Cites ids={["theilen2023"]} /></p>
-        <p>Strep throat can too. In one study of children with fever, belly pain made strep more likely in boys, especially under 6, even without a sore throat.<Cites ids={["igarashi2017"]} /></p>
+        <p>Infections of the airways and lungs, such as pneumonia, can cause belly pain in school-age children.<Cites ids={["reust2016"]} /> In toddlers, so can an ear infection.<Cites ids={["theilen2023", "buel2024"]} /></p>
+        <p>Strep throat can too. In one study of children with fever, belly pain made strep more likely in boys, especially under 6, and the authors suggest testing young boys with fever and belly pain even if they don't mention a sore throat.<Cites ids={["igarashi2017"]} /></p>
         <p>Tell the doctor about every symptom, not just the belly.</p>
       </div>
     </div>
@@ -151,10 +151,10 @@ const { byline } = Astro.props;
       <div class="card">
         <span class="tag">Small bowel</span>
         <h2>Malrotation with volvulus</h2>
-        <p>Some babies are born with the bowel sitting in the wrong place, and it can twist. A twist can cut off the bowel's blood supply, which is life-threatening.<Cites ids={["kim2024"]} /></p>
-        <p>It often shows up in the first month of life. The classic sign is sudden green vomit. Older children may only have belly pain that keeps coming back.<Cites ids={["kim2024"]} /></p>
-        <p>Imaging finds it,<Cites ids={["kim2024"]} /> and a twisted bowel needs emergency surgery.<Cites ids={["langer2017"]} /></p>
-        <div class="flag"><strong>Go now</strong> for green vomit, at any age.<Cites ids={["reust2016", "kim2024"]} /></div>
+        <p>Some babies are born with the bowel sitting in the wrong place, and it can twist. A twist can cut off the bowel's blood supply, which is life-threatening.<Cites ids={["mccurdie2024"]} /></p>
+        <p>It often shows up in the first month of life. The classic sign is sudden green or bright yellow vomit. Older children may only have belly pain that keeps coming back.<Cites ids={["menghwani2023", "mccurdie2024", "filion2025"]} /></p>
+        <p>Imaging finds it,<Cites ids={["mccurdie2024"]} /> and a twisted bowel needs emergency surgery.<Cites ids={["langer2017"]} /></p>
+        <div class="flag"><strong>Go now</strong> for green or bright yellow vomit, at any age.<Cites ids={["reust2016", "buel2024", "filion2025"]} /></div>
       </div>
     </div>
 
@@ -183,8 +183,8 @@ const { byline } = Astro.props;
       <div class="card">
         <span class="tag">Large bowel (colon)</span>
         <h2>Constipation</h2>
-        <p>It's the most common cause of sudden belly pain in children seen by their primary care doctor.<Cites ids={["loeningBaucke2007"]} /> The pain can be strong and can sit anywhere in the belly, so where it hurts doesn't rule it out.<Cites ids={["norbedo2017"]} /></p>
-        <p>Polyethylene glycol (MiraLAX) is the first choice to soften stool.<Cites ids={["tabbers2014", "leungHon2021"]} /> Ask your child's doctor for the dose. It's in {cabinetHref ? <a href={cabinetHref}>What's in my medicine cabinet</a> : "What's in my medicine cabinet"}.</p>
+        <p>In one study of children 4 and older seen by their primary care doctor, constipation was the most common cause of sudden belly pain, found in about half.<Cites ids={["loeningBaucke2007"]} /> The pain can be strong and can sit anywhere in the belly, so where it hurts doesn't rule it out.<Cites ids={["norbedo2017"]} /></p>
+        <p>Polyethylene glycol (MiraLAX) is the first choice to soften stool.<Cites ids={["gordon2026", "leungHon2021"]} /> Ask your child's doctor for the dose. It's in {cabinetHref ? <a href={cabinetHref}>What's in my medicine cabinet</a> : "What's in my medicine cabinet"}.</p>
         <div class="flag call"><strong>Call the doctor</strong> if the belly is very swollen, or your child isn't growing well.<Cites ids={["leungHon2021"]} /></div>
       </div>
     </div>
@@ -236,7 +236,7 @@ const { byline } = Astro.props;
         <span class="tag">Weeks or months</span>
         <h2>Pain that keeps coming back</h2>
         <p>Belly pain at least 3 times over 3 months, enough to get in the way of normal life, is common. Doctors find a disease in only 5 to 10 in 100 of these children.<Cites ids={["reust2018", "aap2005"]} /></p>
-        <p>The pain is real. It's called functional belly pain, and a doctor can usually diagnose it from the history and exam, without tests. Talking therapy (cognitive behavioral therapy) and hypnotherapy help, while evidence for most medicines is weak.<Cites ids={["reust2018"]} /></p>
+        <p>The pain is real. It's called functional belly pain, and a doctor can usually diagnose it from the history and exam, without tests. Talking therapy (cognitive behavioral therapy) and hypnotherapy help, while evidence for most medicines is weak.<Cites ids={["reust2018", "groen2025"]} /></p>
         <div class="flag call"><strong>Call the doctor</strong> if the pain comes with weight loss or poor growth, blood in the stool, a fever that won't go away, a lot of vomiting, ongoing severe diarrhea, or yellow skin or eyes.<Cites ids={["reust2018", "aap2005"]} /></div>
       </div>
     </div>
@@ -246,10 +246,10 @@ const { byline } = Astro.props;
         <span class="tag">Wherever it hurts</span>
         <h2>Go to the emergency department now for</h2>
         <ul>
-          <li>Green vomit<Cites ids={["reust2016", "kim2024"]} /></li>
-          <li>Bloody diarrhea, or blood in the stool with waves of pain<Cites ids={["reust2016", "long2025"]} /></li>
-          <li>A belly that is hard, or hurts more with any bump or jolt<Cites ids={["reust2016"]} /></li>
-          <li>Fever with belly pain that isn't going away<Cites ids={["reust2016"]} /></li>
+          <li>Green or bright yellow vomit<Cites ids={["reust2016", "buel2024", "filion2025"]} /></li>
+          <li>Bloody diarrhea, or blood in the stool with waves of pain<Cites ids={["reust2016", "buel2024", "long2025"]} /></li>
+          <li>A belly that is hard, or hurts more with any bump or jolt<Cites ids={["reust2016", "buel2024"]} /></li>
+          <li>Fever that starts after the belly pain or vomiting, or fever with belly pain that keeps getting worse<Cites ids={["reust2016", "buel2024"]} /></li>
           <li>A baby or toddler with waves of pain, or who is unusually sleepy<Cites ids={["long2025"]} /></li>
           <li>Pain or swelling in a testicle<Cites ids={["reust2016", "kettler2025"]} /></li>
           <li>A groin bulge that is hard, painful or won't go back in<Cites ids={["abdulhai2017"]} /></li>
