@@ -15,6 +15,10 @@ export type AgeId = "u3m" | "m3to5" | "m6to11" | "y1to5" | "y6up";
 export type LinkKey =
   | "doseCalculator"
   | "medicineCabinet"
+  | "strepColdEar"
+  | "bellyPain"
+  | "fluSeason"
+  | "careOptions"
   | "vaccinesByAge"
   | "terms";
 
@@ -150,6 +154,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Fever is the body fighting an infection, most often a virus. It isn't harmful by itself, and the number on the thermometer doesn't tell you how sick your child is. How your child acts tells you more.",
         src: ["aapFever2011"],
+        link: { to: "fluSeason", text: "Flu this season: signs and care at home" },
       },
     ],
     home: [
@@ -381,6 +386,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Usually a virus that gets better on its own, in 2 to 7 days for most children.",
         src: ["thompson2013"],
+        link: { to: "strepColdEar", text: "How to tell strep, a cold and an ear infection apart" },
       },
       {
         text: "Strep throat is more likely in school-age children. It's uncommon under 3, and doctors usually don't test for it at that age.",
@@ -428,6 +434,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Often an ear infection or fluid behind the eardrum after a cold. Many get better on their own, and earache is gone by 7 to 8 days in 9 of 10 children.",
         src: ["thompson2013", "lieberthal2013"],
+        link: { to: "strepColdEar", text: "How to tell strep, a cold and an ear infection apart" },
       },
     ],
     home: [
@@ -476,6 +483,7 @@ export const SYMPTOMS: Symptom[] = [
       {
         text: "Most often a stomach virus. Vomiting usually lasts 1 to 2 days and stops within 3 days. The main job is keeping your child from drying out.",
         src: ["nice84"],
+        link: { to: "bellyPain", text: "Where belly pain comes from, and when to go in" },
       },
     ],
     home: [

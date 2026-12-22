@@ -164,6 +164,7 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
   ).join("");
 
   const termsLink = pageLink("terms", "our terms of use");
+  const careLink = pageLink("careOptions", "Doctor, urgent care or ER? Where to take your child");
 
   return `
 <div class="sk-guide" data-sick-guide>
@@ -245,7 +246,8 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     <h2 id="sk-where-title">Where to get care</h2>
     <ol class="sk-ladder">
       ${content.WHERE_TO_GO.map((w) => `<li><strong>${esc(w.title)}.</strong> ${esc(w.text)}</li>`).join("")}
-    </ol>
+    </ol>${careLink ? `
+    <p class="sk-hint"><span class="sk-more">${careLink}</span></p>` : ""}
     <p class="sk-gut"><strong>Trust your gut.</strong> You know your child best. If something feels wrong, call the doctor or go in, even if nothing on this page matches.</p>
   </section>
 

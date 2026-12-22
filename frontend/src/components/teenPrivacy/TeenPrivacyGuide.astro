@@ -16,6 +16,9 @@ const { byline } = Astro.props;
 const pages = await getPages();
 const terms = pages.find((p) => p.slug === "terms-of-use");
 const termsHref = terms && !isUnderDevelopment(terms, pages) ? pagePath(terms, pages) : null;
+const contraception = pages.find((p) => p.tool === "contraception");
+const contraceptionHref =
+  contraception && !isUnderDevelopment(contraception, pages) ? pagePath(contraception, pages) : null;
 
 // Today in Mountain Time, so a law that starts on a set day (Illinois, January 1, 2027) shows
 // from that day. The page is drawn on the server for each visit.
@@ -23,7 +26,7 @@ const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver" }).f
 
 // The byline goes right before the sources section.
 const html = bylineBefore(
-  renderTeenPrivacyGuide(content, { termsHref, today }),
+  renderTeenPrivacyGuide(content, { termsHref, contraceptionHref, today }),
   '<section class="tp-sources"',
   byline,
 );

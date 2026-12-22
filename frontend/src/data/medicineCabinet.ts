@@ -113,7 +113,7 @@ export const CABINET_HTML = `
       </button>
       <div class="back" id="polyethylene-glycol-3350-back" hidden>
         <div class="part"><span class="label">What it's for</span>
-          <ul><li>Occasional constipation. It usually works within 1 to 3 days.</li></ul></div>
+          <ul><li>Occasional constipation. It usually works within 1 to 3 days.{{CONSTIPATION}}</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Store-brand PEG 3350 is the same active ingredient as MiraLAX and costs less.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
