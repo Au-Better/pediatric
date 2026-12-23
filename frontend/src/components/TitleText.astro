@@ -1,0 +1,11 @@
+---
+// A page title, as plain text, with "COVID-19" kept on one line: without this a narrow screen can
+// break the title after the hyphen, leaving "19" alone at the start of the next line.
+interface Props {
+  text?: string;
+}
+const { text = "" } = Astro.props;
+const parts = text.split(/(COVID-19)/);
+---
+
+{parts.map((part) => (part === "COVID-19" ? <span class="whitespace-nowrap">{part}</span> : part))}

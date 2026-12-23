@@ -19,7 +19,7 @@ export const CABINET_HTML = `
     <article class="card" id="acetaminophen">
       <button class="face" type="button" aria-expanded="false" aria-controls="acetaminophen-back">
         <span class="title">Acetaminophen</span><span class="also"><span class="brand">Brand name: Tylenol</span> <span class="use">Treats fever and pain.</span></span>
-        <span class="foot"><span class="stat">From $3.48</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.48</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="acetaminophen-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -49,7 +49,7 @@ export const CABINET_HTML = `
     <article class="card" id="ibuprofen">
       <button class="face" type="button" aria-expanded="false" aria-controls="ibuprofen-back">
         <span class="title">Ibuprofen</span><span class="also"><span class="brand">Brand names: Advil or Motrin</span> <span class="use">Treats fever and pain, including pain with swelling.</span></span>
-        <span class="foot"><span class="stat">From $4.16</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $4.16</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="ibuprofen-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -79,7 +79,7 @@ export const CABINET_HTML = `
     <article class="card" id="cetirizine">
       <button class="face" type="button" aria-expanded="false" aria-controls="cetirizine-back">
         <span class="title">Cetirizine</span><span class="also"><span class="brand">Brand name: Zyrtec</span> <span class="use">Treats allergy symptoms such as a runny nose or itchy eyes.</span></span>
-        <span class="foot"><span class="stat">From $8.08</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $8.08</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="cetirizine-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -109,7 +109,7 @@ export const CABINET_HTML = `
     <article class="card" id="polyethylene-glycol-3350">
       <button class="face" type="button" aria-expanded="false" aria-controls="polyethylene-glycol-3350-back">
         <span class="title">Polyethylene glycol 3350</span><span class="also"><span class="brand">Brand name: MiraLAX</span> <span class="use">Treats occasional constipation.</span></span>
-        <span class="foot"><span class="stat">From $6.72</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $6.72</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="polyethylene-glycol-3350-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -137,7 +137,7 @@ export const CABINET_HTML = `
     <article class="card" id="oral-rehydration-solution">
       <button class="face" type="button" aria-expanded="false" aria-controls="oral-rehydration-solution-back">
         <span class="title">Oral rehydration solution</span><span class="also"><span class="brand">Brand name: Pedialyte</span> <span class="use">Replaces the fluid and salts lost with vomiting or diarrhea.</span></span>
-        <span class="foot"><span class="stat">From $3.58</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.58</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="oral-rehydration-solution-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -163,7 +163,7 @@ export const CABINET_HTML = `
     <article class="card" id="hydrocortisone-1-cream">
       <button class="face" type="button" aria-expanded="false" aria-controls="hydrocortisone-1-cream-back">
         <span class="title">Hydrocortisone 1% cream</span><span class="also"><span class="brand">Brand name: Cortizone-10</span> <span class="use">Calms itching from rashes, eczema and insect bites.</span></span>
-        <span class="foot"><span class="stat">From $3.73</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.73</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="hydrocortisone-1-cream-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -189,7 +189,7 @@ export const CABINET_HTML = `
     <article class="card" id="zinc-oxide-diaper-cream-40">
       <button class="face" type="button" aria-expanded="false" aria-controls="zinc-oxide-diaper-cream-40-back">
         <span class="title">Zinc oxide diaper cream (40%)</span><span class="also"><span class="brand">Brand name: Desitin Maximum Strength</span> <span class="use">Prevents and treats diaper rash.</span></span>
-        <span class="foot"><span class="stat">From $3.99</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.99</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="zinc-oxide-diaper-cream-40-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -216,7 +216,7 @@ export const CABINET_HTML = `
     <article class="card" id="petroleum-jelly">
       <button class="face" type="button" aria-expanded="false" aria-controls="petroleum-jelly-back">
         <span class="title">Petroleum jelly</span><span class="also"><span class="brand">Brand names: Vaseline or Aquaphor</span> <span class="use">Keeps scrapes moist while they heal and protects dry skin.</span></span>
-        <span class="foot"><span class="stat">From $2.40</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $2.40</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="petroleum-jelly-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -240,7 +240,7 @@ export const CABINET_HTML = `
     <article class="card" id="saline-nasal-gel">
       <button class="face" type="button" aria-expanded="false" aria-controls="saline-nasal-gel-back">
         <span class="title">Saline nasal gel</span><span class="also"><span class="brand">Brand name: Ayr</span> <span class="use">Moistens a dry, irritated nose.</span></span>
-        <span class="foot"><span class="stat">From $3.62</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.62</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="saline-nasal-gel-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -266,7 +266,7 @@ export const CABINET_HTML = `
     <article class="card" id="hypertonic-saline-nasal-spray">
       <button class="face" type="button" aria-expanded="false" aria-controls="hypertonic-saline-nasal-spray-back">
         <span class="title">Hypertonic saline nasal spray</span><span class="also"><span class="brand">Brand name: NeilMed NasaMist</span> <span class="use">Rinses the nose and thins mucus during colds and allergies.</span></span>
-        <span class="foot"><span class="stat">From $6.35</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $6.35</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="hypertonic-saline-nasal-spray-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -292,7 +292,7 @@ export const CABINET_HTML = `
     <article class="card" id="manual-nasal-aspirator">
       <button class="face" type="button" aria-expanded="false" aria-controls="manual-nasal-aspirator-back">
         <span class="title">Manual nasal aspirator</span><span class="also"><span class="brand">Brand name: NoseFrida</span> <span class="use">Clears a baby's stuffy nose.</span></span>
-        <span class="foot"><span class="stat">From $8.39</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $8.39</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="manual-nasal-aspirator-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -316,7 +316,7 @@ export const CABINET_HTML = `
     <article class="card" id="rubbing-alcohol-70">
       <button class="face" type="button" aria-expanded="false" aria-controls="rubbing-alcohol-70-back">
         <span class="title">Rubbing alcohol (70%)</span><span class="also"><span class="brand">Brand name: none, any store brand works</span> <span class="use">Cleans tools such as tweezers and the thermometer.</span></span>
-        <span class="foot"><span class="stat">From $2.98</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $2.98</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="rubbing-alcohol-70-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -340,7 +340,7 @@ export const CABINET_HTML = `
     <article class="card" id="adhesive-bandages">
       <button class="face" type="button" aria-expanded="false" aria-controls="adhesive-bandages-back">
         <span class="title">Adhesive bandages</span><span class="also"><span class="brand">Brand name: Band-Aid</span> <span class="use">Covers small cuts and scrapes.</span></span>
-        <span class="foot"><span class="stat">From $5.32</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $5.32</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="adhesive-bandages-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -365,7 +365,7 @@ export const CABINET_HTML = `
     <article class="card" id="gauze-pads">
       <button class="face" type="button" aria-expanded="false" aria-controls="gauze-pads-back">
         <span class="title">Gauze pads</span><span class="also"><span class="brand">Brand name: none, any store brand works</span> <span class="use">Stops bleeding with pressure and covers scrapes too big for a bandage.</span></span>
-        <span class="foot"><span class="stat">From $5.68</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $5.68</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="gauze-pads-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -389,7 +389,7 @@ export const CABINET_HTML = `
     <article class="card" id="paper-medical-tape">
       <button class="face" type="button" aria-expanded="false" aria-controls="paper-medical-tape-back">
         <span class="title">Paper medical tape</span><span class="also"><span class="brand">Brand name: Nexcare</span> <span class="use">Holds gauze in place.</span></span>
-        <span class="foot"><span class="stat">From $3.44</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $3.44</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="paper-medical-tape-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -413,7 +413,7 @@ export const CABINET_HTML = `
     <article class="card" id="digital-thermometer">
       <button class="face" type="button" aria-expanded="false" aria-controls="digital-thermometer-back">
         <span class="title">Digital thermometer</span><span class="also"><span class="brand">Brand names: Vicks or any store brand</span> <span class="use">Checks for a fever.</span></span>
-        <span class="foot"><span class="stat">From $5.74</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $5.74</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="digital-thermometer-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -437,7 +437,7 @@ export const CABINET_HTML = `
     <article class="card" id="oral-dosing-syringe-10-ml">
       <button class="face" type="button" aria-expanded="false" aria-controls="oral-dosing-syringe-10-ml-back">
         <span class="title">Oral dosing syringe (10 mL)</span><span class="also"><span class="brand">Brand name: Ezy Dose</span> <span class="use">Measures and gives liquid medicine.</span></span>
-        <span class="foot"><span class="stat">From $5.00</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $5.00</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="oral-dosing-syringe-10-ml-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -461,7 +461,7 @@ export const CABINET_HTML = `
     <article class="card" id="naloxone-nasal-spray-4-mg">
       <button class="face" type="button" aria-expanded="false" aria-controls="naloxone-nasal-spray-4-mg-back">
         <span class="title">Naloxone nasal spray (4 mg)</span><span class="also"><span class="brand">Brand name: Narcan</span> <span class="use">Reverses an opioid overdose in an emergency.</span></span>
-        <span class="foot"><span class="stat">From $29.99</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">From $29.99</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="naloxone-nasal-spray-4-mg-back" hidden>
         <div class="part"><span class="label">What it's for</span>
@@ -496,7 +496,7 @@ export const CABINET_HTML = `
     <article class="card stop" id="aspirin">
       <button class="face" type="button" aria-expanded="false" aria-controls="aspirin-back">
         <span class="title">Aspirin</span><span class="also"><span class="brand">Brand name: Bayer</span> <span class="use">Used for fever and pain.</span></span>
-        <span class="foot"><span class="stat">Skip it</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">Skip it</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="aspirin-back" hidden>
         <div class="part"><span class="label">Why parents reach for it</span>
@@ -512,7 +512,7 @@ export const CABINET_HTML = `
     <article class="card stop" id="regular-pepto-bismol">
       <button class="face" type="button" aria-expanded="false" aria-controls="regular-pepto-bismol-back">
         <span class="title">Regular Pepto-Bismol</span><span class="also"><span class="brand">Brand name: Pepto-Bismol</span> <span class="use">Used for an upset stomach and diarrhea.</span></span>
-        <span class="foot"><span class="stat">Skip it</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">Skip it</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="regular-pepto-bismol-back" hidden>
         <div class="part"><span class="label">Why parents reach for it</span>
@@ -528,7 +528,7 @@ export const CABINET_HTML = `
     <article class="card stop" id="cough-and-cold-syrup">
       <button class="face" type="button" aria-expanded="false" aria-controls="cough-and-cold-syrup-back">
         <span class="title">Cough and cold syrup</span><span class="also"><span class="brand">Brand names: Robitussin or Delsym</span> <span class="use">Used for coughs and cold symptoms.</span></span>
-        <span class="foot"><span class="stat">Skip it</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">Skip it</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="cough-and-cold-syrup-back" hidden>
         <div class="part"><span class="label">Why parents reach for it</span>
@@ -544,7 +544,7 @@ export const CABINET_HTML = `
     <article class="card stop" id="anti-diarrheal-medicine">
       <button class="face" type="button" aria-expanded="false" aria-controls="anti-diarrheal-medicine-back">
         <span class="title">Anti-diarrheal medicine</span><span class="also"><span class="brand">Brand name: Imodium</span> <span class="use">Used to slow diarrhea.</span></span>
-        <span class="foot"><span class="stat">Skip it</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">Skip it</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="anti-diarrheal-medicine-back" hidden>
         <div class="part"><span class="label">Why parents reach for it</span>
@@ -560,7 +560,7 @@ export const CABINET_HTML = `
     <article class="card stop" id="syrup-of-ipecac">
       <button class="face" type="button" aria-expanded="false" aria-controls="syrup-of-ipecac-back">
         <span class="title">Syrup of ipecac</span><span class="also"><span class="brand">Brand name: none, it's no longer made</span> <span class="use">Was used to make a child vomit after swallowing a poison.</span></span>
-        <span class="foot"><span class="stat">Skip it</span><span class="hint">Tap to open</span></span>
+        <span class="foot"><span class="stat">Skip it</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="syrup-of-ipecac-back" hidden>
         <div class="part"><span class="label">Why parents reach for it</span>

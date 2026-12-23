@@ -30,13 +30,19 @@ import {
   parseMoney,
 } from "./ui";
 
-/** The four groups the bar is split into, in their fixed order. Colors passed the CVD check on white. */
+/** The four groups the bar is split into, in their fixed order, in the site's own colours
+ *  (styles/global.css): rosewood, honey, a mid rose and blush. Neighbours differ a lot in how
+ *  light they are, so the pieces stay apart for colour-blind readers too, and each has its label
+ *  in the list under the bar. */
 const GROUPS = [
-  { id: "takeHome", label: "Take-home pay", color: "#008300" },
-  { id: "savings", label: "Retirement and HSA savings", color: "#2a78d6" },
-  { id: "tax", label: "Taxes", color: "#ed1d27" },
-  { id: "benefits", label: "Insurance and other deductions", color: "#6250d6" },
+  { id: "takeHome", label: "Take-home pay", color: "#74222a" },
+  { id: "savings", label: "Retirement and HSA savings", color: "#e2b04a" },
+  { id: "tax", label: "Taxes", color: "#c4646b" },
+  { id: "benefits", label: "Insurance and other deductions", color: "#e8c3c6" },
 ] as const;
+
+/** The bills you track, a row of its own under the bar. */
+const BILLS_COLOR = "#a2474f";
 
 type GroupId = (typeof GROUPS)[number]["id"];
 
@@ -185,7 +191,7 @@ export default function PaycheckBreakdown({
               ).map(([value, label]) => (
                 <label
                   key={value}
-                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
+                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-rosewood"
                 >
                   <input
                     type="radio"
@@ -313,7 +319,7 @@ export default function PaycheckBreakdown({
               Add your rent, loans and cards to the{" "}
               <a
                 href={trackerHref}
-                className="font-bold text-brand-red-dark underline underline-offset-2"
+                className="font-bold text-rosewood underline underline-offset-2"
               >
                 bills and loans tracker
               </a>{" "}
@@ -668,12 +674,12 @@ function Waterfall({
         label="Bills you track"
         note={`The ${bills.count} bill${bills.count === 1 ? "" : "s"} in your tracker on this device, with yearly bills spread out.`}
         amount={`− ${money(bills.amount)}`}
-        swatch="#8a8378"
+        swatch={BILLS_COLOR}
       >
         <Bar
           left={scale(Math.max(0, afterBills))}
           width={scale(Math.min(bills.amount, takeHome))}
-          color="#8a8378"
+          color={BILLS_COLOR}
         />
       </Row>,
       <Row

@@ -138,6 +138,11 @@ html.tone-inverted .ab-loader .ab-ink {
   --tw-prose-th-borders: rgb(58 15 20 / 0.2);
   --tw-prose-td-borders: rgb(58 15 20 / 0.1);
 }
+/* Headings written in the Studio (About, the terms, the privacy policy) use the same rounded
+   display font as every other heading on the site, not the body font. */
+.prose-au :is(h2, h3, h4) {
+  font-family: var(--font-display);
+}
 
 /* Studio body text on an inverted page: cream text, yellow links. */
 .prose-inverted {

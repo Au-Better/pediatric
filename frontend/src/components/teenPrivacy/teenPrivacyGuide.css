@@ -226,6 +226,11 @@
     border-radius 0.3s var(--tp-ease),
     scale 0.15s var(--tp-ease);
 }
+/* The tiles are links, and ".tp-guide a" (above) would give them the text colour around them,
+   which is dark on the dark tiles. Each tile takes its own colour from its level instead. */
+.tp-guide .tp-tile {
+  color: var(--tp-fg, var(--tp-ink));
+}
 .tp-tile b {
   font-size: clamp(0.62rem, 2.6vw, 0.95rem);
   font-weight: 600;

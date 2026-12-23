@@ -8,6 +8,7 @@
 import AudienceTiles from "./AudienceTiles.astro";
 import Byline from "./Byline.astro";
 import PageBody from "./PageBody.astro";
+import TitleText from "./TitleText.astro";
 import PageLabel from "./PageLabel.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
@@ -95,7 +96,7 @@ const moneyFlowLinks = showsMoneyFlow
               .au-label, .au-title and .au-rule in styles/global.css). */}
           <div class="au-rise">
             <PageLabel page={page} pages={pages} />
-            <h1 class="au-title">{page.title}</h1>
+            <h1 class="au-title"><TitleText text={page.title} /></h1>
             {showsIntro(page) && <p class="au-lede">{page.intro}</p>}
             <span class="au-rule" aria-hidden="true" />
           </div>

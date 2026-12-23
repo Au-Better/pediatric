@@ -119,17 +119,17 @@ export const CARDS: CreditCard[] = [
       {
         label: "StubHub and viagogo credit",
         yearly: 300,
-        detail: "Through Dec 31, 2027; must be activated",
+        detail: "Through December 31, 2027; must be activated",
       },
       {
         label: "Lyft credit",
         yearly: 120,
-        detail: "$10 a month, through Sept 30, 2027",
+        detail: "$10 a month, through September 30, 2027",
       },
       {
         label: "Peloton credit",
         yearly: 120,
-        detail: "$10 a month, through Dec 31, 2027; must be activated",
+        detail: "$10 a month, through December 31, 2027; must be activated",
       },
       TRUSTED_TRAVELER,
     ],

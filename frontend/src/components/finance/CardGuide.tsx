@@ -17,7 +17,7 @@ import {
   More,
   SourceList,
   focusRing,
-  formatDay,
+  formatLongDay,
   money,
   panel,
 } from "./ui";
@@ -57,7 +57,7 @@ export default function CardGuide({
           <p>
             These are cards that come up often among doctors and residents.
             Fees, rewards and credits were read on each issuer’s own page on{" "}
-            <strong>{formatDay(newest)}</strong>, and they change often, so
+            <strong>{formatLongDay(newest)}</strong>, and they change often, so
             check the issuer’s page before you apply.
           </p>
           <p className="text-ink/80">
@@ -103,7 +103,7 @@ export default function CardGuide({
               {(["all", "travel", "cashBack", "rent"] as const).map((value) => (
                 <label
                   key={value}
-                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
+                  className="ts-choice min-h-11 cursor-pointer px-4.5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-rosewood"
                 >
                   <input
                     type="radio"
@@ -289,7 +289,7 @@ function CardEntry({
       )}
 
       <p className="text-sm text-ink/80">
-        Checked {formatDay(card.checked)} on{" "}
+        Checked {formatLongDay(card.checked)} on{" "}
         <a
           href={source.url}
           className="font-bold text-ink underline underline-offset-2"

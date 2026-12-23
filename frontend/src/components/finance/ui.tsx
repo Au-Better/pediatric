@@ -7,7 +7,7 @@ import {
 } from "../../data/finance/sources";
 
 export const focusRing =
-  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark";
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-rosewood";
 
 /** The white panel each tool sits in. */
 export const panel =
@@ -49,6 +49,16 @@ export function formatDay(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString("en-US", {
     month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+/** "November 15, 2026" from "2026-11-15": the way the rest of the site writes a date in a sentence. */
+export function formatLongDay(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+    month: "long",
     day: "numeric",
     year: "numeric",
   });

@@ -337,9 +337,9 @@ function StepItem({ step, last }: { step: Step; last: boolean }) {
 
 const MARKER_STYLE: Record<StepKind, string> = {
   school: "bg-ink text-cream",
-  training: "bg-brand-red-dark text-cream",
-  exam: "bg-honey text-ink",
-  license: "bg-red-tint text-brand-red-dark",
+  training: "bg-honey text-ink",
+  exam: "bg-honey-light text-ink",
+  license: "bg-red-tint text-rosewood",
   milestone: "bg-blush-strong text-ink",
 };
 
@@ -418,7 +418,8 @@ const SCALE_YEARS = Math.max(...careers.map((c) => totalYears(c)[1]));
 
 const SEGMENT_STYLE: Record<"school" | "training", string> = {
   school: "bg-ink",
-  training: "bg-brand-red-dark",
+  // Honey, not red: bright red is kept for urgent things across the site.
+  training: "bg-honey",
 };
 
 function YearsBar({ career, className = "" }: { career: Career; className?: string }) {
@@ -481,7 +482,7 @@ function BarLegend() {
         <span aria-hidden="true" className="inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-ink" /> School
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-brand-red-dark" /> Clinical
+        <span aria-hidden="true" className="inline-block h-3 w-6 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] bg-honey" /> Clinical
         training
       </li>
       <li className="flex items-center gap-2">

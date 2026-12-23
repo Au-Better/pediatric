@@ -406,7 +406,7 @@ ${body}
 
   function chipFamilies() {
     return `${jump([
-      ["pc-check", "Could my child qualify?"],
+      ["pc-check", "Could your child qualify?"],
       ["pc-who", "Who qualifies"],
       ["pc-covers", "What it covers"],
       ["pc-cost", "What it costs"],
@@ -468,7 +468,7 @@ ${help()}`;
 
   function medicaidFamilies() {
     return `${jump([
-      ["pc-check", "Could my child qualify?"],
+      ["pc-check", "Could your child qualify?"],
       ["pc-who", "Who qualifies"],
       ["pc-covers", "What it covers"],
       ["pc-keep", "Keeping coverage"],
