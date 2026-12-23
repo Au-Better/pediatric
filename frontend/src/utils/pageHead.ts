@@ -7,6 +7,7 @@
 import { TOOLS } from "../data/tools";
 import { urlFor } from "./image";
 import { isRealText, isUnderDevelopment, pagePath, type PageSummary } from "./sanity";
+import { shownParent } from "./sections";
 import {
   SITE_DESCRIPTION,
   breadcrumbsFor,
@@ -84,7 +85,8 @@ export function backLink(
   page: PageSummary,
   pages: PageSummary[],
 ): { href: string; parent?: PageSummary } {
-  const parent = page.parentId ? pages.find((p) => p._id === page.parentId) : undefined;
+  // Past a folder page ("I want to learn more about"), straight to the main page above it.
+  const parent = shownParent(page, pages);
   return parent ? { href: pagePath(parent, pages), parent } : { href: "/" };
 }
 

@@ -28,6 +28,12 @@ export interface GuideContent {
 export interface RenderOptions {
   /** The address of the site's terms of use, or null to leave the sentence out. */
   termsHref: string | null;
+  /**
+   * Other pages a line can link to, written in the line's text as [[key|link text]], such as
+   * [[teenPrivacy|Teen privacy laws by state]]. A page that isn't published (null or missing)
+   * leaves the link text as plain text.
+   */
+  pageHrefs?: Record<string, string | null>;
 }
 
 /** The methods the comparison opens with. */
@@ -99,7 +105,13 @@ export function renderContraceptionGuide(content: GuideContent, options: RenderO
     });
     return `<sup class="bc-cite">${parts.join(", ")}</sup>`;
   };
-  const line = (l: Line): string => `${esc(l.text)}${cites(l.src)}`;
+  // A line's text, with any [[key|link text]] turned into a link to that page (see pageHrefs).
+  const linked = (text: string): string =>
+    esc(text).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, key: string, label: string) => {
+      const href = options.pageHrefs?.[key];
+      return href ? `<a href="${esc(href)}">${label}</a>` : label;
+    });
+  const line = (l: Line): string => `${linked(l.text)}${cites(l.src)}`;
   const list = (lines: Line[]): string =>
     `<ul class="bc-list">${lines.map((l) => `<li>${line(l)}</li>`).join("")}</ul>`;
 

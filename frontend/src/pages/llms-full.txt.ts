@@ -9,7 +9,8 @@
 // own once published, and like /llms.txt it isn't served while "Show the site in search engines"
 // is off in the Studio's Site settings.
 import type { APIRoute } from "astro";
-import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
+import { TOOLS } from "../data/tools";
+import { TOOLS_PAGE_ORDER } from "../data/siteSections";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
 import { portableTextToMarkdown } from "../utils/markdown";
 import { bylineDay } from "../utils/pageHead";
@@ -126,14 +127,14 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `Address: ${canonicalUrl("/")}`,
     "",
-    `The home page asks visitors which of Au Better's two audiences they belong to, and sends them to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}) or [${linkText(familyLabel)}](${canonicalUrl("/families")}).`,
+    `The home page is for families and leads to [${linkText(familyLabel)}](${canonicalUrl("/families")}). The site menu has a button to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}).`,
     "",
     ...sections.flatMap(({ page, below }) => [page, ...below].flatMap((p) => [pageText(p), ""])),
     "## Interactive Tools",
     "",
     `Address: ${canonicalUrl("/interactive-tools")}`,
     "",
-    "All of Au Better's interactive tools in one place:",
+    "Au Better's interactive tools and guides for families, in one place:",
     "",
     // The same tools, in the same order, as the Interactive Tools page shows.
     ...TOOLS_PAGE_ORDER.flatMap((id) => {

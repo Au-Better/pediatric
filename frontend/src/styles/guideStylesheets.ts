@@ -15,6 +15,9 @@ import type { ToolId } from "../data/tools";
 import bellyPain from "./belly-pain.css?url";
 import constipation from "./constipation.css?url";
 import careOptions from "./care-options.css?url";
+import ebola from "./ebola.css?url";
+import strepColdEar from "./strep-cold-ear.css?url";
+import matchDay from "./match-day.css?url";
 import howDoctorsThink from "./how-doctors-think.css?url";
 import fluSeason from "./flu-season.css?url";
 import publicCoverage from "./public-coverage.css?url";
@@ -31,6 +34,9 @@ export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   bellyPain: [bellyPain],
   constipation: [constipation],
   careOptions: [careOptions],
+  ebola: [ebola],
+  strepColdEar: [strepColdEar],
+  matchDay: [matchDay],
   howDoctorsThink: [howDoctorsThink],
   fluSeason: [fluSeason],
   medicineCabinet: [medicineCabinet],

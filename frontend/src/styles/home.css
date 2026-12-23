@@ -1,0 +1,325 @@
+/*
+ * The home page for families (components/home): a greeting with the family standing on the "My
+ * kid is sick" button, eight picture tiles in the site's own colours, and the other pages as plain
+ * buttons. Colours are the one palette (styles/global.css) and the softer drawing tones the other
+ * picture pages use. Loaded only on the home page.
+ *
+ * Contrast: oxblood on the honey, rose and light tiles is 7 to 1 or more; cream on the rosewood
+ * tiles is 8 to 1; white on the red button is 5.8 to 1 at its lightest; the bright red greeting,
+ * which is large, is 3.4 to 1 on its panel (large text needs 3).
+ */
+.hf {
+  --line: var(--color-rosewood);
+  --hon: var(--color-honey);
+  --hon-l: var(--color-honey-light);
+  --paper: var(--color-cream-light);
+  --rose: #ecc9bd;
+  --wine: #9c4a50;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.hf h1,
+.hf h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.hf h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.hf p,
+.hf ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The greeting. The family stands on the button a worried parent needs first. */
+.hf-hero {
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 1.8rem 1.8rem 1.8rem 0.6rem;
+  background: #f6dccf;
+  text-align: center;
+}
+.hf-hero h1 {
+  font-size: clamp(3.2rem, 16vw, 6.5rem);
+  line-height: 0.95;
+  color: var(--color-brand-red);
+}
+.hf .hf-hello p {
+  max-width: 24rem;
+  margin: 0.75rem auto 0;
+  font-size: clamp(1.125rem, 4.6vw, 1.625rem);
+  line-height: 1.35;
+}
+.hf-better {
+  display: inline-block;
+  rotate: -3deg;
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand-red);
+}
+.hf-stand {
+  max-width: 32rem;
+  margin: 1.1rem auto 0;
+}
+.hf-family {
+  width: 94%;
+  margin: 0 auto -2px;
+}
+.hf-sick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 4.75rem;
+  padding: 0.8rem 1.25rem;
+  border: 2px solid transparent; /* shows only in high-contrast modes */
+  border-radius: var(--au-shape-lg);
+  color: #fff;
+  background: linear-gradient(135deg, #c8151f 0%, #ba121b 50%, #9a0e16 100%) 0% 0% / 160% 160%;
+  box-shadow: 0 0.8rem 1.5rem -0.7rem rgb(110 10 16 / 0.6);
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: left;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius 0.35s var(--au-ease),
+    background-position 0.4s var(--au-ease),
+    scale 0.15s;
+}
+.hf-sick:hover {
+  border-radius: var(--au-shape-lg-on);
+  background-position: 100% 100%;
+}
+.hf-sick:active {
+  scale: 0.98;
+}
+.hf-sick:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.hf-sick svg {
+  flex: none;
+}
+.hf-sick small {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+/* The floating button waits while the large one is on the screen. */
+.sick-kid.is-waiting {
+  visibility: hidden;
+}
+
+/* The picture tiles: two across on a phone, four on a computer. */
+.hf-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.hf-tiles li {
+  display: grid;
+}
+.hf-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--au-shape-lg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius 0.35s var(--au-ease),
+    translate 0.2s var(--au-ease),
+    box-shadow 0.2s;
+}
+.hf-tile span {
+  padding: 0.9rem 0.9rem 0.6rem;
+}
+.hf-tile .hf-art {
+  margin-top: auto;
+}
+.hf-honey { background: #edc465; }
+.hf-rose { background: var(--rose); }
+.hf-light { background: var(--hon-l); }
+.hf-dark {
+  background: var(--color-rosewood);
+  color: var(--paper);
+}
+.hf-tile:hover {
+  border-radius: var(--au-shape-lg-on);
+  translate: 0 -3px;
+  box-shadow: 0 1.1rem 1.8rem -1rem rgb(58 15 20 / 0.45);
+}
+.hf-tile:active {
+  translate: none;
+  scale: 0.98;
+}
+.hf-tile:focus-visible {
+  outline: 3px solid var(--color-brand-red-dark);
+  outline-offset: 3px;
+}
+
+/* The other pages, and the foot. */
+.hf-more {
+  display: grid;
+  gap: 0.6rem;
+}
+.hf-more li {
+  display: grid;
+}
+.hf-more .au-tile {
+  padding-block: 0.7rem;
+  font-size: 1.1875rem;
+}
+.hf-foot {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.hf-foot a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  font-weight: 700;
+  color: var(--color-rosewood);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hf-foot a:focus-visible {
+  outline: 3px solid var(--color-rosewood);
+  outline-offset: 2px;
+}
+
+@media (min-width: 820px) {
+  .hf {
+    padding: 0 2rem;
+  }
+  .hf-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    border-radius: 2.4rem 2.4rem 2.4rem 0.8rem;
+    text-align: left;
+  }
+  .hf-hero h1 {
+    font-size: clamp(4rem, 7.5vw, 6.5rem);
+  }
+  .hf .hf-hello p {
+    margin-inline: 0;
+  }
+  .hf-stand {
+    width: 100%;
+    margin: 0 0 0 auto;
+  }
+  .hf-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .hf-tile {
+    font-size: 1.5rem;
+  }
+  .hf-tile span {
+    padding: 1.1rem 1.2rem 0.7rem;
+  }
+  .hf-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hf h2 {
+    font-size: 2.125rem;
+  }
+}
+
+/* The drawings. */
+.hf-art { display: block; width: 100%; height: auto; }
+.hf-art .ln,
+.hf-art .fine { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hf-art .thin { stroke-width: 1.5; }
+.hf-art .leg { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.hf-art .body,
+.hf-art .skin { stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+.hf-art .sleeve-o { fill: none; stroke: var(--line); stroke-width: 10.5; stroke-linecap: round; }
+.hf-art .sleeve { fill: none; stroke-width: 6; stroke-linecap: round; }
+.hf-art .eye { fill: var(--color-ink); }
+.hf-art .mouth { fill: var(--line); }
+.hf-art .hon { fill: var(--hon); stroke: var(--line); stroke-width: 2; }
+.hf-art .phones { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.hf-art .fur { fill: #c98f35; stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
+.hf-art .tail { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.hf-art .cheek { fill: #e0705f; opacity: 0.7; }
+.hf-art .nose { fill: #d9574b; }
+.hf-art .b-hon { fill: var(--hon); }
+.hf-art .b-wine,
+.hf-art .b-wine2 { fill: var(--wine); }
+.hf-art .b-rose { fill: var(--rose); }
+.hf-art .paper,
+.hf-art .glass { fill: var(--paper); }
+.hf-art .case,
+.hf-art .snow { fill: #fff; }
+.hf-art .wood { fill: #dcb07a; }
+.hf-art .b-hon,
+.hf-art .b-wine,
+.hf-art .b-rose,
+.hf-art .case,
+.hf-art .snow,
+.hf-art .wood { stroke: var(--line); stroke-width: 3.2; stroke-linejoin: round; }
+.hf-art .paper,
+.hf-art .glass { stroke: var(--line); stroke-width: 2.6; stroke-linejoin: round; }
+.hf-art .b-wine2 { stroke: var(--rose); stroke-width: 2.6; stroke-linejoin: round; }
+.hf-art .white-ln { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; }
+.hf-art .wine-ln { fill: none; stroke: var(--wine); stroke-width: 5; stroke-linecap: round; }
+.hf-art .shelf { fill: none; stroke: var(--line); stroke-width: 3.2; }
+.hf-art .hill { fill: var(--hon); stroke: var(--line); stroke-width: 3.2; }
+.hf-art .hole { fill: #dcb07a; stroke: var(--line); stroke-width: 2.4; }
+.hf-art .drop { fill: var(--wine); }
+.hf-art .liquid { fill: var(--hon); }
+.hf-art .zap { fill: none; stroke: var(--line); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.hf-art .spikes { stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; }
+.hf-art .germ { fill: var(--wine); stroke: var(--line); stroke-width: 2.4; }
+.hf-art .germ ~ .eye { fill: #fff; }
+.hf-art .germ ~ .fine { stroke: #fff; }
+.hf-art .scarf { fill: none; stroke: var(--wine); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.hf-art .scarf.wide { stroke-width: 10; }
+.hf-art .carrot { fill: var(--hon); stroke: var(--hon); stroke-width: 3; stroke-linejoin: round; }
+.hf-art .flake { fill: var(--paper); }
+.hf-art .band { fill: #fff; stroke: var(--line); stroke-width: 1.8; }
+.hf-art .heart { fill: var(--wine); }
+
+/* The family hops hello once, and each tile's picture wiggles once when seen or pointed at. */
+@keyframes hf-hop { 40% { transform: translateY(-12px); } 70% { transform: translateY(0); } 82% { transform: translateY(-4px); } }
+@keyframes hf-wig { 25% { transform: rotate(-5deg) translateY(-3px); } 60% { transform: rotate(4deg); } 85% { transform: rotate(-2deg); } }
+.hf-art .wig { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hf-art .hop { animation: hf-hop 0.7s 0.3s ease-out; }
+  .hf-art .h2 { animation-delay: 0.42s; }
+  .hf-art .h3 { animation-delay: 0.54s; }
+  .hf-art .h4 { animation-delay: 0.66s; }
+  .hf-art .h5 { animation-delay: 0.78s; }
+  .hf-tile.is-seen .wig { animation: hf-wig 0.9s 0.15s ease-in-out; }
+  .hf-tile:hover .wig { animation: hf-wig 0.9s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-sick,
+  .hf-tile { transition: none; }
+  .hf-tile:hover { translate: none; }
+}

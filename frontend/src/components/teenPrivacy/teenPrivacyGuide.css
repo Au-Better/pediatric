@@ -282,6 +282,12 @@
   font-size: 0.9rem;
   color: rgb(58 15 20 / 0.8);
 }
+/* The link to another guide after the note, not the small source numbers (those sit in .tp-cite). */
+.tp-legend-foot > a {
+  font-weight: 700;
+  color: var(--tp-ink, #3a0f14);
+  text-decoration-line: underline;
+}
 .tp-pick {
   display: grid;
   gap: 0.35rem;

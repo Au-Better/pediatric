@@ -7,7 +7,7 @@ import type { FinanceCited } from "./sources";
 export interface LimitYear {
   year: number;
   cite: FinanceCited;
-  /** 403(b), 401(k), governmental 457(b) and TSP elective deferrals; each 457(b) has its own. */
+  /** 403(b), 401(k), governmental 457(b) and TSP elective deferrals; a 457(b) has its own limit, shared across all 457(b) plans (IRC 457(c)). */
   deferral: number;
   catchUp50: number;
   catchUp60to63: number;

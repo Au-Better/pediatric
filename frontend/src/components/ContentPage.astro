@@ -5,6 +5,7 @@
 // with no real content yet shows the "Under development… check back soon" page instead (see
 // isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
 // own layout.
+import AudienceTiles from "./AudienceTiles.astro";
 import Byline from "./Byline.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
@@ -13,6 +14,9 @@ import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
 import Constipation from "./constipation/Constipation.astro";
 import CareOptions from "./care/CareOptions.astro";
+import Ebola from "./ebola/Ebola.astro";
+import MatchDay from "./matchDay/MatchDay.astro";
+import StrepColdEar from "./strepColdEar/StrepColdEar.astro";
 import HowDoctorsThink from "./thinking/HowDoctorsThink.astro";
 import CoverageGuide from "./coverage/CoverageGuide.astro";
 import { isCoverageTool } from "./coverage/renderCoverage";
@@ -103,12 +107,20 @@ const moneyFlowLinks = showsMoneyFlow
             <PageMenu page={page} pages={pages} />
             {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
             <PageBody page={page} part="body" />
+            {/* The About page ends with the button to the families' pages, so it isn't a dead end. */}
+            {page.slug === "about" && !page.parentId && <AudienceTiles heading="Where to start" />}
             {reviewedDay && !page.tool && <Byline day={reviewedDay} />}
           </div>
         </section>
 
         {page.tool === "researchReviews" && <ResearchReviews byline={byline} />}
-        {page.tool === "medicineCabinet" && <MedicineCabinet byline={byline} />}
+        {page.tool === "medicineCabinet" && (
+          <MedicineCabinet
+            doseCalculatorHref={toolHref("doseCalculator")}
+            constipationHref={toolHref("constipation")}
+            byline={byline}
+          />
+        )}
         {page.tool === "fluSeason" && <FluSeason byline={byline} />}
         {page.tool === "respiratoryVaccines" && <RespiratoryVaccines byline={byline} />}
         {page.tool === "vaccineSafety" && (
@@ -117,6 +129,9 @@ const moneyFlowLinks = showsMoneyFlow
         {page.tool === "bellyPain" && <BellyPain byline={byline} />}
         {page.tool === "constipation" && <Constipation byline={byline} />}
         {page.tool === "careOptions" && <CareOptions byline={byline} />}
+        {page.tool === "ebola" && <Ebola byline={byline} />}
+        {page.tool === "strepColdEar" && <StrepColdEar byline={byline} />}
+        {page.tool === "matchDay" && <MatchDay byline={byline} />}
         {page.tool === "howDoctorsThink" && <HowDoctorsThink byline={byline} />}
         {page.tool === "respiratoryCounter" && <RespiratoryCounter byline={byline} />}
         {coverageTool && <CoverageGuide tool={coverageTool} byline={byline} />}

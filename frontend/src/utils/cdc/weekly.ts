@@ -1,5 +1,5 @@
 // The site's one weekly pull of CDC numbers. src/worker.ts runs runWeeklyPulls() on the schedule
-// in wrangler.jsonc (Fridays, after CDC posts its weekly reports). Each pull saves its newest
+// in wrangler.jsonc (Fridays at 23:00 UTC, after CDC posts its weekly reports). Each pull saves its newest
 // numbers in the cdc_weekly table of the VISITS database, and pages read the newest saved row
 // for their source. When CDC can't be reached, or its numbers look wrong, the row from the week
 // before stays, so a page never goes blank.
@@ -59,10 +59,16 @@ export type SavedFluView = FluViewReport & { deathsCarried?: true };
 
 async function pullFluView(db: D1Database, fetcher: typeof fetch): Promise<[Outcome, string]> {
   const prev = await latestWeekly<SavedFluView>(FLUVIEW, db);
-  const next = await fetchLatestFluViewReport(fetcher, prev ?? undefined);
-  if (!next) return ["failed", "no weekly report could be read"];
-  if (prev && next.weekEnding === prev.weekEnding) return ["same", `still week ending ${next.weekEnding}`];
+  const tried: string[] = [];
   const today = new Date().toISOString().slice(0, 10);
+  const next = await fetchLatestFluViewReport(fetcher, prev ?? undefined, today, tried);
+  if (!next) {
+    // With a week saved, newer week pages that don't exist yet (404) just mean CDC hasn't posted.
+    const notYet = tried.every((t) => / HTTP 404$| not a weekly report/.test(t));
+    if (prev && notYet) return ["same", `still week ending ${prev.weekEnding}; ${tried.join("; ")}`];
+    return ["failed", `no weekly report could be read: ${tried.join("; ")}`];
+  }
+  if (prev && next.weekEnding === prev.weekEnding) return ["same", `still week ending ${next.weekEnding}`];
   const checked = checkFluViewReport(next, prev, today);
   if (!checked.ok) return ["kept", checked.reason];
   await save(db, FLUVIEW, checked.report.weekEnding, checked.report);

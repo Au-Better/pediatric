@@ -2,19 +2,22 @@
 // The interactive tools' own layout: the "tool shell". Every Studio page with an interactive tool
 // opens in it (see components/tools/ToolPage.astro), apart from the rest of the site's layout
 // (Layout.astro). It is built for phones first and kept to as little as possible: a back arrow
-// and the Au Better logo in the top middle, a slowly moving background, the tool, and the site's
-// footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
+// and the Au Better logo in the top middle, the site menu at the top right, a slowly moving
+// background, the tool, and the site's footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
 //
 // The <head> is the same SiteHead as every other page, so search engines, AI tools and link
 // previews see a tool page exactly as they did before it moved into this layout.
 import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
+import { sharePageProps } from "../utils/sharePage";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 // The tool shell's stylesheet is linked in the <head> below rather than imported, so only tool
 // pages download it (see styles/guideStylesheets.ts for why).
@@ -36,6 +39,9 @@ const { backHref, backLabel, pages, stylesheets = [], ...head } = Astro.props;
 // The "My kid is sick" button in the bottom right corner, on most tools but not the sick child
 // guide itself or the tools for clinicians (utils/sickKidButton.ts).
 const sickKidHref = sickKidButtonHref(Astro.url.pathname, pages);
+
+// "Share this page" at the foot of the tool, above the footer (components/SharePage.astro).
+const share = sharePageProps(Astro.url.pathname, head);
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -97,13 +103,17 @@ const visualEditingEnabled =
         <a href="/" class="ts-logo" aria-label="Au Better home">
           <img src={logoHeader} alt="" width="164" height="192" class="au-logo" />
         </a>
-        <span aria-hidden="true"></span>
+        <!-- The site menu, the same as on every other page, so both halves of the site are one tap
+             away from any tool. -->
+        <div class="ts-menu"><SiteMenu shell /></div>
       </header>
       {sickKidHref && <SickKidButton href={sickKidHref} tone="shell" />}
       <!-- overflow-x-clip: nothing in a tool can make the page scroll sideways on a phone. -->
       <main class="flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- "Share this page", as on every other page (components/SharePage.astro). -->
+      {share && <SharePage {...share} tone="shell" />}
       <!-- The same footer as every other page, with the link to the terms of use. -->
       <SiteFooter pages={pages} />
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}

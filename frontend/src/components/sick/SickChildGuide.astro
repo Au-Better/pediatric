@@ -22,6 +22,10 @@ const bySlug = (slug: string) => pages.find((p) => p.slug === slug);
 const links: Record<LinkKey, string | null> = {
   doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
   medicineCabinet: hrefOf(bySlug("medicine-cabinet")),
+  strepColdEar: hrefOf(pages.find((p) => p.tool === "strepColdEar")),
+  bellyPain: hrefOf(pages.find((p) => p.tool === "bellyPain")),
+  fluSeason: hrefOf(pages.find((p) => p.tool === "fluSeason")),
+  careOptions: hrefOf(pages.find((p) => p.tool === "careOptions")),
   vaccinesByAge: hrefOf(bySlug("vaccines-by-age")),
   terms: hrefOf(bySlug("terms-of-use")),
 };

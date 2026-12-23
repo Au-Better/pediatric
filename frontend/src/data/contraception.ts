@@ -119,11 +119,11 @@ const CHC_SERIOUS: Line[] = [
   },
 ];
 const HORMONE_MOOD: Line = {
-  text: "Some large studies found that people using hormonal birth control, especially teens, were somewhat more likely to start an antidepressant. Studies like these can't show that the method caused it. If your mood changes, tell your clinician; switching methods is always an option.",
+  text: "A large Danish study of about 1 million women found that people using hormonal birth control, especially teens, were somewhat more likely to start an antidepressant. Studies like these can't show that the method caused it. If your mood changes, tell your clinician; switching methods is always an option.",
   src: ["skovlund2016"],
 };
 const BREAST: Line = {
-  text: "Current or recent hormonal birth control was linked to a small rise in breast cancer risk in a study of 1.8 million Danish women: about 1 extra case for every 7,700 women using hormones for a year.",
+  text: "Current or recent hormonal birth control was linked to a small rise in breast cancer risk in a study of 1.8 million Danish women: about 1 extra case for every 7,700 women using hormones for a year, averaged over ages 15 to 49.",
   src: ["morch2017"],
 };
 const QUICK_RETURN: Line = {
@@ -189,7 +189,7 @@ export const METHODS: Method[] = [
     tagline: "A small T in the uterus",
     typical: { value: 0.4, low: 0.1 },
     perfect: { value: 0.3 },
-    rateNote: { text: "The range is across brands.", src: CDC_CT },
+    rateNote: { text: "CDC gives 0.1 to 0.4 in 100. By brand, Contraceptive Technology lists 0.1 (Liletta) to 0.7 (Mirena), averaging 0.4.", src: CDC_CT },
     hormones: "progestin",
     wishes: ["setAndForget", "fewerPeriods"],
     howOften: "Once, and it works for 3 to 8 years, depending on the brand",
@@ -202,12 +202,13 @@ export const METHODS: Method[] = [
       text: "Spotting is common for the first 3 to 6 months. After that, bleeding usually gets lighter; about half of users have very light periods or none by 2 years.",
       src: ["usspr"],
     },
-    common: [{ text: "Cramping and spotting in the first months.", src: ["usspr"] }],
+    common: [{ text: "Cramping and spotting in the first months.", src: ["usspr"] }, HORMONE_MOOD],
     serious: [
       {
         text: "Problems are rare. An IUD can slip out, and rarely it can push into the wall of the uterus or an infection can follow placement.",
         src: ["acogLarcTeens", "usmec"],
       },
+      BREAST,
     ],
     checkFirst: [
       { text: "You have a pelvic infection or untreated chlamydia or gonorrhea right now; it's treated first.", src: ["usmec"] },
@@ -245,7 +246,7 @@ export const METHODS: Method[] = [
     ],
     checkFirst: [
       { text: "You have a pelvic infection or untreated chlamydia or gonorrhea right now; it's treated first.", src: ["usmec"] },
-      { text: "Your periods are already very heavy or painful.", src: ["usspr"] },
+      { text: "Your periods are already very heavy or painful.", src: ["usspr", "usmec"] },
     ],
     afterStopping: QUICK_RETURN,
     goodToKnow: [
@@ -282,7 +283,7 @@ export const METHODS: Method[] = [
     ],
     serious: [
       {
-        text: "Bone density drops while using it. Most studies find it comes back after stopping, but whether teens still reach their full adult bone strength isn't known. The label advises against using it for longer than 2 years unless other options aren't adequate. CDC's 2024 guidance rates it for teens as a method whose benefits generally outweigh the risks.",
+        text: "Bone density drops while using it and goes back up after stopping, but in the label's study of teens who used it more than 2 years, hip bone density still hadn't fully recovered 5 years later. The label advises against using it for longer than 2 years unless other options aren't adequate. CDC's 2024 guidance rates it for teens as a method whose benefits generally outweigh the risks.",
         src: ["depoLabel", "usmec"],
       },
       {
@@ -295,7 +296,7 @@ export const METHODS: Method[] = [
       { text: "You have a condition that weakens bones.", src: ["usmec"] },
     ],
     afterStopping: {
-      text: "Getting pregnant takes longer. Among people who got pregnant after stopping, half did within 10 months of the last shot (the range was 4 to 31 months), and the label says 93 in 100 may get pregnant within 18 months.",
+      text: "Getting pregnant takes longer. In the label's study, among people who got pregnant after stopping, half did so within 10 months of the last shot (range 4 to 31 months), and 93 in 100 of them did so within 18 months.",
       src: ["depoLabel"],
     },
     goodToKnow: [HORMONE_MOOD, CONDOM_TOO],
@@ -394,10 +395,16 @@ export const METHODS: Method[] = [
     howItWorks: { text: "Estrogen and progestin through the skin stop the ovaries from releasing eggs.", src: CDC },
     periods: { text: "Regular bleeding during the patch-free week.", src: ["usspr"] },
     common: [HORMONE_MOOD],
-    serious: CHC_SERIOUS.concat(BREAST),
+    serious: CHC_SERIOUS.concat(
+      {
+        text: "The Xulane patch puts about 60% more estrogen into the body than a pill with 35 micrograms of estrogen, which may raise the risk of blood clots.",
+        src: ["xulaneLabel"],
+      },
+      BREAST,
+    ),
     checkFirst: CHC_CHECK.concat({
-      text: "Your weight is higher. The patch may work a little less well, and Twirla isn't for people with a BMI of 30 or more.",
-      src: ["twirlaLabel", "ppPatch"],
+      text: "Your weight is higher. The Xulane and Twirla labels both say the patch isn't for people with a BMI of 30 or more. Twirla may work less well from a BMI of 25, and Xulane at 198 pounds or more.",
+      src: ["xulaneLabel", "twirlaLabel"],
     }),
     afterStopping: QUICK_RETURN,
     goodToKnow: [CONDOM_TOO],
@@ -743,7 +750,7 @@ export const TALKING: { title: string; lines: Line[] }[] = [
     title: "Privacy for teens",
     lines: [
       {
-        text: "Whether a teen can get birth control without a parent depends on the state. As of August 2026, 23 states and DC explicitly allow it, 16 allow it in some situations, and 2 require a parent's consent. Ask the clinic what applies where you live.",
+        text: "Whether a teen can get birth control without a parent depends on the state. As of August 2026, 23 states and DC explicitly allow it, 16 allow it in some situations, and 2 require a parent's consent. Ask the clinic what applies where you live, or look up your state in [[teenPrivacy|Teen privacy laws by state]].",
         src: ["guttmacherMinors"],
       },
       {
@@ -1010,11 +1017,11 @@ export const SOURCES: Source[] = [
     url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/204017s009lbl.pdf",
   },
   {
-    id: "ppPatch",
-    cite: "Planned Parenthood.",
-    title: "How effective is the birth control patch?",
-    date: "Accessed December 15, 2026",
-    url: "https://www.plannedparenthood.org/learn/birth-control/birth-control-patch/how-effective-is-the-birth-control-patch",
+    id: "xulaneLabel",
+    cite: "Mylan Pharmaceuticals Inc. (DailyMed).",
+    title: "Xulane (norelgestromin and ethinyl estradiol transdermal system) prescribing information",
+    date: "Revised March 2022",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7848550-086a-43d8-8ae5-047f4b9e4382",
   },
   {
     id: "aapNews2025",

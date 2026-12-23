@@ -5,9 +5,12 @@
   // Astro answers page requests; src/worker.ts also runs the weekly CDC pulls on the schedule below.
   "main": "./src/worker.ts",
   // Fridays at 23:00 UTC (4 PM in Albuquerque in winter), after CDC posts its weekly reports.
+  // Cloudflare numbers weekdays from 1 = Sunday, so "5" here would be Thursday: keep "FRI".
   // One schedule for every weekly CDC pull: see src/utils/cdc/weekly.ts.
+  // Every five minutes: count visits the burst rule has held for an hour (src/utils/visitBursts.ts).
+  // src/worker.ts tells the two apart by this exact text, so change it there too.
   "triggers": {
-    "crons": ["0 23 * * 5"]
+    "crons": ["0 23 * * FRI", "*/5 * * * *"]
   },
   // Turns off pediatric.jsoens27.workers.dev so the site has one public address.
   // aubetter.org is connected in the Cloudflare dashboard (Workers & Pages → pediatric → Domains)
@@ -17,6 +20,8 @@
   // Tables are in migrations/; the daily totals are in the "daily" table and
   // visits by country, state and city are in the "locations" table.
   // Crawlers and scripts are left out; their page views are in the "skipped" table.
+  // So are bursts of one-page visits from many countries ("burst"; see src/utils/visitBursts.ts),
+  // which is why new visitors with no link from another site wait in "held_views" for an hour.
   // Where visits came from (Google, Bing, other sites, direct) is in the "sources" table.
   // The hour, place, device kind, system and browser of visits are in "visit_details".
   // Jake's own marked devices are counted apart, in "own_daily" (see src/utils/ownVisits.ts).

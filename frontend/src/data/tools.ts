@@ -13,6 +13,9 @@ import { SOURCES as FLU_SOURCES } from "./fluSeason";
 import { SOURCES as BELLY_PAIN_SOURCES } from "./bellyPain";
 import { SOURCES as CONSTIPATION_SOURCES } from "./constipation";
 import { SOURCES as CARE_OPTIONS_SOURCES } from "./careOptions";
+import { SOURCES as EBOLA_SOURCES } from "./ebola";
+import { SOURCES as STREP_COLD_EAR_SOURCES } from "./strepColdEar";
+import { SOURCES as MATCH_DAY_SOURCES } from "./matchDay";
 import { SOURCES as HOW_DOCTORS_THINK_SOURCES } from "./howDoctorsThink";
 import { DATA_SOURCES as COUNTER_DATA_SOURCES, SOURCES as COUNTER_SOURCES } from "./respiratoryCounter";
 import { SOURCES as RESPIRATORY_VACCINE_SOURCES } from "./respiratoryVaccines";
@@ -54,8 +57,6 @@ export interface ToolInfo {
   medical?: boolean;
   /** YYYY-MM-DD: the day the tool's facts or wording in the code last changed. See the note above. */
   contentUpdated: string;
-  /** Listed on the Interactive Tools page. */
-  onToolsPage: boolean;
   /** The sources the tool lists on its page, when that list is the same for every visitor. */
   citations?: () => ToolCitation[];
 }
@@ -71,8 +72,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Pick a career in medicine and see each step from high school onward: the degrees, the exams, the training and how long it usually takes.",
     audience: "families",
     category: "EducationalApplication",
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       Object.values(careersSources).map((s) => ({
         name: s.title,
@@ -88,8 +88,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-13",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
   },
@@ -100,8 +99,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "See a resident's or attending's monthly pay, what comes out for taxes, retirement and insurance, and what's left to spend.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
   },
   billTracker: {
     kind: "app",
@@ -110,8 +108,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Keep track of loans, credit cards, rent or a mortgage: what's due next and how long each debt will take to pay off. Saved only in your browser.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-14",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
   },
   creditCardGuide: {
     kind: "app",
@@ -120,8 +117,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "Compare popular cards' fees, rewards and credits, and see what each would really cost you.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-14",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
   },
   bankAccountsGuide: {
     kind: "guide",
@@ -131,7 +127,6 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "FinanceApplication",
     contentUpdated: "2026-12-14",
-    onToolsPage: true,
   },
   retirementGuide: {
     kind: "guide",
@@ -140,8 +135,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
       "The retirement accounts doctors usually have (403(b) or 401(k), 457(b), traditional and Roth IRAs, the backdoor Roth IRA and HSAs), choosing Roth or traditional, and this year's and next year's contribution limits.",
     audience: "medicalProfessionals",
     category: "FinanceApplication",
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
   },
   researchReviews: {
     kind: "guide",
@@ -151,8 +145,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "EducationalApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () =>
       REVIEW_REFERENCES.map((r) => ({
         name: r.title,
@@ -168,8 +161,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       SICK_CHILD_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -177,12 +169,11 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "What's in my medicine cabinet",
     description:
-      "The short list of medicines and supplies a pediatrician keeps at home for kids, why the plain store-brand version is enough, side effects to look out for, medicines not to mix them with, prices at Costco, Walmart and Amazon, and five common products left out on purpose.",
+      "The short list of medicines and supplies a pediatric resident keeps at home for kids, why the plain store-brand version is enough, side effects to look out for, medicines not to mix them with, prices at Costco, Walmart and Amazon, and five common products left out on purpose.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
   },
   fluSeason: {
     kind: "guide",
@@ -192,8 +183,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () => FLU_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   respiratoryVaccines: {
@@ -204,8 +194,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () =>
       RESPIRATORY_VACCINE_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -217,8 +206,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       CONTRACEPTION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -230,8 +218,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       TEEN_PRIVACY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -243,8 +230,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () =>
       VACCINE_SAFETY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -256,8 +242,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -269,8 +254,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       CONSTIPATION_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -282,10 +266,46 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-15",
-    onToolsPage: true,
+    contentUpdated: "2026-12-22",
     citations: () =>
       CARE_OPTIONS_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  ebola: {
+    kind: "guide",
+    fallbackTitle: "Ebola",
+    description:
+      "Ebola for families in the US, in plain words: the 2026 outbreak in the Democratic Republic of the Congo, the real (very low) risk to American families, how Ebola spreads and doesn't, the signs, the likeliest worst case here, travel to high-risk and low-risk places, what it means for babies, young children and teens, breastfeeding, treatment and vaccine studies, and what to do if a child gets sick after travel, shown with stick-figure drawings that follow along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    // The outbreak numbers are from CDC as of the day in data/ebola.ts (OUTBREAK.asOf).
+    contentUpdated: "2026-12-22",
+    citations: () =>
+      EBOLA_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  strepColdEar: {
+    kind: "guide",
+    fallbackTitle: "Strep throat, cold or ear infection?",
+    description:
+      "How to tell a cold, strep throat and an ear infection apart by where each one lives in a child's head and neck, why strep throat is uncommon and almost never needs antibiotics under age 2, why babies and toddlers get so many ear infections, signs that can't wait, and when antibiotics do and don't help, shown with a drawing that follows along as you scroll, with sources.",
+    audience: "families",
+    category: "HealthApplication",
+    medical: true,
+    contentUpdated: "2026-12-22",
+    citations: () =>
+      STREP_COLD_EAR_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
+  },
+  matchDay: {
+    kind: "guide",
+    fallbackTitle: "What is Match Day?",
+    description:
+      "A picture guide to Match Day for parents of medical students: where it fits on the road to becoming a doctor, how students and hospitals are paired, the 2027 dates (matched or not on Monday, March 15; where on Friday, March 19, at noon Eastern), how many students match, what happens if yours doesn't, and what to say, with sources.",
+    audience: "families",
+    category: "EducationalApplication",
+    // The dates are for the 2027 Match and need updating every spring: see data/matchDay.ts.
+    contentUpdated: "2026-12-21",
+    citations: () =>
+      MATCH_DAY_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
   howDoctorsThink: {
     kind: "guide",
@@ -295,9 +315,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-17",
-    // Not on the Interactive Tools page until he decides.
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () =>
       HOW_DOCTORS_THINK_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },
@@ -310,8 +328,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     category: "HealthApplication",
     medical: true,
     // The numbers change every week on their own; this date is for the page's wording and code.
-    contentUpdated: "2026-12-14",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: () => [
       ...Object.values(COUNTER_DATA_SOURCES).map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
       ...COUNTER_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
@@ -325,8 +342,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: coverageCitations("medicaidFamilies"),
   },
   chipFamilies: {
@@ -337,8 +353,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: coverageCitations("chipFamilies"),
   },
   medicaidProviders: {
@@ -349,8 +364,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: coverageCitations("medicaidProviders"),
   },
   chipProviders: {
@@ -361,29 +375,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "medicalProfessionals",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-16",
-    onToolsPage: false,
+    contentUpdated: "2026-12-22",
     citations: coverageCitations("chipProviders"),
   },
 };
-
-/**
- * The tools in the order the Interactive Tools page shows them. That page splits them by audience
- * (families first, then medical professionals) and keeps this order within each group, so the
- * sick child guide stays at the top for parents.
- */
-export const TOOLS_PAGE_ORDER: ToolId[] = [
-  "sickChild",
-  "doseCalculator",
-  "bellyPain",
-  "constipation",
-  "careOptions",
-  "contraception",
-  "teenPrivacy",
-  "careersRoadmap",
-  "paycheckBreakdown",
-  "billTracker",
-  "creditCardGuide",
-  "bankAccountsGuide",
-  "retirementGuide",
-];

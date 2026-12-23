@@ -1,0 +1,78 @@
+// How the site's two halves are laid out: which Studio pages are only folders, the order of the
+// buttons on each half's main page, and the headings the families' topics are sorted under. The
+// families' main page (/families), the medical professionals' main page (/medical-professionals)
+// and the Interactive Tools page all follow this file, so they always list pages the same way.
+//
+// - A folder page ("I want to learn more about", "Education") only holds pages. Its pages are
+//   listed straight on the main page above it, so nobody taps through a folder, and its own
+//   address sends visitors to that main page. The pages keep their addresses
+//   (/families/learn/…, /medical-professionals/education/…).
+// - A page is placed by its interactive tool. A new page the lists below don't name still shows
+//   up by itself: on the families' main page under "More topics", and at the end elsewhere.
+
+import type { ToolId } from "./tools";
+
+/** The two halves' main pages, by their Studio ids. */
+export const FAMILIES_PAGE_ID = "page-families";
+export const CLINICIANS_PAGE_ID = "page-medical-professionals";
+
+/** Studio pages that are only folders: their pages are listed on the main page above them. */
+export const FOLDER_PAGE_IDS: readonly string[] = ["page-families-learn", "page-medical-education"];
+
+/** A group of pages under one heading. A group with no heading leads the list. */
+export interface ToolGroup {
+  heading?: string;
+  tools: ToolId[];
+}
+
+/** The families' main page and their part of Interactive Tools, in this order. */
+export const FAMILY_GROUPS: ToolGroup[] = [
+  { tools: ["sickChild", "doseCalculator"] },
+  {
+    heading: "When your child is sick",
+    tools: ["bellyPain", "strepColdEar", "constipation", "careOptions"],
+  },
+  {
+    heading: "Medicines and vaccines",
+    tools: ["medicineCabinet", "vaccineSafety", "respiratoryVaccines"],
+  },
+  { heading: "This season", tools: ["fluSeason", "respiratoryCounter", "ebola"] },
+  { heading: "For teens", tools: ["contraception", "teenPrivacy", "careersRoadmap"] },
+  { heading: "Health insurance", tools: ["medicaidFamilies", "chipFamilies"] },
+  { heading: "For parents of medical students", tools: ["matchDay"] },
+];
+
+/** Families' pages the home page leaves out. They stay on the main page and Interactive Tools. */
+export const HOME_LEFT_OUT: ToolId[] = ["matchDay"];
+
+/** The heading for families' pages that none of the groups above names. */
+export const MORE_TOPICS_HEADING = "More topics";
+
+/**
+ * The medical professionals' tools, in the order their main page lists them, with the finance
+ * tools behind its Finances button. They aren't on the Interactive Tools page.
+ */
+export const CLINICIAN_GROUPS: ToolGroup[] = [
+  { tools: ["researchReviews", "medicaidProviders", "chipProviders"] },
+  {
+    heading: "Finances",
+    tools: [
+      "paycheckBreakdown",
+      "billTracker",
+      "creditCardGuide",
+      "bankAccountsGuide",
+      "retirementGuide",
+    ],
+  },
+];
+
+/**
+ * A shorter or clearer name for a page's button than its title, where the title alone doesn't say
+ * what the page is about. The page's own title is unchanged.
+ */
+export const BUTTON_LABELS: Partial<Record<ToolId, string>> = {
+  bellyPain: "Belly pain: where does it hurt?",
+};
+
+/** The families' tools and guides in the order the Interactive Tools page and /llms-full.txt list them. */
+export const TOOLS_PAGE_ORDER: ToolId[] = FAMILY_GROUPS.flatMap((group) => group.tools);

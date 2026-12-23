@@ -10,9 +10,27 @@ import { bylineBefore } from "../../utils/byline";
 interface Props {
   /** The page's byline (utils/byline.ts), shown just before the sources. */
   byline?: string;
+  /** The children's dose calculator's address, linked from the note at the top, if it's published. */
+  doseCalculatorHref?: string;
+  /** The constipation page's address, linked from the polyethylene glycol card, if it's published. */
+  constipationHref?: string;
 }
-const { byline } = Astro.props;
-const html = bylineBefore(CABINET_HTML, '<section id="sources" class="sources"', byline);
+const { byline, doseCalculatorHref, constipationHref } = Astro.props;
+// The note at the top points parents to the dose calculator for acetaminophen and ibuprofen,
+// where {{DOSE_CALCULATOR}} stands in data/medicineCabinet.ts. Without a published calculator page
+// the sentence is left out.
+const doseSentence = doseCalculatorHref
+  ? ` For liquid acetaminophen and ibuprofen, the <a href="${doseCalculatorHref.replace(/"/g, "&quot;")}">children's dose calculator</a> finds a dose by your child's weight.`
+  : "";
+// The same for the constipation page, where {{CONSTIPATION}} stands in the polyethylene glycol card.
+const constipationLink = constipationHref
+  ? ` <a href="${constipationHref.replace(/"/g, "&quot;")}">More on constipation in children</a>`
+  : "";
+const html = bylineBefore(
+  CABINET_HTML.replace("{{DOSE_CALCULATOR}}", doseSentence).replace("{{CONSTIPATION}}", constipationLink),
+  '<section id="sources" class="sources"',
+  byline,
+);
 ---
 
 <div class="mc mx-auto max-w-3xl px-5 pb-16" data-medicine-cabinet>
@@ -20,6 +38,8 @@ const html = bylineBefore(CABINET_HTML, '<section id="sources" class="sources"',
 </div>
 
 <script>
+  import { copyText, openShareSheet, pageAddress } from "../../utils/share";
+
   const root = document.querySelector<HTMLElement>("[data-medicine-cabinet]");
   if (root) {
     const equalize = () => {
@@ -43,23 +63,16 @@ const html = bylineBefore(CABINET_HTML, '<section id="sources" class="sources"',
         if (card) toggle(card, !card.classList.contains("open"));
       });
     });
+    // Each card's Share sends a link that opens that card, the same way as the "Share this page"
+    // button at the foot of every page (utils/share.ts): the device's share sheet, or else the
+    // link is copied (or shown, where copying isn't allowed).
     root.querySelectorAll<HTMLButtonElement>(".share").forEach((b) => {
-      b.addEventListener("click", () => {
+      b.addEventListener("click", async () => {
         const note = b.nextElementSibling;
-        const url = `${location.href.split("#")[0]}#${b.dataset.id}`;
+        const url = `${pageAddress()}#${b.dataset.id}`;
         const title = `${b.dataset.name} | What's in my medicine cabinet`;
-        const show = () => {
-          if (note) note.textContent = url;
-        };
-        if (navigator.share) {
-          navigator.share({ title, url }).catch((e) => {
-            if (e && e.name !== "AbortError") show();
-          });
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(() => {
-            if (note) note.textContent = "Link copied";
-          }, show);
-        } else show();
+        if ((await openShareSheet({ title, url })) !== "unavailable" || !note) return;
+        note.textContent = (await copyText(url)) ? "Link copied" : url;
       });
     });
     equalize();

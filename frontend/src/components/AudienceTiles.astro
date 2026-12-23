@@ -1,0 +1,28 @@
+---
+// The large button to the families' pages, with the Studio's wording for families from Site
+// settings. The About page ends with it, so a visitor who has just read about Au Better can go
+// straight on. Medical professionals use the site menu's "For clinicians" button.
+import ArrowDot from "./ArrowDot.astro";
+import { getSiteSettings } from "../utils/sanity";
+
+interface Props {
+  /** The heading above the button. */
+  heading: string;
+}
+const { heading } = Astro.props;
+const settings = await getSiteSettings();
+const familyLabel = settings?.familyButtonLabel || "Parent, family member, or patient";
+---
+
+<nav class="mt-12" aria-labelledby="audience-tiles-heading">
+  <h2
+    id="audience-tiles-heading"
+    class="mb-4 font-display text-2xl font-bold leading-tight text-ink md:text-3xl"
+  >
+    {heading}
+  </h2>
+  <a href="/families" class="au-tile text-xl sm:text-2xl">
+    <span>{familyLabel}</span>
+    <ArrowDot />
+  </a>
+</nav>

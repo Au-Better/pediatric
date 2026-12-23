@@ -92,7 +92,7 @@ function afterResidency(specialty: Specialty): Step[] {
     {
       kind: "exam",
       title: "Become board certified",
-      detail: `After residency, physicians can take the certifying exam of the ${specialty.board}. Board certification is not required for a license, but it is a higher standard than a license alone.`,
+      detail: `After residency, physicians can take the certifying exam of the ${specialty.board}. Board certification is not required for a license; the American Board of Medical Specialties calls it a higher standard than a license alone, and many hospitals and employers expect it.`,
       varies:
         "DO graduates can certify through either an ABMS member board or an American Osteopathic Association board.",
       sources: [...specialty.boardSources, "blsPhysicians", "abmsFAQ", "aoaBoards"],
@@ -134,7 +134,7 @@ function physician(s: Specialty): Career {
     outlook: {
       percent: 4,
       period: "2025–35",
-      label: "As fast as average",
+      label: "About as fast as average",
       occupation: "all physicians and surgeons",
       sources: ["blsPhysicians"],
     },
@@ -189,7 +189,7 @@ export const physicians: Career[] = [
       detail:
         "Pediatricians can go on to a subspecialty such as cardiology, neonatology or critical care. Most pediatric fellowships last at least three years.",
       varies:
-        "Pediatric hospital medicine fellowships last two years. For fellows starting in July 2028, the American Board of Pediatrics has approved a path that lets fellows who show they are ready finish other subspecialties in two years, with an optional third year.",
+        "Pediatric hospital medicine fellowships last two years. As early as July 2028, the American Board of Pediatrics plans to let fellows who show they are ready finish most subspecialties in two years, with an optional third year.",
       sources: ["abpSubspecialties", "acgmePHM", "healioAbpTwoYear"],
     },
     pay: blsPay(210040, "general pediatricians"),

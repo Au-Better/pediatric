@@ -30,6 +30,8 @@ export interface GuideContent {
 export interface RenderOptions {
   /** The address of the site's terms of use, or null to leave the sentence out. */
   termsHref: string | null;
+  /** The birth control comparison's address, linked under the birth control map, or null. */
+  contraceptionHref?: string | null;
   /** Today as YYYY-MM-DD, for rules that change on a set day. */
   today: string;
 }
@@ -192,6 +194,11 @@ export function renderTeenPrivacyGuide(content: GuideContent, options: RenderOpt
     foot,
   });
 
+  // Under the birth control map, a link to the page that compares the methods.
+  const birthControlLink = options.contraceptionHref
+    ? ` <a href="${esc(options.contraceptionHref)}">Compare birth control</a>`
+    : "";
+
   const VIEWS: View[] = [
     {
       id: "group",
@@ -330,7 +337,7 @@ export function renderTeenPrivacyGuide(content: GuideContent, options: RenderOpt
       .join("");
     return `<div class="tp-legend" data-legend="${v.id}"${i === 0 ? "" : " hidden"}>
       <ul>${items}</ul>
-      ${v.foot ? `<p class="tp-legend-foot">${line(v.foot)}</p>` : ""}
+      ${v.foot ? `<p class="tp-legend-foot">${line(v.foot)}${v.id === "c" ? birthControlLink : ""}</p>` : ""}
     </div>`;
   }).join("");
 
