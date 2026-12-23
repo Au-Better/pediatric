@@ -139,14 +139,14 @@ const updatedDay = "2026-12-13";
 
           <form method="post" action={CONTACT_PATH} class="ts-rise ts-rise-3 mt-8 space-y-7">
             {formProblem && (
-              <p role="alert" class="m-0 rounded-2xl bg-[var(--ts-red-tint)] px-4 py-3 text-base">
+              <p role="alert" class="rounded-2xl bg-[var(--ts-red-tint)] px-4 py-3 text-base">
                 {formProblem === "check"
                   ? "The check that you're a person didn't go through. Try sending again."
                   : "Your message couldn't be sent just now. Nothing you typed was lost, so you can try again in a minute."}
               </p>
             )}
 
-            <fieldset class="m-0 border-0 p-0">
+            <fieldset class="border-0 p-0">
               <legend class="mb-3 font-display text-lg font-semibold">What's it about?</legend>
               <div class="flex flex-wrap gap-2">
                 {TOPICS.map((t) => (
