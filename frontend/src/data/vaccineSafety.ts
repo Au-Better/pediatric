@@ -375,8 +375,8 @@ export const WHAT_IT_LOOKS_LIKE: { title: string; paras: Para[] }[] = [
     title: "Febrile seizure",
     paras: [
       p(
-        "The child stiffens or jerks and does not respond, usually for a minute or two, during a fever. Place your child on the floor or a bed away from hard objects, turn their head to the side, and put nothing in their mouth. Call the doctor, and call 911 if the seizure lasts more than 5 minutes. For context, 3 or 4 of every 100 young children have a febrile seizure at some point, most between 12 and 18 months of age.",
-        ["aapFebrileSeizures"],
+        "The child stiffens or jerks and does not respond, usually for a minute or two, during a fever. Place your child on the floor or a bed away from hard objects, turn their head to the side, and put nothing in their mouth. For a first seizure, call 911 or go to the emergency room. For any seizure that lasts more than 5 minutes, call 911. Otherwise, call the doctor. For context, 3 or 4 of every 100 young children have a febrile seizure at some point, most between 12 and 18 months of age.",
+        ["aapFebrileSeizures", "cdcSeizure", "aapWhereToGo"],
       ),
       p(
         "Children whose febrile seizure followed a vaccine were not more likely to have later seizures or developmental problems than other children with febrile seizures.",
@@ -2018,6 +2018,20 @@ export const SOURCES: Source[] = [
     title: "Febrile Seizures",
     date: "Updated December 5, 2025",
     url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+  },
+  {
+    id: "cdcSeizure",
+    cite: "CDC",
+    title: "First Aid for Seizures",
+    date: "Last reviewed February 8, 2024; updated May 15, 2024",
+    url: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+  },
+  {
+    id: "aapWhereToGo",
+    cite: "American Academy of Pediatrics, HealthyChildren.org",
+    title: "Urgent Care, ER or Pediatrician? A Parent Guide",
+    date: "Updated May 14, 2026",
+    url: "https://www.healthychildren.org/English/family-life/health-management/Pages/Urgent-Care-ER-or-Pediatrician-A-Parent-Guide.aspx",
   },
   {
     id: "cdcRotavirusVaccination",

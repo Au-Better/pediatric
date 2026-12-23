@@ -157,7 +157,13 @@ export const METHODS: Method[] = [
       text: "Hard to predict. Spotting or light, irregular bleeding is common, and some people stop having periods. These changes aren't harmful and may or may not settle with time.",
       src: ["usspr"],
     },
-    common: [{ text: "Headache was the most common other effect in studies; weight gain, acne and breast pain also occurred.", src: ["nexplanon5yr"] }],
+    common: [
+      { text: "Headache was the most common other effect in studies; weight gain, acne and breast pain also occurred.", src: ["nexplanon5yr"] },
+      {
+        text: "Mood changes too: in the label's 3-year studies, about 6 in 100 users reported depression. If your mood changes, tell your clinician; the implant can be taken out at any time. If you've ever had depression, say so before you get it.",
+        src: ["nexplanonLabel"],
+      },
+    ],
     serious: [
       {
         text: "Rarely, an implant placed too deep is hard to find or remove, or can injure a nerve or blood vessel. Only trained clinicians place and remove it.",
@@ -1022,6 +1028,13 @@ export const SOURCES: Source[] = [
     title: "Xulane (norelgestromin and ethinyl estradiol transdermal system) prescribing information",
     date: "Revised March 2022",
     url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7848550-086a-43d8-8ae5-047f4b9e4382",
+  },
+  {
+    id: "nexplanonLabel",
+    cite: "Organon LLC (DailyMed).",
+    title: "Nexplanon (etonogestrel implant) prescribing information",
+    date: "Revised May 2026",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487f8a62-e142-457c-97cc-2e398fde7594",
   },
   {
     id: "aapNews2025",

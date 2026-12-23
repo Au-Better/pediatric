@@ -539,8 +539,8 @@ export const SYMPTOMS: Symptom[] = [
         src: ["aapTorsion"],
       },
       {
-        text: "Vomit is green (bile) or has blood in it.",
-        src: ["nice84"],
+        text: "Vomit is green (bile) at any age, bright yellow in a baby, or has blood in it.",
+        src: ["nice84", "filion2025"],
       },
       {
         text: "Belly pain that's severe or stays in one spot, or a swollen, hard belly.",
@@ -1249,6 +1249,15 @@ export const SOURCES: Source[] = [
     title: "Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management",
     date: "Published April 22, 2009",
     url: "https://www.nice.org.uk/guidance/cg84",
+  },
+  {
+    id: "filion2025",
+    cite: "Filion L, Beaunoyer M, Miron MC, et al. Paediatr Child Health.",
+    title: "Infant malrotation with midgut volvulus: a retrospective review of clinical presentation and delays in care at a Canadian tertiary paediatric centre",
+    date: "September 2025 (online August 9, 2025)",
+    pmid: "41049711",
+    doi: "10.1093/pch/pxaf042",
+    url: "https://doi.org/10.1093/pch/pxaf042",
   },
   {
     id: "aapWhenToCall",
