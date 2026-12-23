@@ -1,7 +1,9 @@
 ---
 // The footer at the foot of every page, in the site's main layout (Layout.astro) and the
-// interactive tools' layout (ToolLayout.astro) alike: the copyright line and links to the terms
-// of use and the privacy policy, so every page, tools included, links to both.
+// interactive tools' layout (ToolLayout.astro) alike: the copyright line, a "Contact" link to the
+// contact form once it is switched on (utils/contact.ts), and links to the terms of use and the
+// privacy policy, so every page, tools included, links to both.
+import { CONTACT_PATH, contactEnabled } from "../utils/contact";
 import { pagePath, type PageSummary } from "../utils/sanity";
 import { siteDay } from "../utils/siteTime";
 
@@ -21,7 +23,10 @@ const hrefFor = (slug: string): string => {
   const page = pages?.find((p) => p.slug === slug);
   return page && pages ? pagePath(page, pages) : `/${slug}`;
 };
+// The "Contact" link shows only once the contact form's settings are all in place, so the footer
+// never links to a form that can't send.
 const links = [
+  ...(contactEnabled() ? [{ label: "Contact", href: CONTACT_PATH }] : []),
   { label: "Terms of use", href: hrefFor("terms-of-use") },
   { label: "Privacy policy", href: hrefFor("privacy-policy") },
 ];

@@ -1,0 +1,257 @@
+---
+// The contact form: a way to reach Jake without any of his addresses showing. Each message is
+// emailed to his inbox and nothing is kept on the site. How it works, what it needs from
+// Cloudflare and how it stays switched off until then are in utils/contact.ts.
+//
+// The form works without JavaScript apart from Cloudflare's Turnstile check: it posts to this
+// page, which sends the message and then shows "Thanks" at /contact?sent=1, so refreshing the
+// page never sends a message twice. A mistake shows the form again with what the visitor typed.
+import ToolLayout from "../layouts/ToolLayout.astro";
+import {
+  CONTACT_PATH,
+  LIMITS,
+  TOPICS,
+  checkDraft,
+  contactSettings,
+  looksLikeSpam,
+  passedTurnstile,
+  readDraft,
+  sendContactMessage,
+  type ContactDraft,
+  type ContactProblems,
+} from "../utils/contact";
+import { getPages, pagePath } from "../utils/sanity";
+import { SICK_CHILD_PATH } from "../utils/sickKidButton";
+import { SITE_TIME_ZONE } from "../utils/siteTime";
+
+const settings = contactSettings();
+if (!settings) {
+  return Astro.rewrite("/404");
+}
+
+// Each visit to the form is new; never keep a copy of it (it may hold what someone typed).
+Astro.response.headers.set("Cache-Control", "no-store");
+// The address isn't sent on to other sites when a link here is followed. "same-origin" rather
+// than "no-referrer", so the form's own post still passes Astro's same-site check.
+Astro.response.headers.set("Referrer-Policy", "same-origin");
+
+// If the Studio can't be reached, the form still works; the sick child link falls back to its
+// usual address.
+const pages = await getPages().catch(() => []);
+const sickPage = pages.find((p) => p.tool === "sickChild");
+const sickHref = sickPage ? pagePath(sickPage, pages) : SICK_CHILD_PATH;
+
+let draft: ContactDraft = { topic: "", name: "", email: "", message: "" };
+let problems: ContactProblems = {};
+/** A problem with the whole form rather than one answer. */
+let formProblem: "check" | "send" | null = null;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  if (looksLikeSpam(form)) {
+    // Robots get the same "Thanks" page as people, so they learn nothing.
+    return Astro.redirect(`${CONTACT_PATH}?sent=1`, 303);
+  }
+  draft = readDraft(form);
+  problems = checkDraft(draft);
+  if (Object.keys(problems).length === 0) {
+    const passed = await passedTurnstile(
+      form,
+      settings.secretKey,
+      Astro.request.headers.get("cf-connecting-ip"),
+      Astro.url.hostname,
+    );
+    if (!passed) {
+      formProblem = "check";
+    } else {
+      const sentAt = new Intl.DateTimeFormat("en-US", {
+        timeZone: SITE_TIME_ZONE,
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date());
+      try {
+        await sendContactMessage(settings, draft, `${sentAt}, Albuquerque time`);
+        return Astro.redirect(`${CONTACT_PATH}?sent=1`, 303);
+      } catch (error) {
+        // Only the error's code goes to the logs: never the message or the sender's address.
+        const code = (error as { code?: unknown } | null)?.code;
+        console.error("Contact form could not send", typeof code === "string" ? code : "no code");
+        formProblem = "send";
+      }
+    }
+  }
+  Astro.response.status = 400;
+}
+
+const sent = Astro.request.method === "GET" && Astro.url.searchParams.get("sent") === "1";
+// The day this page's wording last changed.
+const updatedDay = "2026-12-13";
+---
+
+<ToolLayout
+  title="Contact — Au Better"
+  description="Send Au Better a correction, a question about the site or anything else. Not for emergencies or medical advice."
+  page={{ name: "Contact", kind: "WebPage", dateModified: updatedDay }}
+  backHref="/"
+  backLabel="Back to home"
+  pages={pages}
+>
+  <div class="mx-auto max-w-xl px-5 pt-4 pb-16">
+    <div class="ts-rise">
+      <h1 class="ts-title">{sent ? "Thank you" : "Contact"}</h1>
+      <p class="ts-lede">
+        {
+          sent
+            ? "Your message is on its way to me."
+            : "Spotted a mistake, have a question about the site, or want to say hello? Send it here and it comes straight to me."
+        }
+      </p>
+      <span class="ts-rule" aria-hidden="true"></span>
+    </div>
+
+    {
+      sent ? (
+        <div class="ts-rise ts-rise-2 mt-8 flex flex-wrap gap-3">
+          <a href="/" class="ts-btn ts-btn-main no-underline">
+            Back to home
+          </a>
+          <a href={CONTACT_PATH} class="ts-btn no-underline">
+            Send another
+          </a>
+        </div>
+      ) : (
+        <>
+          <aside class="ts-card ts-rise ts-rise-2 mt-8 px-5 py-5" aria-label="Before you write">
+            <p class="m-0 font-display text-lg font-semibold">This isn't for emergencies or medical advice.</p>
+            <ul class="mt-3 mb-0 space-y-2 pl-5 text-base leading-relaxed">
+              <li>
+                If a child may be in danger right now, <strong>call 911</strong>. For a possible
+                poisoning, call Poison Help at <a href="tel:18002221222">1-800-222-1222</a>.
+              </li>
+              <li>
+                For a sick child, <a href={sickHref}>start with this guide</a> and call your child's
+                doctor.
+              </li>
+              <li>
+                I can't give advice about a specific child here. Please leave out names, birthdates
+                and health details.
+              </li>
+            </ul>
+          </aside>
+
+          <form method="post" action={CONTACT_PATH} class="ts-rise ts-rise-3 mt-8 space-y-7">
+            {formProblem && (
+              <p role="alert" class="m-0 rounded-2xl bg-[var(--ts-red-tint)] px-4 py-3 text-base">
+                {formProblem === "check"
+                  ? "The check that you're a person didn't go through. Try sending again."
+                  : "Your message couldn't be sent just now. Nothing you typed was lost, so you can try again in a minute."}
+              </p>
+            )}
+
+            <fieldset class="m-0 border-0 p-0">
+              <legend class="mb-3 font-display text-lg font-semibold">What's it about?</legend>
+              <div class="flex flex-wrap gap-2">
+                {TOPICS.map((t) => (
+                  <label class="ts-choice">
+                    <input
+                      type="radio"
+                      name="topic"
+                      value={t.value}
+                      checked={draft.topic === t.value}
+                      required
+                      class="sr-only"
+                    />
+                    {t.label}
+                  </label>
+                ))}
+              </div>
+              {problems.topic && <p class="mt-2 mb-0 text-base text-[var(--ts-red)]">{problems.topic}</p>}
+            </fieldset>
+
+            <div>
+              <label for="contact-email" class="mb-2 block font-display text-lg font-semibold">
+                Your email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                maxlength={LIMITS.email}
+                value={draft.email}
+                aria-invalid={problems.email ? "true" : undefined}
+                aria-describedby="contact-email-note"
+                class="ts-field block w-full px-4 py-3 text-lg"
+              />
+              <p id="contact-email-note" class="mt-2 mb-0 text-sm text-ink/75">
+                Only used to write back to you.
+              </p>
+              {problems.email && <p class="mt-1 mb-0 text-base text-[var(--ts-red)]">{problems.email}</p>}
+            </div>
+
+            <div>
+              <label for="contact-name" class="mb-2 block font-display text-lg font-semibold">
+                Your name <span class="font-normal text-ink/75">(optional)</span>
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength={LIMITS.name}
+                value={draft.name}
+                class="ts-field block w-full px-4 py-3 text-lg"
+              />
+            </div>
+
+            <div>
+              <label for="contact-message" class="mb-2 block font-display text-lg font-semibold">
+                Your message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="7"
+                required
+                maxlength={LIMITS.message}
+                aria-invalid={problems.message ? "true" : undefined}
+                class="ts-field block w-full resize-y px-4 py-3 text-lg leading-relaxed"
+              >{draft.message}</textarea>
+              {problems.message && <p class="mt-2 mb-0 text-base text-[var(--ts-red)]">{problems.message}</p>}
+            </div>
+
+            <!-- A field people never see. Robots that fill in every box give themselves away. -->
+            <div class="hidden" aria-hidden="true">
+              <label>
+                Website
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="cf-turnstile" data-sitekey={settings.siteKey} data-theme="light" data-size="flexible"></div>
+
+            <div class="space-y-3">
+              <button type="submit" class="ts-btn ts-btn-main w-full sm:w-auto">
+                Send message
+              </button>
+              <p class="m-0 text-sm text-ink/75">
+                Your message is emailed to me. Nothing you send is saved on this site.
+              </p>
+            </div>
+          </form>
+          <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        </>
+      )
+    }
+  </div>
+</ToolLayout>
+
+<style>
+  /* The topic choices hide their round buttons; show the keyboard's place on the tile instead. */
+  .ts-choice:has(input:focus-visible) {
+    outline: 2px solid var(--ts-fill);
+    outline-offset: 3px;
+  }
+</style>
