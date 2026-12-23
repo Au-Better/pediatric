@@ -22,12 +22,13 @@ import PageBody from "../PageBody.astro";
 import SickChildGuide from "../sick/SickChildGuide.astro";
 import ContraceptionGuide from "../contraception/ContraceptionGuide.astro";
 import TeenPrivacyGuide from "../teenPrivacy/TeenPrivacyGuide.astro";
+import PageLabel from "../PageLabel.astro";
 import PageMenu from "../PageMenu.astro";
 import type { ShellToolId } from "./shellTools";
 import ToolLayout from "../../layouts/ToolLayout.astro";
 import { guideStylesheets } from "../../styles/guideStylesheets";
 import { bylineHtml } from "../../utils/byline";
-import { backLink, bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
+import { bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../../utils/pageHead";
 import { pagePath, type PageSummary } from "../../utils/sanity";
 import { formatDay } from "../../utils/seo";
 
@@ -63,8 +64,6 @@ const WIDTHS: Record<ShellToolId, string> = {
 };
 const width = WIDTHS[tool];
 
-const back = backLink(page, pages);
-const backLabel = back.parent?.title ? `Back to ${back.parent.title}` : "Back to home";
 const updatedDay = pageUpdated(page, pages);
 // Every tool page shows the byline ("Written by Jake Soens, MD … Reviewed …") at its foot, just
 // before the tool's sources, instead of a "Last updated" line. The React tools take it as their
@@ -89,16 +88,15 @@ const paycheckTaxYear = taxYearFor(new Date());
 
 <ToolLayout
   {...pageHeadProps(page, pages)}
-  backHref={back.href}
-  backLabel={backLabel}
   pages={pages}
   stylesheets={guideStylesheets(tool)}
 >
   <div class:list={["mx-auto px-5 pt-4 pb-8", width]}>
     <div class="ts-rise">
-      <h1 class="ts-title">{page.title}</h1>
-      {showsIntro(page) && <p class="ts-lede">{page.intro}</p>}
-      <span class="ts-rule" aria-hidden="true"></span>
+      <PageLabel page={page} pages={pages} />
+      <h1 class="au-title">{page.title}</h1>
+      {showsIntro(page) && <p class="au-lede">{page.intro}</p>}
+      <span class="au-rule" aria-hidden="true"></span>
     </div>
     <PageBody page={page} part="image" />
     <PageMenu page={page} pages={pages} />

@@ -56,7 +56,7 @@
 .rr nav.toc a:hover {background:var(--color-blush-strong,rgb(116 34 42 / .13));border-radius:var(--au-shape-on,1.25rem .45rem 1.25rem 1.25rem)}
 .rr nav.toc a b {display:block;color:var(--accent);font-family:Fredoka,sans-serif;font-size:13px}
 .rr .review {background:var(--card);border:0;border-radius:var(--shape);box-shadow:var(--shadow);padding:26px clamp(16px,4vw,34px);margin:34px 0}
-.rr .kicker {color:var(--accent);font-weight:600;font-size:14px;margin:0;text-transform:uppercase;letter-spacing:.04em}
+.rr .kicker {color:var(--accent);font-weight:600;font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.14em}
 .rr .bottom {background:var(--tint);border-radius:var(--shape-md);padding:14px 18px 10px;margin:1em 0}
 .rr .bottom .tk {margin:0;color:var(--red-dark);font:700 12px/1.2 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .rr .bottom .hl {margin:.25em 0 .5em;font:600 clamp(19px,2.6vw,23px)/1.3 Fredoka,sans-serif}

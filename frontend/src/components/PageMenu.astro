@@ -12,8 +12,8 @@
 //   isUnderDevelopment) gets no button, so visitors don't land on a dead end. Its button appears
 //   by itself once the page has real content and is published.
 // - The sick child guide ("My kid is sick. What do I do?") always comes first, because a parent
-//   with a sick child shouldn't have to look for it. Its tile glows rosewood, like the main
-//   button on a tool's screen, so it stands out.
+//   with a sick child shouldn't have to look for it. Its tile is the same bright red as the
+//   home page's "My kid is sick" button and the floating one in the corner, so it stands out.
 import ArrowDot from "./ArrowDot.astro";
 import { pagePath, type PageSummary } from "../utils/sanity";
 import { buttonLabel, menuGroups } from "../utils/sections";
@@ -51,7 +51,7 @@ const headingId = (index: number) => `menu-group-${index}`;
                 href={pagePath(child, pages)}
                 class:list={[
                   "au-tile",
-                  child.tool === "sickChild" && "au-tile-main",
+                  child.tool === "sickChild" && "au-tile-urgent",
                   menuIsGrid
                     ? "py-4 pr-3 pl-4 text-lg sm:pl-6 sm:text-xl"
                     : "text-xl sm:text-2xl",

@@ -50,7 +50,9 @@
 .sce .step:last-child { margin-bottom: 0; }
 .sce .card { background: var(--card); border-radius: var(--shape); padding: 22px 22px 20px; box-shadow: var(--shadow); max-width: 34rem; }
 .sce .card h2 { font-size: clamp(26px, 5vw, 32px); color: var(--fg); }
-.sce .tag { display: block; color: var(--soft); font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+/* The small label over each card's heading, set like the label over every page's title (.au-label in
+   styles/global.css): spaced-out small capitals in rosewood (9 to 1 on white). */
+.sce .tag { display: block; font-family: "Fredoka", "Nunito", sans-serif; color: var(--fill); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
 .sce .card p { margin: 12px 0 0; }
 .sce .card ul { margin: 10px 0 0; padding-left: 1.15em; list-style: disc; }
 .sce .card li { margin: 6px 0; }

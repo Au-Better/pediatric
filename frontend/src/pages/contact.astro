@@ -92,21 +92,19 @@ const updatedDay = "2026-12-13";
   title="Contact — Au Better"
   description="Send Au Better a correction, a question about the site or anything else. Not for emergencies or medical advice."
   page={{ name: "Contact", kind: "WebPage", dateModified: updatedDay }}
-  backHref="/"
-  backLabel="Back to home"
   pages={pages}
 >
   <div class="mx-auto max-w-xl px-5 pt-4 pb-16">
     <div class="ts-rise">
-      <h1 class="ts-title">{sent ? "Thank you" : "Contact"}</h1>
-      <p class="ts-lede">
+      <h1 class="au-title">{sent ? "Thank you" : "Contact"}</h1>
+      <p class="au-lede">
         {
           sent
             ? "Your message is on its way to me."
             : "Spotted a mistake, have a question about the site, or want to say hello? Send it here and it comes straight to me."
         }
       </p>
-      <span class="ts-rule" aria-hidden="true"></span>
+      <span class="au-rule" aria-hidden="true"></span>
     </div>
 
     {
