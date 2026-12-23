@@ -3,7 +3,8 @@
  * page (styles/belly-pain.css): a scrolling story with a pinned drawing of the large bowel.
  * Everything is scoped under .cp. Colours, shapes and shadows are the site's one palette
  * (styles/global.css); each var() keeps the same value as its fallback. The drawing's own skin
- * tones are soft rosewood tints, and the part in focus turns honey. Deep red is kept for "go now".
+ * tones are soft rosewood tints with rosewood outlines, like the home page's drawings, and the part
+ * in focus turns honey. Deep red is kept for "go now".
  */
 .cp {
   --fg: var(--color-ink, #3a0f14);
@@ -16,7 +17,6 @@
   --red: var(--color-brand-red-dark, #ba121b);
   --red-t: var(--color-red-tint, #fbe6e4);
   --org: #ecc9bd;
-  --orl: #b0646b;
   --org2: #dba79c;
   --body: var(--color-cream-light, #fffaf2);
   --bodyl: rgb(58 15 20 / 0.18);
@@ -76,15 +76,18 @@
 }
 
 /* The drawing. Parts fade back when another is in focus; the one in focus turns honey. */
-#cp-gut .f { fill: var(--org); stroke: var(--orl); stroke-width: 2; }
+#cp-gut .f { fill: var(--org); stroke: var(--fill); stroke-width: 2.4; stroke-linejoin: round; }
+/* Tubes (the gut, ureters and so on) are drawn twice: a rosewood line underneath (.so) and the
+   tube's own colour on top (.s), so they have the same outline as every other part. */
+#cp-gut .so { fill: none; stroke: var(--fill); stroke-linecap: round; stroke-linejoin: round; }
 #cp-gut .s { fill: none; stroke: var(--org2); stroke-linecap: round; stroke-linejoin: round; }
 #cp-gut .organ { transition: opacity 0.55s; }
-#cp-gut .organ :is(.f, .s) { transition: fill 0.55s, stroke 0.55s; }
+#cp-gut .organ :is(.f, .s, .so) { transition: fill 0.55s, stroke 0.55s; }
 #cp-gut.focus .organ { opacity: 0.22; }
 #cp-gut.focus .organ.on { opacity: 1; }
-#cp-gut .organ.on .f { fill: var(--hon); stroke: #a8771b; }
+#cp-gut .organ.on .f { fill: var(--hon); stroke: var(--fill); }
 #cp-gut .organ.on .s { stroke: var(--hon); }
-#cp-gut .bodyline { fill: var(--body); stroke: var(--bodyl); stroke-width: 2; }
+#cp-gut .bodyline { fill: var(--body); stroke: var(--fill); stroke-width: 2.6; stroke-linejoin: round; }
 /* Stool, water and movement marks: hidden until a step's data-show names them. */
 #cp-gut .layer { opacity: 0; transition: opacity 0.55s; }
 #cp-gut .layer.show { opacity: 1; }
@@ -92,8 +95,8 @@
 #cp-gut .stool-d { fill: var(--stool-d); }
 #cp-gut .stool-l { fill: none; stroke: var(--stool-l); stroke-linecap: round; }
 #cp-gut .mark { fill: none; stroke: var(--fill); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-#cp-gut .drop { fill: var(--body); stroke: var(--orl); stroke-width: 1.5; }
-#cp-gut .wide { fill: var(--hon); stroke: #a8771b; stroke-width: 2; }
+#cp-gut .drop { fill: var(--body); stroke: var(--fill); stroke-width: 1.5; }
+#cp-gut .wide { fill: var(--hon); stroke: var(--fill); stroke-width: 2; }
 #cp-gut .tear { fill: none; stroke: var(--fill); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 .cp-sources { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-line, rgb(58 15 20 / 0.12)); font-size: 0.85rem; }

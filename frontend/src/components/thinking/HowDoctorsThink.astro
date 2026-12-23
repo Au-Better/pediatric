@@ -12,6 +12,7 @@
 // Links to other pages are found by their Studio page, so they follow a page if it moves; a link
 // to a page that isn't live is left as plain text.
 import Cites from "./Cites.astro";
+import { head } from "../art/people";
 import { SOURCES } from "../../data/howDoctorsThink";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
@@ -26,6 +27,13 @@ interface Props {
   byline?: string;
 }
 const { byline } = Astro.props;
+
+// The faces in the car, in the home page's cartoon style (components/art/people.ts): the child in
+// the back, the parent navigating with a map, and the doctor driving.
+const art = {
+  riders: head(112, 190, 8, { skin: "c", hair: "dark" }, true) + head(150, 185, 10, { skin: "c", hair: "dark" }),
+  driver: head(176, 185, 10, { skin: "b", hair: "dark" }),
+};
 ---
 
 <div class="dt mx-auto max-w-6xl px-5 pb-16" data-doctors-think>
@@ -146,14 +154,10 @@ const { byline } = Astro.props;
           <path class="body" d="M30 234Q30 210 54 207L76 205L92 168Q96 160 106 160H176Q186 160 191 168L210 204L234 210Q246 214 246 228V236Q246 244 238 244H38Q30 244 30 236Z"/>
           <path class="wall" d="M100 168H128V202H86Z"/>
           <path class="wall" d="M136 168H178Q183 168 186 173L201 202H136Z"/>
-          <circle class="hd" cx="112" cy="190" r="8"/>
-          <path class="ln fine" d="M108 192Q112 196 116 192"/>
-          <circle class="hd" cx="150" cy="185" r="10"/>
-          <path class="ln fine" d="M145 187Q150 192 155 187"/>
+          <Fragment set:html={art.riders} />
           <rect class="honl fine" x="140" y="194" width="21" height="8" rx="1"/>
           <path class="ln fine" d="M147 194V202M154 194V202"/>
-          <circle class="hd" cx="176" cy="185" r="10"/>
-          <path class="ln fine" d="M171 187Q176 192 181 187"/>
+          <Fragment set:html={art.driver} />
           <path class="honln" d="M170 197Q176 203 182 197"/>
           <ellipse class="ln thin" cx="192" cy="195" rx="3" ry="7"/>
           <path class="ln thin" d="M132 206V238M140 214H150"/>

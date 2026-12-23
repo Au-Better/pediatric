@@ -262,7 +262,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Where to take your child",
     description:
-      "How a medical home (your child's own doctor's office) compares with retail clinics, urgent care, video visits and the emergency room: what each does well, what to watch for, how to choose a doctor, when to call 911, and why to share records, shown with stick-figure drawings that follow along as you scroll, with sources.",
+      "How a medical home (your child's own doctor's office) compares with retail clinics, urgent care, video visits and the emergency room: what each does well, what to watch for, how to choose a doctor, when to call 911, and why to share records, shown with drawings that follow along as you scroll, with sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
@@ -274,7 +274,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Ebola",
     description:
-      "Ebola for families in the US, in plain words: the 2026 outbreak in the Democratic Republic of the Congo, the real (very low) risk to American families, how Ebola spreads and doesn't, the signs, the likeliest worst case here, travel to high-risk and low-risk places, what it means for babies, young children and teens, breastfeeding, treatment and vaccine studies, and what to do if a child gets sick after travel, shown with stick-figure drawings that follow along as you scroll, with sources.",
+      "Ebola for families in the US, in plain words: the 2026 outbreak in the Democratic Republic of the Congo, the real (very low) risk to American families, how Ebola spreads and doesn't, the signs, the likeliest worst case here, travel to high-risk and low-risk places, what it means for babies, young children and teens, breastfeeding, treatment and vaccine studies, and what to do if a child gets sick after travel, shown with drawings that follow along as you scroll, with sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,

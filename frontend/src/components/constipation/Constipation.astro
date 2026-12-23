@@ -46,20 +46,21 @@ const { byline } = Astro.props;
           <path class="f" d="M136 234H164L158 282Q150 292 142 282Z"/>
         </g>
         <g id="cp-small-bowel" class="organ">
-          <path class="s" stroke-width="9" d="M110 108C150 100 192 106 190 122C188 138 112 128 110 146C108 164 190 156 190 174C190 192 114 184 112 202C110 218 170 216 186 226"/>
+          <path class="so" stroke-width="13.8" d="M110 108C150 100 192 106 190 122C188 138 112 128 110 146C108 164 190 156 190 174C190 192 114 184 112 202C110 218 170 216 186 226"/><path class="s" stroke-width="9" d="M110 108C150 100 192 106 190 122C188 138 112 128 110 146C108 164 190 156 190 174C190 192 114 184 112 202C110 218 170 216 186 226"/>
         </g>
         <g id="cp-colon" class="organ">
-          <path class="s" stroke-width="26" d="M70 250V84Q70 60 94 60H206Q230 60 230 84V232"/>
-          <path class="s" stroke-width="32" d="M70 252V262"/>
+          <path class="so" stroke-width="30.8" d="M70 250V84Q70 60 94 60H206Q230 60 230 84V232"/><path class="s" stroke-width="26" d="M70 250V84Q70 60 94 60H206Q230 60 230 84V232"/>
+          <path class="so" stroke-width="36.8" d="M70 252V262"/><path class="s" stroke-width="32" d="M70 252V262"/>
         </g>
         <g id="cp-sigmoid" class="organ">
-          <path class="s" stroke-width="24" d="M230 232Q232 282 198 288Q160 294 152 310"/>
+          <path class="so" stroke-width="28.8" d="M230 232Q232 282 198 288Q160 294 152 310"/><path class="s" stroke-width="24" d="M230 232Q232 282 198 288Q160 294 152 310"/>
+        </g>
+        <!-- The anus comes before the rectum so the rectum's outline covers its top end. -->
+        <g id="cp-anus" class="organ">
+          <path class="so" stroke-width="16.8" d="M152 350V368"/><path class="s" stroke-width="12" d="M152 350V368"/>
         </g>
         <g id="cp-rectum" class="organ">
-          <path class="s" stroke-width="30" d="M152 310V348"/>
-        </g>
-        <g id="cp-anus" class="organ">
-          <path class="s" stroke-width="12" d="M152 350V368"/>
+          <path class="so" stroke-width="34.8" d="M152 310V348"/><path class="s" stroke-width="30" d="M152 310V348"/>
         </g>
         <g id="cp-wide" class="layer">
           <ellipse class="wide" cx="152" cy="330" rx="34" ry="30"/>

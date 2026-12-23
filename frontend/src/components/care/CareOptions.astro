@@ -2,12 +2,13 @@
 // "Where to take your child", the scrolling page for families that compares a medical home with
 // retail clinics, urgent care, video visits and the emergency room, shown on the Studio page whose
 // "Interactive tool" is "Where to take your child". The title and intro come from the Studio.
-// Below them a stick-figure drawing stays pinned (beside the text on a computer, above it on a
+// Below them a drawing stays pinned (beside the text on a computer, above it on a
 // phone) while the reader scrolls; each step's data-scene names the place drawn beside it (the
 // group #co-scene-NAME in the svg). Sources are in data/careOptions.ts and are numbered in the
 // order listed there. Links to other pages are found by their Studio page, so they follow a page
 // if it moves; a link to a page that isn't live is left as plain text.
 import Cites from "./Cites.astro";
+import { bust, standing } from "../art/people";
 import { SOURCES } from "../../data/careOptions";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
@@ -22,6 +23,21 @@ interface Props {
   byline?: string;
 }
 const { byline } = Astro.props;
+
+// The people in the drawing, in the home page's cartoon style (components/art/people.ts).
+const parent = { skin: "c", hair: "dark", cut: "long", wear: "wine" } as const;
+const child = { skin: "c", hair: "dark", cut: "curly", wear: "honey" } as const;
+const kid = { skin: "a", hair: "brown", cut: "short", wear: "honey" } as const;
+const doctor = { skin: "b", hair: "dark", cut: "short", wear: "coat" } as const;
+const art = {
+  doc: standing(doctor, [0, 0], -126, [[-20, -60], [30, -106]]),
+  family:
+    standing(parent, [62, 258], 134, [[44, 204], [85, 226]]) +
+    standing(child, [100, 258], 184, [[85, 226], [112, 230]]),
+  years: standing(kid, [180, 258], 206) + standing(kid, [230, 258], 183) + standing(kid, [285, 258], 155),
+  call: bust(259, 150, 14, doctor, 214),
+  video: bust(285, 142, 16, doctor, 208),
+};
 ---
 
 <div class="co mx-auto max-w-6xl px-5 pb-16" data-care-options>
@@ -33,11 +49,7 @@ const { byline } = Astro.props;
         <!-- A parent and child stay on the left. Each place is a group with the id co-scene- and the name a step's data-scene uses: start, home, checkups, years, closed, choose, call, retail, urgent, virtual, ed, now, records, all. A new drawing can replace any group; only the ids matter. -->
         <defs>
           <g id="co-doc">
-            <circle class="hd" cx="0" cy="-112" r="14"/>
-            <path class="ln thin" d="M-6 -109Q0 -103 6 -109"/>
-            <path class="ln" d="M0 -98V-46M0 -46L-14 -2M0 -46L14 -2M0 -84L-20 -60M0 -84L18 -106"/>
-            <path class="honln" d="M-8 -96Q-10 -76 0 -72Q10 -76 8 -96"/>
-            <circle class="hon" cx="0" cy="-70" r="3.5"/>
+            <Fragment set:html={art.doc} />
           </g>
           <g id="co-house">
             <rect class="wall" x="215" y="152" width="150" height="106"/>
@@ -96,12 +108,7 @@ const { byline } = Astro.props;
         </g>
 
         <g id="co-scene-years" class="scene">
-          <circle class="hd" cx="180" cy="214" r="8"/>
-          <path class="ln" d="M180 222V240M180 240L173 258M180 240L187 258M180 228L172 236M180 228L188 236"/>
-          <circle class="hd" cx="230" cy="192" r="9"/>
-          <path class="ln" d="M230 201V228M230 228L221 258M230 228L239 258M230 210L220 222M230 210L240 222"/>
-          <circle class="hd" cx="285" cy="166" r="11"/>
-          <path class="ln" d="M285 177V216M285 216L273 258M285 216L297 258M285 190L273 208M285 190L297 208"/>
+          <Fragment set:html={art.years} />
           <use href="#co-doc" transform="translate(352 258) scale(-1 1)"/>
           <path class="dash" d="M168 278H318"/>
           <path class="ln thin" d="M312 272L320 278L312 284"/>
@@ -130,9 +137,7 @@ const { byline } = Astro.props;
           <rect class="wall" x="220" y="96" width="78" height="150" rx="14"/>
           <rect class="honl" x="230" y="114" width="58" height="104" rx="6"/>
           <path class="ln thin" d="M250 105H268"/>
-          <circle class="hd" cx="259" cy="150" r="14"/>
-          <path class="ln thin" d="M253 153Q259 159 265 153"/>
-          <path class="ln" d="M237 204Q259 170 281 204"/>
+          <Fragment set:html={art.call} />
           <path class="ln thin" d="M312 142Q322 158 312 174M324 134Q338 158 324 182"/>
           <path class="hon" d="M346 56A18 18 0 1 0 362 84A14 14 0 1 1 346 56Z"/>
         </g>
@@ -170,10 +175,7 @@ const { byline } = Astro.props;
           <path class="ln thin" d="M262 82Q285 66 308 82M272 90Q285 82 298 90"/>
           <rect class="wall" x="200" y="98" width="170" height="124" rx="14"/>
           <rect class="honl" x="212" y="110" width="146" height="100" rx="6"/>
-          <circle class="hd" cx="285" cy="142" r="16"/>
-          <path class="ln thin" d="M278 145Q285 152 292 145"/>
-          <path class="ln" d="M253 204Q285 166 317 204"/>
-          <path class="honln" d="M276 180Q285 194 294 180"/>
+          <Fragment set:html={art.video} />
           <path class="roof" d="M272 222L264 242H306L298 222Z"/>
         </g>
 
@@ -228,12 +230,7 @@ const { byline } = Astro.props;
         </g>
 
         <g id="co-family">
-          <circle class="hd" cx="62" cy="148" r="14"/>
-          <path class="ln thin" d="M56 151Q62 157 68 151"/>
-          <path class="ln" d="M62 162V214M62 214L48 258M62 214L76 258M62 176L44 204M62 176L88 202"/>
-          <circle class="hd" cx="100" cy="194" r="10"/>
-          <path class="ln thin" d="M96 196Q100 200 104 196"/>
-          <path class="ln" d="M100 204V234M100 234L91 258M100 234L109 258M100 212L88 202M100 212L112 226"/>
+          <Fragment set:html={art.family} />
         </g>
       </svg>
     </div>

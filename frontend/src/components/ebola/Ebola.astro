@@ -1,13 +1,14 @@
 ---
 // The Ebola page for families, a scrolling page built like "Where to take your child"
 // (components/care/CareOptions.astro) and shown on the Studio page whose "Interactive tool" is
-// "Ebola". The title and intro come from the Studio. Below them a stick-figure drawing stays
+// "Ebola". The title and intro come from the Studio. Below them a drawing stays
 // pinned (beside the text on a computer, above it on a phone) while the reader scrolls; each step's
 // data-scene names the scene drawn beside it (the group #eb-scene-NAME in the svg). Sources are in
 // data/ebola.ts and are numbered in the order listed there; the outbreak totals come from OUTBREAK
 // in the same file. Links to other pages are found by their Studio page, so they follow a page if
 // it moves; a link to a page that isn't live is left as plain text.
 import Cites from "./Cites.astro";
+import { bust, head, standing } from "../art/people";
 import { OUTBREAK, SOURCES } from "../../data/ebola";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 // Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
@@ -23,6 +24,25 @@ interface Props {
   byline?: string;
 }
 const { byline } = Astro.props;
+
+// The people in the drawing, in the home page's cartoon style (components/art/people.ts).
+const parent = { skin: "c", hair: "dark", cut: "long", wear: "wine" } as const;
+const child = { skin: "c", hair: "dark", cut: "curly", wear: "honey" } as const;
+const doctor = { skin: "b", hair: "dark", cut: "short", wear: "coat" } as const;
+const art = {
+  patient: head(196, 184, 13, { skin: "b", hair: "dark" }, false, "flat"),
+  carer: standing({ skin: "d", hair: "dark", cut: "bun", wear: "rose" }, [354, 258], 119, [[330, 179], [375, 181]]),
+  ages:
+    head(170, 242, 9, { skin: "c", hair: "dark" }) +
+    standing(child, [252, 258], 196) +
+    standing({ skin: "c", hair: "dark", cut: "short", wear: "rose" }, [332, 258], 127),
+  call: bust(239, 150, 14, doctor, 214),
+  holder: standing({ skin: "b", hair: "brown", cut: "long", wear: "honey" }, [300, 258], 106, [[276, 172], [296, 178]]),
+  baby: head(270, 162, 9, { skin: "b", hair: "brown" }),
+  family:
+    standing(parent, [62, 258], 134, [[44, 204], [85, 226]]) +
+    standing(child, [100, 258], 184, [[85, 226], [112, 230]]),
+};
 ---
 
 <div class="eb mx-auto max-w-6xl px-5 pb-16" data-ebola>
@@ -38,8 +58,7 @@ const { byline } = Astro.props;
             <rect class="wall" x="170" y="200" width="150" height="24" rx="6"/>
             <path class="ln thin" d="M178 224V258M312 224V258"/>
             <rect class="wall" x="178" y="186" width="34" height="16" rx="7"/>
-            <circle class="hd" cx="196" cy="184" r="13"/>
-            <path class="ln thin" d="M191 188Q196 185 201 188"/>
+            <Fragment set:html={art.patient} />
             <path class="honl" d="M208 202C232 184 292 184 318 202Z"/>
           </g>
         </defs>
@@ -74,9 +93,7 @@ const { byline } = Astro.props;
           <path class="honl" d="M236 148C246 160 244 168 236 168C228 168 226 160 236 148Z"/>
           <path class="honl" d="M258 130C268 142 266 150 258 150C250 150 248 142 258 130Z"/>
           <path class="honl" d="M280 148C290 160 288 168 280 168C272 168 270 160 280 148Z"/>
-          <circle class="hd" cx="354" cy="132" r="13"/>
-          <path class="ln thin" d="M349 136Q354 140 359 136"/>
-          <path class="ln" d="M354 145V200M354 200L342 258M354 200L366 258M354 160L332 178M354 160L374 180"/>
+          <Fragment set:html={art.carer} />
           <circle class="hon" cx="330" cy="179" r="5"/>
           <circle class="hon" cx="375" cy="181" r="5"/>
         </g>
@@ -138,12 +155,7 @@ const { byline } = Astro.props;
 
         <g id="eb-scene-ages" class="scene">
           <path class="honl" d="M166 248Q186 230 212 242Q208 258 186 258Q166 258 166 248Z"/>
-          <circle class="hd" cx="170" cy="242" r="9"/>
-          <circle class="hd" cx="252" cy="206" r="10"/>
-          <path class="ln" d="M252 216V236M252 236L245 258M252 236L259 258M252 222L243 232M252 222L261 232"/>
-          <circle class="hd" cx="332" cy="140" r="13"/>
-          <path class="ln thin" d="M327 143Q332 147 337 143"/>
-          <path class="ln" d="M332 153V206M332 206L320 258M332 206L344 258M332 168L318 192M332 168L346 192"/>
+          <Fragment set:html={art.ages} />
           <text class="sm" x="188" y="280" font-size="11">Under 1</text>
           <text class="sm" x="252" y="280" font-size="11">1 to 4</text>
           <text class="sm" x="332" y="280" font-size="11">5 to 17</text>
@@ -153,9 +165,7 @@ const { byline } = Astro.props;
           <rect class="wall" x="200" y="96" width="78" height="150" rx="14"/>
           <rect class="honl" x="210" y="114" width="58" height="104" rx="6"/>
           <path class="ln thin" d="M230 105H248"/>
-          <circle class="hd" cx="239" cy="150" r="14"/>
-          <path class="ln thin" d="M233 153Q239 159 245 153"/>
-          <path class="ln" d="M217 204Q239 170 261 204"/>
+          <Fragment set:html={art.call} />
           <path class="ln thin" d="M292 142Q302 158 292 174M304 134Q318 158 304 182"/>
           <path class="wall" d="M312 66H376Q388 66 388 78V94Q388 106 376 106H340L330 118L330 106H312Q300 106 300 94V78Q300 66 312 66Z"/>
           <text class="sm" x="344" y="91" font-size="12">Call first</text>
@@ -171,11 +181,9 @@ const { byline } = Astro.props;
         </g>
 
         <g id="eb-scene-baby" class="scene">
-          <circle class="hd" cx="300" cy="120" r="14"/>
-          <path class="ln thin" d="M294 123Q300 129 306 123"/>
-          <path class="ln" d="M300 134V200M300 200L286 258M300 200L314 258M300 150L276 172L300 178"/>
+          <Fragment set:html={art.holder} />
           <path class="honl" d="M264 170Q284 158 306 172Q298 190 276 186Q262 182 264 170Z"/>
-          <circle class="hd" cx="270" cy="162" r="9"/>
+          <Fragment set:html={art.baby} />
           <rect class="wall" x="350" y="176" width="24" height="50" rx="8"/>
           <path class="hon" d="M355 176Q362 156 369 176Z"/>
           <rect class="honl" x="353" y="198" width="18" height="25" rx="5"/>
@@ -199,12 +207,7 @@ const { byline } = Astro.props;
         </g>
 
         <g id="eb-family">
-          <circle class="hd" cx="62" cy="148" r="14"/>
-          <path class="ln thin" d="M56 151Q62 157 68 151"/>
-          <path class="ln" d="M62 162V214M62 214L48 258M62 214L76 258M62 176L44 204M62 176L88 202"/>
-          <circle class="hd" cx="100" cy="194" r="10"/>
-          <path class="ln thin" d="M96 196Q100 200 104 196"/>
-          <path class="ln" d="M100 204V234M100 234L91 258M100 234L109 258M100 212L88 202M100 212L112 226"/>
+          <Fragment set:html={art.family} />
         </g>
       </svg>
     </div>
