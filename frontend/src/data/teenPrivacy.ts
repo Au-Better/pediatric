@@ -699,7 +699,7 @@ export const STATES: StateEntry[] = [
     c: { l: "any", t: "Any minor can consent, and clinics can't add prerequisites such as a parent's consent (§ 24-8-5).", s: ["nmFamilyPlanning"] },
     s: {
       l: "any",
-      t: "Any minor can consent (§ 24-1-9). Results go only to the teen or a legal representative (§ 24-1-9.4).",
+      t: "Any minor can consent (§ 24-1-9). Test results can go only to the teen or the teen's legal representative, guardian or legal custodian (§ 24-1-9.4).",
     },
     p: { l: "any", t: "Any minor can consent to pregnancy testing, prenatal, delivery and postpartum care (§§ 24-1-13, 24-1-13.1)." },
     m: {
@@ -712,7 +712,8 @@ export const STATES: StateEntry[] = [
     abortion: { k: "none", t: "No parent rule since 2021, when the state repealed its old abortion law." },
     records: {
       l: "teen",
-      t: "A parent isn't the personal representative for care a teen is allowed to consent to, and teens 14 and older decide who sees their mental health records (§ 32A-6A-24).",
+      t: "Teens 14 and older decide who sees their mental health records, though a clinician can give a parent a summary when that wouldn't cause the teen substantial harm (§ 32A-6A-24). For other care a teen can consent to alone, HIPAA says a parent usually isn't the teen's personal representative.",
+      s: ["nmDisclosure", "hipaa"],
     },
   },
   {
@@ -1400,5 +1401,12 @@ export const SOURCES: Source[] = [
     title: "§ 32A-6A-15: Consent for mental health and developmental disabilities services for children 14 and older",
     date: "2019 code, accessed December 2026",
     url: "https://law.justia.com/codes/new-mexico/2019/chapter-32a/article-6a/section-32a-6a-15/",
+  },
+  {
+    id: "nmDisclosure",
+    cite: "New Mexico Statutes (Justia).",
+    title: "§ 32A-6A-24: Disclosure of information",
+    date: "2025 code, last amended 2024, accessed December 2026",
+    url: "https://law.justia.com/codes/new-mexico/chapter-32a/article-6a/section-32a-6a-24/",
   },
 ];
