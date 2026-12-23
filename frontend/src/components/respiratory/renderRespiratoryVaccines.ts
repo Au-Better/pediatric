@@ -119,7 +119,7 @@ export function renderRespiratoryVaccines(content: RvContent, options: RvRenderO
         <span class="rv-title">${esc(v.title)}</span>
         <span class="rv-use">${esc(v.use)}</span>
         <span class="rv-names">${esc(v.names)}</span>
-        <span class="rv-foot"><span class="rv-stat">${esc(v.stat)}</span><span class="rv-hint">Tap to open</span></span>
+        <span class="rv-foot"><span class="rv-stat">${esc(v.stat)}</span><span class="rv-hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="rv-back" id="rv-${v.id}-back">
         ${v.parts.map(part).join("")}

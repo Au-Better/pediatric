@@ -293,11 +293,15 @@
   min-height: var(--ts-tap, 2.9rem);
   padding: 0.45rem 0.75rem;
   border: 0;
-  background: transparent;
   font-family: var(--bc-display);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+}
+/* Only the choice that isn't picked is see-through: the picked one keeps the rosewood fill that
+   .ts-seg gives it (styles/tool-shell.css), so its white words stay readable. */
+.bc-seg > button:not([aria-pressed="true"]) {
+  background: transparent;
 }
 .bc-wishes {
   margin: 0;

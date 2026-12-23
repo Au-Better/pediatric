@@ -68,7 +68,7 @@ const edges = (a: number, b: number) =>
   `M${50 - half(a)} 0 L${50 - half(b)} 100 M${50 + half(a)} 0 L${50 + half(b)} 100`;
 
 const stroke =
-  'fill="none" stroke="#ED1D27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  'fill="none" stroke="#74222a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
 const drawing = (name: ArtName) =>
   `<svg viewBox="${art[name].viewBox}" aria-hidden="true" focusable="false" class="block h-full w-full"><g ${stroke}>${art[name].body}</g></svg>`;
 
@@ -107,7 +107,7 @@ const linkClass =
           <path
             d={`M${50 - half(widths[0])} 100 L${50 - half(widths[0])} 40 Q50 -10 ${50 + half(widths[0])} 40 L${50 + half(widths[0])} 100`}
             fill="none"
-            stroke="#ED1D27"
+            stroke="#74222a"
             stroke-width="3"
             stroke-linecap="round"
             vector-effect="non-scaling-stroke"
@@ -134,7 +134,7 @@ const linkClass =
               <path
                 d={edges(widths[i], widths[i + 1])}
                 fill="none"
-                stroke="#ED1D27"
+                stroke="#74222a"
                 stroke-width="3"
                 stroke-linecap="round"
                 vector-effect="non-scaling-stroke"
@@ -145,15 +145,15 @@ const linkClass =
               style={`width:${Math.round(widths[i] * 0.45)}%`}
               viewBox="0 0 20 20"
             >
-              <circle cx="10" cy="10" r="8" fill="#E2B04A" stroke="#ED1D27" stroke-width="2.5" />
-              <circle cx="10" cy="10" r="3.5" fill="none" stroke="#ED1D27" stroke-width="1.5" />
+              <circle cx="10" cy="10" r="8" fill="#E2B04A" stroke="#74222a" stroke-width="2.5" />
+              <circle cx="10" cy="10" r="3.5" fill="none" stroke="#74222a" stroke-width="1.5" />
             </svg>
             <svg
               class="flow-spout absolute top-1/2 left-1/2 h-8 w-[calc(50%+0.75rem)] -translate-y-1/2 overflow-visible sm:w-[calc(50%+1rem)]"
               viewBox="0 0 40 32"
               preserveAspectRatio="none"
             >
-              <path d="M0 22 C12 22 22 6 40 10" fill="none" stroke="#ED1D27" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6" vector-effect="non-scaling-stroke" />
+              <path d="M0 22 C12 22 22 6 40 10" fill="none" stroke="#74222a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6" vector-effect="non-scaling-stroke" />
             </svg>
           </div>
           <div class="py-2 pl-2.5 sm:pl-4">
@@ -185,7 +185,7 @@ const linkClass =
           <path
             d={`M${50 - half(widths[4])} 0 L${50 - half(widths[5])} 70 Q50 110 ${50 + half(widths[5])} 70 L${50 + half(widths[4])} 0`}
             fill="none"
-            stroke="#ED1D27"
+            stroke="#74222a"
             stroke-width="3"
             stroke-linecap="round"
             vector-effect="non-scaling-stroke"
@@ -195,7 +195,7 @@ const linkClass =
       <div class="py-2 pl-2.5 sm:pl-4">
         <div class={cardClass + " bg-red-tint"}>
           <div class={artClass} set:html={drawing("wallet")} />
-          <h3 class="flow-title font-display text-2xl leading-tight font-semibold text-brand-red-dark">Take-home pay</h3>
+          <h3 class="flow-title font-display text-2xl leading-tight font-semibold text-ink">Take-home pay</h3>
           <p class={textClass}>
             What lands in your bank account: the money you can spend, save and pay bills with.
           </p>

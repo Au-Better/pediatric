@@ -13,7 +13,7 @@ import { hasOpinions } from "../utils/sanity";
 const showOpinion = await hasOpinions();
 const links = [
   { label: "For families", href: "/families" },
-  { label: "Interactive Tools", href: "/interactive-tools" },
+  { label: "Interactive tools", href: "/interactive-tools" },
   ...(showOpinion ? [{ label: "Opinion", href: "/opinion" }] : []),
   { label: "About", href: "/about" },
 ];

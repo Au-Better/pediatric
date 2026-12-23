@@ -5,7 +5,7 @@
  * one palette (styles/global.css); each var() keeps the same value as its fallback. Reviews are
  * white leaf cards with a soft shadow, text is oxblood, links rosewood.
  *
- * Charts use the palette only, with no grey: deep red for the main series, oxblood for the
+ * Charts use the palette only, with no grey: rosewood for the main series, oxblood for the
  * second, honey for the third, pale honey and oxblood at 30% for the lightest, on a blush track.
  * Every bar also carries its number or a legend, so no colour has to carry meaning alone.
  */
@@ -15,8 +15,10 @@
   --muted: rgb(58 15 20 / 0.78);
   --line: rgb(58 15 20 / 0.12);
   --accent: var(--color-rosewood, #74222a);
-  --red: var(--color-brand-red-dark, #ba121b);
-  --red-dark: var(--color-brand-red-dark, #ba121b);
+  /* The main chart colour and the takeaway label: rosewood, like every other drawing and chart on
+     the site. Bright red is kept for urgent things. */
+  --red: var(--color-rosewood, #74222a);
+  --red-dark: var(--color-rosewood, #74222a);
   --tint: var(--color-red-tint, #fbe6e4);
   --warn: var(--color-honey-light, #f6e3b4);
   --soft: var(--color-blush, rgb(116 34 42 / 0.07));

@@ -1,7 +1,7 @@
 // Cartoon drawings for the money flow sheet, in the site's drawing palette (styles/global.css):
-// red line art (#ED1D27), honey coins (#E2B04A), warm cream fills (#FFFAF2, #F6E3B4) and blush
-// (#FBE6E4). Each entry is an SVG viewBox and the shapes inside it;
-// MoneyFlow.astro wraps them in one <g> that sets the red stroke.
+// rosewood line art (#74222a, like the home page and the guides), honey coins (#E2B04A), warm
+// cream fills (#FFFAF2, #F6E3B4) and blush (#FBE6E4). Each entry is an SVG viewBox and the shapes
+// inside it; MoneyFlow.astro wraps them in one <g> that sets the rosewood stroke.
 
 export const art = {
   chest: { viewBox: "0 0 260 200", body: `<path d="M54 96 C50 62 74 40 130 37 C186 40 210 62 206 96" fill="#FFFAF2"/> <path d="M92 41 C89 58 89 78 91 96 M168 41 C171 58 171 78 169 96"/> <path d="M42 108 C58 80 84 70 100 80 C112 62 142 60 154 76 C170 66 200 74 218 108 Z" fill="#E2B04A"/> <circle cx="84" cy="88" r="9" fill="#E2B04A"/><circle cx="84" cy="88" r="4.5" stroke-width="2"/><circle cx="122" cy="76" r="10" fill="#E2B04A"/><circle cx="122" cy="76" r="5.0" stroke-width="2"/><circle cx="160" cy="84" r="9" fill="#E2B04A"/><circle cx="160" cy="84" r="4.5" stroke-width="2"/><circle cx="104" cy="98" r="8" fill="#E2B04A"/><circle cx="104" cy="98" r="4.0" stroke-width="2"/><circle cx="184" cy="96" r="8" fill="#E2B04A"/><circle cx="184" cy="96" r="4.0" stroke-width="2"/> <path d="M40 106 C90 103 170 103 220 106 L216 178 C216 182 213 184 209 184 L53 184 C49 184 46 182 46 178 Z" fill="#FFFAF2"/> <path d="M42 122 C100 119 160 119 218 122"/> <path d="M88 106 L90 184 M172 106 L170 184"/> <path d="M118 114 L142 114 C144 114 145 115 145 117 L145 138 C145 140 144 141 142 141 L118 141 C116 141 115 140 115 138 L115 117 C115 115 116 114 118 114 Z" fill="#E2B04A"/> <path d="M130 124 L130 132"/> <circle cx="24" cy="170" r="8" fill="#E2B04A"/><circle cx="24" cy="170" r="4.0" stroke-width="2"/><circle cx="236" cy="164" r="8" fill="#E2B04A"/><circle cx="236" cy="164" r="4.0" stroke-width="2"/> <path class="flow-sparkle" d="M30 40 L30 52 M24 46 L36 46 M226 30 L226 42 M220 36 L232 36 M130 12 L130 22 M125 17 L135 17" stroke-width="3"/>` },

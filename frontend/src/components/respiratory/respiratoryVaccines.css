@@ -79,7 +79,9 @@
 .rv-ages { display: flex; flex-direction: column; gap: 24px; }
 .rv-js .rv-agetitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rv-agepanel { display: flex; flex-direction: column; gap: 10px; animation: rv-in 0.25s ease-out; }
-.rv-agelist { list-style: none; padding: 0; gap: 10px; }
+/* ".rv ul" above gives every list bullets and an indent; these two lists are tiles instead. */
+.rv .rv-agelist { list-style: none; padding: 0; gap: 10px; }
+.rv .rc-card-nums { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .rv-agelist li {
   display: flex; flex-direction: column; gap: 6px; padding: 14px 16px;
   background: var(--tint); border-radius: var(--shape);

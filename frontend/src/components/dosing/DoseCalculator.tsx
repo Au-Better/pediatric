@@ -41,7 +41,7 @@ const STEP_NUMBER: Record<Step, number> = {
 const START: Place = { step: "age", product: null };
 
 const focusRing =
-  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark";
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-rosewood";
 
 export default function DoseCalculator({
   children,
@@ -283,7 +283,7 @@ export default function DoseCalculator({
                   {[1, 2, 3, 4].map((n) => (
                     <i
                       key={n}
-                      className={`h-1.5 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] ${n <= stepNumber ? "bg-brand-red-dark" : "bg-blush-strong"}`}
+                      className={`h-1.5 rounded-[0.3rem_0.3rem_0.3rem_0.1rem] ${n <= stepNumber ? "bg-rosewood" : "bg-blush-strong"}`}
                     />
                   ))}
                 </div>
@@ -442,7 +442,7 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
           {(["lb", "kg"] as const).map((u) => (
             <label
               key={u}
-              className="grid min-h-15.5 cursor-pointer place-items-center font-display text-[1.3rem] font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-red-dark"
+              className="grid min-h-15.5 cursor-pointer place-items-center font-display text-[1.3rem] font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-rosewood"
             >
               <input
                 type="radio"

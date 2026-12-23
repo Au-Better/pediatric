@@ -9,6 +9,7 @@
 // in WIDTHS and its component in the list at the foot of this file. A reading page that only
 // uses the field to show a guide in the site's main layout (the Research page's reviews) is
 // listed in MAIN_LAYOUT_TOOLS instead, and drawn by ContentPage.astro.
+import TitleText from "../TitleText.astro";
 import CareerRoadmap from "../careers/CareerRoadmap";
 import DoseCalculator from "../dosing/DoseCalculator";
 import BankAccountsGuide from "../finance/BankAccountsGuide";
@@ -94,7 +95,7 @@ const paycheckTaxYear = taxYearFor(new Date());
   <div class:list={["mx-auto px-5 pt-4 pb-8", width]}>
     <div class="ts-rise">
       <PageLabel page={page} pages={pages} />
-      <h1 class="au-title">{page.title}</h1>
+      <h1 class="au-title"><TitleText text={page.title} /></h1>
       {showsIntro(page) && <p class="au-lede">{page.intro}</p>}
       <span class="au-rule" aria-hidden="true"></span>
     </div>
