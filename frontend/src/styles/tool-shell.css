@@ -45,7 +45,8 @@
   /* A comfortable fingertip: every control in the shell is at least this tall and wide. */
   --ts-tap: 2.9rem;
   --ts-ease: var(--au-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
-  --ts-bar-height: 4.5rem;
+  /* The tools have no header of their own: they share the site's, which scrolls away. */
+  --ts-bar-height: 0rem;
 
   background: var(--ts-cream);
   color: var(--ts-ink);
@@ -72,49 +73,8 @@
   color: rgb(58 15 20 / 0.75);
 }
 
-/* ---------------------------------------------------------------------------------------------
- * The moving background: two soft glows that drift. It sits behind everything and takes no taps.
- * It is faint on purpose, pale tints only, so text over it keeps its full contrast. (It once had
- * growth rings too; they came off every page on Dec 15 at Jake's ask, as they were distracting.)
- * ------------------------------------------------------------------------------------------- */
-.ts-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ts-glow {
-  position: absolute;
-  width: 80vmax;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  will-change: transform;
-}
-.ts-glow-warm {
-  top: -38vmax;
-  right: -30vmax;
-  background: radial-gradient(closest-side, var(--ts-red-tint), rgb(251 230 228 / 0));
-  animation: ts-drift-a 26s ease-in-out infinite alternate;
-}
-.ts-glow-light {
-  bottom: -42vmax;
-  left: -34vmax;
-  background: radial-gradient(closest-side, #fffdf8, rgb(255 253 248 / 0));
-  animation: ts-drift-b 32s ease-in-out infinite alternate;
-}
-@keyframes ts-drift-a {
-  to {
-    transform: translate(-14vmax, 10vmax) scale(1.12);
-  }
-}
-@keyframes ts-drift-b {
-  to {
-    transform: translate(12vmax, -12vmax) scale(1.08);
-  }
-}
-
-/* Everything else sits above the background. */
+/* The page: header, tool and footer. The still colour wash (.au-wash in styles/global.css)
+   sits behind it. */
 .ts-page {
   position: relative;
   z-index: 1;
@@ -123,125 +83,8 @@
   flex-direction: column;
 }
 
-/* ---------------------------------------------------------------------------------------------
- * The header: a back arrow on the left and the Au Better logo in the top middle. It stays at the
- * top as the page scrolls, and frosts over once the page has moved under it.
- * ------------------------------------------------------------------------------------------- */
-.ts-bar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  height: var(--ts-bar-height);
-  padding: 0 0.75rem;
-  padding-top: env(safe-area-inset-top);
-  box-sizing: content-box;
-  transition:
-    background-color 0.25s,
-    box-shadow 0.25s,
-    backdrop-filter 0.25s;
-}
-.ts-scrolled .ts-bar {
-  background-color: rgb(245 238 225 / 0.82);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  box-shadow: 0 1px 0 var(--ts-line);
-}
-.ts-icon {
-  display: inline-grid;
-  place-items: center;
-  width: var(--ts-tap);
-  height: var(--ts-tap);
-  border-radius: 999px;
-  color: var(--ts-ink);
-  text-decoration: none;
-  transition:
-    background-color 0.15s,
-    scale 0.15s var(--ts-ease);
-}
-.ts-icon:hover {
-  background-color: var(--ts-soft);
-}
-.ts-icon:focus-visible,
-.ts-logo:focus-visible {
-  outline: 3px solid var(--ts-ink);
-  outline-offset: 2px;
-}
-.ts-back {
-  justify-self: start;
-}
-/* The site menu (components/SiteMenu.astro) sits at the right end of the bar. */
-.ts-menu {
-  justify-self: end;
-}
-/* The back arrow nudges left when pointed at, as if to say "this way". */
-.ts-back svg {
-  transition: translate 0.2s var(--ts-ease);
-}
-.ts-back:hover svg {
-  translate: -0.15rem 0;
-}
-.ts-logo {
-  display: grid;
-  place-items: center;
-  height: var(--ts-tap);
-  padding: 0 0.25rem;
-  border-radius: 1rem;
-  transition: scale 0.2s var(--ts-ease);
-}
-.ts-logo img {
-  display: block;
-  height: 3rem;
-  width: auto;
-}
-.ts-logo:hover {
-  scale: 1.04;
-}
-
-/* ---------------------------------------------------------------------------------------------
- * The page's title and intro above the tool.
- * ------------------------------------------------------------------------------------------- */
-.ts-title {
-  margin: 0;
-  font-family: var(--font-display, "Fredoka", sans-serif);
-  font-size: clamp(2.25rem, 9vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.ts-lede {
-  margin: 0.9rem 0 0;
-  max-width: 40rem;
-  font-size: 1.15rem;
-  line-height: 1.55;
-  color: rgb(58 15 20 / 0.82);
-  text-wrap: pretty;
-}
-@media (min-width: 768px) {
-  .ts-lede {
-    font-size: 1.3rem;
-  }
-}
-/* A short honey line under the title block, drawn in from the left as the page opens. */
-.ts-rule {
-  display: block;
-  width: 3rem;
-  height: 3px;
-  margin-top: 1.5rem;
-  border-radius: 999px;
-  background: var(--ts-honey);
-  transform-origin: left;
-  animation: ts-draw 0.7s 0.25s var(--ts-ease) backwards;
-}
-@keyframes ts-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
+/* The page's title, intro and honey line use the site's own classes (.au-label, .au-title,
+   .au-lede and .au-rule in styles/global.css), so they match every other page. */
 .ts-updated {
   margin-top: -2.5rem;
   padding-bottom: 4rem;
@@ -481,29 +324,21 @@
  * Less motion, and printing.
  * ------------------------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .ts-glow,
   .ts-rise,
-  .ts-rule {
-    animation: none;
-  }
   .ts-taps {
     display: none;
   }
   .tool-shell :is(.ts-btn, .ts-choice, .ts-field, .ts-seg > *, .ts-dot) {
     transition-duration: 0s;
   }
-  .tool-shell :is(button, summary, [role="button"], label):active,
-  .ts-logo:hover,
-  .ts-back:hover svg {
+  .tool-shell :is(button, summary, [role="button"], label):active {
     scale: none;
     translate: none;
   }
 }
 
 @media print {
-  .ts-backdrop,
-  .ts-taps,
-  .ts-bar {
+  .ts-taps {
     display: none;
   }
 }

@@ -1,20 +1,18 @@
 ---
 // The interactive tools' own layout: the "tool shell". Every Studio page with an interactive tool
 // opens in it (see components/tools/ToolPage.astro), apart from the rest of the site's layout
-// (Layout.astro). It is built for phones first and kept to as little as possible: a back arrow
-// and the Au Better logo in the top middle, the site menu at the top right, a slowly moving
-// background, the tool, and the site's footer with its link to the terms of use. Its design rules are in styles/tool-shell.css.
+// (Layout.astro). It is built for phones first and kept to as little as possible: the site's own
+// header (logo at the top left, menu at the top right), the same still colour wash as every
+// page, the tool, and the site's footer. Its design rules are in styles/tool-shell.css.
 //
 // The <head> is the same SiteHead as every other page, so search engines, AI tools and link
 // previews see a tool page exactly as they did before it moved into this layout.
-import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import SiteMenu from "../components/SiteMenu.astro";
-import ToolBackdrop from "../components/tools/ToolBackdrop.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
 import { sharePageProps } from "../utils/sharePage";
@@ -24,17 +22,13 @@ import { sickKidButtonHref } from "../utils/sickKidButton";
 import toolShellCss from "../styles/tool-shell.css?url";
 
 interface Props extends HeadProps {
-  /** Where the back arrow goes: the page above the tool, or home. */
-  backHref: string;
-  /** What the back arrow says to screen readers, such as "Back to Finances". */
-  backLabel: string;
   /** The Studio's page list, so the "My kid is sick" button can find the sick child guide. */
   pages: PageSummary[];
   /** Extra stylesheets only this page needs, such as its guide's (styles/guideStylesheets.ts). */
   stylesheets?: string[];
 }
 
-const { backHref, backLabel, pages, stylesheets = [], ...head } = Astro.props;
+const { pages, stylesheets = [], ...head } = Astro.props;
 
 // The "My kid is sick" button in the bottom right corner, on most tools but not the sick child
 // guide itself or the tools for clinicians (utils/sickKidButton.ts).
@@ -57,8 +51,7 @@ const visualEditingEnabled =
 
     <!--
       Page changes, as on the rest of the site (see Layout.astro): the old page fades into the new
-      one. The logo shares its name with the logo in the site's header, so opening a tool glides
-      the logo from the top left into the top middle, and going back glides it home. People who
+      one. The logo shares its name with the logo on every other page, so it stays put. People who
       ask their device for less motion get the new page at once.
     -->
     <style is:inline>
@@ -83,49 +76,24 @@ const visualEditingEnabled =
   </head>
   <body class="m-0">
     <VisualEditing enabled={visualEditingEnabled} />
-    <ToolBackdrop />
     <div class="ts-page">
-      <header class="ts-bar">
-        <a href={backHref} class="ts-icon ts-back" aria-label={backLabel} title={backLabel}>
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg
-          >
-        </a>
-        <a href="/" class="ts-logo" aria-label="Au Better home">
-          <img src={logoHeader} alt="" width="164" height="192" class="au-logo" />
-        </a>
-        <!-- The site menu, the same as on every other page, so both halves of the site are one tap
-             away from any tool. -->
-        <div class="ts-menu"><SiteMenu shell /></div>
-      </header>
-      {sickKidHref && <SickKidButton href={sickKidHref} tone="shell" />}
+      <!-- The same still colour wash as every other page (.au-wash in styles/global.css). -->
+      <div class="au-wash" aria-hidden="true"></div>
+      <!-- The same header as every other page (components/SiteHeader.astro). -->
+      <SiteHeader />
+      {sickKidHref && <SickKidButton href={sickKidHref} tone="main" />}
       <!-- overflow-x-clip: nothing in a tool can make the page scroll sideways on a phone. -->
       <main class="flex-1 overflow-x-clip">
         <slot />
       </main>
       <!-- "Share this page", as on every other page (components/SharePage.astro). -->
-      {share && <SharePage {...share} tone="shell" />}
+      {share && <SharePage {...share} tone="main" />}
       <!-- The same footer as every other page, with the link to the terms of use. -->
       <SiteFooter pages={pages} />
       {sickKidHref && <div class="sick-kid-room" aria-hidden="true" />}
     </div>
 
     <script>
-      // The header frosts over once the page has scrolled under it.
-      const root = document.documentElement;
-      const markScrolled = () => root.classList.toggle("ts-scrolled", window.scrollY > 4);
-      markScrolled();
-      window.addEventListener("scroll", markScrolled, { passive: true });
-
       // A soft ring spreads from wherever a finger or pointer presses something that does
       // something: a button, a link, an open-and-close row or a choice. The rings are drawn on
       // their own layer over the page, never inside a tool, and are left out entirely for people

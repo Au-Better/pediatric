@@ -49,7 +49,9 @@
 .bp .step:last-child { margin-bottom: 0; }
 .bp .card { background: var(--card); border-radius: var(--shape); padding: 22px 22px 20px; box-shadow: var(--shadow); max-width: 34rem; }
 .bp .card h2 { font-size: clamp(26px, 5vw, 32px); color: var(--fg); }
-.bp .tag { display: block; color: var(--soft); font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+/* The small label over each card's heading, set like the label over every page's title (.au-label in
+   styles/global.css): spaced-out small capitals in rosewood (9 to 1 on white). */
+.bp .tag { display: block; font-family: "Fredoka", "Nunito", sans-serif; color: var(--fill); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
 .bp .card p { margin: 12px 0 0; }
 .bp .flag { margin-top: 16px; background: var(--red-t); border-radius: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem); padding: 12px 14px; font-size: 16px; }
 .bp .flag strong { color: var(--red); }

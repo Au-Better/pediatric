@@ -4,13 +4,14 @@
 import {
   BUTTON_LABELS,
   CLINICIAN_GROUPS,
+  CLINICIANS_PAGE_ID,
   FAMILIES_PAGE_ID,
   FAMILY_GROUPS,
   FOLDER_PAGE_IDS,
   MORE_TOPICS_HEADING,
   type ToolGroup,
 } from "../data/siteSections";
-import { isUnderDevelopment, type PageSummary } from "./sanity";
+import { isUnderDevelopment, pagePath, type PageSummary } from "./sanity";
 
 /** True for a Studio page that is only a folder, such as "I want to learn more about". */
 export function isFolderPage(page: PageSummary): boolean {
@@ -94,4 +95,44 @@ export function menuGroups(page: PageSummary, pages: PageSummary[]): PageGroup[]
     .sort((a, b) => rank(a.p) - rank(b.p) || a.index - b.index)
     .map(({ p }) => p);
   return sorted.length > 0 ? [{ pages: sorted }] : [];
+}
+
+/** One part of a page's label: its words, and where it leads, if anywhere. */
+export interface LabelPart {
+  text: string;
+  href?: string;
+}
+
+/**
+ * The small label over a page's title that tells visitors where they are, such as
+ * "For families · This season" or "For clinicians · Finances" (components/PageLabel.astro).
+ * The first part names the half of the site and leads to its main page; the second names the
+ * page's group on the families' side, or the page above it on the clinicians' side. Pages outside
+ * the two halves (About, the terms, the privacy policy) get no label.
+ */
+export function pageLabel(page: PageSummary, pages: PageSummary[]): LabelPart[] {
+  const byId = new Map(pages.map((p) => [p._id, p]));
+  let root: PageSummary = page;
+  const seen = new Set<string>([page._id]);
+  while (root.parentId && byId.has(root.parentId) && !seen.has(root.parentId)) {
+    seen.add(root.parentId);
+    root = byId.get(root.parentId)!;
+  }
+  const isFamilies = root._id === FAMILIES_PAGE_ID;
+  const isClinicians = root._id === CLINICIANS_PAGE_ID;
+  if (!isFamilies && !isClinicians) return [];
+  const side: LabelPart = {
+    text: isFamilies ? "For families" : "For clinicians",
+    href: page._id === root._id ? undefined : pagePath(root, pages),
+  };
+  if (page._id === root._id) return [side];
+  if (isFamilies) {
+    const group = page.tool ? FAMILY_GROUPS.find((g) => g.tools.includes(page.tool!)) : undefined;
+    const heading = group ? group.heading : page.tool ? MORE_TOPICS_HEADING : undefined;
+    return heading ? [side, { text: heading }] : [side];
+  }
+  const parent = shownParent(page, pages);
+  return parent && parent._id !== root._id
+    ? [side, { text: parent.title ?? "", href: pagePath(parent, pages) }]
+    : [side];
 }

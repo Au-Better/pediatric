@@ -1,0 +1,42 @@
+---
+// The site's header: the Au Better logo and name at the top left, leading home, and the site menu
+// at the top right. Every page has this same header, the interactive tools included
+// (layouts/Layout.astro and layouts/ToolLayout.astro), so the whole site reads as one. A tool's
+// way back to the page above it is the label over its title (components/PageLabel.astro).
+import logoHeader from "../assets/logo-header.webp?url";
+import SiteMenu from "./SiteMenu.astro";
+
+interface Props {
+  /** True on the red Opinion pages: cream logo and words instead of red. */
+  inverted?: boolean;
+}
+
+const { inverted = false } = Astro.props;
+---
+
+<!-- relative z-50: the header, and the menu panel that drops down from it, stay above
+     everything on the page below it. -->
+<header class="site-header relative z-50 flex items-center justify-between gap-4 px-5 py-4">
+  <a
+    href="/"
+    class:list={[
+      "inline-flex items-center gap-3 no-underline",
+      inverted ? "text-cream" : "text-brand-red",
+    ]}
+  >
+    <!-- The logo file is drawn in red, so on a red (inverted) page it is shown through a
+         cream stencil of the same picture instead (see .logo-cream in global.css).
+         assets/logo-header.webp is public/logo.png made small (164 by 192, three times
+         its size on screen), so every page downloads about 8 KB for it instead of 26 KB.
+         public/logo.png stays as the full-size copy for the tab icon and search engines. -->
+    {
+      inverted ? (
+        <span class="au-logo logo-cream h-16" aria-hidden="true" />
+      ) : (
+        <img src={logoHeader} alt="" width="164" height="192" class="au-logo h-16 w-auto" />
+      )
+    }
+    <span class="font-display text-2xl font-bold">Au Better</span>
+  </a>
+  <SiteMenu inverted={inverted} />
+</header>

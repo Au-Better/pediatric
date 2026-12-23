@@ -1,11 +1,10 @@
 ---
-import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
 import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import SiteMenu from "../components/SiteMenu.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
 import { sharePageProps } from "../utils/sharePage";
@@ -83,33 +82,11 @@ const visualEditingEnabled =
   </head>
   <body>
     <VisualEditing enabled={visualEditingEnabled} />
-    <div class="flex min-h-dvh flex-col">
-      <!-- relative z-50: the header, and the menu panel that drops down from it, stay above
-           everything on the page below it. -->
-      <header class="site-header relative z-50 flex items-center justify-between gap-4 px-5 py-4">
-        <a
-          href="/"
-          class:list={[
-            "inline-flex items-center gap-3 no-underline",
-            inverted ? "text-cream" : "text-brand-red",
-          ]}
-        >
-          <!-- The logo file is drawn in red, so on a red (inverted) page it is shown through a
-               cream stencil of the same picture instead (see .logo-cream in global.css).
-               assets/logo-header.webp is public/logo.png made small (164 by 192, three times
-               its size on screen), so every page downloads about 8 KB for it instead of 26 KB.
-               public/logo.png stays as the full-size copy for the tab icon and search engines. -->
-          {
-            inverted ? (
-              <span class="au-logo logo-cream h-16" aria-hidden="true" />
-            ) : (
-              <img src={logoHeader} alt="" width="164" height="192" class="au-logo h-16 w-auto" />
-            )
-          }
-          <span class="font-display text-2xl font-bold">Au Better</span>
-        </a>
-        <SiteMenu inverted={inverted} />
-      </header>
+    <div class="relative isolate flex min-h-dvh flex-col">
+      <!-- The site's header, the same on every page, tools included (components/SiteHeader.astro).
+           The soft colour wash behind the top of the page sits under it (.au-wash). -->
+      {!inverted && <div class="au-wash" aria-hidden="true" />}
+      <SiteHeader inverted={inverted} />
       {sickKidHref && <SickKidButton href={sickKidHref} tone={inverted ? "inverted" : "main"} />}
       <!-- isolate: any decoration placed behind the page sits
            under all of the page's text, buttons and tools, and never above them.

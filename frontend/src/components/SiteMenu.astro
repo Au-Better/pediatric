@@ -21,10 +21,8 @@ const links = [
 interface Props {
   /** True on a page with the site's colours turned around (red page, cream text): see Layout. */
   inverted?: boolean;
-  /** True in the interactive tools' header, where the button is drawn in ink, like the back arrow. */
-  shell?: boolean;
 }
-const { inverted = false, shell = false } = Astro.props;
+const { inverted = false } = Astro.props;
 
 const clinicians = { label: "For clinicians", href: "/medical-professionals" };
 
@@ -42,9 +40,7 @@ const currentFor = (href: string): "page" | "true" | undefined =>
       "flex h-12 w-12 cursor-pointer items-center justify-center rounded-[1.25rem_1.25rem_1.25rem_0.45rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
       inverted
         ? "text-cream hover:bg-cream/15 focus-visible:outline-cream"
-        : shell
-          ? "text-ink hover:bg-blush-strong focus-visible:outline-ink"
-          : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
+        : "text-brand-red hover:bg-red-tint focus-visible:outline-brand-red",
     ]}
     aria-label="Menu"
     aria-expanded="false"

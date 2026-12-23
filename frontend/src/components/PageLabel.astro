@@ -1,0 +1,29 @@
+---
+// The small label over a page's title that says where on the site the page is, such as
+// "For families · This season" or "For clinicians · Finances": small capitals, spaced out, in
+// rosewood, with honey dots between the parts. Its first part leads back to that half's main
+// page. Pages outside the families' and clinicians' halves get none (utils/sections.ts).
+// Rosewood on cream is 9 to 1, and on the soft blush wash at the top of the page still above 8 to 1.
+import { pageLabel } from "../utils/sections";
+import type { PageSummary } from "../utils/sanity";
+
+interface Props {
+  page: PageSummary;
+  pages: PageSummary[];
+}
+
+const parts = pageLabel(Astro.props.page, Astro.props.pages);
+---
+
+{
+  parts.length > 0 && (
+    <p class="au-label">
+      {parts.map((part, index) => (
+        <>
+          {index > 0 && <span class="au-label-dot" aria-hidden="true" />}
+          {part.href ? <a href={part.href}>{part.text}</a> : <span>{part.text}</span>}
+        </>
+      ))}
+    </p>
+  )
+}
