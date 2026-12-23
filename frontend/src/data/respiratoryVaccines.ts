@@ -14,9 +14,7 @@ import { SOURCES as SICK_CHILD_SOURCES, type Source } from "./sickChild";
 export type RvLinkKey =
   | "sickChild"
   | "doseCalculator"
-  | "medicineCabinet"
   | "fluSeason"
-  | "vaccinesByAge"
   | "vaccines";
 
 export interface RvLine {
@@ -87,7 +85,7 @@ export const AGES: RvAge[] = [
       {
         vaccine: "flu",
         text: "A **flu shot** during pregnancy protects the baby after birth too, since babies can't have their own until 6 months.",
-        src: ["aapHcFlu2627", "cdcHighRisk"],
+        src: ["aapHcFlu2627", "cdcVax2627"],
       },
     ],
   },
@@ -265,8 +263,8 @@ export const VACCINES: RvVaccine[] = [
         label: "How well it works",
         lines: [
           {
-            text: "Nirsevimab lowered a baby's chance of a hospital stay for RSV by **90%**, and of intensive care by 80%. Clesrovimab lowered hospital stays by 84% in its main study.",
-            src: ["aapRsvTech"],
+            text: "In real-world studies, nirsevimab lowered a baby's chance of a hospital stay for RSV by **about 80%**, and of intensive care by about 75% to 80%. Clesrovimab lowered hospital stays by 84% in its main study.",
+            src: ["aapRsvTech", "lee2025", "sumsuzzman2025", "enflonsiaLabel"],
           },
           {
             text: "The vaccine in pregnancy lowered severe RSV illness in babies by 82% in the first 3 months and 69% in the first 6 months.",
@@ -361,8 +359,8 @@ export const VACCINES: RvVaccine[] = [
             src: ["cdcMyths"],
           },
           {
-            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure the day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
-            src: ["contempPeds2026"],
+            text: "**Rare:** children 6 months to 4 years have a small extra chance of a fever seizure in the first day after the shot, about 1 for every 22,600 doses. The AAP weighed this and still recommends the vaccine.",
+            src: ["flucelvaxLabel", "aapFluPolicy"],
           },
         ],
       },
@@ -454,7 +452,7 @@ export const VACCINES: RvVaccine[] = [
             src: ["fdaMyocarditis", "cdcCovidSafety"],
           },
           {
-            text: "In a study of people 16 to 25, myocarditis was 10 times more common after COVID-19 illness (0.05%) than after the vaccine (0.005%).",
+            text: "In a large health-records study of people 16 to 25, myocarditis was 10 times more common after COVID-19 illness (0.05%) than after the vaccine (0.005%).",
             src: ["cdcCovidRoutine"],
           },
         ],
@@ -553,8 +551,8 @@ export const BEFORE: RvLine[] = [
     src: ["cdcContra"],
   },
   {
-    text: "**Don't give fever medicine beforehand** to prevent a fever. In a study of babies given acetaminophen at the time of their shots, their bodies made fewer antibodies to the vaccines.",
-    src: ["prymula2009"],
+    text: "**Don't give fever medicine beforehand** to prevent a fever. CDC's general immunization guidelines say the evidence doesn't support it. If a fever or sore spot comes after the shot, fever medicine can help then (see below).",
+    src: ["acip2011"],
   },
   {
     text: "Holding your child on your lap, cuddling and breastfeeding during the shot all help.",
@@ -587,8 +585,8 @@ export const AFTER: RvLine[] = [
 /** Call the doctor. */
 export const CALL_DOCTOR: RvLine[] = [
   {
-    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call now, day or night.",
-    src: ["aapWhenToCall"],
+    text: "**A baby under 3 months with a temperature of 100.4°F (38°C) or higher**, even after a shot. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+    src: ["aapWhenToCall", "aapWhereToGo"],
   },
   { text: "A baby 3 to 5 months with a temperature of 101°F (38.3°C) or higher.", src: ["aapFeverBaby"] },
   {
@@ -606,8 +604,8 @@ export const CALL_911: RvLine[] = [
     link: { to: "sickChild", text: "What to do for an allergic reaction", hash: "sk-em-allergy" },
   },
   {
-    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. Any first seizure needs to be seen promptly.",
-    src: ["cdcSeizure", "aapFeverBaby"],
+    text: "**A seizure that lasts more than 5 minutes**, or trouble breathing during or after a seizure. For any first seizure, call 911 or go to the emergency room.",
+    src: ["cdcSeizure", "aapFebrileSeizures", "aapWhereToGo"],
     link: { to: "sickChild", text: "What to do during a seizure", hash: "sk-em-seizure" },
   },
 ];
@@ -621,39 +619,34 @@ export const ALSO: RvLine[] = [
   {
     text: "You or your doctor can report any problem after a vaccine to the Vaccine Adverse Event Reporting System (VAERS) at vaers.hhs.gov.",
     src: ["pcvVis"],
-  },
-];
-
-/** "Keep reading": other pages for parents. A link shows only once its page is live. */
-export const KEEP_READING: { to: RvLinkKey; text: string; about: string; hash?: string }[] = [
-  {
-    to: "sickChild",
-    text: "My kid is sick. What do I do?",
-    about: "Fever, cough and breathing trouble, by age, and when to get help.",
-  },
-  {
-    to: "fluSeason",
-    text: "How to stay healthy this flu season",
-    about: "Flu signs, treatment and when your child can go back to school.",
-  },
-  {
-    to: "vaccinesByAge",
-    text: "Vaccines by age",
-    about: "Every vaccine, visit by visit.",
-  },
-  {
-    to: "medicineCabinet",
-    text: "What's in my medicine cabinet",
-    about: "What to keep at home for fever and pain.",
+    link: { to: "vaccines", text: "Vaccine side effects, by the numbers" },
   },
 ];
 
 const OWN_SOURCES: Source[] = [
   {
+    id: "lee2025",
+    cite: "Lee B, et al. Thorax. 2025;80(11):838-848.",
+    title: "Real-world effectiveness and safety of nirsevimab, RSV maternal vaccine and RSV vaccines for older adults: a living systematic review and meta-analysis",
+    date: "October 15, 2025",
+    pmid: "40930981",
+    doi: "10.1136/thorax-2025-223376",
+    url: "https://doi.org/10.1136/thorax-2025-223376",
+  },
+  {
+    id: "sumsuzzman2025",
+    cite: "Sumsuzzman DM, et al. Lancet Child & Adolescent Health. 2025;9(6):393-403.",
+    title: "Real-world effectiveness of nirsevimab against respiratory syncytial virus disease in infants: a systematic review and meta-analysis",
+    date: "June 2025 (online May 1, 2025)",
+    pmid: "40319903",
+    doi: "10.1016/S2352-4642(25)00093-8",
+    url: "https://doi.org/10.1016/S2352-4642(25)00093-8",
+  },
+  {
     id: "aapRsvPolicy",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for the prevention of respiratory syncytial virus disease in infants and children: policy statement",
-    date: "November 2026 (online October 26, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683691",
     doi: "10.1542/peds.2026-079047",
     url: "https://doi.org/10.1542/peds.2026-079047",
@@ -662,7 +655,7 @@ const OWN_SOURCES: Source[] = [
     id: "aapRsvTech",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for the prevention of respiratory syncytial virus disease in infants and children: technical report",
-    date: "November 2026 (online October 26, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683685",
     doi: "10.1542/peds.2026-079049",
     url: "https://doi.org/10.1542/peds.2026-079049",
@@ -671,7 +664,7 @@ const OWN_SOURCES: Source[] = [
     id: "aapCovidPolicy",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for COVID-19 vaccines in infants, children, and adolescents, 2026–2027: policy statement",
-    date: "November 2026 (online October 19, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683684",
     doi: "10.1542/peds.2026-079045",
     url: "https://doi.org/10.1542/peds.2026-079045",
@@ -680,16 +673,16 @@ const OWN_SOURCES: Source[] = [
     id: "aapCovidTech",
     cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
     title: "Recommendations for COVID-19 vaccines in infants, children, and adolescents, 2026–2027: technical report",
-    date: "November 2026 (online October 19, 2026)",
+    date: "November 2026 (online September 2, 2026)",
     pmid: "42683687",
     doi: "10.1542/peds.2026-079046",
     url: "https://doi.org/10.1542/peds.2026-079046",
   },
   {
     id: "aapFluPolicy",
-    cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5).",
+    cite: "AAP Committee on Infectious Diseases. Pediatrics. 2026;158(5):e2026078778.",
     title: "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
-    date: "November 2026",
+    date: "November 2026 (online August 10, 2026)",
     pmid: "42572140",
     doi: "10.1542/peds.2026-078778",
     url: "https://doi.org/10.1542/peds.2026-078778",
@@ -702,11 +695,11 @@ const OWN_SOURCES: Source[] = [
     url: "https://www.healthychildren.org/English/news/Pages/aap-(influenza)-flu-prevention-recommendations-for-2026-27.aspx",
   },
   {
-    id: "contempPeds2026",
-    cite: "Contemporary Pediatrics (summary of the AAP policy statement).",
-    title: "AAP updates 2026-2027 pediatric influenza vaccine and antiviral recommendations",
-    date: "August 20, 2026, updated September 8, 2026",
-    url: "https://www.contemporarypediatrics.com/view/aap-updates-2026-2027-pediatric-influenza-vaccine-antiviral-recommendations",
+    id: "flucelvaxLabel",
+    cite: "Seqirus Inc. Prescribing information.",
+    title: "Flucelvax (influenza vaccine) injectable suspension, 2026–2027 formula",
+    date: "Revised July 2026",
+    url: "https://labeling.seqirus.com/PI/US/FLUCELVAX/EN/FLUCELVAX-Prescribing-Information.pdf",
   },
   {
     id: "leonard2026",
@@ -732,13 +725,6 @@ const OWN_SOURCES: Source[] = [
     url: "https://www.cdc.gov/flu/prevention/misconceptions.html",
   },
   {
-    id: "cdcHighRisk",
-    cite: "Centers for Disease Control and Prevention.",
-    title: "People at increased risk for flu complications",
-    date: "Last reviewed September 11, 2024",
-    url: "https://www.cdc.gov/flu/highrisk/index.htm",
-  },
-  {
     id: "fdaFluMist",
     cite: "US Food and Drug Administration.",
     title: "FDA approves nasal spray influenza vaccine for self- or caregiver-administration",
@@ -748,21 +734,21 @@ const OWN_SOURCES: Source[] = [
   {
     id: "cdcRsvInfants",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for RSV immunization of infants and young children",
+    title: "RSV immunization guidance for infants and young children",
     date: "Last updated August 18, 2025",
     url: "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html",
   },
   {
     id: "cdcRsvParents",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Protecting infants from RSV",
+    title: "Immunizations to protect infants",
     date: "Last updated August 18, 2025",
     url: "https://www.cdc.gov/rsv/vaccines/protect-infants.html",
   },
   {
     id: "cdcRsvPregnant",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for RSV vaccination during pregnancy",
+    title: "RSV vaccine guidance for pregnant women",
     date: "Last updated August 30, 2024",
     url: "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html",
   },
@@ -784,10 +770,10 @@ const OWN_SOURCES: Source[] = [
   },
   {
     id: "beyfortusLabel",
-    cite: "US Food and Drug Administration. Prescribing information.",
+    cite: "Sanofi Vaccines US Inc. Prescribing information (DailyMed).",
     title: "Beyfortus (nirsevimab-alip) injection",
-    date: "Revised February 2024",
-    url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761328s007lbl.pdf",
+    date: "Revised June 2026",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f08fa60-f674-432d-801b-1f9514bd9b39",
   },
   {
     id: "enflonsiaLabel",
@@ -799,21 +785,21 @@ const OWN_SOURCES: Source[] = [
   {
     id: "cdcCovidRoutine",
     cite: "Centers for Disease Control and Prevention.",
-    title: "Clinical considerations for routine COVID-19 vaccination",
+    title: "2026–2027 COVID-19 vaccination guidance for people who are not immunocompromised",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html",
   },
   {
     id: "cdcCovidSafety",
     cite: "Centers for Disease Control and Prevention.",
-    title: "COVID-19 vaccine safety considerations",
+    title: "Safety considerations for COVID-19 vaccines",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/safety-considerations.html",
   },
   {
     id: "cdcCovidImpl",
     cite: "Centers for Disease Control and Prevention.",
-    title: "COVID-19 vaccine implementation considerations",
+    title: "Implementation guidance (COVID-19 vaccines)",
     date: "Last updated September 23, 2026",
     url: "https://www.cdc.gov/covid/hcp/vaccine-considerations/implementation.html",
   },
@@ -864,13 +850,12 @@ const OWN_SOURCES: Source[] = [
     url: "https://doi.org/10.1016/j.jaci.2015.07.048",
   },
   {
-    id: "prymula2009",
-    cite: "Prymula R, et al. Lancet. 2009;374(9698):1339-1350.",
-    title: "Effect of prophylactic paracetamol administration at time of vaccination on febrile reactions and antibody responses in children",
-    date: "October 17, 2009",
-    pmid: "19837254",
-    doi: "10.1016/S0140-6736(09)61208-3",
-    url: "https://doi.org/10.1016/S0140-6736(09)61208-3",
+    id: "acip2011",
+    cite: "Advisory Committee on Immunization Practices (ACIP). MMWR Recomm Rep. 2011;60(2):1-64.",
+    title: "General recommendations on immunization: recommendations of the Advisory Committee on Immunization Practices (ACIP)",
+    date: "January 28, 2011",
+    pmid: "21293327",
+    url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6002a1.htm",
   },
   {
     id: "cdcAfterShots",
@@ -886,10 +871,17 @@ const OWN_SOURCES: Source[] = [
     date: "Last updated July 25, 2024",
     url: "https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html",
   },
+  {
+    id: "aapFebrileSeizures",
+    cite: "American Academy of Pediatrics, HealthyChildren.org.",
+    title: "Febrile seizures in children",
+    date: "Last updated December 5, 2025",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+  },
 ];
 
 /** Sources shared with the "My kid is sick" page, by id. */
-const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "cdcSeizure"];
+const SHARED_SOURCE_IDS = ["aapWhenToCall", "aapFeverBaby", "aapFever2011", "aapAnaphylaxis", "aapWhereToGo", "cdcSeizure"];
 
 export const SOURCES: Source[] = [
   ...OWN_SOURCES,

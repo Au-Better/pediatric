@@ -18,7 +18,6 @@ export interface GuideContent {
   SYMPTOMS: Symptom[];
   DEHYDRATION: { level: "ok" | "today" | "er"; title: string; lines: Line[] }[];
   WHERE_TO_GO: { title: string; text: string }[];
-  KEEP_READING: { to: LinkKey; text: string; about: string }[];
   SOURCES: Source[];
 }
 
@@ -148,11 +147,6 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
       </div>`,
   ).join("");
 
-  const keepReading = content.KEEP_READING.map((k) => {
-    const link = pageLink(k.to, k.text);
-    return link ? `<li>${link}<span>${esc(k.about)}</span></li>` : "";
-  }).join("");
-
   const sources = SOURCES.map(
     (s) => `
       <li id="sk-src-${s.id}">
@@ -169,7 +163,8 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
       </details>`,
   ).join("");
 
-  const termsLink = pageLink("terms", "Before we begin");
+  const termsLink = pageLink("terms", "our terms of use");
+  const careLink = pageLink("careOptions", "Doctor, urgent care or ER? Where to take your child");
 
   return `
 <div class="sk-guide" data-sick-guide>
@@ -251,18 +246,10 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
     <h2 id="sk-where-title">Where to get care</h2>
     <ol class="sk-ladder">
       ${content.WHERE_TO_GO.map((w) => `<li><strong>${esc(w.title)}.</strong> ${esc(w.text)}</li>`).join("")}
-    </ol>
+    </ol>${careLink ? `
+    <p class="sk-hint"><span class="sk-more">${careLink}</span></p>` : ""}
     <p class="sk-gut"><strong>Trust your gut.</strong> You know your child best. If something feels wrong, call the doctor or go in, even if nothing on this page matches.</p>
   </section>
-
-  ${
-    keepReading
-      ? `<section class="sk-step" aria-labelledby="sk-read-title">
-    <h2 id="sk-read-title">Keep reading</h2>
-    <ul class="sk-reading">${keepReading}</ul>
-  </section>`
-      : ""
-  }
 
   <section class="sk-sources" aria-labelledby="sk-src-title">
     <h2 id="sk-src-title">Sources</h2>

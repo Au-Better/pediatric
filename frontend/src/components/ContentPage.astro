@@ -5,19 +5,31 @@
 // with no real content yet shows the "Under development… check back soon" page instead (see
 // isUnderDevelopment). Pages with an interactive tool are drawn by tools/ToolPage.astro in their
 // own layout.
-import GrowthRings from "./GrowthRings.astro";
+import AudienceTiles from "./AudienceTiles.astro";
+import Byline from "./Byline.astro";
 import PageBody from "./PageBody.astro";
 import PageMenu from "./PageMenu.astro";
 import UnderDevelopment from "./UnderDevelopment.astro";
 import MoneyFlow from "./finance/MoneyFlow.astro";
 import BellyPain from "./belly/BellyPain.astro";
+import Constipation from "./constipation/Constipation.astro";
+import CareOptions from "./care/CareOptions.astro";
+import Ebola from "./ebola/Ebola.astro";
+import MatchDay from "./matchDay/MatchDay.astro";
+import StrepColdEar from "./strepColdEar/StrepColdEar.astro";
+import HowDoctorsThink from "./thinking/HowDoctorsThink.astro";
+import CoverageGuide from "./coverage/CoverageGuide.astro";
+import { isCoverageTool } from "./coverage/renderCoverage";
 import FluSeason from "./flu/FluSeason.astro";
 import MedicineCabinet from "./medicine/MedicineCabinet.astro";
 import RespiratoryVaccines from "./respiratory/RespiratoryVaccines.astro";
+import RespiratoryCounter from "./respiratory/RespiratoryCounter.astro";
 import ResearchReviews from "./research/ResearchReviews.astro";
 import VaccineSafety from "./vaccines/VaccineSafety.astro";
 import Layout from "../layouts/Layout.astro";
-import { backLink, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
+import { guideStylesheets } from "../styles/guideStylesheets";
+import { bylineHtml } from "../utils/byline";
+import { backLink, bylineDay, pageHeadProps, pageUpdated, showsIntro } from "../utils/pageHead";
 import { isUnderDevelopment, pagePath, type PageSummary } from "../utils/sanity";
 import { formatDay } from "../utils/seo";
 
@@ -27,12 +39,20 @@ interface Props {
 }
 
 const { page, pages } = Astro.props;
+// The four Medicaid and CHIP pages share one component.
+const coverageTool = isCoverageTool(page.tool) ? page.tool : undefined;
 
 // An unwritten page's back button goes to the page above it ("Go back"), or home for a page at
 // the top of the site.
 const underDevelopment = isUnderDevelopment(page, pages);
 const back = backLink(page, pages);
 const updatedDay = pageUpdated(page, pages);
+// A health page or guide shows the byline ("Written by Jake Soens, MD … Reviewed …") at its foot,
+// just before its sources: each guide below takes it as `byline` and puts it in front of its own
+// "Sources" section, and a page with no guide shows it after its body. Any other page with content
+// of its own shows "Last updated" at its foot instead.
+const reviewedDay = bylineDay(page, pages);
+const byline = reviewedDay ? bylineHtml(reviewedDay) : undefined;
 
 // A menu page whose buttons include the paycheck tool (the Finances page) also shows the cartoon
 // flow sheet of where pay goes, linking each stop to the tool that explains it, wherever those
@@ -54,7 +74,11 @@ const moneyFlowLinks = showsMoneyFlow
   : {};
 ---
 
-<Layout {...pageHeadProps(page, pages)} pages={pages}>
+<Layout
+  {...pageHeadProps(page, pages)}
+  pages={pages}
+  stylesheets={underDevelopment ? [] : guideStylesheets(page.tool)}
+>
   {
     underDevelopment ? (
       <UnderDevelopment
@@ -69,7 +93,6 @@ const moneyFlowLinks = showsMoneyFlow
               honey line under the title block (see .au-rule in styles/global.css). */}
           <div class="au-rise">
             <h1 class="relative font-display text-5xl font-bold leading-tight text-ink md:text-6xl">
-              <GrowthRings />
               {page.title}
             </h1>
             {showsIntro(page) && (
@@ -84,19 +107,36 @@ const moneyFlowLinks = showsMoneyFlow
             <PageMenu page={page} pages={pages} />
             {showsMoneyFlow && <MoneyFlow links={moneyFlowLinks} />}
             <PageBody page={page} part="body" />
+            {/* The About page ends with the button to the families' pages, so it isn't a dead end. */}
+            {page.slug === "about" && !page.parentId && <AudienceTiles heading="Where to start" />}
+            {reviewedDay && !page.tool && <Byline day={reviewedDay} />}
           </div>
         </section>
 
-        {page.tool === "researchReviews" && <ResearchReviews />}
-        {page.tool === "medicineCabinet" && <MedicineCabinet />}
-        {page.tool === "fluSeason" && <FluSeason />}
-        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines />}
-        {page.tool === "vaccineSafety" && (
-          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} />
+        {page.tool === "researchReviews" && <ResearchReviews byline={byline} />}
+        {page.tool === "medicineCabinet" && (
+          <MedicineCabinet
+            doseCalculatorHref={toolHref("doseCalculator")}
+            constipationHref={toolHref("constipation")}
+            byline={byline}
+          />
         )}
-        {page.tool === "bellyPain" && <BellyPain />}
+        {page.tool === "fluSeason" && <FluSeason byline={byline} />}
+        {page.tool === "respiratoryVaccines" && <RespiratoryVaccines byline={byline} />}
+        {page.tool === "vaccineSafety" && (
+          <VaccineSafety doseCalculatorHref={toolHref("doseCalculator")} byline={byline} />
+        )}
+        {page.tool === "bellyPain" && <BellyPain byline={byline} />}
+        {page.tool === "constipation" && <Constipation byline={byline} />}
+        {page.tool === "careOptions" && <CareOptions byline={byline} />}
+        {page.tool === "ebola" && <Ebola byline={byline} />}
+        {page.tool === "strepColdEar" && <StrepColdEar byline={byline} />}
+        {page.tool === "matchDay" && <MatchDay byline={byline} />}
+        {page.tool === "howDoctorsThink" && <HowDoctorsThink byline={byline} />}
+        {page.tool === "respiratoryCounter" && <RespiratoryCounter byline={byline} />}
+        {coverageTool && <CoverageGuide tool={coverageTool} byline={byline} />}
 
-        {updatedDay && (
+        {updatedDay && !reviewedDay && (
           <p class="mx-auto -mt-10 max-w-3xl px-5 pb-16 text-sm text-ink/60">
             Last updated <time datetime={updatedDay}>{formatDay(updatedDay)}</time>
           </p>

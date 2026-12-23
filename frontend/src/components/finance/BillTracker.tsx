@@ -48,6 +48,7 @@ import {
   moneyCents,
   panel,
   parseMoney,
+  SourceList,
 } from "./ui";
 
 const MONTHS = [
@@ -67,7 +68,12 @@ const MONTHS = [
 
 type Editing = { mode: "new" } | { mode: "edit"; id: string } | null;
 
-export default function BillTracker() {
+export default function BillTracker({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown at the foot, just before the sources. */
+  children?: ReactNode;
+}) {
   const [data, setData] = useState<TrackerData>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   const [storageOk, setStorageOk] = useState(true);
@@ -330,6 +336,8 @@ export default function BillTracker() {
             }}
           />
         )}
+        {children}
+        <SourceList ids={["edRiseFactSheet"]} />
       </div>
     </div>
   );
@@ -563,12 +571,23 @@ function BillCard({
               <strong className="text-brand-red-dark">
                 This payment doesn’t cover the monthly interest
               </strong>
-              , so the balance will grow. That can be expected on some
-              income-driven student loan plans; ask your servicer how interest
-              works on yours.
+              , so by this simple math the balance would grow. On the federal
+              Repayment Assistance Plan (from July 1, 2026), if you pay on
+              time, interest your payment doesn’t cover is waived and the
+              government lowers your principal by up to $50, so your balance
+              still goes down each month; on some other income-driven plans
+              the balance can grow. Ask your servicer how interest works on
+              yours.
             </>
           )}
           {p.kind === "none" && "."}
+        </p>
+      )}
+      {bill.kind === "studentLoan" && (
+        <p className="text-sm text-ink/80">
+          Payoff time assumes this payment never changes. Income-driven plans
+          reset the payment each year, and Public Service Loan Forgiveness can
+          end payments sooner.
         </p>
       )}
       {bill.kind === "creditCard" && (

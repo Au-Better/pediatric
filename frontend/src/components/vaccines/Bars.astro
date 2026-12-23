@@ -1,0 +1,50 @@
+---
+// A plain horizontal bar chart for the vaccine page: one row per item, a bar as long as its share
+// of the largest value (or of `max`), and the number printed at its end. HTML, not a picture, so
+// the labels wrap on a phone and read aloud in order.
+import Cites from "./Cites.astro";
+
+export interface BarRow {
+  label: string;
+  sub?: string;
+  value: number;
+  shown: string;
+  src?: string[];
+  /** Draws this row's bar in the accent colour. */
+  strong?: boolean;
+}
+
+interface Props {
+  rows: BarRow[];
+  /** The value a full-length bar stands for; the largest row's value when left out. */
+  max?: number;
+  /** A short unit shown under the chart, such as "per 100,000 boys". */
+  unit?: string;
+}
+
+const { rows, max, unit } = Astro.props;
+const top = max ?? Math.max(...rows.map((r) => r.value));
+if (!(top > 0)) throw new Error("Bars: nothing to draw");
+for (const r of rows) if (r.value < 0 || r.value > top) throw new Error(`Bars: ${r.label} is off the chart`);
+---
+
+<ul class="bars">
+  {
+    rows.map((r) => (
+      <li class:list={[r.strong && "strong"]}>
+        <p class="bar-label">
+          {r.label}
+          {r.sub && <span>{r.sub}</span>}
+        </p>
+        <div class="bar-track">
+          <span class="bar" style={`width:${Math.max((r.value / top) * 100, 0.6)}%`} aria-hidden="true" />
+          <span class="bar-val">
+            {r.shown}
+            {r.src && <Cites ids={r.src} />}
+          </span>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+{unit && <p class="bar-unit">{unit}</p>}

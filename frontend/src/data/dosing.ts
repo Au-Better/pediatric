@@ -140,16 +140,16 @@ export const DOSING_SOURCES = [
     url: "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/How-to-Take-a-Childs-Temperature.aspx",
   },
   {
-    title: "Children's Tylenol Drug Facts label",
-    url: "https://www.drugs.com/pro/children-s-tylenol-suspension.html",
+    title: "Children's Tylenol oral suspension Drug Facts label, DailyMed (updated November 7, 2024)",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333f6231-3778-4c1f-9558-2afddca22c86",
   },
   {
-    title: "Infants' ibuprofen drops Drug Facts label",
-    url: "https://www.drugs.com/pro/advil-infants-concentrated-drops.html",
+    title: "Infants' Advil drops Drug Facts label, DailyMed (updated November 26, 2024)",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db5ed801-7a7e-3c83-0172-77f914daaa5a",
   },
   {
-    title: "Children's Motrin Drug Facts label",
-    url: "https://www.drugs.com/dosage/children-s-motrin.html",
+    title: "Children's Motrin oral suspension Drug Facts label, DailyMed (updated November 8, 2024)",
+    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=152189e5-391c-42d3-a03b-c8364e2de6bf",
   },
   {
     title: "Mayo Clinic: ibuprofen dosing guideline",

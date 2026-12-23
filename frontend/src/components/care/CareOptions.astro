@@ -1,0 +1,556 @@
+---
+// "Where to take your child", the scrolling page for families that compares a medical home with
+// retail clinics, urgent care, video visits and the emergency room, shown on the Studio page whose
+// "Interactive tool" is "Where to take your child". The title and intro come from the Studio.
+// Below them a stick-figure drawing stays pinned (beside the text on a computer, above it on a
+// phone) while the reader scrolls; each step's data-scene names the place drawn beside it (the
+// group #co-scene-NAME in the svg). Sources are in data/careOptions.ts and are numbered in the
+// order listed there. Links to other pages are found by their Studio page, so they follow a page
+// if it moves; a link to a page that isn't live is left as plain text.
+import Cites from "./Cites.astro";
+import { SOURCES } from "../../data/careOptions";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+---
+
+<div class="co mx-auto max-w-6xl px-5 pb-16" data-care-options>
+  <p class="co-cue">Scroll down to follow along.</p>
+  <div class="co-story">
+  <div class="fig" id="co-fig" aria-hidden="true">
+    <div class="stage">
+      <svg id="co-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+        <!-- A parent and child stay on the left. Each place is a group with the id co-scene- and the name a step's data-scene uses: start, home, checkups, years, closed, choose, call, retail, urgent, virtual, ed, now, records, all. A new drawing can replace any group; only the ids matter. -->
+        <defs>
+          <g id="co-doc">
+            <circle class="hd" cx="0" cy="-112" r="14"/>
+            <path class="ln thin" d="M-6 -109Q0 -103 6 -109"/>
+            <path class="ln" d="M0 -98V-46M0 -46L-14 -2M0 -46L14 -2M0 -84L-20 -60M0 -84L18 -106"/>
+            <path class="honln" d="M-8 -96Q-10 -76 0 -72Q10 -76 8 -96"/>
+            <circle class="hon" cx="0" cy="-70" r="3.5"/>
+          </g>
+          <g id="co-house">
+            <rect class="wall" x="215" y="152" width="150" height="106"/>
+            <path class="roof" d="M203 158L290 96L377 158Z"/>
+            <rect class="honl" x="230" y="170" width="30" height="26" rx="3"/>
+            <rect class="honl" x="320" y="170" width="30" height="26" rx="3"/>
+            <rect class="honl" x="275" y="206" width="30" height="52" rx="3"/>
+            <path class="hon" d="M290 192C280 184 274 178 279 172C283 167 289 170 290 174C291 170 297 167 301 172C306 178 300 184 290 192Z"/>
+          </g>
+          <g id="co-amb">
+            <rect class="wall" x="0" y="-46" width="60" height="38" rx="5"/>
+            <path class="wall" d="M60 -38H76L88 -24V-8H60Z"/>
+            <path class="honl" d="M64 -34H74L82 -24H64Z"/>
+            <rect class="red" x="0" y="-22" width="60" height="4"/>
+            <path class="red" d="M25 -44H31V-41H34V-35H31V-32H25V-35H22V-41H25Z"/>
+            <circle class="wall" cx="18" cy="-6" r="7"/>
+            <circle class="wall" cx="74" cy="-6" r="7"/>
+            <rect class="red beacon" x="22" y="-53" width="14" height="7" rx="2"/>
+          </g>
+        </defs>
+
+        <path class="ground" d="M10 260H390"/>
+
+        <g id="co-scene-start" class="scene">
+          <path class="ln" d="M262 104V258"/>
+          <path class="honl" d="M266 110H360L372 123L360 136H266Z"/>
+          <text x="316" y="128" font-size="13">Your doctor</text>
+          <path class="honl" d="M258 142H164L152 155L164 168H258Z"/>
+          <text x="208" y="160" font-size="13">Clinic</text>
+          <path class="honl" d="M266 174H360L372 187L360 200H266Z"/>
+          <text x="316" y="192" font-size="13">Urgent care</text>
+          <path class="redt" d="M258 206H164L152 219L164 232H258Z"/>
+          <text class="on-red" x="208" y="224" font-size="13">ER</text>
+        </g>
+
+        <g id="co-scene-home" class="scene">
+          <use href="#co-house"/>
+          <use href="#co-doc" x="178" y="258"/>
+        </g>
+
+        <g id="co-scene-checkups" class="scene">
+          <rect class="wall" x="170" y="104" width="120" height="104" rx="10"/>
+          <path class="hon" d="M180 104H280Q290 104 290 114V128H170V114Q170 104 180 104Z"/>
+          <path class="ln thin" d="M196 96V112M264 96V112"/>
+          <g class="ln thin">
+            <path d="M184 146l4 4l8 -9M210 146l4 4l8 -9M236 146l4 4l8 -9M262 146l4 4l8 -9M184 168l4 4l8 -9M210 168l4 4l8 -9M236 168l4 4l8 -9"/>
+          </g>
+          <rect class="tint" x="258" y="160" width="18" height="16" rx="3"/>
+          <rect class="tint" x="180" y="182" width="18" height="16" rx="3"/>
+          <rect class="tint" x="206" y="182" width="18" height="16" rx="3"/>
+          <rect class="tint" x="232" y="182" width="18" height="16" rx="3"/>
+          <rect class="tint" x="258" y="182" width="18" height="16" rx="3"/>
+          <rect class="honl" x="320" y="118" width="30" height="140" rx="4"/>
+          <path class="ln thin" d="M320 132H332M320 146H328M320 160H332M320 174H328M320 188H332M320 202H328M320 216H332M320 230H328M320 244H332"/>
+          <path class="hon" d="M302 160L316 167L302 174Z"/>
+        </g>
+
+        <g id="co-scene-years" class="scene">
+          <circle class="hd" cx="180" cy="214" r="8"/>
+          <path class="ln" d="M180 222V240M180 240L173 258M180 240L187 258M180 228L172 236M180 228L188 236"/>
+          <circle class="hd" cx="230" cy="192" r="9"/>
+          <path class="ln" d="M230 201V228M230 228L221 258M230 228L239 258M230 210L220 222M230 210L240 222"/>
+          <circle class="hd" cx="285" cy="166" r="11"/>
+          <path class="ln" d="M285 177V216M285 216L273 258M285 216L297 258M285 190L273 208M285 190L297 208"/>
+          <use href="#co-doc" transform="translate(352 258) scale(-1 1)"/>
+          <path class="dash" d="M168 278H318"/>
+          <path class="ln thin" d="M312 272L320 278L312 284"/>
+        </g>
+
+        <g id="co-scene-closed" class="scene">
+          <use href="#co-house"/>
+          <rect class="wall" x="266" y="212" width="48" height="18" rx="5"/>
+          <text x="290" y="225" font-size="11">Closed</text>
+          <path class="hon" d="M196 62A20 20 0 1 0 214 92A16 16 0 1 1 196 62Z"/>
+          <circle class="hon" cx="168" cy="112" r="2.5"/>
+          <circle class="hon" cx="236" cy="56" r="2.5"/>
+          <circle class="hon" cx="356" cy="72" r="2.5"/>
+        </g>
+
+        <g id="co-scene-choose" class="scene">
+          <path class="wall" d="M110 72H146Q158 72 158 84V100Q158 112 146 112H126L116 124L116 112H110Q98 112 98 100V84Q98 72 110 72Z"/>
+          <text x="128" y="102" font-size="26">?</text>
+          <rect class="honl" x="182" y="142" width="64" height="88" rx="6"/>
+          <rect class="hon" x="200" y="134" width="28" height="14" rx="4"/>
+          <path class="ln thin" d="M192 166l4 4l7 -8M210 166H236M192 186l4 4l7 -8M210 186H236M192 206l4 4l7 -8M210 206H236"/>
+          <use href="#co-doc" transform="translate(318 258) scale(-1 1)"/>
+        </g>
+
+        <g id="co-scene-call" class="scene">
+          <rect class="wall" x="220" y="96" width="78" height="150" rx="14"/>
+          <rect class="honl" x="230" y="114" width="58" height="104" rx="6"/>
+          <path class="ln thin" d="M250 105H268"/>
+          <circle class="hd" cx="259" cy="150" r="14"/>
+          <path class="ln thin" d="M253 153Q259 159 265 153"/>
+          <path class="ln" d="M237 204Q259 170 281 204"/>
+          <path class="ln thin" d="M312 142Q322 158 312 174M324 134Q338 158 324 182"/>
+          <path class="hon" d="M346 56A18 18 0 1 0 362 84A14 14 0 1 1 346 56Z"/>
+        </g>
+
+        <g id="co-scene-retail" class="scene">
+          <rect class="wall" x="190" y="140" width="185" height="118"/>
+          <path class="hon" d="M190 144q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0q9.25 14 18.5 0Z"/>
+          <rect class="honl" x="186" y="116" width="193" height="28" rx="6"/>
+          <text x="282" y="135" font-size="14">Pharmacy</text>
+          <rect class="honl" x="205" y="172" width="80" height="50" rx="3"/>
+          <path class="ln thin" d="M205 188H285M205 204H285"/>
+          <rect class="tint" x="214" y="177" width="8" height="10" rx="2"/>
+          <rect class="tint" x="230" y="177" width="8" height="10" rx="2"/>
+          <rect class="tint" x="256" y="193" width="8" height="10" rx="2"/>
+          <rect class="tint" x="270" y="193" width="8" height="10" rx="2"/>
+          <rect class="wall" x="304" y="168" width="56" height="16" rx="4"/>
+          <text x="332" y="180" font-size="11">Clinic</text>
+          <rect class="honl" x="310" y="190" width="44" height="68" rx="3"/>
+        </g>
+
+        <g id="co-scene-urgent" class="scene">
+          <rect class="wall" x="200" y="134" width="170" height="124"/>
+          <rect class="roof" x="194" y="116" width="182" height="26" rx="6"/>
+          <text x="285" y="134" font-size="14">Urgent care</text>
+          <circle class="wall" cx="240" cy="174" r="16"/>
+          <path class="ln thin" d="M240 174V163M240 174L248 178"/>
+          <rect class="honl" x="218" y="208" width="46" height="18" rx="5"/>
+          <text x="241" y="221" font-size="11">Open</text>
+          <rect class="honl" x="296" y="196" width="44" height="62" rx="3"/>
+          <path class="ln thin" d="M318 196V258"/>
+          <path class="hon" d="M346 56A18 18 0 1 0 362 84A14 14 0 1 1 346 56Z"/>
+        </g>
+
+        <g id="co-scene-virtual" class="scene">
+          <path class="ln thin" d="M262 82Q285 66 308 82M272 90Q285 82 298 90"/>
+          <rect class="wall" x="200" y="98" width="170" height="124" rx="14"/>
+          <rect class="honl" x="212" y="110" width="146" height="100" rx="6"/>
+          <circle class="hd" cx="285" cy="142" r="16"/>
+          <path class="ln thin" d="M278 145Q285 152 292 145"/>
+          <path class="ln" d="M253 204Q285 166 317 204"/>
+          <path class="honln" d="M276 180Q285 194 294 180"/>
+          <path class="roof" d="M272 222L264 242H306L298 222Z"/>
+        </g>
+
+        <g id="co-scene-ed" class="scene">
+          <rect class="wall" x="222" y="110" width="150" height="148"/>
+          <rect class="redt" x="216" y="92" width="162" height="26" rx="6"/>
+          <text class="on-red" x="297" y="110" font-size="14">Emergency</text>
+          <circle class="wall" cx="297" cy="150" r="18"/>
+          <path class="red" d="M292 138H302V145H309V155H302V162H292V155H285V145H292Z"/>
+          <rect class="honl" x="238" y="180" width="26" height="22" rx="3"/>
+          <rect class="honl" x="330" y="180" width="26" height="22" rx="3"/>
+          <rect class="honl" x="280" y="212" width="34" height="46" rx="3"/>
+          <use href="#co-amb" transform="translate(140 260)"/>
+        </g>
+
+        <g id="co-scene-now" class="scene">
+          <path class="redt" d="M106 70H150Q162 70 162 82V98Q162 110 150 110H132L120 124L122 110H106Q94 110 94 98V82Q94 70 106 70Z"/>
+          <text class="on-red" x="128" y="97" font-size="18">911</text>
+          <use href="#co-amb" transform="translate(196 258) scale(1.8)"/>
+          <path class="redln beacon" d="M232 150L224 140M264 150L272 140M248 146V134"/>
+        </g>
+
+        <g id="co-scene-records" class="scene">
+          <rect class="wall" x="160" y="206" width="58" height="52"/>
+          <rect class="roof" x="156" y="196" width="66" height="14" rx="4"/>
+          <rect class="honl" x="180" y="230" width="18" height="28" rx="2"/>
+          <use href="#co-house" transform="translate(158 103) scale(0.6)"/>
+          <path class="dash" d="M196 186Q258 86 322 148"/>
+          <path class="ln thin" d="M312 148L323 150L321 139"/>
+          <path class="honl" d="M240 108H252L256 113H278V136H240Z"/>
+          <path class="ln thin" d="M246 120H272M246 128H266"/>
+        </g>
+
+        <g id="co-scene-all" class="scene">
+          <path class="roof" d="M160 222L184 200L208 222Z"/>
+          <rect class="wall" x="164" y="222" width="40" height="36"/>
+          <rect class="honl" x="178" y="238" width="12" height="20" rx="2"/>
+          <rect class="wall" x="220" y="214" width="48" height="44"/>
+          <path class="hon" d="M220 214q6 9 12 0q6 9 12 0q6 9 12 0q6 9 12 0Z"/>
+          <rect class="honl" x="250" y="236" width="12" height="22" rx="2"/>
+          <rect class="wall" x="280" y="212" width="48" height="46"/>
+          <rect class="roof" x="277" y="204" width="54" height="12" rx="3"/>
+          <circle class="wall" cx="294" cy="232" r="7"/>
+          <rect class="honl" x="308" y="234" width="14" height="24" rx="2"/>
+          <rect class="wall" x="340" y="196" width="48" height="62"/>
+          <path class="red" d="M361 210H367V215H372V221H367V226H361V221H356V215H361Z"/>
+          <rect class="honl" x="357" y="238" width="14" height="20" rx="2"/>
+          <text x="184" y="282" font-size="11">Doctor</text>
+          <text x="244" y="282" font-size="11">Clinic</text>
+          <text x="304" y="282" font-size="11">Urgent care</text>
+          <text x="364" y="282" font-size="11">ER</text>
+        </g>
+
+        <g id="co-family">
+          <circle class="hd" cx="62" cy="148" r="14"/>
+          <path class="ln thin" d="M56 151Q62 157 68 151"/>
+          <path class="ln" d="M62 162V214M62 214L48 258M62 214L76 258M62 176L44 204M62 176L88 202"/>
+          <circle class="hd" cx="100" cy="194" r="10"/>
+          <path class="ln thin" d="M96 196Q100 200 104 196"/>
+          <path class="ln" d="M100 204V234M100 234L91 258M100 234L109 258M100 212L88 202M100 212L112 226"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cap"><span id="co-cap"><b>Where to go</b></span><span class="dots" id="co-dots"></span></div>
+  </div>
+
+  <div class="steps" id="co-steps">
+    <div class="step" data-scene="start" data-name="Where to go">
+      <div class="card">
+        <span class="tag">Start here</span>
+        <h2>So many places to get care</h2>
+        <p>Your child's own doctor, a clinic in a store, urgent care, a video visit, the emergency room: there are many places to take a sick child.<Cites ids={["kafer2026"]} /></p>
+        <p>For care that isn't an emergency, the American Academy of Pediatrics (AAP) says the preferred place is your child's medical home.<Cites ids={["kafer2026"]} /> This page walks through each choice: what it does well, what to watch for, and how to choose a doctor.</p>
+        <div class="flag"><strong>Emergency?</strong> If you think your child has a true emergency, call 911 or go to the emergency room now.<Cites ids={["aapEmergency"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="home" data-name="Your child's medical home">
+      <div class="card">
+        <span class="tag">Medical home</span>
+        <h2>What a medical home is</h2>
+        <p>A medical home isn't a building. It's a way of giving primary care, where the same primary care clinician cares for your child from infancy into young adulthood.<Cites ids={["aapMedicalHome"]} /></p>
+        <p>The AAP says that care should be:<Cites ids={["aapMedicalHome", "aap2002"]} /></p>
+        <ul>
+          <li>Easy to get, close by and working with your insurance</li>
+          <li>A partnership with your family</li>
+          <li>Continuous, with the same clinician over the years</li>
+          <li>Complete: checkups, everyday care and specialist care</li>
+          <li>Coordinated, with one care plan shared with everyone who treats your child</li>
+          <li>Caring about your child's and your family's well-being</li>
+          <li>Respectful of your family's culture, language and beliefs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step" data-scene="checkups" data-name="Checkups">
+      <div class="card">
+        <span class="tag">Medical home</span>
+        <h2>Checkups, not just sick visits</h2>
+        <p>The AAP recommends checkups as a newborn, at 3 to 5 days old, by 1 month, then at 2, 4, 6, 9, 12, 15, 18, 24 and 30 months, then every year from 3 to 21.<Cites ids={["periodicity"]} /></p>
+        <p>Checkups are where your child's growth and development are tracked and vaccines are given on schedule.<Cites ids={["periodicity"]} /></p>
+        <p>Most health plans must cover checkups and vaccines for children, usually at no cost to you when you see a doctor in your plan's network. Paying nothing isn't guaranteed in every case, so check your plan.<Cites ids={["healthcareGov"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="years" data-name="Year after year">
+      <div class="card">
+        <span class="tag">Why it matters</span>
+        <h2>A doctor who knows your child</h2>
+        <p>In a national survey of about 70,000 children without special health care needs, those with a medical home had more checkups and fewer emergency room visits for illness.<Cites ids={["long2012"]} /></p>
+        <p>In another study, children who saw the same primary care clinician least consistently were about 1.5 times as likely to visit the emergency room, and to be hospitalized, as those who saw the same clinician most consistently.<Cites ids={["christakis2001"]} /></p>
+        <p>These studies show a link, not proof that the medical home caused the difference. Families who keep one doctor may differ in other ways too.</p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="closed" data-name="Office hours">
+      <div class="card">
+        <span class="tag">Medical home</span>
+        <h2>The downsides</h2>
+        <p>Some families get care somewhere else because it's easier to reach, more convenient, offers more services, or costs less.<Cites ids={["kafer2026"]} /></p>
+        <p>Cost is real. For children with commercial insurance, out-of-pocket costs for sick visits to primary care rose 42% from 2008 to 2016. Over the same years, those sick visits fell by about a quarter, while visits to other places for quick care rose by 30%.<Cites ids={["ray2020"]} /></p>
+        <div class="flag tip"><strong>Ask your office</strong> about a nurse line after hours and same-day slots for sick children. Many offices have nurses on an after-hours line, and some keep spots open each day for sick visits.<Cites ids={["aapWhereToGo"]} /></div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="choose" data-name="Choosing a doctor">
+      <div class="card">
+        <span class="tag">Choosing a doctor</span>
+        <h2>How to choose</h2>
+        <p>Start before your baby is born. The AAP recommends a visit with your baby's future pediatrician in the third trimester of pregnancy.<Cites ids={["yogman2018"]} /> Other parents you trust and your obstetrician can suggest names.<Cites ids={["findingPed"]} /></p>
+        <p>Questions worth asking:</p>
+        <ul>
+          <li>Do you take our insurance?<Cites ids={["findingPed", "choosePed"]} /></li>
+          <li>What are your hours? Are you open on weekends and holidays?<Cites ids={["findingPed", "choosePed"]} /></li>
+          <li>Can we get a sick visit on short notice?<Cites ids={["choosePed"]} /></li>
+          <li>Is there a nurse who can answer routine questions? Who takes calls when the office is closed?<Cites ids={["choosePed"]} /></li>
+          <li>Can we send you secure messages online?<Cites ids={["findingPed"]} /></li>
+          <li>Where should we go if our child is seriously ill or hurt?<Cites ids={["findingPed"]} /></li>
+          <li>Can we meet the other doctors in the practice?<Cites ids={["findingPed"]} /></li>
+          <li>Do you coordinate care with specialists?<Cites ids={["choosePed"]} /></li>
+        </ul>
+        <p>Board certification matters too: only board-certified pediatricians can put FAAP after their name. And pick an office that's easy to get to.<Cites ids={["choosePed"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="call" data-name="Call first">
+      <div class="card">
+        <span class="tag">When your child is sick</span>
+        <h2>Not sure where to go? Call first</h2>
+        <p>When in doubt, call your child's doctor's office. Many have nurses on an after-hours line who can guide you.<Cites ids={["aapWhereToGo"]} /></p>
+        <p>If your child's doctor can't see your child but thinks they need to be seen, they can tell you the best place to go.<Cites ids={["aapEmergency"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="retail" data-name="Retail clinic">
+      <div class="card">
+        <span class="tag">Retail clinic</span>
+        <h2>Clinics in stores</h2>
+        <p>Retail clinics are inside pharmacies, grocery stores and big-box stores, and they treat a short list of simple problems.<Cites ids={["aapExplained"]} /></p>
+        <div class="pc">
+          <div class="good">
+            <h3>Good for</h3>
+            <ul>
+              <li>Seasonal vaccines, like a flu shot<Cites ids={["aapExplained"]} /></li>
+              <li>Lower cost. In a Minnesota study of ear infections, sore throats and urinary tract infections (2005 to 2006, all ages), the whole course of care cost $110 when it started at a retail clinic, against $166 at a doctor's office, with similar quality scores.<Cites ids={["mehrotra2009"]} /></li>
+            </ul>
+          </div>
+          <div class="watch">
+            <h3>Watch for</h3>
+            <ul>
+              <li>Age limits, limits on what they treat, and limited testing<Cites ids={["aapExplained"]} /></li>
+              <li>The AAP doesn't recommend them for children under 2<Cites ids={["aapExplained"]} /></li>
+              <li>The AAP says they shouldn't be a child's regular source of care, because care gets split up<Cites ids={["aap2014retail"]} /></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="urgent" data-name="Urgent care">
+      <div class="card">
+        <span class="tag">Urgent care</span>
+        <h2>Urgent care</h2>
+        <p>Urgent care treats illnesses and injuries that aren't life-threatening but need prompt attention, and the AAP suggests calling your child's doctor first when you can.<Cites ids={["aapExplained"]} /> Think ear pain, a sprained ankle, a cut that needs stitches or a broken bone. For a cut, call ahead, since what each site can repair varies.<Cites ids={["aapWhereToGo"]} /></p>
+        <div class="pc">
+          <div class="good">
+            <h3>Good for</h3>
+            <ul>
+              <li>Many are open evenings, weekends and holidays<Cites ids={["aapExplained"]} /></li>
+              <li>Often faster and less expensive than the emergency room<Cites ids={["aapWhereToGo", "aapExplained"]} /></li>
+            </ul>
+          </div>
+          <div class="watch">
+            <h3>Watch for</h3>
+            <ul>
+              <li>Many mainly treat adults and may have little pediatric expertise. A pediatric urgent care is preferred when there's one available.<Cites ids={["aapExplained"]} /></li>
+              <li>Copays and costs can be higher than at your child's doctor<Cites ids={["aapExplained"]} /></li>
+              <li>Not for refills of long-term medicines, managing ongoing conditions like asthma or diabetes, or full mental health assessments<Cites ids={["aapWhereToGo"]} /></li>
+              <li>In a study of children with colds and other respiratory infections, urgent cares gave antibiotics at 42% of visits, against 31% at primary care offices<Cites ids={["ray2019"]} /></li>
+            </ul>
+          </div>
+        </div>
+        <p>The AAP calls urgent care an addition to the medical home and the emergency room, not a replacement for either.<Cites ids={["aap2014uc"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="virtual" data-name="Video visit">
+      <div class="card">
+        <span class="tag">Video visits</span>
+        <h2>Video and phone visits</h2>
+        <p>They're most useful as part of your child's medical home.<Cites ids={["aapExplained"]} /></p>
+        <div class="pc">
+          <div class="good">
+            <h3>Good for</h3>
+            <ul>
+              <li>Simple problems the doctor can see on camera, when you're traveling or need care after hours and an in-person visit isn't needed<Cites ids={["aapExplained"]} /></li>
+            </ul>
+          </div>
+          <div class="watch">
+            <h3>Watch for</h3>
+            <ul>
+              <li>No hands-on exam or testing<Cites ids={["aapExplained"]} /></li>
+              <li>A service that isn't connected to your child's doctor may not have your child's history, which can lead to tests or medicines your child doesn't need<Cites ids={["aapExplained"]} /></li>
+              <li>The AAP doesn't recommend video visit companies for children under 2<Cites ids={["aapExplained"]} /></li>
+              <li>Choose one with pediatric expertise that's allowed to treat your child in the state where you are<Cites ids={["aapExplained"]} /></li>
+              <li>In the same respiratory infection study, video visit companies gave antibiotics at 52% of visits, the most of any setting<Cites ids={["ray2019"]} /></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="ed" data-name="Emergency room">
+      <div class="card">
+        <span class="tag">Emergency room</span>
+        <h2>The emergency room</h2>
+        <p>The emergency room (ER) has emergency doctors and nurses, X-rays, CT scans and surgery.<Cites ids={["aapWhereToGo"]} /></p>
+        <div class="pc">
+          <div class="good">
+            <h3>Good for</h3>
+            <ul>
+              <li>True emergencies, at any hour<Cites ids={["aapEmergency"]} /></li>
+              <li>By law, hospitals that take Medicare and offer emergency care must examine anyone who asks for emergency care and stabilize an emergency (or arrange a safe transfer), whether or not they can pay<Cites ids={["emtala"]} /></li>
+            </ul>
+          </div>
+          <div class="watch">
+            <h3>Watch for</h3>
+            <ul>
+              <li>Cost. In the Minnesota study, care for one of those simple infections cost $570 when it started in the ER, against $166 at a doctor's office<Cites ids={["mehrotra2009"]} /></li>
+              <li>Most ERs see few children: in a 2021 survey, about 4 in 5 treated fewer than 10 children a day.<Cites ids={["remick2023"]} /> In studies of children sick or hurt enough to be admitted, those first seen at the ERs best prepared for children were less likely to die.<Cites ids={["ames2019", "newgard2023"]} /></li>
+              <li>Some freestanding ERs look like urgent care centers but bill as emergency care, which costs much more<Cites ids={["aapExplained"]} /></li>
+            </ul>
+          </div>
+        </div>
+        <p>Ask your child's doctor ahead of time where to go if your child becomes seriously ill or hurt.<Cites ids={["findingPed"]} /> For a baby or toddler who needs care the same day, a pediatrician or an urgent care or ER focused on children is usually the safest choice.<Cites ids={["aapExplained"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="now" data-name="Don't wait">
+      <div class="card go">
+        <span class="tag">Don't wait</span>
+        <h2>Go to the ER now for</h2>
+        <ul>
+          <li>Lips, tongue or face that are blue or gray</li>
+          <li>Hard breathing: the chest pulls in between the ribs or at the collarbone, or your child is breathing fast, can't speak in full sentences or seems panicked</li>
+          <li>Chest pain with fainting, dizziness or confusion</li>
+          <li>A head injury with vomiting, confusion, a seizure or passing out</li>
+          <li>A bone that's visibly bent or sticking out</li>
+          <li>A possible neck or back injury after a fall or crash</li>
+          <li>Severe belly pain, with pain when the belly is pressed</li>
+          <li>Vomiting or diarrhea that goes on and on, or a child too weak or drowsy to drink</li>
+          <li>Purple or bruise-like spots that aren't from an injury, or blistering or peeling skin</li>
+          <li>Fever with any of these: trouble breathing, a stiff neck and sensitivity to light, vomiting that keeps any fluids from staying down, or being very hard to wake</li>
+        </ul>
+        <p>This list comes from the AAP.<Cites ids={["aapWhereToGo"]} /> For a true emergency, go to the ER or call 911. A child who is seriously ill or hurt is safer going by ambulance.<Cites ids={["aapEmergency"]} /></p>
+        <p>For a first seizure, call 911 or go to the ER.<Cites ids={["cdcSeizure", "aapWhereToGo"]} /></p>
+        <p>For a baby under 3 months with a temperature of 100.4°F (38°C) or higher, call the doctor now, day or night, or go to the ER if you can't reach anyone right away.<Cites ids={["aapWhenToCall", "aapWhereToGo"]} /></p>
+        <p>More warning signs are on {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="records" data-name="Sharing records">
+      <div class="card">
+        <span class="tag">Any visit, anywhere</span>
+        <h2>Bring the story, share the records</h2>
+        <p>Wherever you go, be ready to say whether your child's vaccines are up to date, any medicine allergies, every medicine your child takes and when the last dose was given, and any ongoing conditions like asthma, diabetes or heart disease.<Cites ids={["aapExplained"]} /></p>
+        <p>Make sure your child's doctor knows about the visit. If the clinic can't send a visit summary, ask for copies of the records and share them with your child's doctor. That helps prevent missed follow-up and repeat tests.<Cites ids={["aapExplained"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="all" data-name="Which one, when">
+      <div class="card">
+        <span class="tag">In short</span>
+        <h2>Which one, when</h2>
+        <ul class="sum">
+          <li><strong>Your child's doctor:</strong> checkups, vaccines, sick visits and ongoing care. Call first when you're not sure.<Cites ids={["kafer2026", "aapWhereToGo"]} /></li>
+          <li><strong>Retail clinic:</strong> a short list of simple problems and seasonal vaccines. Not recommended for children under 2.<Cites ids={["aapExplained"]} /></li>
+          <li><strong>Urgent care:</strong> problems that aren't life-threatening but need prompt attention, often after hours. Choose a pediatric one if you can.<Cites ids={["aapExplained"]} /></li>
+          <li><strong>Video visit:</strong> simple problems the doctor can see, best as part of your child's medical home. Not recommended from video visit companies for children under 2.<Cites ids={["aapExplained"]} /></li>
+          <li><strong>Emergency room:</strong> true emergencies, any hour. For a child who is seriously ill or hurt, call 911.<Cites ids={["aapEmergency"]} /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  {byline && <Fragment set:html={byline} />}
+  <section class="co-sources" aria-labelledby="co-src-h">
+    <h2 id="co-src-h">Sources</h2>
+    <ol>
+      {SOURCES.map((s) => (
+        <li id={`co-src-${s.id}`}>
+          {s.cite} <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. {s.date}.
+          {s.pmid && ` PMID ${s.pmid}.`}
+          {s.doi && ` DOI ${s.doi}.`}
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Picks the step whose card sits on the reading line (mid-screen on a computer, or partway down
+  // the space under the drawing on a phone) and shows the place that step names. With "reduce
+  // motion" set, the drawing switches without fading.
+  const root = document.querySelector<HTMLElement>("[data-care-options]");
+  const svg = root?.querySelector<SVGSVGElement>("#co-art");
+  const fig = root?.querySelector<HTMLElement>("#co-fig");
+  const cap = root?.querySelector<HTMLElement>("#co-cap");
+  const dots = root?.querySelector<HTMLElement>("#co-dots");
+  if (root && svg && fig && cap && dots) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".step")];
+    const wide = matchMedia("(min-width: 820px)");
+    let cur = -1;
+    let ticking = false;
+
+    dots.innerHTML = steps.map(() => "<i></i>").join("");
+    const dotEls = [...dots.children];
+
+    const go = (i: number) => {
+      cur = i;
+      const s = steps[i];
+      const scene = s.dataset.scene ?? "";
+      for (const g of svg.querySelectorAll<SVGElement>(".scene")) {
+        g.classList.toggle("on", g.id === `co-scene-${scene}`);
+      }
+      const b = document.createElement("b");
+      b.textContent = s.dataset.name || "Where to go";
+      cap.replaceChildren(b);
+      dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.5 : r.bottom + (vh - r.bottom) * 0.42;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { cur = -1; onScroll(); });
+    go(0);
+    onScroll();
+  }
+</script>

@@ -5,11 +5,18 @@
 // Links to other pages are found by their Studio page, so they follow a page if it moves. A link
 // to a page that isn't published with real content yet is left out, and appears by itself once
 // that page is built and published.
+//
+// Under the intro sits a small card from the respiratory virus counter, with this season's
+// children's hospital admissions. It shows only once the counter's own page is published.
 import * as content from "../../data/respiratoryVaccines";
 import type { RvLinkKey } from "../../data/respiratoryVaccines";
 import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
 import { renderRespiratoryVaccines } from "./renderRespiratoryVaccines";
-import "./respiratoryVaccines.css";
+import { VIRUSES } from "../../data/respiratoryCounter";
+import { latestCounter } from "../../utils/cdc/weekly";
+import { renderCounterCard } from "./renderRespiratoryCounter";
+import { bylineBefore } from "../../utils/byline";
+// Its stylesheets load in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
 
 const pages = await getPages();
 
@@ -21,13 +28,22 @@ const bySlug = (slug: string) => pages.find((p) => p.slug === slug);
 const links: Record<RvLinkKey, string | null> = {
   sickChild: hrefOf(pages.find((p) => p.tool === "sickChild")),
   doseCalculator: hrefOf(pages.find((p) => p.tool === "doseCalculator")),
-  medicineCabinet: hrefOf(bySlug("medicine-cabinet")),
   fluSeason: hrefOf(bySlug("flu-season")),
-  vaccinesByAge: hrefOf(bySlug("vaccines-by-age")),
   vaccines: hrefOf(bySlug("vaccines")),
 };
 
-const html = renderRespiratoryVaccines(content, { links, pendingLinks: "hide" });
+const counterHref = hrefOf(pages.find((p) => p.tool === "respiratoryCounter"));
+const afterIntro = counterHref ? renderCounterCard({ VIRUSES }, await latestCounter(), counterHref) : "";
+
+const rendered = renderRespiratoryVaccines(content, { links, pendingLinks: "hide", afterIntro });
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+// The byline goes right before the sources section.
+const html = bylineBefore(rendered, '<section class="rv-section rv-sources"', byline);
 ---
 
 <div class="mx-auto max-w-3xl px-5 pb-16">

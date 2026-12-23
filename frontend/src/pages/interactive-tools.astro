@@ -1,43 +1,42 @@
 ---
-// The Interactive Tools page, linked from the site menu. It gathers the site's interactive tools
-// in one place, as one card each, under "For families" and "For medical professionals". Each
-// tool lives on whichever Studio page has "Interactive tool" set to it, so the cards follow those
-// pages if they are moved or renamed in the Studio. A tool with no published page gets no card.
+// The Interactive Tools page, linked from the site menu. It gathers every tool and guide for
+// families in one place, one card each, sorted under the same headings as the families' main page
+// (data/siteSections.ts). The medical professionals' tools aren't listed here: they are on their
+// own main page, which the site menu's "For clinicians" button opens. Each tool lives on
+// whichever Studio page has "Interactive tool" set to it, so the cards follow those pages if they
+// are moved or renamed in the Studio. A tool with no published page gets no card.
 import ArrowDot from "../components/ArrowDot.astro";
 import Layout from "../layouts/Layout.astro";
-import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
-import { getPages, pagePath } from "../utils/sanity";
+import { FAMILY_GROUPS } from "../data/siteSections";
+import { TOOLS, type ToolId } from "../data/tools";
+import { getPages, isUnderDevelopment, pagePath } from "../utils/sanity";
+import { buttonLabel } from "../utils/sections";
 import { canonicalUrl } from "../utils/seo";
 
 const pages = await getPages();
 
-// The tools in the order they are shown, each with a one-line description for its card. The
-// descriptions live in data/tools.ts, which the site's search and AI descriptions also use.
-// A card shows its Studio page's title, or the fallback name if that page has no title.
-const cards = TOOLS_PAGE_ORDER.flatMap((tool) => {
-  const { fallbackTitle, description, audience, kind } = TOOLS[tool];
+// One tool's card: its button name (its Studio page's title, or a clearer name from
+// data/siteSections.ts) and its one-line description from data/tools.ts, which the site's search
+// and AI descriptions also use. A tool whose page isn't published, or is still under
+// development, gets no card.
+const cardFor = (tool: ToolId) => {
+  const { fallbackTitle, description, kind } = TOOLS[tool];
   const page = pages.find((p) => p.tool === tool);
-  return page
-    ? [{ title: page.title || fallbackTitle, href: pagePath(page, pages), description, audience, kind }]
+  return page && !isUnderDevelopment(page, pages)
+    ? [{ title: buttonLabel(page) || fallbackTitle, href: pagePath(page, pages), description, kind }]
     : [];
-});
-
-// The cards in two groups, each with its own heading, so parents and clinicians each see their
-// own tools together. A group with no cards is left out.
-const groups = [
-  { id: "families", heading: "For families", cards: cards.filter((c) => c.audience === "families") },
-  {
-    id: "medical-professionals",
-    heading: "For medical professionals",
-    cards: cards.filter((c) => c.audience === "medicalProfessionals"),
-  },
-].filter((group) => group.cards.length > 0);
+};
+const groups = FAMILY_GROUPS.map((group) => ({
+  heading: group.heading,
+  cards: group.tools.flatMap(cardFor),
+})).filter((group) => group.cards.length > 0);
+const cards = groups.flatMap((group) => group.cards);
 ---
 
 <Layout
   pages={pages}
   title="Interactive Tools — Au Better"
-  description="Au Better's interactive tools and guides: for families, what to do when your child is sick, the children's dose calculator and the careers in medicine roadmap; for medical professionals, tools for doctors' finances."
+  description="Every Au Better tool and guide for families in one place: what to do when your child is sick, the children's dose calculator, belly pain, strep throat, colds and ear infections, constipation, where to take your child, the medicine cabinet, vaccines, this season's viruses and Ebola, birth control, teen privacy laws, careers in medicine, Medicaid and CHIP, and what Match Day is."
   page={{
     name: "Interactive Tools",
     kind: "CollectionPage",
@@ -66,43 +65,45 @@ const groups = [
 
     {
       groups.length > 0 ? (
-        groups.map((group) => (
-          <section class="au-rise au-rise-2 mt-12" aria-labelledby={`tools-${group.id}`}>
-            <h2
-              id={`tools-${group.id}`}
-              class="font-display text-3xl font-bold leading-tight text-ink md:text-4xl"
+        <div class="au-rise au-rise-2 mt-12">
+          {groups.map((group, index) => (
+            <section
+              class="mt-8 first:mt-0"
+              aria-labelledby={group.heading ? `tools-${index}` : undefined}
             >
-              {group.heading}
-            </h2>
-            <ul class="mt-5 flex list-none flex-col gap-4 p-0">
-              {group.cards.map((card) => (
-                <li>
-                  {/* A white leaf card with a soft shadow, the site's one card (see .au-card in
-                      styles/global.css). It lifts a little when pointed at. */}
-                  <a
-                    href={card.href}
-                    class="au-card au-card-link px-6 py-5 sm:px-8 sm:py-6"
-                  >
-                    <span class="flex items-center justify-between gap-4">
-                      <span class="font-display text-2xl font-bold leading-tight sm:text-3xl">
-                        {card.title}
+              {group.heading && (
+                <h2
+                  id={`tools-${index}`}
+                  class="mb-4 font-display text-2xl font-bold leading-tight text-ink/85"
+                >
+                  {group.heading}
+                </h2>
+              )}
+              <ul class="flex list-none flex-col gap-4 p-0">
+                {group.cards.map((card) => (
+                  <li>
+                    {/* A white leaf card with a soft shadow, the site's one card (see .au-card
+                        in styles/global.css). It lifts a little when pointed at. */}
+                    <a href={card.href} class="au-card au-card-link px-6 py-5 sm:px-8 sm:py-6">
+                      <span class="flex items-center justify-between gap-4">
+                        <span class="font-display text-2xl font-bold leading-tight sm:text-3xl">
+                          {card.title}
+                        </span>
+                        <ArrowDot />
                       </span>
-                      <ArrowDot />
-                    </span>
-                    {/* A guide is mostly reading, not a tool that works things out (see "kind" in
-                        data/tools.ts), so its card says so. */}
-                    {card.kind === "guide" && (
-                      <span class="au-tag mt-2">Guide</span>
-                    )}
-                    <span class="mt-2 block text-lg leading-relaxed text-ink/80">
-                      {card.description}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+                      {/* A guide is mostly reading, not a tool that works things out (see
+                          "kind" in data/tools.ts), so its card says so. */}
+                      {card.kind === "guide" && <span class="au-tag mt-2">Guide</span>}
+                      <span class="mt-2 block text-lg leading-relaxed text-ink/80">
+                        {card.description}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       ) : (
         <p class="mt-10 text-xl leading-relaxed text-ink/80">
           There are no tools to show right now. Please check back soon.

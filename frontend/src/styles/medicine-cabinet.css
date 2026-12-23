@@ -36,6 +36,7 @@
   background: var(--card); color: var(--muted); box-shadow: var(--shadow);
   border-radius: var(--shape); padding: 16px 20px; font-size: 0.92rem;
 }
+.mc .disclaimer a, .mc .part a { color: var(--fg); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .mc section { display: flex; flex-direction: column; gap: 20px; }
 .mc .dated { font-size: 0.88rem; color: var(--muted); }
 

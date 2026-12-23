@@ -6,14 +6,13 @@
 
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import {
-  DEFERRAL_LIMIT,
   EXAMPLES,
-  FEDERAL,
-  HSA_FAMILY_LIMIT,
-  PAYROLL,
-  TAX_YEAR,
+  LATEST_TAX_YEAR,
+  TAX_YEARS,
   computePaycheck,
   type FilingStatus,
+  type TaxYear,
+  type TaxYearFigures,
   type PaycheckInputs,
   type PaycheckSlice,
   type StateChoice,
@@ -75,10 +74,18 @@ const pct = (n: number) => `${(n * 100).toFixed(1).replace(/\.0$/, "")}%`;
 
 export default function PaycheckBreakdown({
   trackerHref,
+  taxYear = LATEST_TAX_YEAR,
+  children,
 }: {
   trackerHref?: string;
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+  /** The tax year to use. The page picks it on the server for the day it's shown (taxYearFor). */
+  taxYear?: TaxYear;
 }) {
   const id = useId();
+  const t: TaxYearFigures = TAX_YEARS[taxYear];
+  const TAX_YEAR = t.year;
   const [example, setExample] = useState<"resident" | "attending" | "custom">(
     "resident",
   );
@@ -131,8 +138,8 @@ export default function PaycheckBreakdown({
   }, [fields]);
 
   const result = useMemo(
-    () => computePaycheck({ ...read.values, filing, state }),
-    [read.values, filing, state],
+    () => computePaycheck({ ...read.values, filing, state }, taxYear),
+    [read.values, filing, state, taxYear],
   );
 
   const div = perMonth ? 12 : 1;
@@ -330,7 +337,7 @@ export default function PaycheckBreakdown({
             {(result.capped.plan403b || result.capped.plan457b) && (
               <p>
                 Retirement contributions were capped at the {TAX_YEAR} limit of{" "}
-                {money(DEFERRAL_LIMIT.amount)} per plan (a 457(b) has its own
+                {money(t.deferralLimit.amount)} per plan (a 457(b) has its own
                 limit). People 50 and older can add catch-up contributions,
                 which this tool leaves out.
               </p>
@@ -338,7 +345,8 @@ export default function PaycheckBreakdown({
             {result.capped.hsa && (
               <p>
                 HSA contributions were capped at the {TAX_YEAR} family limit of{" "}
-                {money(HSA_FAMILY_LIMIT.amount)}.
+                {money(t.hsaFamilyLimit.amount)}. With self-only coverage the
+                limit is lower: {money(t.hsaSelfLimit.amount)} in {TAX_YEAR}.
               </p>
             )}
             {result.capped.overPay && (
@@ -445,16 +453,19 @@ export default function PaycheckBreakdown({
           <ul className="grid list-disc gap-2 pl-5 leading-snug">
             <li>
               Uses {TAX_YEAR} federal brackets and the standard deduction (
-              {money(FEDERAL.standardDeduction.single)} single,{" "}
-              {money(FEDERAL.standardDeduction.married)} married). No credits,
+              {money(t.federal.standardDeduction.single)} single,{" "}
+              {money(t.federal.standardDeduction.married)} married). No credits,
               itemized deductions or other income are counted.
             </li>
             <li>
-              Social Security is {pct(PAYROLL.socialSecurityRate)} of wages up
-              to {money(PAYROLL.socialSecurityWageBase)}. Medicare is{" "}
-              {pct(PAYROLL.medicareRate)} of all wages, plus{" "}
-              {pct(PAYROLL.additionalMedicareRate)} over{" "}
-              {money(PAYROLL.additionalMedicareThreshold)}.
+              Social Security is {pct(t.payroll.socialSecurityRate)} of wages up
+              to {money(t.payroll.socialSecurityWageBase)}. Medicare is{" "}
+              {pct(t.payroll.medicareRate)} of all wages, plus{" "}
+              {pct(t.payroll.additionalMedicareRate)} withheld on wages over{" "}
+              {money(t.payroll.additionalMedicareThreshold)}. For a married
+              couple filing jointly, that extra tax actually starts at
+              $250,000 of combined wages, and the difference is settled on the
+              tax return.
             </li>
             <li>
               Pretax 403(b), 401(k) and 457(b) money lowers income tax but not
@@ -462,8 +473,10 @@ export default function PaycheckBreakdown({
               out through payroll lower both.
             </li>
             <li>
-              New Mexico tax starts from the same taxable income as the federal
-              return, using New Mexico’s {TAX_YEAR} brackets.
+              New Mexico tax is figured on federal adjusted gross income minus
+              the federal standard deduction, using New Mexico’s {TAX_YEAR}{" "}
+              brackets. New Mexico’s own exemptions and deductions, which can
+              lower it, are left out.
             </li>
             <li>
               This is a yearly estimate split into months. Your paycheck
@@ -482,20 +495,9 @@ export default function PaycheckBreakdown({
           </ul>
         </More>
 
+        {children}
         <SourceList
-          ids={[
-            ...(selected?.cite ?? []),
-            "irsTax2026",
-            "irsTc751",
-            "ssaWageBase2026",
-            "irsTc424",
-            "irsP15b",
-            "irsP969",
-            "nmHB252",
-            "nmConformity",
-            "irsNotice202567",
-            "irsHsa2026",
-          ]}
+          ids={[...(selected?.cite ?? []), ...t.sources]}
         />
       </div>
     </div>

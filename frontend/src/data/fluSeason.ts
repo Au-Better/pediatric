@@ -14,8 +14,7 @@ export type FluLinkKey =
   | "sickChild"
   | "doseCalculator"
   | "medicineCabinet"
-  | "respiratoryVaccines"
-  | "vaccines";
+  | "respiratoryVaccines";
 
 export interface FluLine {
   /** Plain text. `**bold**` marks the words a parent should see first. */
@@ -106,6 +105,10 @@ export const HIGH_RISK: { intro: FluLine; groups: FluLine[]; note: FluLine } = {
       text: "Children with a **weak immune system** from an illness like cancer or HIV, or from medicines like chemotherapy or long-term steroids.",
       src: ["cdcHighRisk"],
     },
+    {
+      text: "Children with **obesity**. The AAP counts a body mass index (BMI) at or above the 95th percentile for age and sex. Ask the doctor whether your child's weight counts.",
+      src: ["aapHcChronicFlu", "cdcHighRisk"],
+    },
     { text: "Children and teens who take **aspirin every day** for a medical condition.", src: ["cdcHighRisk"] },
     { text: "Teens who are **pregnant**, and for 2 weeks after.", src: ["cdcHighRisk"] },
     {
@@ -131,6 +134,10 @@ export const VACCINE = {
       src: ["aapFlu2627", "cdcVax2627"],
     },
     {
+      text: "If your child has had a severe allergic reaction to a flu vaccine or one of its ingredients, or Guillain-Barré syndrome within 6 weeks of one, talk to the doctor before any flu vaccine. An egg allergy is fine.",
+      src: ["aapFlu2627", "cdcVax2627"],
+    },
+    {
       text: "Flu isn't the only shot for this time of year. RSV protection for babies, the COVID-19 vaccine and the pneumococcal vaccine are together on one page.",
       link: { to: "respiratoryVaccines", text: "RSV, flu, COVID-19 and pneumonia shots" },
     },
@@ -142,7 +149,7 @@ export const VACCINE = {
   babies: [
     {
       text: "Babies under 6 months are too young for the vaccine, so they rely on the people around them being vaccinated. A flu shot during pregnancy protects the baby after birth too, and it's safe while breastfeeding.",
-      src: ["aapHcFlu2627", "cdcHighRisk"],
+      src: ["aapHcFlu2627", "cdcVax2627"],
     },
   ] satisfies FluLine[],
   /** The two-dose rule, shown as a small decision. */
@@ -157,8 +164,8 @@ export const VACCINE = {
     } satisfies FluLine,
     notes: [
       {
-        text: "The 2 earlier vaccines can be from different seasons. If you're not sure how many your child has had, ask their doctor.",
-        src: ["cdcVax2627"],
+        text: "The 2 earlier vaccines can be from different seasons. If you're not sure how many your child has had, ask their doctor. If no one can find a record, your child needs 2 doses this season.",
+        src: ["cdcVax2627", "aapFlu2627"],
       },
       {
         text: "If your child turns 9 between the two doses, they still need the second one.",
@@ -186,6 +193,8 @@ export const VACCINE = {
     intro: "Choose the shot instead if your child:",
     lines: [
       { text: "Is under 2.", src: ["cdcVax2627"] },
+      { text: "Is pregnant.", src: ["aapFlu2627", "cdcVax2627"] },
+      { text: "Is allergic to gelatin.", src: ["aapFlu2627"] },
       {
         text: "Is 2 to 4 and has asthma, or has wheezed in the past 12 months.",
         src: ["cdcVax2627"],
@@ -206,12 +215,12 @@ export const VACCINE = {
       },
     ] satisfies FluLine[],
     after: {
-      text: "Children 5 and older with asthma may be able to have the spray. Ask their doctor.",
-      src: ["cdcVax2627"],
+      text: "Children 5 and older with asthma, or children with another long-term condition such as heart, lung, kidney, liver, blood, nerve or metabolic disease, may be able to have the spray. Ask their doctor first.",
+      src: ["aapFlu2627", "cdcVax2627"],
     } satisfies FluLine,
   },
   home: {
-    text: "Since 2024, the FDA has allowed parents to give FluMist at home to children 2 to 17, with a prescription filled through an online pharmacy. Ask your child's doctor whether that's an option for your family.",
+    text: "Since 2024, the FDA has allowed parents to give FluMist at home to children 2 to 17, with a prescription filled through an online pharmacy, where that service is available. It doesn't reach every state yet, so ask your child's doctor whether it's an option for your family.",
     src: ["fdaFluMist"],
   } satisfies FluLine,
 };
@@ -253,8 +262,12 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
     q: "Can the shot cause a fever seizure?",
     a: [
       {
-        text: "Rarely. Children 6 months to 4 years have a small extra risk on the day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine.",
-        src: ["contempPeds2026", "aapFlu2627"],
+        text: "Rarely. Children 6 months to 4 years have a small extra risk in the first day after a standard-dose shot: about 1 extra fever seizure for every 22,600 doses of this season's type of vaccine. The AAP weighed this and still recommends the vaccine. The chance is a little higher when the flu shot and the pneumococcal shot are given on the same day; your doctor can talk with you about the timing.",
+        src: ["flucelvaxLabel", "aapFlu2627", "pcvVis"],
+      },
+      {
+        text: "A past seizure, including a fever seizure, isn't a reason to skip the flu vaccine.",
+        src: ["aapFlu2627"],
       },
     ],
   },
@@ -266,7 +279,7 @@ export const WORRIES: { q: string; a: FluLine[] }[] = [
         src: ["cdcMyths"],
       },
       {
-        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated, and the vaccine cut a child's risk of dying from flu by about 80%.",
+        text: "In a CDC study of children who died of flu from 2016 to 2025, more than 4 in 5 weren't fully vaccinated, and the vaccine lowered a child's risk of dying from flu by an estimated 80%. That estimate comes from comparing the children who died with vaccination rates across the country, not from a trial.",
         src: ["leonard2026"],
       },
     ],
@@ -322,11 +335,11 @@ export const HOME_CARE: FluLine[] = [
 /** Flu medicine (antivirals). */
 export const ANTIVIRALS: FluLine[] = [
   {
-    text: "Prescription flu medicine (an antiviral) can help a child get better about a day sooner and lowers the chance of some serious problems from flu.",
-    src: ["cdcAntivirals"],
+    text: "Prescription flu medicine (an antiviral) can help a child get better about a day sooner and lowers the chance of some serious problems from flu, such as ear infections. Most of the evidence that it prevents hospital stays and deaths comes from studies that watched patients rather than from trials.",
+    src: ["cdcAntivirals", "malosh2018"],
   },
   {
-    text: "**Call the doctor in the first day or two** if your child is under 5, has a condition on the high-risk list, or seems very sick. The AAP recommends offering these children flu medicine as soon as possible.",
+    text: "**Call the doctor as soon as flu symptoms start** if your child is under 5, has a condition on the high-risk list, or seems very sick, and still call if it has been more than 2 days. The AAP recommends flu medicine for these children, started as soon as possible.",
     src: ["aapFlu2627", "cdcAntivirals"],
   },
   {
@@ -334,7 +347,7 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["aapFlu2627", "cdcAntiviralsHcp"],
   },
   {
-    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. The doctor doesn't need to wait for a flu test result.",
+    text: "It works best started early, but it's still worth starting later for a child at high risk or in the hospital. For a child in the hospital, the hospital team decides. The doctor doesn't need to wait for a flu test result.",
     src: ["cdcAntivirals", "cdcAntiviralsHcp", "aapFlu2627"],
   },
   {
@@ -342,12 +355,12 @@ export const ANTIVIRALS: FluLine[] = [
     src: ["cdcAntivirals"],
   },
   {
-    text: "**Baloxavir (Xofluza)** is a single dose for children 5 and older who aren't in the hospital. A generic version is new this season.",
-    src: ["cdcAntivirals", "aapHcFlu2627"],
+    text: "**Baloxavir (Xofluza)** is a single dose for children 5 and older who aren't in the hospital. The FDA approved a generic version for this season, but pharmacies may not have it yet.",
+    src: ["cdcAntivirals", "aapFlu2627", "aapHcFlu2627"],
   },
   {
-    text: "If someone at home is at high risk, the doctor may treat your other children who are sick too, or give a preventive dose to a high-risk child who was exposed.",
-    src: ["aapFlu2627", "contempPeds2026"],
+    text: "If someone at home is at high risk or is a baby under 6 months, the doctor may treat your other children who get sick too. If a high-risk child was around someone with flu and isn't well protected by a flu vaccine this season, the doctor may give medicine to prevent it. It has to start within 2 days, and it isn't usually given to babies under 3 months.",
+    src: ["aapFlu2627"],
   },
 ];
 
@@ -383,8 +396,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "Not alert, or not interacting with you while awake.", src: ["cdcSymptoms"] },
       {
-        text: "A seizure. After a first seizure, get your child seen promptly, by calling 911 or seeing a doctor.",
-        src: ["cdcSymptoms", "cdcSeizure"],
+        text: "A seizure. For a first seizure, call 911 or go to the emergency room.",
+        src: ["cdcSymptoms", "cdcSeizure", "aapWhereToGo"],
       },
       { text: "Fever above 104°F (40°C) that doesn't come down with fever medicine.", src: ["cdcSymptoms"] },
       {
@@ -393,8 +406,8 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
       },
       { text: "A long-term condition getting worse, like an asthma flare.", src: ["cdcSymptoms"] },
       {
-        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone.",
-        src: ["cdcSymptoms", "aapWhenToCall"],
+        text: "A baby under 3 months with a temperature of 100.4°F (38°C) or higher. Call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.",
+        src: ["cdcSymptoms", "aapWhenToCall", "aapWhereToGo"],
       },
     ],
   },
@@ -415,42 +428,29 @@ export const GET_HELP: { level: "now" | "today"; title: string; lines: FluLine[]
   },
 ];
 
-/** "Keep reading": other pages for parents. A link shows only once its page is live. */
-export const KEEP_READING: { to: FluLinkKey; text: string; about: string }[] = [
-  {
-    to: "sickChild",
-    text: "My kid is sick. What do I do?",
-    about: "Pick your child's age and symptoms to see what to do and when to call.",
-  },
-  {
-    to: "respiratoryVaccines",
-    text: "RSV, flu, COVID-19 and pneumonia shots",
-    about: "The four shots that help protect children from winter breathing illnesses, and who should get each.",
-  },
-  {
-    to: "doseCalculator",
-    text: "Children's dose calculator",
-    about: "The right amount of liquid acetaminophen or ibuprofen for your child's weight.",
-  },
-  {
-    to: "medicineCabinet",
-    text: "What's in my medicine cabinet?",
-    about: "What to keep at home for fever and stomach bugs, and what to leave on the shelf.",
-  },
-  {
-    to: "vaccines",
-    text: "Vaccines by age",
-    about: "Which shots protect against which illnesses, visit by visit.",
-  },
-];
-
 /** Sources used only on this page. */
 const FLU_SOURCES: Source[] = [
+  {
+    id: "malosh2018",
+    cite: "Malosh RE, et al. Clinical Infectious Diseases. 2018;66(10):1492-1500.",
+    title: "Efficacy and safety of oseltamivir in children: systematic review and individual patient data meta-analysis of randomized controlled trials",
+    date: "May 2, 2018",
+    pmid: "29186364",
+    doi: "10.1093/cid/cix1040",
+    url: "https://doi.org/10.1093/cid/cix1040",
+  },
+  {
+    id: "pcvVis",
+    cite: "Centers for Disease Control and Prevention. Vaccine Information Statement.",
+    title: "Pneumococcal conjugate vaccine (PCV): what you need to know",
+    date: "May 29, 2025",
+    url: "https://www.cdc.gov/vaccines/hcp/current-vis/pneumococcal-conjugate.html",
+  },
   {
     id: "aapFlu2627",
     cite: "Committee on Infectious Diseases. American Academy of Pediatrics policy statement. Pediatrics. 2026;158(5):e2026078778.",
     title: "Recommendations for prevention and control of influenza in children, 2026–2027: policy statement",
-    date: "November 2026 (online August 2026)",
+    date: "November 2026 (online August 10, 2026)",
     pmid: "42572140",
     doi: "10.1542/peds.2026-078778",
     url: "https://doi.org/10.1542/peds.2026-078778",
@@ -463,11 +463,18 @@ const FLU_SOURCES: Source[] = [
     url: "https://www.healthychildren.org/English/news/Pages/aap-(influenza)-flu-prevention-recommendations-for-2026-27.aspx",
   },
   {
-    id: "contempPeds2026",
-    cite: "Contemporary Pediatrics (summary of the AAP policy statement).",
-    title: "AAP updates 2026-2027 pediatric influenza vaccine and antiviral recommendations",
-    date: "August 20, 2026, updated September 8, 2026",
-    url: "https://www.contemporarypediatrics.com/view/aap-updates-2026-2027-pediatric-influenza-vaccine-antiviral-recommendations",
+    id: "aapHcChronicFlu",
+    cite: "American Academy of Pediatrics. HealthyChildren.org.",
+    title: "Flu: how to protect children & teens with chronic health conditions",
+    date: "Last updated January 23, 2026",
+    url: "https://www.healthychildren.org/English/health-issues/conditions/chronic/Pages/flu-a-guide-for-parents-of-children-or-adolescents-with-chronic-health-conditions.aspx",
+  },
+  {
+    id: "flucelvaxLabel",
+    cite: "Seqirus Inc. Prescribing information.",
+    title: "Flucelvax (influenza vaccine) injectable suspension, 2026–2027 formula",
+    date: "Revised July 2026",
+    url: "https://labeling.seqirus.com/PI/US/FLUCELVAX/EN/FLUCELVAX-Prescribing-Information.pdf",
   },
   {
     id: "leonard2026",
@@ -538,7 +545,7 @@ const FLU_SOURCES: Source[] = [
     id: "cdcAntiviralsHcp",
     cite: "Centers for Disease Control and Prevention.",
     title: "Influenza antiviral medications: summary for clinicians",
-    date: "Last updated March 10, 2026",
+    date: "Last updated December 18, 2026",
     url: "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
   },
   {
@@ -586,6 +593,7 @@ const SHARED_SOURCE_IDS = [
   "aapCoughCold",
   "aapDehydration",
   "oduwole2018",
+  "aapWhereToGo",
   "cdcSeizure",
   "chopDistress",
 ];

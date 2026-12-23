@@ -21,6 +21,14 @@ export const financeSources = {
     url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
     accessed: READ,
   },
+  // Federal income tax, 2027
+  irsTax2027: {
+    publisher: "IRS",
+    title:
+      "IRS releases tax inflation adjustments for tax year 2027 (IR-2026-133, Nov. 5, 2026, Rev. Proc. 2026-35)",
+    url: "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    accessed: "2026-12-15",
+  },
   // Payroll taxes
   irsTc751: {
     publisher: "IRS",
@@ -28,12 +36,25 @@ export const financeSources = {
     url: "https://www.irs.gov/taxtopics/tc751",
     accessed: READ,
   },
+  irsTc560: {
+    publisher: "IRS",
+    title: "Topic no. 560, Additional Medicare tax",
+    url: "https://www.irs.gov/taxtopics/tc560",
+    accessed: "2026-12-22",
+  },
   ssaWageBase2026: {
     publisher: "Social Security Administration (Federal Register)",
     title:
       "Cost-of-Living Increase and Other Determinations for 2026 (Nov. 3, 2025)",
     url: "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf",
     accessed: READ,
+  },
+  ssaWageBase2027: {
+    publisher: "Social Security Administration (Federal Register)",
+    title:
+      "Cost-of-Living Increase and Other Determinations for 2027 (Oct. 26, 2026)",
+    url: "https://public-inspection.federalregister.gov/2026-21796.pdf",
+    accessed: "2026-12-15",
   },
   irsTc424: {
     publisher: "IRS",
@@ -51,8 +72,8 @@ export const financeSources = {
   nmHB252: {
     publisher: "New Mexico Legislature",
     title:
-      "House Bill 252 (2024), personal income tax rates for taxable years from Jan. 1, 2025",
-    url: "https://www.nmlegis.gov/Sessions/24%20Regular/bills/house/HB0252.pdf",
+      "House Bill 252 (2024) as passed, personal income tax rates for taxable years from Jan. 1, 2025",
+    url: "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf",
     accessed: READ,
   },
   nmConformity: {
@@ -128,6 +149,20 @@ export const financeSources = {
     url: "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
     accessed: "2026-12-12",
   },
+  irsNotice202605: {
+    publisher: "IRS",
+    title:
+      "Notice 2026-05, Expanded availability of health savings accounts under the One, Big, Beautiful Bill Act (issued Dec. 9, 2025)",
+    url: "https://www.irs.gov/pub/irs-drop/n-26-05.pdf",
+    accessed: "2026-12-22",
+  },
+  caFtb1001: {
+    publisher: "California Franchise Tax Board",
+    title:
+      "Publication 1001 (2025), Supplemental Guidelines to California Adjustments: health savings accounts",
+    url: "https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf",
+    accessed: "2026-12-22",
+  },
   irsP969: {
     publisher: "IRS",
     title:
@@ -142,6 +177,12 @@ export const financeSources = {
     url: "https://www.irs.gov/retirement-plans/how-much-salary-can-you-defer-if-youre-eligible-for-more-than-one-retirement-plan",
     accessed: READ,
   },
+  irs457Excess: {
+    publisher: "IRS",
+    title: "Issue snapshot: 457(b) plans, correction of excess deferrals",
+    url: "https://www.irs.gov/retirement-plans/457b-plans-correction-of-excess-deferrals",
+    accessed: "2026-12-22",
+  },
   irsNonGov457: {
     publisher: "IRS",
     title: "Non-governmental 457(b) deferred compensation plans",
@@ -151,7 +192,7 @@ export const financeSources = {
   irsP5036: {
     publisher: "IRS",
     title:
-      "Publication 5036, Retirement Plan Distributions: Exceptions to 10% Additional Tax",
+      "Publication 5036 (Rev. 10-2012), Retirement Plan Distributions: Exceptions to 10% Additional Tax",
     url: "https://www.irs.gov/pub/irs-pdf/p5036.pdf",
     accessed: READ,
   },
@@ -216,12 +257,27 @@ export const financeSources = {
     url: "https://www.federalreserve.gov/supervisionreg/savings-deposits-frequently-asked-questions.htm",
     accessed: READ,
   },
+  // Student loans
+  edRiseFactSheet: {
+    publisher: "US Department of Education",
+    title:
+      "Fact Sheet: Trump Administration Implements Student Loan Provisions of the Working Families Tax Cuts Act (Apr. 30, 2026)",
+    url: "https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf",
+    accessed: "2026-12-22",
+  },
   // Credit cards (each issuer's own page)
   chaseSapphirePreferred: {
     publisher: "Chase",
     title: "Chase Sapphire Preferred Credit Card",
     url: "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
     accessed: READ,
+  },
+  chaseHyattTransfer: {
+    publisher: "Chase (press release)",
+    title:
+      "Meet the New Chase Sapphire Preferred: Earn More Than Ever, Same $95 Annual Fee (June 15, 2026)",
+    url: "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+    accessed: "2026-12-22",
   },
   chaseSapphireReserve: {
     publisher: "Chase",
@@ -249,7 +305,7 @@ export const financeSources = {
   },
   capitalOneVentureX: {
     publisher: "Capital One",
-    title: "All About the Capital One Venture X Card",
+    title: "All About the Capital One Venture X Card (Sept. 8, 2026)",
     url: "https://www.capitalone.com/learn-grow/more-than-money/all-about-venture-x/",
     accessed: READ,
   },

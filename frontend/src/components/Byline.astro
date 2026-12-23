@@ -1,0 +1,17 @@
+---
+// The byline at the foot of every health page and tool, just before its sources: who wrote the
+// page and the day it was last reviewed, such as "Written by Jake Soens, MD · Pediatric Resident ·
+// Reviewed December 15, 2026". The HTML comes from utils/byline.ts, which says where each kind of
+// page puts it. This wrapper is for the React tools (passed in as their children) and for pages
+// with no guide. Styles: .au-byline in styles/global.css.
+import { bylineHtml } from "../utils/byline";
+
+interface Props {
+  /** YYYY-MM-DD: the day the page was last reviewed (bylineDay). */
+  day: string;
+}
+
+const { day } = Astro.props;
+---
+
+<Fragment set:html={bylineHtml(day)} />

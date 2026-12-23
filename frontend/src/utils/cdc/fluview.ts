@@ -2,8 +2,10 @@
 // for the "This season so far" box on the flu season page.
 //
 // CDC publishes one page a week, usually on Friday, at
-// https://www.cdc.gov/fluview/surveillance/<year>-week-<NN>.html, and
-// https://www.cdc.gov/fluview/surveillance/index.html leads to the newest one. The page has no
+// https://www.cdc.gov/fluview/surveillance/<year>-week-<NN>.html. In a browser,
+// https://www.cdc.gov/fluview/surveillance/index.html leads to the newest one, but only by a
+// script: fetched from a server it is an empty page. So the week pages themselves are tried too,
+// newest first, worked out from today's date (see candidateUrls). The page has no
 // data feed for these facts, so they are read from the page's own sentences. Each fact is read
 // on its own and left out when its sentence isn't found, so a reworded sentence drops one line
 // of the box instead of showing something wrong. Only the week and the summary are required.
@@ -155,7 +157,8 @@ export function parseFluViewReport(html: string, url: string): FluViewReport | n
   const report: FluViewReport = { week, mmwrYear, weekEnding, season, url: ownUrl, summary };
 
   const reviewed = /(?:last reviewed on|Last Reviewed:?)\s*([A-Za-z]{3,9}\.? \d{1,2}, \d{4})/i.exec(text)
-    ?? /<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/i.exec(html);
+    ?? /<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/i.exec(html)
+    ?? /\bUpdated:?\s*([A-Za-z]{3,9}\.? \d{1,2}, \d{4})/.exec(text);
   if (reviewed) report.reviewed = /^\d{4}-/.test(reviewed[1]) ? reviewed[1] : parseDay(reviewed[1]);
 
   const all = sentences(text);
@@ -189,6 +192,13 @@ export function parseFluViewReport(html: string, url: string): FluViewReport | n
         ...(parts[1] && parts[1].count > 0 ? { second: parts[1].name } : {}),
       };
     }
+  }
+  // Week 49 of 2026-27, when every one was the same: "All 744 influenza A viruses subtyped were
+  // A(H1N1)pdm09."
+  if (!report.subtyped) {
+    const one = /All ([\d,]+) influenza A viruses subtyped(?: during Week \d{1,2})? were (?:influenza )?A\s?\(([^)]+)\)/i.exec(text);
+    const total = one ? toNumber(one[1]) : undefined;
+    if (one && total) report.subtyped = { total, top: subtypeName(one[2]), topCount: total };
   }
 
   // "The majority of viruses characterized at CDC remain antigenically similar to the influenza
@@ -228,46 +238,91 @@ export function parseFluViewReport(html: string, url: string): FluViewReport | n
   return report;
 }
 
-/** Week pages to try after a known week, newest first: the next three weeks, in both spellings. */
-export function candidateUrls(after?: { weekEnding: string }): string[] {
-  const urls = [`${BASE}index.html`];
-  if (!after) return urls;
-  const t0 = Date.parse(`${after.weekEnding}T00:00:00Z`);
-  for (let k = 3; k >= 1; k--) {
-    const day = isoDay(new Date(t0 + k * 7 * 86_400_000));
-    const { year, week } = mmwrWeek(day);
-    urls.push(`${BASE}${year}-week-${pad(week)}.html`);
-    if (week < 10) urls.push(`${BASE}${year}-week-${week}.html`);
-  }
+/** The Saturdays that end the `count` most recent weeks before `today` (YYYY-MM-DD), newest first. */
+export function recentWeekEndings(today: string, count: number): string[] {
+  const t = Date.parse(`${today}T00:00:00Z`) - 86_400_000; // a week ending today isn't reported yet
+  const lastSaturday = t - ((new Date(t).getUTCDay() + 1) % 7) * 86_400_000;
+  return Array.from({ length: count }, (_, k) => isoDay(new Date(lastSaturday - k * 7 * 86_400_000)));
+}
+
+/** A week's page, in both spellings for weeks 1 to 9 ("week-03" and "week-3"). */
+function weekUrls(weekEnding: string): string[] {
+  const { year, week } = mmwrWeek(weekEnding);
+  const urls = [`${BASE}${year}-week-${pad(week)}.html`];
+  if (week < 10) urls.push(`${BASE}${year}-week-${week}.html`);
   return urls;
+}
+
+/**
+ * Pages to try, in order: the "current week" page, then each week page newer than `after` (the
+ * newest week already saved), newest first. The weeks are the four before `today`, plus the
+ * three after `after`, so a saved week and a missed week or two are both covered.
+ */
+export function candidateUrls(after?: { weekEnding: string }, today = isoDay(new Date())): string[] {
+  const weeks = new Set(recentWeekEndings(today, 4));
+  if (after) {
+    const t0 = Date.parse(`${after.weekEnding}T00:00:00Z`);
+    for (let k = 1; k <= 3; k++) weeks.add(isoDay(new Date(t0 + k * 7 * 86_400_000)));
+  }
+  const newer = [...weeks]
+    .filter((w) => w < today && (!after || w > after.weekEnding))
+    .sort()
+    .reverse();
+  return [`${BASE}index.html`, ...newer.flatMap(weekUrls)];
+}
+
+/** A week page named in a page's HTML, such as the target of the "current week" page's redirect. */
+export function linkedWeekUrl(html: string): string | undefined {
+  const m = /(?:https:\/\/www\.cdc\.gov)?\/fluview\/surveillance\/(\d{4})-week-(\d{1,2})\.html/.exec(html);
+  return m ? `${BASE}${m[1]}-week-${m[2]}.html` : undefined;
 }
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
 
 /**
- * Fetches the newest weekly report CDC has posted. `after` is the newest week already saved:
- * week pages after it are tried when the "current week" page can't be read. Returns the newest
- * report found, or null.
+ * Fetches the newest weekly report CDC has posted. `after` is the newest week already saved.
+ * Returns the newest report found, or null. When `tried` is given, each address tried is added to
+ * it with what came back, so a failed pull can say why.
  */
 export async function fetchLatestFluViewReport(
   fetcher: Fetcher,
   after?: { weekEnding: string },
+  today = isoDay(new Date()),
+  tried: string[] = [],
 ): Promise<FluViewReport | null> {
   let best: FluViewReport | null = null;
-  for (const url of candidateUrls(after)) {
+  const queue = candidateUrls(after, today);
+  const seen = new Set<string>();
+  while (queue.length) {
+    const url = queue.shift()!;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const name = url.slice(BASE.length);
     try {
       const res = await fetcher(url, {
         redirect: "follow",
         headers: { "user-agent": "AuBetter/1.0 (+https://aubetter.org)", accept: "text/html" },
       });
-      if (!res.ok) continue;
-      const report = parseFluViewReport(await res.text(), res.url || url);
-      if (report && (!best || report.weekEnding > best.weekEnding)) best = report;
-      // The "current week" page is the newest by definition; the week pages are tried newest
-      // first, so the first one found is the newest.
-      if (best && (url.endsWith("index.html") ? !after || best.weekEnding > after.weekEnding : true)) break;
-    } catch {
-      // Try the next address.
+      if (!res.ok) {
+        tried.push(`${name} HTTP ${res.status}`);
+        continue;
+      }
+      const html = await res.text();
+      const report = parseFluViewReport(html, res.url || url);
+      if (!report) {
+        // The "current week" page may name the week it sends browsers to: try that next.
+        const linked = linkedWeekUrl(html);
+        if (linked && !seen.has(linked)) queue.unshift(linked);
+        tried.push(`${name} not a weekly report${linked ? ` (links ${linked.slice(BASE.length)})` : ""}`);
+        continue;
+      }
+      tried.push(`${name} week ${report.week}`);
+      if (!best || report.weekEnding > best.weekEnding) best = report;
+      // Week pages are tried newest first, so the first one read is the newest. The "current week"
+      // page counts only when it is newer than the week already saved.
+      if (!url.endsWith("index.html") || !after || best.weekEnding > after.weekEnding) break;
+    } catch (err) {
+      tried.push(`${name} ${err instanceof Error ? err.message : String(err)}`.slice(0, 120));
     }
   }
   return best;

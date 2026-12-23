@@ -111,8 +111,8 @@ html.tone-inverted ::selection {
   display: inline-block;
   aspect-ratio: 480 / 561;
   background-color: var(--color-cream);
-  -webkit-mask: url("/logo.png") center / contain no-repeat;
-  mask: url("/logo.png") center / contain no-repeat;
+  -webkit-mask: url("../assets/logo-header.webp") center / contain no-repeat;
+  mask: url("../assets/logo-header.webp") center / contain no-repeat;
 }
 
 /* The looping logo on an inverted page's "Under development" screen is drawn in cream. */
@@ -431,6 +431,63 @@ html.tone-inverted .ab-loader .ab-ink {
     text-transform: uppercase;
   }
 
+  /* The byline at the foot of every health page and tool, just before its sources
+     (utils/byline.ts): a hairline, then a honey leaf with the author's initials and "Written by
+     Jake Soens, MD" over the role and the day the page was last reviewed. Quiet oxblood text,
+     never black; the name is a rosewood link to the About page. Both layouts load this file, so
+     it looks the same in the tools. The guides' own stylesheets load without a layer and would
+     win over this one, so it sets its own font, size and spacing rather than inheriting them. */
+  .au-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(58 15 20 / 0.12);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: left;
+    color: rgb(58 15 20 / 0.75);
+  }
+  .au-byline-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--au-shape-sm);
+    background: var(--color-honey-light);
+    color: var(--color-rosewood);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .au-byline-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .au-byline-name {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .au-byline-name a {
+    color: var(--color-rosewood);
+    text-decoration: underline;
+    text-decoration-color: rgb(116 34 42 / 0.35);
+    text-underline-offset: 0.18em;
+  }
+  .au-byline-name a:hover {
+    text-decoration-color: currentColor;
+  }
+  .au-byline-name a:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 2px;
+    border-radius: 0.2rem;
+  }
+
   /* The short honey line under a page's title block, drawn in from the left as the page opens,
      as on the tools. */
   .au-rule {
@@ -444,7 +501,9 @@ html.tone-inverted .ab-loader .ab-ink {
     animation: au-draw 0.7s 0.25s var(--au-ease) backwards;
   }
 
-  /* The page rises into place when it opens: the title first, then what follows. */
+  /* The page rises into place when it opens: the title first, then what follows. It only moves,
+     it doesn't fade in: text that starts invisible isn't counted as shown until a later repaint,
+     which made Google's speed test (and phones) wait longer for each page's main text. */
   .au-rise {
     animation: au-rise 0.6s var(--au-ease) backwards;
   }
@@ -468,7 +527,6 @@ html.tone-inverted .ab-loader .ab-ink {
 }
 @keyframes au-rise {
   from {
-    opacity: 0;
     transform: translateY(1rem);
   }
 }
@@ -488,5 +546,211 @@ html.tone-inverted .ab-loader .ab-ink {
   :where(.au-tile, .au-card-link, button, summary, [role="button"]):active {
     translate: none;
     scale: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * "Share this page" (components/SharePage.astro), at the foot of every page above the footer, in
+ * both layouts: a blush leaf like the tiles, with a rosewood mark holding the share arrow. Where
+ * the browser has no share sheet, a white panel opens under it with the link, "Copy link" and
+ * "Email it". No pills and no grey edges.
+ *
+ * Contrast: oxblood on the blush leaf is 13 to 1; the smaller line under the label, at 72%, is
+ * 6 to 1; white on the rosewood mark and the Copy button is 8.3 to 1 at its lightest. On the red
+ * Opinion pages the leaf darkens the red a little, so the cream text on it is 6.8 to 1.
+ * ------------------------------------------------------------------------------------------- */
+@layer components {
+  .au-share {
+    width: 100%;
+    max-width: 34rem;
+    margin: 2.5rem auto 0;
+    padding: 0 1.25rem;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+  }
+  .au-share-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.85rem 1.25rem 0.85rem 0.85rem;
+    border: 2px solid transparent; /* shows only in high-contrast modes */
+    border-radius: var(--au-shape-lg);
+    background-color: var(--color-blush);
+    color: var(--color-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color, border-radius, scale;
+    transition-duration: 0.15s, 0.15s, 0.35s, 0.15s;
+    transition-timing-function: var(--au-ease);
+  }
+  .au-share-btn:hover {
+    border-radius: var(--au-shape-lg-on);
+    background-color: var(--color-blush-strong);
+  }
+  .au-share-btn:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 3px;
+  }
+  .au-share-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.8rem 0.8rem 0.8rem 0.3rem;
+    color: #fff;
+    background: var(--au-sheen) 0% 0% / 160% 160%;
+    box-shadow: var(--au-sheen-shadow);
+    transition:
+      border-radius 0.35s var(--au-ease),
+      background-position 0.4s var(--au-ease);
+  }
+  .au-share-btn:hover .au-share-mark {
+    border-radius: 0.8rem 0.3rem 0.8rem 0.8rem;
+    background-position: 100% 100%;
+  }
+  .au-share-words {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .au-share-label {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .au-share-sub {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: rgb(58 15 20 / 0.72);
+  }
+
+  /* The panel for browsers without a share sheet. */
+  .au-share-panel {
+    margin-top: 0.75rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border-radius: var(--au-shape-lg);
+    background: #fff;
+    box-shadow: var(--au-card-shadow);
+    color: var(--color-ink);
+  }
+  .au-share-panel[hidden] {
+    display: none;
+  }
+  .au-share-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .au-share-field input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid transparent;
+    border-radius: var(--au-shape-sm);
+    background: var(--color-blush);
+    color: var(--color-ink);
+    font: 400 1rem / 1.3 var(--font-sans);
+  }
+  .au-share-field input:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 1px;
+  }
+  .au-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+  .au-share-act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.5rem 1.15rem;
+    border: 2px solid transparent;
+    border-radius: var(--au-shape-sm);
+    background: var(--color-blush);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.15s,
+      background-position 0.4s var(--au-ease),
+      border-radius 0.35s var(--au-ease),
+      scale 0.15s;
+  }
+  .au-share-act:hover {
+    border-radius: var(--au-shape-sm-on);
+    background-color: var(--color-blush-strong);
+  }
+  .au-share-act:focus-visible {
+    outline: 3px solid var(--color-rosewood);
+    outline-offset: 2px;
+  }
+  /* "Copy link", the main choice, glows rosewood. */
+  .au-share-act:first-child {
+    color: #fff;
+    background: var(--au-sheen) 0% 0% / 160% 160%;
+    box-shadow: var(--au-sheen-shadow);
+  }
+  .au-share-act:first-child:hover {
+    background-position: 100% 100%;
+  }
+  .au-share-status {
+    margin: 0.7rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .au-share-status:empty {
+    display: none;
+  }
+
+  /* The red Opinion pages: the leaf darkens the red a little, with cream words and a cream mark. */
+  .au-share-inverted .au-share-btn {
+    background-color: rgb(40 0 4 / 0.16);
+    color: var(--color-cream);
+  }
+  .au-share-inverted .au-share-btn:hover {
+    background-color: rgb(40 0 4 / 0.26);
+  }
+  .au-share-inverted .au-share-btn:focus-visible {
+    outline-color: var(--color-cream);
+  }
+  .au-share-inverted .au-share-sub {
+    color: var(--color-cream);
+  }
+  .au-share-inverted .au-share-mark {
+    color: var(--color-brand-red-dark);
+    background: var(--color-cream);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-share-btn,
+  .au-share-mark,
+  .au-share-act {
+    transition-duration: 0s;
+  }
+}
+
+@media print {
+  .au-share {
+    display: none;
   }
 }

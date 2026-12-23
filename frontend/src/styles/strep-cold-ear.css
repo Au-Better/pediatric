@@ -1,0 +1,140 @@
+/*
+ * "Strep throat, cold or ear infection?" for families (components/strepColdEar/StrepColdEar.astro):
+ * a scrolling story with a pinned drawing of a child's head and neck, built like the Ebola page
+ * (styles/ebola.css), with the parts each step names lit honey as on the belly pain page.
+ * Everything is scoped under .sce. Colours, shapes and shadows are the site's one palette
+ * (styles/global.css); each var() keeps the same value as its fallback. The figures are rosewood
+ * lines, never black. Deep red is kept for calling 911.
+ */
+.sce {
+  --fg: var(--color-ink, #3a0f14);
+  --soft: rgb(58 15 20 / 0.75);
+  --bg: var(--color-cream, #f5eee1);
+  --card: #fff;
+  --blush: var(--color-blush, rgb(116 34 42 / 0.07));
+  --fill: var(--color-rosewood, #74222a);
+  --hon: var(--color-honey, #e2b04a);
+  --hon-l: var(--color-honey-light, #f6e3b4);
+  --red: var(--color-brand-red-dark, #ba121b);
+  --red-t: var(--color-red-tint, #fbe6e4);
+  --wall: var(--color-cream-light, #fffaf2);
+  --roof: #ecc9bd;
+  --faint: rgb(58 15 20 / 0.18);
+  --shape: var(--au-shape-lg, 1.6rem 1.6rem 1.6rem 0.55rem);
+  --shadow: var(--au-card-shadow, 0 1px 2px rgb(58 15 20 / 0.05), 0 0.9rem 1.9rem -0.8rem rgb(58 15 20 / 0.18));
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.sce *, .sce *::before, .sce *::after { box-sizing: border-box; min-width: 0; }
+.sce h2, .sce h3 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; line-height: 1.08; margin: 0; }
+.sce a { color: var(--fill); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sce sup.c { font-size: 0.68em; line-height: 0; }
+.sce sup.c a { text-decoration: none; padding: 0 1px; }
+.sce-cue { margin: -1.5rem 0 0.5rem; font-weight: 700; font-size: 15px; color: var(--soft); }
+
+.sce-story { position: relative; }
+/* The drawing stays pinned and keeps to its own box. */
+.sce .fig { position: sticky; top: 0; z-index: 3; height: 46svh; background: var(--bg); display: flex; flex-direction: column; padding: 8px 0 0; }
+.sce .fig::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 22px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.sce .stage { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+.sce svg#sce-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sce .cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 4px; font-size: 15px; }
+.sce .cap b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 18px; }
+.sce .dots { display: flex; gap: 5px; flex: none; }
+.sce .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); transition: background 0.3s, transform 0.3s; }
+.sce .dots i.on { background: var(--fill); transform: scale(1.3); }
+
+.sce .steps { position: relative; z-index: 1; padding: 4svh 0 34svh; }
+.sce .step { margin: 0 0 52svh; }
+.sce .step:last-child { margin-bottom: 0; }
+.sce .card { background: var(--card); border-radius: var(--shape); padding: 22px 22px 20px; box-shadow: var(--shadow); max-width: 34rem; }
+.sce .card h2 { font-size: clamp(26px, 5vw, 32px); color: var(--fg); }
+.sce .tag { display: block; color: var(--soft); font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+.sce .card p { margin: 12px 0 0; }
+.sce .card ul { margin: 10px 0 0; padding-left: 1.15em; list-style: disc; }
+.sce .card li { margin: 6px 0; }
+.sce .card li::marker { color: var(--hon); }
+.sce .card h3 { font-size: 20px; margin: 18px 0 0; color: var(--fill); }
+.sce .flag { margin-top: 16px; background: var(--red-t); border-radius: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem); padding: 12px 14px; font-size: 16px; }
+.sce .flag strong { color: var(--red); }
+.sce .flag.tip { background: var(--blush); }
+.sce .flag.tip strong { color: var(--fill); }
+.sce .card.go { background: var(--red-t); }
+.sce .card.go h2 { color: var(--red); }
+.sce .card.go li::marker { color: var(--red); }
+/* Two panels, like the Ebola page's ("watch" and "good"). */
+.sce .pc { display: grid; gap: 12px; margin-top: 14px; }
+.sce .pc > div { border-radius: var(--au-shape, 1.25rem 1.25rem 1.25rem 0.45rem); padding: 12px 14px 8px; font-size: 16px; }
+.sce .pc .good { background: var(--hon-l); }
+.sce .pc .watch { background: var(--blush); }
+.sce .pc h3 { font-size: 18px; margin: 0; }
+.sce .pc ul { margin-top: 6px; }
+/* "Signs that can't wait": the most urgent groups are red, the rest rosewood. */
+.sce .card h3.urgent { color: var(--red); }
+.sce .card h3.urgent + ul li::marker { color: var(--red); }
+/* The summary list. */
+.sce .sum { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.sce .sum li { margin: 0; background: var(--wall); border-radius: var(--au-shape-sm, 0.8rem 0.8rem 0.8rem 0.3rem); padding: 10px 12px; }
+
+@media (min-width: 820px) {
+  .sce-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4vw; }
+  .sce .fig { grid-column: 2; grid-row: 1; align-self: start; height: 100svh; padding: 4svh 0 max(3svh, 5.5rem); } /* keeps the caption above the "My kid is sick" button */
+  .sce .fig::after { display: none; }
+  .sce .steps { grid-column: 1; grid-row: 1; padding: 30svh 0 40svh; }
+  .sce .step { margin-bottom: 70svh; }
+}
+
+/* The drawing. The head stays put and the parts a step names light up; each scene's extras fade in
+   when its step is on the reading line, and a scene marked data-alone hides the head. */
+#sce-art .ln { fill: none; stroke: var(--fill); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#sce-art .thin { stroke-width: 2.5; }
+#sce-art .hd { fill: var(--wall); stroke: var(--fill); stroke-width: 3; }
+#sce-art .wall { fill: var(--wall); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
+#sce-art .roof { fill: var(--roof); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
+#sce-art .hon { fill: var(--hon); stroke: #a8771b; stroke-width: 2; stroke-linejoin: round; }
+#sce-art .honl { fill: var(--hon-l); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
+#sce-art .honln { fill: none; stroke: #c9962f; stroke-width: 3; stroke-linecap: round; }
+#sce-art .red { fill: var(--red); }
+#sce-art .redt { fill: var(--red-t); stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
+#sce-art .redln { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
+#sce-art .ground { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; }
+#sce-art .dash { fill: none; stroke: var(--fill); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
+#sce-art text { font-family: "Nunito", sans-serif; font-weight: 800; fill: var(--fg); text-anchor: middle; }
+#sce-art text.on-red { fill: var(--red); }
+#sce-art .scene { opacity: 0; transform: translateY(10px); transition: opacity 0.6s, transform 0.6s; }
+#sce-art .scene.on { opacity: 1; transform: none; }
+#sce-art .thick { stroke-width: 7; }
+#sce-art .cav { fill: #f3e6e2; stroke: var(--fill); stroke-width: 2.2; stroke-linejoin: round; }
+#sce-art .tissue { fill: var(--roof); stroke: var(--fill); stroke-width: 2.2; stroke-linejoin: round; }
+#sce-art .tube { fill: none; stroke: var(--roof); stroke-width: 6; stroke-linecap: round; }
+#sce-art .tube-o { fill: none; stroke: var(--fill); stroke-width: 10.4; stroke-linecap: round; }
+#sce-art .lead { fill: none; stroke: var(--fill); stroke-width: 1.6; stroke-dasharray: 3 3; }
+#sce-art .spot { fill: #fff; stroke: #a8771b; stroke-width: 1.2; }
+#sce-art .bug { fill: none; stroke: #a8771b; stroke-width: 2.2; stroke-linecap: round; }
+#sce-art .part :is(.cav, .tissue, .ln), #sce-art :is(.cav, .tissue, .tube, .ln).part { transition: fill 0.5s, stroke 0.5s; }
+#sce-art .lit:is(.cav, .tissue), #sce-art .lit :is(.cav, .tissue) { fill: var(--hon); stroke: #a8771b; }
+#sce-art .tube.lit { stroke: var(--hon); }
+#sce-art .ln.lit { stroke: #c9962f; }
+#sce-art #sce-head { transition: opacity 0.6s; }
+#sce-art.alone #sce-head { opacity: 0; }
+#sce-art text.l { font-weight: 800; font-size: 12px; text-anchor: start; }
+#sce-art text.sm { font-weight: 700; }
+/* The last card, "So does my child need antibiotics?", ends with the bottom line. */
+.sce .card.bl { background: var(--hon-l); }
+.sce .bl p.lead { font-size: 19px; margin-top: 16px; }
+.sce .bl p.lead strong { color: var(--fill); }
+
+.sce-sources { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-line, rgb(58 15 20 / 0.12)); font-size: 0.85rem; }
+.sce-sources h2 { font-size: 1.3rem; margin-bottom: 10px; }
+.sce-sources ol { margin: 0; padding-left: 1.4rem; list-style: decimal; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.sce-sources li:target { background: var(--color-warn, #fbf0d4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sce *, #sce-art * { transition: none !important; animation: none !important; }
+}
+@media print {
+  .sce .fig { display: none; }
+  .sce .step { margin: 0 0 16px; }
+  .sce .steps { padding: 0; }
+}

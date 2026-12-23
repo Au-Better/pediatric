@@ -1,11 +1,14 @@
 ---
+import logoHeader from "../assets/logo-header.webp?url";
 import { VisualEditing } from "@sanity/astro/visual-editing";
 import SiteHead from "../components/SiteHead.astro";
+import SharePage from "../components/SharePage.astro";
 import SickKidButton from "../components/SickKidButton.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 import type { HeadProps } from "../utils/pageHead";
 import type { PageSummary } from "../utils/sanity";
+import { sharePageProps } from "../utils/sharePage";
 import { sickKidButtonHref } from "../utils/sickKidButton";
 
 interface Props extends HeadProps {
@@ -21,14 +24,19 @@ interface Props extends HeadProps {
   pages?: PageSummary[];
   /** False leaves the "My kid is sick" button off this page. */
   sickKidButton?: boolean;
+  /** Extra stylesheets only this page needs, such as its guide's (styles/guideStylesheets.ts). */
+  stylesheets?: string[];
 }
 
 // The <head> (title, search and link-preview tags, structured data, fonts) is SiteHead, which the
 // interactive tools' layout (ToolLayout.astro) shares.
-const { inverted = false, pages, sickKidButton = true, ...head } = Astro.props;
+const { inverted = false, pages, sickKidButton = true, stylesheets = [], ...head } = Astro.props;
 
 // The "My kid is sick" button in the bottom right corner, on most pages (utils/sickKidButton.ts).
 const sickKidHref = sickKidButton ? sickKidButtonHref(Astro.url.pathname, pages) : undefined;
+
+// "Share this page" at the foot of the page, above the footer (components/SharePage.astro).
+const share = sharePageProps(Astro.url.pathname, head);
 
 // Enable visual editing overlays when the env variable is set to "true"
 const visualEditingEnabled =
@@ -39,6 +47,7 @@ const visualEditingEnabled =
 <html lang="en" class:list={[inverted && "tone-inverted"]}>
   <head>
     <SiteHead {...head} />
+    {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
 
     <!--
       Page changes: moving to another page on the site fades the old page into the new one, while
@@ -76,7 +85,7 @@ const visualEditingEnabled =
     <VisualEditing enabled={visualEditingEnabled} />
     <div class="flex min-h-dvh flex-col">
       <!-- relative z-50: the header, and the menu panel that drops down from it, stay above
-           everything on the page below it, including the growth rings behind page headings. -->
+           everything on the page below it. -->
       <header class="site-header relative z-50 flex items-center justify-between gap-4 px-5 py-4">
         <a
           href="/"
@@ -86,12 +95,15 @@ const visualEditingEnabled =
           ]}
         >
           <!-- The logo file is drawn in red, so on a red (inverted) page it is shown through a
-               cream stencil of the same picture instead (see .logo-cream in global.css). -->
+               cream stencil of the same picture instead (see .logo-cream in global.css).
+               assets/logo-header.webp is public/logo.png made small (164 by 192, three times
+               its size on screen), so every page downloads about 8 KB for it instead of 26 KB.
+               public/logo.png stays as the full-size copy for the tab icon and search engines. -->
           {
             inverted ? (
               <span class="au-logo logo-cream h-16" aria-hidden="true" />
             ) : (
-              <img src="/logo.png" alt="" width="480" height="561" class="au-logo h-16 w-auto" />
+              <img src={logoHeader} alt="" width="164" height="192" class="au-logo h-16 w-auto" />
             )
           }
           <span class="font-display text-2xl font-bold">Au Better</span>
@@ -99,13 +111,15 @@ const visualEditingEnabled =
         <SiteMenu inverted={inverted} />
       </header>
       {sickKidHref && <SickKidButton href={sickKidHref} tone={inverted ? "inverted" : "main"} />}
-      <!-- isolate: decoration placed behind the page (the growth rings behind headings) sits
+      <!-- isolate: any decoration placed behind the page sits
            under all of the page's text, buttons and tools, and never above them.
            overflow-x-clip: such decoration that runs past the screen's side edges is cut off there
            instead of making the page scroll sideways. -->
       <main class="isolate flex-1 overflow-x-clip">
         <slot />
       </main>
+      <!-- "Share this page": sends the page to family and friends (components/SharePage.astro). -->
+      {share && <SharePage {...share} tone={inverted ? "inverted" : "main"} />}
       <!-- The footer: the copyright line and a link to the terms of use, the same on every page,
            tools included (components/SiteFooter.astro). -->
       <SiteFooter inverted={inverted} pages={pages} />

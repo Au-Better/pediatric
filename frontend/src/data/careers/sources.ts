@@ -64,6 +64,12 @@ export const sources = {
     url: "https://icahn.mssm.edu/education/admissions/application/flexmed/requirements",
     accessed: "2026-12-12",
   },
+  tmdsas: {
+    publisher: "Texas Medical and Dental Schools Application Service (TMDSAS)",
+    title: "TMDSAS home page",
+    url: "https://www.tmdsas.com/",
+    accessed: "2026-12-14",
+  },
   aamcMCAT: {
     publisher: "Association of American Medical Colleges (AAMC)",
     title: "About the MCAT Exam",
@@ -210,11 +216,29 @@ export const sources = {
     url: "https://www.abp.org/subspecialties",
     accessed: READ,
   },
+  acgmePHM: {
+    publisher: "Accreditation Council for Graduate Medical Education (ACGME)",
+    title: "Program Requirements for Graduate Medical Education in Pediatric Hospital Medicine (2025)",
+    url: "https://www.acgme.org/globalassets/pfassets/programrequirements/2025-reformatted-requirements/334_pediatrichospitalmedicine_2025_reformatted.pdf",
+    accessed: "2026-12-14",
+  },
+  healioAbpTwoYear: {
+    publisher: "Healio",
+    title: "American Board of Pediatrics approves shorter fellowship path for subspecialties (Jason Laday, April 29, 2026)",
+    url: "https://www.healio.com/news/rheumatology/20260428/american-board-of-pediatrics-approves-shorter-fellowship-path-for-subspecialties",
+    accessed: "2026-12-22",
+  },
   fsmbLicensure: {
     publisher: "Federation of State Medical Boards (FSMB)",
     title: "About Physician Licensure",
     url: "https://production.fsmb.org/u.s.-medical-regulatory-trends-and-actions/guide-to-medical-regulation-in-the-united-states/about-physician-licensure/",
     accessed: READ,
+  },
+  wesImgPathways: {
+    publisher: "World Education Services (WES)",
+    title: "27 states expand pathways for internationally trained physicians in 2026 (June 2, 2026)",
+    url: "https://www.wes.org/resource-library/blog/welcoming-communities-in-action/27-states-expand-pathways-for-internationally-trained-physicians-in-2026/",
+    accessed: "2026-12-14",
   },
   abmsFAQ: {
     publisher: "American Board of Medical Specialties (ABMS)",
@@ -307,6 +331,18 @@ export const sources = {
     title: "CPNP-PC Exam Eligibility",
     url: "https://www.pncb.org/cpnp-pc-exam-eligibility",
     accessed: READ,
+  },
+  pncbNtf2022: {
+    publisher: "Pediatric Nursing Certification Board (PNCB)",
+    title: "PNCB statement on the NTF Standards for Quality Nurse Practitioner Education, 6th edition (June 2022)",
+    url: "https://www.pncb.org/sites/default/files/resources/PNCB_Statement_NTF_Standards_6th_Edition_June_2022.pdf",
+    accessed: "2026-12-14",
+  },
+  ncc750: {
+    publisher: "National Certification Corporation (NCC)",
+    title: "750 direct patient care clinical hours",
+    url: "https://nccwebsite.org/certification-exams/750-direct-patient-care-clinical-hours-and-5",
+    accessed: "2026-12-14",
   },
   aanpPractice: {
     publisher: "American Association of Nurse Practitioners (AANP)",

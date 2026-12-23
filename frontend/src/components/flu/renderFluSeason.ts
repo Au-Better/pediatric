@@ -30,11 +30,8 @@ const ICON: Record<string, string> = {
   pill: `<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.7 8.7l4.6 6.6"/>`,
   school: `<path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.3v4.2c1.3 1.4 3 2 5 2s3.7-.6 5-2v-4.2"/>`,
   bell: `<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>`,
-  book: `<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>`,
 };
 const icon = (name: string) => lineIcon(ICON[name], 'class="fs-icon"');
-
-const ARROW = lineIcon(`<path d="M12 4v15M6 13l6 6 6-6"/>`);
 
 export function renderFluSeason(opts: RenderOptions): string {
   const season: SeasonBox = opts.season ?? { asOf: C.SEASON_NOW.asOf, lines: C.SEASON_NOW.lines };
@@ -72,17 +69,39 @@ export function renderFluSeason(opts: RenderOptions): string {
   const head = (id: string, ic: string, title: string) =>
     `<h2 id="${id}">${icon(ic)}<span>${esc(title)}</span></h2>`;
 
-  const nav: [string, string][] = [
-    ["fs-season", "This season"],
-    ["fs-cold", "Flu or a cold?"],
-    ["fs-risk", "Who gets sickest"],
-    ["fs-vaccine", "The vaccine"],
-    ["fs-worries", "Vaccine questions"],
-    ["fs-home", "Care at home"],
-    ["fs-meds", "Flu medicine"],
-    ["fs-school", "Back to school"],
-    ["fs-help", "When to get help"],
+  // The page in two halves, so a parent with a sick child doesn't have to scroll past the vaccine
+  // to find what to do. Each half lists its sections, which double as the jump links.
+  const parts: { id: string; title: string; blurb: string; sections: [string, string][] }[] = [
+    {
+      id: "fs-part-sick",
+      title: "If your child has flu",
+      blurb: "Spotting it, warning signs, care at home and flu medicine.",
+      sections: [
+        ["fs-cold", "Flu or a cold?"],
+        ["fs-help", "When to get help"],
+        ["fs-risk", "Who gets sickest"],
+        ["fs-home", "Care at home"],
+        ["fs-meds", "Flu medicine"],
+        ["fs-school", "Back to school"],
+      ],
+    },
+    {
+      id: "fs-part-prevent",
+      title: "Keeping flu away",
+      blurb: "The vaccine, how many doses, shot or spray, and other ways to stay well.",
+      sections: [
+        ["fs-vaccine", "The vaccine"],
+        ["fs-doses", "How many doses"],
+        ["fs-spray", "Shot or spray"],
+        ["fs-worries", "Vaccine questions"],
+        ["fs-prevent", "Other ways"],
+      ],
+    },
   ];
+  const partHead = (i: number) => {
+    const p = parts[i];
+    return `<header class="fs-part-head" id="${p.id}"><span class="fs-part-num">${i + 1}</span><h2 class="fs-part-title">${esc(p.title)}</h2></header>`;
+  };
 
   const V = C.VACCINE;
   const D = V.doses;
@@ -99,8 +118,15 @@ export function renderFluSeason(opts: RenderOptions): string {
   })()}
 </section>
 
-<nav class="fs-jump" aria-label="On this page">
-  ${nav.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}
+<nav class="fs-paths" aria-label="On this page">
+  ${parts
+    .map(
+      (p, i) => `<div class="fs-path">
+    <a class="fs-path-main" href="#${p.id}"><span class="fs-part-num">${i + 1}</span><span><strong>${esc(p.title)}</strong><span class="fs-path-blurb">${esc(p.blurb)}</span></span></a>
+    <div class="fs-path-links">${p.sections.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</div>
+  </div>`,
+    )
+    .join("")}
 </nav>
 
 <section class="fs-season" aria-labelledby="fs-season">
@@ -109,13 +135,24 @@ export function renderFluSeason(opts: RenderOptions): string {
   ${list(season.lines)}
 </section>
 
+<div class="fs-part fs-part-sick">
+${partHead(0)}
+
 <section aria-labelledby="fs-cold">
   ${head("fs-cold", "compare", "Is it flu or a cold?")}
   <div class="fs-pair">
     <div class="fs-col fs-col-flu"><h3>Flu</h3>${list(C.FLU_VS_COLD.flu)}</div>
     <div class="fs-col"><h3>Cold</h3>${list(C.FLU_VS_COLD.cold)}</div>
   </div>
-  ${list(C.FLU_VS_COLD.after)}
+  <div class="fs-aside"><h3>How long flu lasts</h3>${list(C.FLU_VS_COLD.after)}</div>
+</section>
+
+<section aria-labelledby="fs-help">
+  ${head("fs-help", "bell", "When to get help")}
+  <p>For anything in the red box at the top of this page, call 911.</p>
+  ${C.GET_HELP.map(
+    (g) => `<div class="fs-level fs-level-${g.level}"><h3>${esc(g.title)}</h3>${list(g.lines)}</div>`,
+  ).join("")}
 </section>
 
 <section aria-labelledby="fs-risk">
@@ -123,59 +160,6 @@ export function renderFluSeason(opts: RenderOptions): string {
   ${para(C.HIGH_RISK.intro)}
   ${list(C.HIGH_RISK.groups, "fs-list fs-risk")}
   <p class="fs-note">${line(C.HIGH_RISK.note)}</p>
-</section>
-
-<section aria-labelledby="fs-vaccine">
-  ${head("fs-vaccine", "shield", "The flu vaccine")}
-  ${list(V.who)}
-  <div class="fs-callout">${V.babies.map(para).join("")}</div>
-
-  <h3>How many doses?</h3>
-  <div class="fs-flow" role="group" aria-label="How many doses your child needs">
-    <p class="fs-step">${esc(D.question)}</p>
-    <div class="fs-branches">
-      <div class="fs-branch">
-        <span class="fs-tag">No</span>
-        <p class="fs-answer">${line(D.no)}</p>
-      </div>
-      <div class="fs-branch">
-        <span class="fs-tag">Yes</span>
-        <span class="fs-arrow">${ARROW}</span>
-        <p class="fs-step fs-step-small">${esc(D.yesQuestion)}</p>
-        <div class="fs-sub">
-          <p class="fs-answer"><span class="fs-tag">Yes</span> ${line(D.yesYes)}</p>
-          <p class="fs-answer fs-answer-two"><span class="fs-tag">No or not sure</span> ${line(D.yesNo)}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  ${list(D.notes, "fs-list fs-small")}
-
-  <h3>When</h3>
-  ${list(V.timing)}
-
-  <h3>Shot or nasal spray?</h3>
-  <div class="fs-pair">
-    <div class="fs-col">${para(V.shot)}</div>
-    <div class="fs-col">${para(V.spray)}</div>
-  </div>
-  <p>${esc(V.sprayNot.intro)}</p>
-  ${list(V.sprayNot.lines)}
-  ${list([V.sprayNot.after, V.home], "fs-list fs-small")}
-</section>
-
-<section aria-labelledby="fs-worries">
-  ${head("fs-worries", "question", "Questions parents ask about the vaccine")}
-  <div class="fs-qa">
-    ${C.WORRIES.map(
-      (w) => `<details><summary>${esc(w.q)}</summary>${w.a.map(para).join("")}</details>`,
-    ).join("")}
-  </div>
-</section>
-
-<section aria-labelledby="fs-prevent">
-  ${head("fs-prevent", "hands", "Other ways to keep flu away")}
-  ${list(C.PREVENT)}
 </section>
 
 <section aria-labelledby="fs-home">
@@ -192,24 +176,60 @@ export function renderFluSeason(opts: RenderOptions): string {
   ${head("fs-school", "school", "Back to school or child care")}
   ${list(C.BACK_TO_SCHOOL)}
 </section>
+</div>
 
-<section aria-labelledby="fs-help">
-  ${head("fs-help", "bell", "When to get help")}
-  <p>For anything in the red box at the top of this page, call 911.</p>
-  ${C.GET_HELP.map(
-    (g) => `<div class="fs-level fs-level-${g.level}"><h3>${esc(g.title)}</h3>${list(g.lines)}</div>`,
-  ).join("")}
+<div class="fs-part fs-part-prevent">
+${partHead(1)}
+
+<section aria-labelledby="fs-vaccine">
+  ${head("fs-vaccine", "shield", "The flu vaccine")}
+  ${list(V.who)}
+  <div class="fs-callout">${V.babies.map(para).join("")}</div>
+
+  <h3>When</h3>
+  ${list(V.timing)}
+
+  <h3 id="fs-doses">How many doses?</h3>
+  <ol class="fs-steps" aria-label="How many doses your child needs">
+    <li class="fs-qstep">
+      <p class="fs-qnum">Question 1</p>
+      <p class="fs-step">${esc(D.question)}</p>
+      <p class="fs-answer"><span class="fs-tag">No</span> ${line(D.no)}</p>
+      <p class="fs-answer fs-answer-go"><span class="fs-tag">Yes</span> Go to question 2.</p>
+    </li>
+    <li class="fs-qstep">
+      <p class="fs-qnum">Question 2, for ages 6 months to 8 years</p>
+      <p class="fs-step">${esc(D.yesQuestion)}</p>
+      <p class="fs-answer"><span class="fs-tag">Yes</span> ${line(D.yesYes)}</p>
+      <p class="fs-answer fs-answer-two"><span class="fs-tag">No or not sure</span> ${line(D.yesNo)}</p>
+    </li>
+  </ol>
+  ${list(D.notes, "fs-list fs-small")}
+
+  <h3 id="fs-spray">Shot or nasal spray?</h3>
+  <div class="fs-pair">
+    <div class="fs-col">${para(V.shot)}</div>
+    <div class="fs-col">${para(V.spray)}</div>
+  </div>
+  <div class="fs-aside"><p class="fs-aside-lead">${esc(V.sprayNot.intro)}</p>
+  ${list(V.sprayNot.lines)}</div>
+  ${list([V.sprayNot.after, V.home], "fs-list fs-small")}
 </section>
 
-${(() => {
-  const items = C.KEEP_READING.map((k) => {
-    const l = pageLink(k.to, k.text);
-    return l ? `<li>${l}<span>${esc(k.about)}</span></li>` : "";
-  }).join("");
-  return items
-    ? `<section aria-labelledby="fs-more">${head("fs-more", "book", "Keep reading")}<ul class="fs-more">${items}</ul></section>`
-    : "";
-})()}
+<section aria-labelledby="fs-worries">
+  ${head("fs-worries", "question", "Questions parents ask about the vaccine")}
+  <div class="fs-qa">
+    ${C.WORRIES.map(
+      (w) => `<details><summary>${esc(w.q)}</summary>${w.a.map(para).join("")}</details>`,
+    ).join("")}
+  </div>
+</section>
+
+<section aria-labelledby="fs-prevent">
+  ${head("fs-prevent", "hands", "Other ways to keep flu away")}
+  ${list(C.PREVENT)}
+</section>
+</div>
 `;
 
   // Built after the body, so the numbers follow the order of first citation.

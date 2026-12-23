@@ -4,7 +4,7 @@
 // issuer's own page (data/finance/cards.ts). A visitor ticks the credits they'd really use to see
 // what the card costs them after those credits. Au Better earns nothing from any card here.
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   CARDS,
   CARD_TYPE_LABEL,
@@ -25,7 +25,12 @@ import {
 type Filter = "all" | CardType;
 type Sort = "feeLow" | "feeHigh";
 
-export default function CardGuide() {
+export default function CardGuide({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   const id = useId();
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("feeLow");
@@ -74,8 +79,12 @@ export default function CardGuide() {
               see your true cost.
             </li>
             <li>
-              Points are worth the most when moved to airline or hotel partners,
-              and least as cash or gift cards.
+              Points are often worth the most when moved to airline or hotel
+              partners, and least as cash or gift cards. Transfer rates differ
+              by card and can change (in 2026 Chase moved Sapphire Preferred
+              transfers to Hyatt from 1:1 to 4 points for 3, from Oct 1 for
+              existing cardholders), and an issuer’s
+              own travel site can sometimes match a transfer for a given trip.
             </li>
             <li>
               Each new card means a credit check, which can lower your score for
@@ -144,7 +153,11 @@ export default function CardGuide() {
           ))}
         </ul>
 
-        <SourceList ids={CARDS.map((c) => c.source)} heading="Issuer pages" />
+        {children}
+        <SourceList
+          ids={[...CARDS.map((c) => c.source), "chaseHyattTransfer"]}
+          heading="Issuer pages"
+        />
       </div>
     </div>
   );

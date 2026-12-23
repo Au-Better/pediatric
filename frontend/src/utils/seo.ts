@@ -10,6 +10,7 @@ import {
   type Opinion,
   type PageSummary,
 } from "./sanity";
+import { isFolderPage, shownParent } from "./sections";
 
 export const SITE_NAME = "Au Better";
 /** The site's main address, with no slash at the end. Matches `site` in astro.config.mjs. */
@@ -163,21 +164,26 @@ export function pageUpdatedDay(page: PageSummary): string | undefined {
   return latestDay([page._updatedAt ? siteDay(page._updatedAt) : undefined, tool?.contentUpdated]);
 }
 
-/** The Studio pages that search engines and AI tools should know about: every built page. */
+/**
+ * The Studio pages that search engines and AI tools should know about: every built page, apart
+ * from folder pages, whose addresses only send visitors on (see data/siteSections.ts).
+ */
 export function listedPages(pages: PageSummary[]): PageSummary[] {
-  return pages.filter((page) => !isUnderDevelopment(page, pages));
+  return pages.filter((page) => !isUnderDevelopment(page, pages) && !isFolderPage(page));
 }
 
-/** A page and the pages above it, from the top of the site down, for breadcrumbs. */
+/**
+ * A page and the pages above it, from the top of the site down, for breadcrumbs. Folder pages are
+ * skipped, as visitors never see them (see data/siteSections.ts).
+ */
 export function pageTrail(page: PageSummary, pages: PageSummary[]): PageSummary[] {
-  const byId = new Map(pages.map((p) => [p._id, p]));
   const trail: PageSummary[] = [];
   const seen = new Set<string>();
   let current: PageSummary | undefined = page;
   while (current && !seen.has(current._id)) {
     seen.add(current._id);
     trail.unshift(current);
-    current = current.parentId ? byId.get(current.parentId) : undefined;
+    current = shownParent(current, pages);
   }
   return trail;
 }
@@ -196,11 +202,30 @@ const FOUNDER = {
   "@id": FOUNDER_ID,
   name: "Jake Soens",
   honorificSuffix: "MD",
-  jobTitle: "Pediatric resident",
+  jobTitle: "Pediatric Resident",
   url: `${SITE_URL}/about`,
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
   affiliation: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
+  // The About page: "I earned my Doctor of Medicine (MD) degree from the University of New Mexico".
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "degree",
+    name: "Doctor of Medicine (MD)",
+    recognizedBy: { "@type": "CollegeOrUniversity", name: "University of New Mexico" },
+  },
 };
+
+/**
+ * The byline on the site's health pages and tools (components/Byline.astro): who wrote and
+ * reviews them, as the About page says. The structured data names the same person (FOUNDER), so
+ * what search engines and AI tools read matches what the page shows. If the About page changes
+ * (a new role or title), change this and FOUNDER to match.
+ */
+export const BYLINE = {
+  name: "Jake Soens, MD",
+  role: "Pediatric Resident",
+  href: "/about",
+} as const;
 
 /** Who a page is written for, in schema.org terms (https://schema.org/audience). */
 export type PageAudience = "families" | "medicalProfessionals";
@@ -224,6 +249,12 @@ export interface PageInfo {
   breadcrumbs?: { name: string; url: string }[];
   /** YYYY-MM-DD: the day the page last changed, as the page shows it. */
   dateModified?: string;
+  /**
+   * YYYY-MM-DD: for a page that shows the byline (BYLINE), the day it shows as "Reviewed". Such a
+   * page names the founder as its author and reviewer in the structured data, with this day as
+   * the day it was last reviewed.
+   */
+  reviewed?: string;
   /** Who the page is written for. */
   audience?: PageAudience;
   /** The interactive tool on the page, if any: its name, what it does and its kind. */
@@ -291,9 +322,18 @@ export function structuredData(page: PageInfo): Record<string, unknown> {
       isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORGANIZATION_ID },
       inLanguage: "en-US",
-      ...(page.dateModified
-        ? { dateModified: page.dateModified, author: { "@id": ORGANIZATION_ID } }
-        : {}),
+      ...(page.dateModified ? { dateModified: page.dateModified } : {}),
+      // A page with the byline is written and reviewed by the founder, as it says; any other page
+      // with a last-changed day is credited to Au Better.
+      ...(page.reviewed
+        ? {
+            author: { "@id": FOUNDER_ID },
+            reviewedBy: { "@id": FOUNDER_ID },
+            lastReviewed: page.reviewed,
+          }
+        : page.dateModified
+          ? { author: { "@id": ORGANIZATION_ID } }
+          : {}),
       ...(page.audience ? { audience: AUDIENCES[page.audience] } : {}),
       ...(page.kind === "AboutPage" ? { mainEntity: { "@id": ORGANIZATION_ID } } : {}),
       ...(page.tool ? { mainEntity: { "@id": `${page.url}#tool` } } : {}),

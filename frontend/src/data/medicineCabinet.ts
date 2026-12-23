@@ -10,7 +10,7 @@
 // 2026. WHEN YOU CHANGE THESE FACTS, SET contentUpdated FOR medicineCabinet IN data/tools.ts.
 
 export const CABINET_HTML = `
-  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you. Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Help at <span class="call">1-800-222-1222</span>.</p>
+  <p class="disclaimer">This page is general information for families, not medical advice for your child. Talk with your child's doctor or pharmacist before giving any medicine, especially to a baby or a child under 2, and use the dose on the label or the one your doctor gives you.{{DOSE_CALCULATOR}} Prices were checked on each store's website on November 30, 2026, and change often. In an emergency, call 911. For a possible poisoning, call Poison Help at <span class="call">1-800-222-1222</span>.</p>
 
   <section id="in" aria-labelledby="in-h">
     <h2 id="in-h">In my cabinet</h2>
@@ -27,7 +27,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Store-brand acetaminophen has the same active ingredient, strength, safety and quality as Tylenol, and costs less.</li><li>It has one ingredient. Pediatricians advise against multi-ingredient medicines for children under 6, and combination products make it easy to give a double dose by accident.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
-          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources.</li><li>For a child under 2, ask your pediatrician or pharmacist for the dose.</li><li>A baby under 3 months with a temperature of 100.4°F or higher needs a call to the doctor right away.</li></ul></div>
+          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources. The label on 500 mg caplets sets a lower limit, 6 caplets (3,000 mg) in 24 hours, unless a doctor says otherwise.</li><li>For a child under 2, ask your pediatrician or pharmacist for the dose.</li><li>For a baby under 3 months with a temperature of 100.4°F or higher, call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Any other medicine that contains acetaminophen, prescription or over the counter. If you're not sure whether a medicine has it, ask a pharmacist.</li><li>Warfarin, a blood thinner. Ask a doctor or pharmacist first.</li><li>Alcohol. For adults, 3 or more drinks a day raises the risk of liver damage.</li></ul></div>
         <details><summary>Prices</summary>
@@ -113,7 +113,7 @@ export const CABINET_HTML = `
       </button>
       <div class="back" id="polyethylene-glycol-3350-back" hidden>
         <div class="part"><span class="label">What it's for</span>
-          <ul><li>Occasional constipation. It usually works within 1 to 3 days.</li></ul></div>
+          <ul><li>Occasional constipation. It usually works within 1 to 3 days.{{CONSTIPATION}}</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Store-brand PEG 3350 is the same active ingredient as MiraLAX and costs less.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
@@ -145,7 +145,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Sports drinks, soda and juice have too little sodium and too much sugar to rehydrate a sick child. This has the right balance.</li><li>Store brands are the same kind of product as Pedialyte for less.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
-          <ul><li>Side effects are uncommon when it's given as directed.</li><li>Use a product made for children. Rehydration drinks made for adults shouldn't be given to babies or young children.</li></ul></div>
+          <ul><li>Side effects are uncommon when it's given as directed.</li><li>Use an oral rehydration solution (Pedialyte or a store brand), not a sports drink or energy-drink electrolyte powder. For a baby under 1, the label says to check with your doctor first.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>No medicine interactions are listed.</li><li>Don't add water to the ready-to-drink kind. It's already mixed to the right strength.</li></ul></div>
         <details><summary>Prices</summary>
@@ -272,7 +272,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Rinsing the nose and thinning mucus during colds and allergies.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>Like the gel, saline spray isn't habit-forming, unlike decongestant sprays.</li><li>A 2025 review of 9 trials in allergy sufferers found hypertonic saline worked about as well as regular saline, not better.</li></ul></div>
+          <ul><li>Like the gel, saline spray isn't habit-forming. Decongestant sprays can be.</li><li>A 2025 review of allergy trials found salty (hypertonic) saline rinses eased nose symptoms in adults and children compared with regular saline or no rinse. A 2026 review in children found that saline rinses of either strength helped, though the evidence was weak. Both studied larger rinses for allergies, not sprays for colds, so it's unclear whether the salty kind beats regular saline.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>It may sting briefly.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
@@ -419,7 +419,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Checking for a fever.</li><li>Rectal readings are the most accurate, especially for babies under 3 months. Oral readings aren't recommended until age 4. Underarm readings are the least accurate.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>A basic digital thermometer can take a rectal reading, the most accurate kind, for a few dollars. Forehead thermometers cost more. They are also accurate and fine at any age, but not as accurate as rectal.</li></ul></div>
+          <ul><li>A basic digital thermometer can take a rectal reading, the most accurate kind, for a few dollars. Forehead thermometers cost more. They work at any age, but they're less accurate than a rectal reading.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>None. Never use an old mercury thermometer.</li></ul></div>
         <details><summary>Prices</summary>
@@ -465,7 +465,7 @@ export const CABINET_HTML = `
       </button>
       <div class="back" id="naloxone-nasal-spray-4-mg-back" hidden>
         <div class="part"><span class="label">What it's for</span>
-          <ul><li>An emergency medicine that quickly reverses an opioid overdose. Worth keeping if anyone in or visiting your home takes opioid pain medicine.</li><li>Give it, then call 911. A second dose may be needed.</li></ul></div>
+          <ul><li>An emergency medicine that quickly reverses an opioid overdose. Worth keeping if anyone in or visiting your home takes opioid pain medicine, and if you have teens: fake pills sold as pain or anxiety medicine often contain fentanyl.</li><li>Give it, then call 911. A second dose may be needed.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Generic naloxone has the same active ingredient and strength as Narcan and costs less.</li><li>It won't harm someone who isn't having an opioid overdose, so you can give it if you're unsure.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
@@ -518,7 +518,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why parents reach for it</span>
           <p>It's a household standby for an upset stomach and diarrhea.</p></div>
         <div class="part"><span class="label">Why it's counterproductive</span>
-          <p>Its active ingredient breaks down in the body into salicylate, a chemical relative of aspirin, so it carries the same Reye syndrome concern. Children under 12 shouldn't take salicylates, and the label says children and teens who have or are getting over chickenpox or flu-like symptoms shouldn't use it. It can also turn the tongue and stool black for a while, which can be alarming. For a stomach bug, oral rehydration solution treats what matters most.</p></div>
+          <p>Its active ingredient breaks down in the body into salicylate, a chemical relative of aspirin, so it carries the same Reye syndrome concern. Regular Pepto-Bismol is labeled for ages 12 and up, and the label says children and teens who have or are getting over chickenpox or flu-like symptoms shouldn't use it. It can also turn the tongue and stool black for a while, which can be alarming. For a stomach bug, oral rehydration solution treats what matters most.</p></div>
       <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Aspirin or any other salicylate product.</li><li>Blood thinners, or medicines for diabetes, gout or arthritis. Ask a doctor or pharmacist first.</li></ul></div>
         </div>
@@ -575,6 +575,23 @@ export const CABINET_HTML = `
 
   <section id="sources" class="sources" aria-labelledby="src-h">
     <h2 id="src-h">Sources</h2>
-    <p>American Academy of Pediatrics (HealthyChildren.org): fever, ibuprofen, taking a child's temperature, diaper rash, cough and cold medicines, aspirin and Reye syndrome, nasal suctioning. AAP clinical report on fever, via American Family Physician. U.S. Food and Drug Administration: generic drug facts and the 2023 approval of over-the-counter naloxone. CDC: naloxone. MedlinePlus (National Library of Medicine): acetaminophen, ibuprofen and loperamide. DailyMed Drug Facts labels: Tylenol, Children's Tylenol, Advil, Children's Motrin, Zyrtec, Children's Zyrtec, MiraLAX, Cortizone-10, Desitin Maximum Strength, Narcan, Bayer aspirin, Pepto-Bismol, Delsym and Imodium A-D. Narcan prescribing information on DailyMed. MedlinePlus: dextromethorphan. Abbott: Pedialyte. American Academy of Dermatology: wound care. Ohio State University Wexner Medical Center: wound cleaning. Cleveland Clinic: nasal sprays. Cincinnati Children's: nasal suctioning. Merck Manual: oral rehydration. University of Michigan Health: rehydration in children. Poison Control (poison.org) and American Family Physician: ipecac and bismuth subsalicylate. Mayo Clinic: Reye syndrome. A 2025 meta-analysis of hypertonic versus regular saline, as reported by HCPLive.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1542/peds.2010-3852">Sullivan JE, Farrar HC; American Academy of Pediatrics. Fever and antipyretic use in children. Pediatrics. March 2011. PMID 21357332</a></li>
+      <li><a href="https://doi.org/10.1542/peds.112.5.1182">American Academy of Pediatrics Committee on Injury, Violence, and Poison Prevention. Poison treatment in the home. Pediatrics. November 2003. PMID 14595067</a></li>
+      <li><a href="https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx">AAP, HealthyChildren.org: Fever, when to call the pediatrician (updated December 2, 2022)</a></li>
+      <li><a href="https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/How-to-Take-a-Childs-Temperature.aspx">AAP, HealthyChildren.org: How to take your child's temperature (updated April 17, 2024)</a></li>
+      <li><a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx">AAP, HealthyChildren.org: Acetaminophen dosing tables for fever and pain in children (updated January 30, 2026)</a></li>
+      <li><a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP, HealthyChildren.org: Ibuprofen dosing table for fever and pain (updated September 19, 2024)</a></li>
+      <li><a href="https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/diaper-rash.aspx">AAP, HealthyChildren.org: Common diaper rashes and treatments (updated December 18, 2024)</a></li>
+      <li><a href="https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx">AAP, HealthyChildren.org: Coughs and colds, medicines or home remedies? (updated December 2, 2022)</a></li>
+      <li><a href="https://www.healthychildren.org/English/health-issues/conditions/abdominal/Pages/Reye-Syndrome.aspx">AAP, HealthyChildren.org: Reye syndrome (updated December 17, 2025)</a></li>
+      <li><a href="https://static.abbottnutrition.com/cms-prod/abbottnutrition-2016.com/img/Pedialyte-Classic.pdf">Abbott: Pedialyte Classic product label (updated April 16, 2025)</a></li>
+      <li><a href="https://www.aad.org/public/everyday-care/injured-skin/burns/wound-care-minimize-scars">American Academy of Dermatology: Minimize a scar: proper wound care tips from dermatologists (updated July 2, 2025)</a></li>
+      <li><a href="https://www.aad.org/public/everyday-care/injured-skin/burns/treat-minor-cuts">American Academy of Dermatology: How to treat minor cuts (updated February 11, 2022)</a></li>
+      <li>DailyMed (National Library of Medicine) Drug Facts labels: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb6533e5-e6a9-488c-b8ab-a6a06e87ede9">Tylenol Extra Strength caplets (updated February 18, 2025)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333f6231-3778-4c1f-9558-2afddca22c86">Children's Tylenol (November 7, 2024)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a665e64-9f30-be37-4a83-38789f1f1e89">Advil (November 3, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=152189e5-391c-42d3-a03b-c8364e2de6bf">Children's Motrin (November 8, 2024)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b165db38-b302-4220-8627-77cb07bb078c">Zyrtec Allergy (October 10, 2025)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee8695ac-1293-4e43-ac7c-a64e21a0ca0a">Children's Zyrtec Allergy (January 19, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d69ce3d4-7ca4-4fe3-b49e-6655e48d6963">MiraLAX (May 4, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb3d1a3e-4c0c-4694-9c05-80152dd9bd1c">Cortizone-10 (October 20, 2025)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59728810-4ea9-45a1-b945-5a54199e01f3">Desitin Maximum Strength (November 14, 2024)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db">Narcan (August 17, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=075b103e-0bb4-4b7a-ac0e-5645bcbd0a07">Bayer Low Dose aspirin (December 4, 2025)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67006e82-870d-8d63-e053-2991aa0a02d1">Pepto-Bismol (October 6, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3e1d126-76c2-4776-8ce0-449625b7e6ba">Delsym (September 9, 2026)</a>, <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01da76d0-1979-4c45-9d39-c72ae4e4ffe2">Imodium A-D (September 23, 2025)</a>. Narcan prescribing information: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=724df050-5332-4d0a-9a5f-17bf08a547e1">DailyMed (December 5, 2025)</a></li>
+      <li>Singh N, et al. Efficacy of hypertonic saline nasal irrigation in allergic rhinitis: a systematic review and meta-analysis. Allergologia et Immunopathologia. 2025 (online September 1, 2025). PMID 40923434. <a href="https://doi.org/10.15586/aei.v53i5.1409">Read it</a></li>
+      <li>Esmaeel SE, et al. Efficacy and safety of nasal saline irrigation for allergic rhinitis in children and adolescents: a systematic review and meta-analysis with GRADE assessment. International Journal of Pediatric Otorhinolaryngology. September 2026 (online August 10, 2026). PMID 42579992. <a href="https://doi.org/10.1016/j.ijporl.2026.112973">Read it</a></li>
+      <li>Also used, without links here: AAP (HealthyChildren.org) on nasal suctioning. U.S. Food and Drug Administration: generic drug facts and the 2023 approval of over-the-counter naloxone. CDC: naloxone. MedlinePlus (National Library of Medicine): acetaminophen, ibuprofen, loperamide and dextromethorphan. Ohio State University Wexner Medical Center: wound cleaning. Cleveland Clinic: nasal sprays. Cincinnati Children's: nasal suctioning. Merck Manual: oral rehydration. University of Michigan Health: rehydration in children. Poison Control (poison.org) and American Family Physician: ipecac and bismuth subsalicylate. Mayo Clinic: Reye syndrome.</li>
+    </ul>
   </section>
 `;

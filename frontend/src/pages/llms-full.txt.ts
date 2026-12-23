@@ -2,16 +2,18 @@
 // file, for AI assistants that read a whole site at once (https://llmstxt.org). /llms.txt is the
 // short guide that links to it.
 //
-// It holds only what the pages themselves show: each page's title, address, last-updated day,
-// intro and body text. Interactive tools work in the browser, so for a tool page it gives the
+// It holds only what the pages themselves show: each page's title, address, byline (author and
+// review day) or last-updated day, intro and body text. Interactive tools work in the browser, so for a tool page it gives the
 // tool's description (from data/tools.ts) and, where every visitor sees the same list, the
 // sources the tool lists. It is built from the Studio on each visit, so new pages appear on their
 // own once published, and like /llms.txt it isn't served while "Show the site in search engines"
 // is off in the Studio's Site settings.
 import type { APIRoute } from "astro";
-import { TOOLS, TOOLS_PAGE_ORDER } from "../data/tools";
+import { TOOLS } from "../data/tools";
+import { TOOLS_PAGE_ORDER } from "../data/siteSections";
 import { AUDIENCE_NOTE, CURRENCY_NOTE, FOUNDER_NOTE, siteOutline } from "../utils/llms";
 import { portableTextToMarkdown } from "../utils/markdown";
+import { bylineDay } from "../utils/pageHead";
 import {
   getOpinions,
   getPages,
@@ -21,6 +23,7 @@ import {
   type PageSummary,
 } from "../utils/sanity";
 import {
+  BYLINE,
   SITE_DESCRIPTION,
   SITE_NAME,
   canonicalUrl,
@@ -57,7 +60,13 @@ export const GET: APIRoute = async ({ url }) => {
   /** One page's full text, under its title as a level-2 heading. */
   const pageText = (page: PageSummary): string => {
     const parts: string[] = [`## ${page.title || SITE_NAME}`, "", `Address: ${href(page)}`];
-    if (pageHasOwnContent(page, pages)) {
+    // A page with the byline gives its author and the day he last reviewed it, as the page shows;
+    // any other page with content of its own gives the day it last changed.
+    const reviewed = bylineDay(page, pages);
+    if (reviewed) {
+      parts.push(`Written by: ${BYLINE.name}, ${BYLINE.role}`);
+      parts.push(`Reviewed: ${formatDay(reviewed)}`);
+    } else if (pageHasOwnContent(page, pages)) {
       const day = pageUpdatedDay(page);
       if (day) parts.push(`Last updated: ${formatDay(day)}`);
     }
@@ -118,14 +127,14 @@ export const GET: APIRoute = async ({ url }) => {
     "",
     `Address: ${canonicalUrl("/")}`,
     "",
-    `The home page asks visitors which of Au Better's two audiences they belong to, and sends them to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}) or [${linkText(familyLabel)}](${canonicalUrl("/families")}).`,
+    `The home page is for families and leads to [${linkText(familyLabel)}](${canonicalUrl("/families")}). The site menu has a button to [${linkText(medicalLabel)}](${canonicalUrl("/medical-professionals")}).`,
     "",
     ...sections.flatMap(({ page, below }) => [page, ...below].flatMap((p) => [pageText(p), ""])),
     "## Interactive Tools",
     "",
     `Address: ${canonicalUrl("/interactive-tools")}`,
     "",
-    "All of Au Better's interactive tools in one place:",
+    "Au Better's interactive tools and guides for families, in one place:",
     "",
     // The same tools, in the same order, as the Interactive Tools page shows.
     ...TOOLS_PAGE_ORDER.flatMap((id) => {

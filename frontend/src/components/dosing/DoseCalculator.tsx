@@ -43,7 +43,12 @@ const START: Place = { step: "age", product: null };
 const focusRing =
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-red-dark";
 
-export default function DoseCalculator() {
+export default function DoseCalculator({
+  children,
+}: {
+  /** The page's byline, passed in by ToolPage.astro and shown just before the sources. */
+  children?: ReactNode;
+}) {
   const [place, setPlace] = useState<Place>(START);
   const [history, setHistory] = useState<Place[]>([]);
   const [unit, setUnit] = useState<WeightUnit>("lb");
@@ -122,8 +127,9 @@ export default function DoseCalculator() {
             </p>
             <Warning>
               <strong>Under 3 months with a temperature of 100.4°F (38°C) or higher?</strong> Call
-              the doctor now. If you can’t reach one, go to the emergency room. Take the temperature
-              in the bottom (rectally), which gives the most accurate reading at this age.
+              the doctor now, day or night, or go to the emergency room if you can’t reach anyone
+              right away. Take the temperature in the bottom (rectally), which gives the most accurate
+              reading at this age.
             </Warning>
             {startOverButton}
           </>
@@ -299,6 +305,7 @@ export default function DoseCalculator() {
         </p>
       </div>
 
+      {children}
       <details className="group mt-4">
         <Summary className="text-ink/80">Where these doses come from</Summary>
         <div className="grid gap-3 px-4 pb-4 text-[0.95rem] text-ink/80">

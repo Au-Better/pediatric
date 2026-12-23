@@ -83,8 +83,21 @@ export interface PageSummary {
     | "medicineCabinet"
     | "fluSeason"
     | "respiratoryVaccines"
+    | "contraception"
     | "vaccineSafety"
-    | "bellyPain";
+    | "bellyPain"
+    | "constipation"
+    | "careOptions"
+    | "ebola"
+    | "strepColdEar"
+    | "matchDay"
+    | "howDoctorsThink"
+    | "respiratoryCounter"
+    | "teenPrivacy"
+    | "chipFamilies"
+    | "chipProviders"
+    | "medicaidFamilies"
+    | "medicaidProviders";
   body?: PortableTextBlock[];
   mainImage?: SanityImage;
   seo?: Seo;
