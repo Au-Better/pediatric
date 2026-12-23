@@ -1,0 +1,364 @@
+---
+// "How doctors think", the scrolling page for families that explains how doctors reach a
+// diagnosis using driving as the comparison: fast thinking on familiar roads, slowing down when
+// something doesn't fit, checking the mirrors for red flags, a road ahead that isn't visible yet,
+// the parent as navigator, follow-up as seatbelts, and honest odds on crashes. It is shown on the
+// Studio page whose "Interactive tool" is "How doctors think"; the title and intro come from the
+// Studio. Built like "Where to take your child" (components/care/CareOptions.astro): a cartoon
+// car with the doctor driving, the parent navigating and the child in the back stays pinned
+// (beside the text on a computer, above it on a phone) while the reader scrolls, and each step's
+// data-scene names the drawing that fades in around the car (the groups whose data-scene matches
+// in the svg). Sources are in data/howDoctorsThink.ts and are numbered in the order listed there.
+// Links to other pages are found by their Studio page, so they follow a page if it moves; a link
+// to a page that isn't live is left as plain text.
+import Cites from "./Cites.astro";
+import { SOURCES } from "../../data/howDoctorsThink";
+import { getPages, isUnderDevelopment, pagePath, type PageSummary } from "../../utils/sanity";
+// Its stylesheet loads in the page's <head>, only on its own page: see styles/guideStylesheets.ts.
+
+const pages = await getPages();
+const hrefOf = (page: PageSummary | undefined): string | null =>
+  page && !isUnderDevelopment(page, pages) ? pagePath(page, pages) : null;
+const sickHref = hrefOf(pages.find((p) => p.tool === "sickChild"));
+
+interface Props {
+  /** The page's byline (utils/byline.ts), shown just before the sources. */
+  byline?: string;
+}
+const { byline } = Astro.props;
+---
+
+<div class="dt mx-auto max-w-6xl px-5 pb-16" data-doctors-think>
+  <p class="dt-cue">Scroll down to follow along.</p>
+  <div class="dt-story">
+  <div class="fig" id="dt-fig" aria-hidden="true">
+    <div class="stage">
+      <svg id="dt-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+        <!-- The car stays put on the left. Each scene is a group with class "scene" and the data-scene a step uses: start, autopilot, slow, mirrors, ahead, navigator, seatbelts, crashes, after, questions, bottom. A new drawing can replace any group; only data-scene matters. -->
+        <path class="ground" d="M10 260H390"/>
+
+        <g class="scene" data-scene="start">
+          <circle class="hon" cx="58" cy="62" r="16"/>
+          <path class="honln" d="M58 32V38M58 86V92M28 62H34M82 62H88M37 41L41 45M75 79L79 83M37 83L41 79M75 45L79 41"/>
+          <path class="road" d="M262 258C300 240 360 230 352 190C344 150 290 150 300 112C306 92 328 84 348 82"/>
+          <path class="dash" d="M262 258C300 240 360 230 352 190C344 150 290 150 300 112C306 92 328 84 348 82"/>
+          <path class="hon" d="M350 84C336 66 338 46 350 44C362 46 364 66 350 84Z"/>
+          <circle class="wall" cx="350" cy="58" r="5"/>
+        </g>
+
+        <g class="scene" data-scene="autopilot">
+          <path class="ln thin" d="M6 214H22M10 226H24M4 238H20"/>
+          <rect class="wall" x="262" y="214" width="36" height="44"/>
+          <path class="roof" d="M256 218L280 194L304 218Z"/>
+          <rect class="honl" x="272" y="228" width="16" height="14" rx="2"/>
+          <rect class="wall" x="312" y="204" width="40" height="54"/>
+          <path class="roof" d="M306 208L332 180L358 208Z"/>
+          <rect class="honl" x="324" y="230" width="16" height="28" rx="2"/>
+          <circle class="wall" cx="214" cy="118" r="22"/>
+          <circle class="wall" cx="196" cy="146" r="5"/>
+          <circle class="wall" cx="188" cy="158" r="3"/>
+          <path class="ln thin" d="M204 118l7 7l13 -14"/>
+        </g>
+
+        <g class="scene" data-scene="slow">
+          <path class="fog" d="M262 140q0 -18 18 -18q6 -14 24 -12q16 -2 22 12q18 0 18 18z"/>
+          <path class="fog" d="M318 112q0 -16 16 -16q6 -12 21 -10q14 -2 19 10q16 0 16 16z"/>
+          <path class="ln" d="M330 212V258"/>
+          <path class="hon" d="M330 166L354 190L330 214L306 190Z"/>
+          <path class="ln thin" d="M325 203C325 195 336 195 336 188C336 182 330 181 330 177M326 181L330 175L334 181"/>
+          <circle class="wall" cx="214" cy="118" r="22"/>
+          <circle class="wall" cx="196" cy="146" r="5"/>
+          <circle class="wall" cx="188" cy="158" r="3"/>
+          <text x="214" y="127" font-size="26">?</text>
+        </g>
+
+        <g class="scene" data-scene="mirrors">
+          <rect class="wall" x="207" y="188" width="10" height="12" rx="3"/>
+          <path class="dash" d="M219 188L280 154"/>
+          <rect class="wall" x="276" y="96" width="108" height="74" rx="30"/>
+          <rect class="honl" x="287" y="106" width="86" height="54" rx="22"/>
+          <path class="ln thin" d="M324 150V114"/>
+          <path class="redt" d="M324 114L352 121L324 130Z"/>
+        </g>
+
+        <g class="scene" data-scene="ahead">
+          <path class="honl" d="M250 258C282 258 300 182 340 178C368 176 386 198 398 212V258Z"/>
+          <path class="dash" d="M258 258C292 250 312 202 338 182"/>
+          <path class="wall" d="M338 114H378Q390 114 390 126V140Q390 152 378 152H362L352 162L352 152H338Q326 152 326 140V126Q326 114 338 114Z"/>
+          <text x="358" y="144" font-size="26">?</text>
+          <circle class="wall" cx="292" cy="72" r="24"/>
+          <path class="ln thin" d="M292 72V56M292 72L304 79"/>
+          <circle class="hon" cx="292" cy="72" r="3"/>
+        </g>
+
+        <g class="scene" data-scene="navigator">
+          <path class="honl" d="M212 62H370Q386 62 386 78V108Q386 124 370 124H226L164 168L206 124H212Q196 124 196 108V78Q196 62 212 62Z"/>
+          <text x="291" y="90" font-size="18">Something's</text>
+          <text x="291" y="113" font-size="18">different.</text>
+        </g>
+
+        <g class="scene" data-scene="seatbelts">
+          <path class="strap" d="M258 200H300"/>
+          <rect class="wall" x="296" y="189" width="30" height="22" rx="4"/>
+          <rect class="honl fine" x="303" y="196" width="11" height="8" rx="2"/>
+          <path class="strap" d="M370 214L384 256"/>
+          <rect class="honl" x="322" y="180" width="56" height="40" rx="9"/>
+          <rect class="hon" x="339" y="191" width="24" height="18" rx="4"/>
+          <path class="ln thin" d="M312 172L306 162M326 168V156M340 172L346 162"/>
+          <rect class="wall" x="330" y="40" width="58" height="56" rx="8"/>
+          <path class="hon" d="M338 40H380Q388 40 388 48V56H330V48Q330 40 338 40Z"/>
+          <path class="ln thin" d="M344 34V46M374 34V46"/>
+          <circle class="honln" cx="359" cy="76" r="10"/>
+          <path class="ln thin" d="M354 76l4 4l7 -8"/>
+        </g>
+
+        <g class="scene" data-scene="crashes">
+          <path class="wall" d="M330 62L362 72V102Q362 130 330 144Q298 130 298 102V72Z"/>
+          <path class="ln" d="M315 102l10 10l20 -22"/>
+          <path class="ln" d="M274 258V218M306 258V218M338 258V218M370 258V218"/>
+          <rect class="honl" x="262" y="224" width="132" height="16" rx="5"/>
+          <path class="ln fine" d="M266 232H390"/>
+        </g>
+
+        <g class="scene" data-scene="after">
+          <path class="honl" d="M52 70H158Q170 70 170 82V102Q170 114 158 114H138L146 156L120 114H52Q40 114 40 102V82Q40 70 52 70Z"/>
+          <text x="105" y="97" font-size="14">What happened?</text>
+          <path class="wall" d="M228 92H372Q384 92 384 104V124Q384 136 372 136H246L190 170L226 136H228Q216 136 216 124V104Q216 92 228 92Z"/>
+          <text x="300" y="119" font-size="14">Here's what we know.</text>
+        </g>
+
+        <g class="scene" data-scene="questions">
+          <rect class="honl" x="282" y="96" width="88" height="124" rx="8"/>
+          <rect class="hon" x="306" y="88" width="40" height="16" rx="5"/>
+          <path class="ln thin" d="M294 128l4 4l7 -8M314 128H356M294 152l4 4l7 -8M314 152H356M294 176l4 4l7 -8M314 176H356M294 200l4 4l7 -8M314 200H346"/>
+        </g>
+
+        <g class="scene" data-scene="bottom">
+          <rect class="wall" x="276" y="180" width="104" height="78"/>
+          <path class="roof" d="M266 186L328 136L390 186Z"/>
+          <rect class="honl" x="316" y="216" width="24" height="42" rx="3"/>
+          <rect class="honl" x="288" y="194" width="20" height="18" rx="3"/>
+          <rect class="honl" x="348" y="194" width="20" height="18" rx="3"/>
+          <path class="hon" d="M328 176C320 170 315 165 319 160C322 156 327 158 328 162C329 158 334 156 337 160C341 165 336 170 328 176Z"/>
+        </g>
+
+        <g id="dt-car">
+          <path class="body" d="M30 234Q30 210 54 207L76 205L92 168Q96 160 106 160H176Q186 160 191 168L210 204L234 210Q246 214 246 228V236Q246 244 238 244H38Q30 244 30 236Z"/>
+          <path class="wall" d="M100 168H128V202H86Z"/>
+          <path class="wall" d="M136 168H178Q183 168 186 173L201 202H136Z"/>
+          <circle class="hd" cx="112" cy="190" r="8"/>
+          <path class="ln fine" d="M108 192Q112 196 116 192"/>
+          <circle class="hd" cx="150" cy="185" r="10"/>
+          <path class="ln fine" d="M145 187Q150 192 155 187"/>
+          <rect class="honl fine" x="140" y="194" width="21" height="8" rx="1"/>
+          <path class="ln fine" d="M147 194V202M154 194V202"/>
+          <circle class="hd" cx="176" cy="185" r="10"/>
+          <path class="ln fine" d="M171 187Q176 192 181 187"/>
+          <path class="honln" d="M170 197Q176 203 182 197"/>
+          <ellipse class="ln thin" cx="192" cy="195" rx="3" ry="7"/>
+          <path class="ln thin" d="M132 206V238M140 214H150"/>
+          <circle class="hon" cx="240" cy="220" r="4"/>
+          <rect class="honl fine" x="29" y="216" width="6" height="9" rx="2"/>
+          <circle class="tire" cx="80" cy="244" r="15"/>
+          <circle class="wall" cx="80" cy="244" r="6"/>
+          <circle class="tire" cx="200" cy="244" r="15"/>
+          <circle class="wall" cx="200" cy="244" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cap"><span id="dt-cap"><b>The drive</b></span><span class="dots" id="dt-dots"></span></div>
+  </div>
+
+  <div class="steps" id="dt-steps">
+    <div class="step" data-scene="start" data-name="The drive">
+      <div class="card">
+        <span class="tag">Start here</span>
+        <h2>Thinking like a driver</h2>
+        <p>A visit with your child's doctor can look quick. Behind it is a way of thinking that works a lot like driving: quick habits on roads you know well, and extra care when something looks different.</p>
+        <p>This page follows that drive: how doctors think, why surprises still happen now and then, and how you help steer.</p>
+        <div class="flag"><strong>Emergency?</strong> If you think your child has a true emergency, call 911 or go to the emergency room now.<Cites ids={["aapEmergency"]} /> Warning signs are on {sickHref ? <a href={sickHref}>My kid is sick</a> : "My kid is sick"}.</div>
+      </div>
+    </div>
+
+    <div class="step" data-scene="autopilot" data-name="Familiar roads">
+      <div class="card">
+        <span class="tag">Fast thinking</span>
+        <h2>Familiar roads</h2>
+        <p>You don't think through every turn on your drive home. You just know the way.</p>
+        <p>Doctors work the same way on familiar ground. After seeing many children with the same illness, they recognize it quickly, by its pattern. Researchers call this fast, intuitive thinking.<Cites ids={["croskerry2009"]} /></p>
+        <p>Fast doesn't mean careless. As doctors gain experience and knowledge, mistakes become less likely.<Cites ids={["norman2017"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="slow" data-name="Slowing down">
+      <div class="card">
+        <span class="tag">Slow thinking</span>
+        <h2>Slowing down</h2>
+        <p>On a road you don't know, or in fog, a good driver slows down and reads every sign.</p>
+        <p>When something doesn't fit, doctors switch to slower, step-by-step thinking.<Cites ids={["croskerry2009"]} /> A feeling that something is wrong should lead them to look harder, such as getting a second opinion or more tests.<Cites ids={["vandenbruel2012"]} /></p>
+        <p>Neither way of thinking is mistake-proof. Research suggests mistakes come from both. Teaching doctors to spot their own biases hasn't been shown to cut errors, while building their knowledge helps a little.<Cites ids={["norman2017"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="mirrors" data-name="Checking the mirrors">
+      <div class="card">
+        <span class="tag">Red flags</span>
+        <h2>Checking the mirrors</h2>
+        <p>Even on a road they know well, good drivers check their mirrors. Doctors do the same by looking for red flags: signs that are uncommon but can point to something serious.</p>
+        <p>In children with infections, red flags include bluish skin or lips, fast breathing, poor blood flow to the hands and feet, and a rash of tiny purple or red dots.<Cites ids={["vandenbruel2010"]} /></p>
+        <p>No single sign settles it. Doctors put the clues together, and a child can be seriously ill without any red flag.<Cites ids={["thompson2012"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="ahead" data-name="The road ahead">
+      <div class="card">
+        <span class="tag">Illness changes</span>
+        <h2>The road ahead isn't visible yet</h2>
+        <p>A visit is a snapshot of one moment. Many illnesses show what they are over hours or days, and a serious illness can start out looking ordinary.</p>
+        <p>In a UK study of 448 children with meningococcal disease, a rare infection that moves fast, most had only vague symptoms for the first 4 to 6 hours. The well-known signs, like a rash that looks like bleeding under the skin, a stiff neck, or being drowsy or confused, came later, typically 13 to 22 hours in. Only about half the children were sent to the hospital after their first visit with a doctor.<Cites ids={["thompson2006"]} /></p>
+        <p>Earlier clues were there for many: 72% had leg pain, cold hands and feet, or an unusual skin color, typically starting about 8 hours in.<Cites ids={["thompson2006"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="navigator" data-name="You're the navigator">
+      <div class="card">
+        <span class="tag">Your part</span>
+        <h2>You're the navigator</h2>
+        <p>The doctor knows medicine. You know your child: how they act when they're well, and how this illness compares with the last ones.</p>
+        <p>That knowledge is a real clue. In a review of studies of children with infections, a parent's concern was one of the strongest warning signs in the one primary care study that measured it. It raised the odds of a serious infection about 14-fold.<Cites ids={["vandenbruel2010"]} /></p>
+        <p>In another study, when family doctors had a gut feeling that something was wrong, the strongest thing behind it was a parent saying this illness was different from their child's past illnesses.<Cites ids={["vandenbruel2012"]} /></p>
+        <div class="flag tip"><strong>Say it plainly.</strong> "Something's different. This isn't like her other colds." Tell the doctor what changed, when it changed, and what worries you most.</div>
+        <p>The National Academies call for doctors, patients and families to work together as a team in diagnosis.<Cites ids={["nasem2015"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="seatbelts" data-name="Seatbelts">
+      <div class="card">
+        <span class="tag">Follow-up</span>
+        <h2>Seatbelts: the plan for what's next</h2>
+        <p>Seatbelts don't stop crashes. They make them less harmful. In medicine, the seatbelts are follow-up visits and clear instructions on when to come back, which doctors call safety-netting.</p>
+        <p>Even careful doctors can't see the whole road. Researchers who studied warning signs in sick children wrote that serious illness will still be missed without these precautions.<Cites ids={["vandenbruel2010", "thompson2012"]} /></p>
+        <p>In a survey, pediatricians ranked close follow-up among the steps most likely to prevent diagnostic errors.<Cites ids={["singh2010"]} /> In a 2025 review, written advice for parents may reduce return visits, and video, spoken and online advice may help parents know more, though the evidence is limited.<Cites ids={["burvenich2025"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="crashes" data-name="Crashes are rare">
+      <div class="card">
+        <span class="tag">Honest odds</span>
+        <h2>Crashes are rare, but not impossible</h2>
+        <p>Most trips end safely. In a study of children seen by family doctors in Belgium, 3,369 were judged to have an illness that wasn't serious. Six of them, about 1 in 560, were later admitted to the hospital with a serious infection.<Cites ids={["vandenbruel2012"]} /></p>
+        <p>Coming back sicker doesn't usually mean something was missed. Across five children's emergency departments, reviewers found a missed chance to diagnose sooner in about 3 of every 100 children who returned within 10 days and were admitted.<Cites ids={["mahajan2025"]} /></p>
+        <p>Over a lifetime, though, the odds add up. The National Academies concluded in 2015 that most people will experience at least one diagnostic error in their lifetime, counting all ages and all kinds of care.<Cites ids={["nasem2015"]} /></p>
+        <p>Doctors know this. In a 2010 survey of 726 pediatricians, more than half said they made a diagnostic error at least once or twice a month. The most common one they named was treating a viral illness as if it were bacterial.<Cites ids={["singh2010"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="after" data-name="Not an excuse">
+      <div class="card">
+        <span class="tag">If something was missed</span>
+        <h2>Not an excuse</h2>
+        <p>None of this makes a missed diagnosis OK. The National Academies define a diagnostic error as a failure to find an accurate and timely explanation of a health problem, or to explain it to the patient.<Cites ids={["nasem2015"]} /></p>
+        <p>If you think something was missed, say so. You deserve a straight answer about what happened and what comes next, and good doctors want to hear it, because that's how care gets safer.</p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="questions" data-name="Before you leave">
+      <div class="card">
+        <span class="tag">Your checklist</span>
+        <h2>Before you leave the visit</h2>
+        <p>A few questions turn a visit into a plan:</p>
+        <ul>
+          <li>What do you think is going on?</li>
+          <li>What else could it be?</li>
+          <li>What signs mean we should come back sooner, or go to the emergency room?</li>
+          <li>When should my child start to feel better?</li>
+          <li>When is our next check, and who do we call after hours?</li>
+        </ul>
+        <p>Ask for the plan in writing too. Written advice may reduce return visits.<Cites ids={["burvenich2025"]} /></p>
+      </div>
+    </div>
+
+    <div class="step" data-scene="bottom" data-name="Bottom line">
+      <div class="card">
+        <span class="tag">In short</span>
+        <h2>The whole drive</h2>
+        <p><strong>Bottom line:</strong> Doctors drive mostly by experience and slow down when something doesn't fit. Crashes are rare but possible, so a visit isn't the end of the trip. You're the navigator, and follow-up and clear instructions on when to come back are the seatbelts.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  {byline && <Fragment set:html={byline} />}
+  <section class="dt-sources" aria-labelledby="dt-src-h">
+    <h2 id="dt-src-h">Sources</h2>
+    <ol>
+      {SOURCES.map((s) => (
+        <li id={`dt-src-${s.id}`}>
+          {s.cite} <a href={s.url} rel="noopener" target="_blank">{s.title}</a>. {s.date}.
+          {s.pmid && ` PMID ${s.pmid}.`}
+          {s.doi && ` DOI ${s.doi}.`}
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Picks the step whose card sits on the reading line (mid-screen on a computer, or partway down
+  // the space under the drawing on a phone) and shows the scene that step names. With "reduce
+  // motion" set, the drawing switches without fading.
+  const root = document.querySelector<HTMLElement>("[data-doctors-think]");
+  const svg = root?.querySelector<SVGSVGElement>("#dt-art");
+  const fig = root?.querySelector<HTMLElement>("#dt-fig");
+  const cap = root?.querySelector<HTMLElement>("#dt-cap");
+  const dots = root?.querySelector<HTMLElement>("#dt-dots");
+  if (root && svg && fig && cap && dots) {
+    const steps = [...root.querySelectorAll<HTMLElement>(".step")];
+    const wide = matchMedia("(min-width: 820px)");
+    let cur = -1;
+    let ticking = false;
+
+    dots.innerHTML = steps.map(() => "<i></i>").join("");
+    const dotEls = [...dots.children];
+
+    const go = (i: number) => {
+      cur = i;
+      const s = steps[i];
+      const scene = s.dataset.scene ?? "";
+      for (const g of svg.querySelectorAll<SVGElement>(".scene")) {
+        g.classList.toggle("on", g.getAttribute("data-scene") === scene);
+      }
+      const b = document.createElement("b");
+      b.textContent = s.dataset.name || "The drive";
+      cap.replaceChildren(b);
+      dotEls.forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const r = fig.getBoundingClientRect();
+      const line = wide.matches ? vh * 0.5 : r.bottom + (vh - r.bottom) * 0.42;
+      let best = 0;
+      let bd = Infinity;
+      steps.forEach((s, i) => {
+        const card = s.firstElementChild;
+        if (!card) return;
+        const b = card.getBoundingClientRect();
+        const d = line < b.top ? b.top - line : line > b.bottom ? line - b.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== cur) go(best);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(pick);
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { cur = -1; onScroll(); });
+    go(0);
+    onScroll();
+  }
+</script>

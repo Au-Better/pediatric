@@ -18,6 +18,7 @@ import careOptions from "./care-options.css?url";
 import ebola from "./ebola.css?url";
 import strepColdEar from "./strep-cold-ear.css?url";
 import matchDay from "./match-day.css?url";
+import howDoctorsThink from "./how-doctors-think.css?url";
 import fluSeason from "./flu-season.css?url";
 import publicCoverage from "./public-coverage.css?url";
 import medicineCabinet from "./medicine-cabinet.css?url";
@@ -36,6 +37,7 @@ export const GUIDE_STYLESHEETS: Partial<Record<ToolId, string[]>> = {
   ebola: [ebola],
   strepColdEar: [strepColdEar],
   matchDay: [matchDay],
+  howDoctorsThink: [howDoctorsThink],
   fluSeason: [fluSeason],
   medicineCabinet: [medicineCabinet],
   researchReviews: [researchReviews],

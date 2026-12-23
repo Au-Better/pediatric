@@ -91,6 +91,7 @@ export interface PageSummary {
     | "ebola"
     | "strepColdEar"
     | "matchDay"
+    | "howDoctorsThink"
     | "respiratoryCounter"
     | "teenPrivacy"
     | "chipFamilies"

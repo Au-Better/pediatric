@@ -19,6 +19,7 @@ export const MAIN_LAYOUT_TOOLS = [
   "ebola",
   "strepColdEar",
   "matchDay",
+  "howDoctorsThink",
   "respiratoryCounter",
   "chipFamilies",
   "chipProviders",
