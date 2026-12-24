@@ -89,9 +89,9 @@
 #eb-art .hd { fill: var(--wall); stroke: var(--fill); stroke-width: 3; }
 #eb-art .wall { fill: var(--wall); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
 #eb-art .roof { fill: var(--roof); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#eb-art .hon { fill: var(--hon); stroke: #a8771b; stroke-width: 2; stroke-linejoin: round; }
+#eb-art .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; stroke-linejoin: round; }
 #eb-art .honl { fill: var(--hon-l); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#eb-art .honln { fill: none; stroke: #c9962f; stroke-width: 3; stroke-linecap: round; }
+#eb-art .honln { fill: none; stroke: var(--hon); stroke-width: 3; stroke-linecap: round; }
 #eb-art .red { fill: var(--red); }
 #eb-art .redt { fill: var(--red-t); stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
 #eb-art .redln { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
@@ -102,7 +102,7 @@
 #eb-art .scene { opacity: 0; transform: translateY(10px); transition: opacity 0.6s, transform 0.6s; }
 #eb-art .scene.on { opacity: 1; transform: none; }
 #eb-art .virus { fill: none; stroke: var(--hon); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
-#eb-art .virus-o { fill: none; stroke: #a8771b; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+#eb-art .virus-o { fill: none; stroke: var(--fill); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
 #eb-art .thick { stroke-width: 7; }
 #eb-art text.sm { font-weight: 700; }
 #eb-art .beacon { animation: eb-blink 1.2s ease-in-out infinite; }
@@ -126,3 +126,16 @@
   .eb .step { margin: 0 0 16px; }
   .eb .steps { padding: 0; }
 }
+
+/* People, drawn by components/art/people.ts in the home page's cartoon style: rosewood lines,
+   skin, hair and clothes filled in. Written under .ppl so this drawing's own classes don't apply. */
+#eb-art .ppl .fine { fill: none; stroke: var(--fill); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#eb-art .ppl .leg { fill: none; stroke: var(--fill); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#eb-art .ppl .body,
+#eb-art .ppl .skin { stroke: var(--fill); stroke-width: 2.4; stroke-linejoin: round; }
+#eb-art .ppl .sleeve-o { fill: none; stroke: var(--fill); stroke-width: 10.5; stroke-linecap: round; }
+#eb-art .ppl .sleeve { fill: none; stroke-width: 6; stroke-linecap: round; }
+#eb-art .ppl .eye { fill: var(--fg); stroke: none; }
+#eb-art .ppl .mouth { fill: var(--fill); stroke: none; }
+#eb-art .ppl .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; }
+#eb-art .ppl .steth { fill: none; stroke: #9c4a50; stroke-width: 2.4; stroke-linecap: round; }

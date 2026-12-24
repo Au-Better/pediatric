@@ -89,9 +89,9 @@
 #co-art .hd { fill: var(--wall); stroke: var(--fill); stroke-width: 3; }
 #co-art .wall { fill: var(--wall); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
 #co-art .roof { fill: var(--roof); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#co-art .hon { fill: var(--hon); stroke: #a8771b; stroke-width: 2; stroke-linejoin: round; }
+#co-art .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; stroke-linejoin: round; }
 #co-art .honl { fill: var(--hon-l); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#co-art .honln { fill: none; stroke: #c9962f; stroke-width: 3; stroke-linecap: round; }
+#co-art .honln { fill: none; stroke: var(--hon); stroke-width: 3; stroke-linecap: round; }
 #co-art .red { fill: var(--red); }
 #co-art .redt { fill: var(--red-t); stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
 #co-art .redln { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
@@ -117,3 +117,16 @@
   .co .step { margin: 0 0 16px; }
   .co .steps { padding: 0; }
 }
+
+/* People, drawn by components/art/people.ts in the home page's cartoon style: rosewood lines,
+   skin, hair and clothes filled in. Written under .ppl so this drawing's own classes don't apply. */
+#co-art .ppl .fine { fill: none; stroke: var(--fill); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#co-art .ppl .leg { fill: none; stroke: var(--fill); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#co-art .ppl .body,
+#co-art .ppl .skin { stroke: var(--fill); stroke-width: 2.4; stroke-linejoin: round; }
+#co-art .ppl .sleeve-o { fill: none; stroke: var(--fill); stroke-width: 10.5; stroke-linecap: round; }
+#co-art .ppl .sleeve { fill: none; stroke-width: 6; stroke-linecap: round; }
+#co-art .ppl .eye { fill: var(--fg); stroke: none; }
+#co-art .ppl .mouth { fill: var(--fill); stroke: none; }
+#co-art .ppl .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; }
+#co-art .ppl .steth { fill: none; stroke: #9c4a50; stroke-width: 2.4; stroke-linecap: round; }

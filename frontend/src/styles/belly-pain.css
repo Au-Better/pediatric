@@ -2,7 +2,8 @@
  * "Where does it hurt?" (components/belly/BellyPain.astro): a scrolling story with a pinned
  * drawing. Everything is scoped under .bp. Colours, shapes and shadows are the site's one palette
  * (styles/global.css); each var() keeps the same value as its fallback. The drawing's own skin
- * tones are soft rosewood tints, and the part in focus turns honey. Deep red is kept for "go now".
+ * tones are soft rosewood tints with rosewood outlines, like the home page's drawings, and the part
+ * in focus turns honey. Deep red is kept for "go now".
  */
 .bp {
   --fg: var(--color-ink, #3a0f14);
@@ -15,7 +16,6 @@
   --red: var(--color-brand-red-dark, #ba121b);
   --red-t: var(--color-red-tint, #fbe6e4);
   --org: #ecc9bd;
-  --orl: #b0646b;
   --org2: #dba79c;
   --body: var(--color-cream-light, #fffaf2);
   --bodyl: rgb(58 15 20 / 0.18);
@@ -72,15 +72,18 @@
 }
 
 /* The drawing. Parts fade back when another is in focus; the one in focus turns honey. */
-#bp-gut .f { fill: var(--org); stroke: var(--orl); stroke-width: 2; }
+#bp-gut .f { fill: var(--org); stroke: var(--fill); stroke-width: 2.4; stroke-linejoin: round; }
+/* Tubes (the gut, ureters and so on) are drawn twice: a rosewood line underneath (.so) and the
+   tube's own colour on top (.s), so they have the same outline as every other part. */
+#bp-gut .so { fill: none; stroke: var(--fill); stroke-linecap: round; stroke-linejoin: round; }
 #bp-gut .s { fill: none; stroke: var(--org2); stroke-linecap: round; stroke-linejoin: round; }
 #bp-gut .organ { transition: opacity 0.55s; }
-#bp-gut .organ :is(.f, .s) { transition: fill 0.55s, stroke 0.55s; }
+#bp-gut .organ :is(.f, .s, .so) { transition: fill 0.55s, stroke 0.55s; }
 #bp-gut.focus .organ { opacity: 0.22; }
 #bp-gut.focus .organ.on { opacity: 1; }
-#bp-gut .organ.on .f { fill: var(--hon); stroke: #a8771b; }
+#bp-gut .organ.on .f { fill: var(--hon); stroke: var(--fill); }
 #bp-gut .organ.on .s { stroke: var(--hon); }
-#bp-gut .bodyline { fill: var(--body); stroke: var(--bodyl); stroke-width: 2; }
+#bp-gut .bodyline { fill: var(--body); stroke: var(--fill); stroke-width: 2.6; stroke-linejoin: round; }
 
 .bp-sources { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-line, rgb(58 15 20 / 0.12)); font-size: 0.85rem; }
 .bp-sources h2 { font-size: 1.3rem; margin-bottom: 10px; }

@@ -94,9 +94,9 @@
 #sce-art .hd { fill: var(--wall); stroke: var(--fill); stroke-width: 3; }
 #sce-art .wall { fill: var(--wall); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
 #sce-art .roof { fill: var(--roof); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#sce-art .hon { fill: var(--hon); stroke: #a8771b; stroke-width: 2; stroke-linejoin: round; }
+#sce-art .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; stroke-linejoin: round; }
 #sce-art .honl { fill: var(--hon-l); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
-#sce-art .honln { fill: none; stroke: #c9962f; stroke-width: 3; stroke-linecap: round; }
+#sce-art .honln { fill: none; stroke: var(--hon); stroke-width: 3; stroke-linecap: round; }
 #sce-art .red { fill: var(--red); }
 #sce-art .redt { fill: var(--red-t); stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
 #sce-art .redln { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
@@ -112,12 +112,12 @@
 #sce-art .tube { fill: none; stroke: var(--roof); stroke-width: 6; stroke-linecap: round; }
 #sce-art .tube-o { fill: none; stroke: var(--fill); stroke-width: 10.4; stroke-linecap: round; }
 #sce-art .lead { fill: none; stroke: var(--fill); stroke-width: 1.6; stroke-dasharray: 3 3; }
-#sce-art .spot { fill: #fff; stroke: #a8771b; stroke-width: 1.2; }
-#sce-art .bug { fill: none; stroke: #a8771b; stroke-width: 2.2; stroke-linecap: round; }
+#sce-art .spot { fill: #fff; stroke: var(--fill); stroke-width: 1.2; }
+#sce-art .bug { fill: none; stroke: var(--fill); stroke-width: 2.2; stroke-linecap: round; }
 #sce-art .part :is(.cav, .tissue, .ln), #sce-art :is(.cav, .tissue, .tube, .ln).part { transition: fill 0.5s, stroke 0.5s; }
-#sce-art .lit:is(.cav, .tissue), #sce-art .lit :is(.cav, .tissue) { fill: var(--hon); stroke: #a8771b; }
+#sce-art .lit:is(.cav, .tissue), #sce-art .lit :is(.cav, .tissue) { fill: var(--hon); stroke: var(--fill); }
 #sce-art .tube.lit { stroke: var(--hon); }
-#sce-art .ln.lit { stroke: #c9962f; }
+#sce-art .ln.lit { stroke: var(--hon); }
 #sce-art #sce-head { transition: opacity 0.6s; }
 #sce-art.alone #sce-head { opacity: 0; }
 #sce-art text.l { font-weight: 800; font-size: 12px; text-anchor: start; }
@@ -140,3 +140,16 @@
   .sce .step { margin: 0 0 16px; }
   .sce .steps { padding: 0; }
 }
+
+/* People, drawn by components/art/people.ts in the home page's cartoon style: rosewood lines,
+   skin, hair and clothes filled in. Written under .ppl so this drawing's own classes don't apply. */
+#sce-art .ppl .fine { fill: none; stroke: var(--fill); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#sce-art .ppl .leg { fill: none; stroke: var(--fill); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#sce-art .ppl .body,
+#sce-art .ppl .skin { stroke: var(--fill); stroke-width: 2.4; stroke-linejoin: round; }
+#sce-art .ppl .sleeve-o { fill: none; stroke: var(--fill); stroke-width: 10.5; stroke-linecap: round; }
+#sce-art .ppl .sleeve { fill: none; stroke-width: 6; stroke-linecap: round; }
+#sce-art .ppl .eye { fill: var(--fg); stroke: none; }
+#sce-art .ppl .mouth { fill: var(--fill); stroke: none; }
+#sce-art .ppl .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; }
+#sce-art .ppl .steth { fill: none; stroke: #9c4a50; stroke-width: 2.4; stroke-linecap: round; }

@@ -42,7 +42,7 @@ const { byline } = Astro.props;
           <ellipse class="f" cx="196" cy="214" rx="13" ry="22"/>
         </g>
         <g id="bp-ureters" class="organ">
-          <path class="s" stroke-width="3" d="M106 236Q112 300 132 372M194 236Q188 300 148 372"/>
+          <path class="so" stroke-width="7.8" d="M106 236Q112 300 132 372M194 236Q188 300 148 372"/><path class="s" stroke-width="3" d="M106 236Q112 300 132 372M194 236Q188 300 148 372"/>
         </g>
         <g id="bp-bladder" class="organ">
           <ellipse class="f" cx="140" cy="382" rx="18" ry="13"/>
@@ -61,23 +61,24 @@ const { byline } = Astro.props;
           <ellipse class="f" cx="124" cy="120" rx="8" ry="13" transform="rotate(-20 124 120)"/>
         </g>
         <g id="bp-bile-ducts" class="organ">
-          <path class="s" stroke-width="4" d="M136 98Q142 128 134 168"/>
+          <path class="so" stroke-width="8.8" d="M136 98Q142 128 134 168"/><path class="s" stroke-width="4" d="M136 98Q142 128 134 168"/>
         </g>
-        <path class="s" stroke-width="7" d="M160 -80L172 74"/>
-        <g id="bp-colon" class="organ">
-          <path class="s" stroke-width="19" d="M80 318V186Q80 168 98 168H208Q226 168 226 186V300Q226 330 196 336Q172 340 162 352"/>
-        </g>
+        <path class="so" stroke-width="11.8" d="M160 -80L172 74"/><path class="s" stroke-width="7" d="M160 -80L172 74"/>
+        <!-- The appendix comes before the colon so the colon's outline covers where it joins. -->
         <g id="bp-appendix" class="organ">
-          <path class="s" stroke-width="7" d="M78 330Q74 352 92 360"/>
+          <path class="so" stroke-width="11.8" d="M78 330Q74 352 92 360"/><path class="s" stroke-width="7" d="M78 330Q74 352 92 360"/>
+        </g>
+        <g id="bp-colon" class="organ">
+          <path class="so" stroke-width="23.8" d="M80 318V186Q80 168 98 168H208Q226 168 226 186V300Q226 330 196 336Q172 340 162 352"/><path class="s" stroke-width="19" d="M80 318V186Q80 168 98 168H208Q226 168 226 186V300Q226 330 196 336Q172 340 162 352"/>
         </g>
         <g id="bp-rectum" class="organ">
-          <path class="s" stroke-width="17" d="M162 354V394"/>
+          <path class="so" stroke-width="21.8" d="M162 354V394"/><path class="s" stroke-width="17" d="M162 354V394"/>
         </g>
         <g id="bp-small-bowel" class="organ">
-          <path class="s" stroke-width="10" d="M162 196C122 194 110 210 130 219C160 230 196 214 197 232C199 251 120 238 112 257C104 276 192 262 194 283C196 302 124 292 117 307C112 318 104 316 92 314"/>
+          <path class="so" stroke-width="14.8" d="M162 196C122 194 110 210 130 219C160 230 196 214 197 232C199 251 120 238 112 257C104 276 192 262 194 283C196 302 124 292 117 307C112 318 104 316 92 314"/><path class="s" stroke-width="10" d="M162 196C122 194 110 210 130 219C160 230 196 214 197 232C199 251 120 238 112 257C104 276 192 262 194 283C196 302 124 292 117 307C112 318 104 316 92 314"/>
         </g>
         <g id="bp-duodenum" class="organ">
-          <path class="s" stroke-width="11" d="M149 143C127 149 118 168 126 184C134 198 153 199 162 190"/>
+          <path class="so" stroke-width="15.8" d="M149 143C127 149 118 168 126 184C134 198 153 199 162 190"/><path class="s" stroke-width="11" d="M149 143C127 149 118 168 126 184C134 198 153 199 162 190"/>
         </g>
         <g id="bp-pancreas" class="organ">
           <path class="f" d="M138 168C162 160 202 166 230 150C240 146 244 158 236 164C210 182 168 184 140 180C132 178 132 170 138 168Z"/>
