@@ -38,6 +38,29 @@ const art = {
   call: bust(259, 150, 14, doctor, 214),
   video: bust(285, 142, 16, doctor, 208),
 };
+
+// Shapes drawn in more than one scene. They are written out in each place rather than reused with
+// an svg <use>, because browsers don't apply this page's stylesheet inside a <use>.
+const shapes = {
+  doc:
+    art.doc,
+  house:
+    `<rect class="wall" x="215" y="152" width="150" height="106"/>` +
+    `<path class="roof" d="M203 158L290 96L377 158Z"/>` +
+    `<rect class="honl" x="230" y="170" width="30" height="26" rx="3"/>` +
+    `<rect class="honl" x="320" y="170" width="30" height="26" rx="3"/>` +
+    `<rect class="honl" x="275" y="206" width="30" height="52" rx="3"/>` +
+    `<path class="hon" d="M290 192C280 184 274 178 279 172C283 167 289 170 290 174C291 170 297 167 301 172C306 178 300 184 290 192Z"/>`,
+  amb:
+    `<rect class="wall" x="0" y="-46" width="60" height="38" rx="5"/>` +
+    `<path class="wall" d="M60 -38H76L88 -24V-8H60Z"/>` +
+    `<path class="honl" d="M64 -34H74L82 -24H64Z"/>` +
+    `<rect class="red" x="0" y="-22" width="60" height="4"/>` +
+    `<path class="red" d="M25 -44H31V-41H34V-35H31V-32H25V-35H22V-41H25Z"/>` +
+    `<circle class="wall" cx="18" cy="-6" r="7"/>` +
+    `<circle class="wall" cx="74" cy="-6" r="7"/>` +
+    `<rect class="red beacon" x="22" y="-53" width="14" height="7" rx="2"/>`,
+};
 ---
 
 <div class="co mx-auto max-w-6xl px-5 pb-16" data-care-options>
@@ -47,29 +70,6 @@ const art = {
     <div class="stage">
       <svg id="co-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
         <!-- A parent and child stay on the left. Each place is a group with the id co-scene- and the name a step's data-scene uses: start, home, checkups, years, closed, choose, call, retail, urgent, virtual, ed, now, records, all. A new drawing can replace any group; only the ids matter. -->
-        <defs>
-          <g id="co-doc">
-            <Fragment set:html={art.doc} />
-          </g>
-          <g id="co-house">
-            <rect class="wall" x="215" y="152" width="150" height="106"/>
-            <path class="roof" d="M203 158L290 96L377 158Z"/>
-            <rect class="honl" x="230" y="170" width="30" height="26" rx="3"/>
-            <rect class="honl" x="320" y="170" width="30" height="26" rx="3"/>
-            <rect class="honl" x="275" y="206" width="30" height="52" rx="3"/>
-            <path class="hon" d="M290 192C280 184 274 178 279 172C283 167 289 170 290 174C291 170 297 167 301 172C306 178 300 184 290 192Z"/>
-          </g>
-          <g id="co-amb">
-            <rect class="wall" x="0" y="-46" width="60" height="38" rx="5"/>
-            <path class="wall" d="M60 -38H76L88 -24V-8H60Z"/>
-            <path class="honl" d="M64 -34H74L82 -24H64Z"/>
-            <rect class="red" x="0" y="-22" width="60" height="4"/>
-            <path class="red" d="M25 -44H31V-41H34V-35H31V-32H25V-35H22V-41H25Z"/>
-            <circle class="wall" cx="18" cy="-6" r="7"/>
-            <circle class="wall" cx="74" cy="-6" r="7"/>
-            <rect class="red beacon" x="22" y="-53" width="14" height="7" rx="2"/>
-          </g>
-        </defs>
 
         <path class="ground" d="M10 260H390"/>
 
@@ -86,8 +86,8 @@ const art = {
         </g>
 
         <g id="co-scene-home" class="scene">
-          <use href="#co-house"/>
-          <use href="#co-doc" x="178" y="258"/>
+          <Fragment set:html={shapes.house} />
+          <g transform="translate(178 258)"><Fragment set:html={shapes.doc} /></g>
         </g>
 
         <g id="co-scene-checkups" class="scene">
@@ -109,13 +109,13 @@ const art = {
 
         <g id="co-scene-years" class="scene">
           <Fragment set:html={art.years} />
-          <use href="#co-doc" transform="translate(352 258) scale(-1 1)"/>
+          <g transform="translate(352 258) scale(-1 1)"><Fragment set:html={shapes.doc} /></g>
           <path class="dash" d="M168 278H318"/>
           <path class="ln thin" d="M312 272L320 278L312 284"/>
         </g>
 
         <g id="co-scene-closed" class="scene">
-          <use href="#co-house"/>
+          <Fragment set:html={shapes.house} />
           <rect class="wall" x="266" y="212" width="48" height="18" rx="5"/>
           <text x="290" y="225" font-size="11">Closed</text>
           <path class="hon" d="M196 62A20 20 0 1 0 214 92A16 16 0 1 1 196 62Z"/>
@@ -130,7 +130,7 @@ const art = {
           <rect class="honl" x="182" y="142" width="64" height="88" rx="6"/>
           <rect class="hon" x="200" y="134" width="28" height="14" rx="4"/>
           <path class="ln thin" d="M192 166l4 4l7 -8M210 166H236M192 186l4 4l7 -8M210 186H236M192 206l4 4l7 -8M210 206H236"/>
-          <use href="#co-doc" transform="translate(318 258) scale(-1 1)"/>
+          <g transform="translate(318 258) scale(-1 1)"><Fragment set:html={shapes.doc} /></g>
         </g>
 
         <g id="co-scene-call" class="scene">
@@ -188,13 +188,13 @@ const art = {
           <rect class="honl" x="238" y="180" width="26" height="22" rx="3"/>
           <rect class="honl" x="330" y="180" width="26" height="22" rx="3"/>
           <rect class="honl" x="280" y="212" width="34" height="46" rx="3"/>
-          <use href="#co-amb" transform="translate(140 260)"/>
+          <g transform="translate(140 260)"><Fragment set:html={shapes.amb} /></g>
         </g>
 
         <g id="co-scene-now" class="scene">
           <path class="redt" d="M106 70H150Q162 70 162 82V98Q162 110 150 110H132L120 124L122 110H106Q94 110 94 98V82Q94 70 106 70Z"/>
           <text class="on-red" x="128" y="97" font-size="18">911</text>
-          <use href="#co-amb" transform="translate(196 258) scale(1.8)"/>
+          <g transform="translate(196 258) scale(1.8)"><Fragment set:html={shapes.amb} /></g>
           <path class="redln beacon" d="M232 150L224 140M264 150L272 140M248 146V134"/>
         </g>
 
@@ -202,7 +202,7 @@ const art = {
           <rect class="wall" x="160" y="206" width="58" height="52"/>
           <rect class="roof" x="156" y="196" width="66" height="14" rx="4"/>
           <rect class="honl" x="180" y="230" width="18" height="28" rx="2"/>
-          <use href="#co-house" transform="translate(158 103) scale(0.6)"/>
+          <g transform="translate(158 103) scale(0.6)"><Fragment set:html={shapes.house} /></g>
           <path class="dash" d="M196 186Q258 86 322 148"/>
           <path class="ln thin" d="M312 148L323 150L321 139"/>
           <path class="honl" d="M240 108H252L256 113H278V136H240Z"/>

@@ -43,6 +43,18 @@ const art = {
     standing(parent, [62, 258], 134, [[44, 204], [85, 226]]) +
     standing(child, [100, 258], 184, [[85, 226], [112, 230]]),
 };
+
+// Shapes drawn in more than one scene. They are written out in each place rather than reused with
+// an svg <use>, because browsers don't apply this page's stylesheet inside a <use>.
+const shapes = {
+  bed:
+    `<rect class="honl" x="160" y="172" width="14" height="86" rx="4"/>` +
+    `<rect class="wall" x="170" y="200" width="150" height="24" rx="6"/>` +
+    `<path class="ln thin" d="M178 224V258M312 224V258"/>` +
+    `<rect class="wall" x="178" y="186" width="34" height="16" rx="7"/>` +
+    art.patient +
+    `<path class="honl" d="M208 202C232 184 292 184 318 202Z"/>`,
+};
 ---
 
 <div class="eb mx-auto max-w-6xl px-5 pb-16" data-ebola>
@@ -52,16 +64,6 @@ const art = {
     <div class="stage">
       <svg id="eb-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
         <!-- A parent and child stay on the left. Each scene is a group with the id eb-scene- and the name a step's data-scene uses: start, where, risk, spread, signs, worst, high, low, ages, baby, care, call, talk, all. A new drawing can replace any group; only the ids matter. -->
-        <defs>
-          <g id="eb-bed">
-            <rect class="honl" x="160" y="172" width="14" height="86" rx="4"/>
-            <rect class="wall" x="170" y="200" width="150" height="24" rx="6"/>
-            <path class="ln thin" d="M178 224V258M312 224V258"/>
-            <rect class="wall" x="178" y="186" width="34" height="16" rx="7"/>
-            <Fragment set:html={art.patient} />
-            <path class="honl" d="M208 202C232 184 292 184 318 202Z"/>
-          </g>
-        </defs>
 
         <path class="ground" d="M10 260H390"/>
 
@@ -89,7 +91,7 @@ const art = {
         </g>
 
         <g id="eb-scene-spread" class="scene">
-          <use href="#eb-bed"/>
+          <Fragment set:html={shapes.bed} />
           <path class="honl" d="M236 148C246 160 244 168 236 168C228 168 226 160 236 148Z"/>
           <path class="honl" d="M258 130C268 142 266 150 258 150C250 150 248 142 258 130Z"/>
           <path class="honl" d="M280 148C290 160 288 168 280 168C272 168 270 160 280 148Z"/>
@@ -172,7 +174,7 @@ const art = {
         </g>
 
         <g id="eb-scene-care" class="scene">
-          <use href="#eb-bed"/>
+          <Fragment set:html={shapes.bed} />
           <path class="ln" d="M346 76V258M330 258H362"/>
           <path class="ln thin" d="M334 82H346"/>
           <path class="honl" d="M322 82H346V118Q334 128 322 118Z"/>
