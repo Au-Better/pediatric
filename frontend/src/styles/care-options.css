@@ -91,6 +91,9 @@
 #co-art .roof { fill: var(--roof); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
 #co-art .hon { fill: var(--hon); stroke: var(--fill); stroke-width: 2; stroke-linejoin: round; }
 #co-art .honl { fill: var(--hon-l); stroke: var(--fill); stroke-width: 2.5; stroke-linejoin: round; }
+/* Checkups still to come on the calendar, and the boxes on the pharmacy shelf: soft rose with a thin
+   outline. (This class had no style, so they showed black.) */
+#co-art .tint { fill: var(--roof); stroke: var(--fill); stroke-width: 1.5; stroke-linejoin: round; }
 #co-art .honln { fill: none; stroke: var(--hon); stroke-width: 3; stroke-linecap: round; }
 #co-art .red { fill: var(--red); }
 #co-art .redt { fill: var(--red-t); stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; }
