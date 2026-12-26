@@ -27,7 +27,7 @@ export interface CreditCard {
   annualFee: number;
   /** Earn rates, best first, in the issuer's words where possible. */
   earn: string[];
-  /** Statement credits with a stated dollar value. A visitor ticks the ones they'd use. */
+  /** Statement credits with a stated dollar value. A visitor checks the ones they'd use. */
   credits: CardCredit[];
   /** Other perks with no stated dollar value, or whose value depends on use. */
   perks: string[];

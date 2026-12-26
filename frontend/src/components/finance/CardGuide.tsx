@@ -75,7 +75,7 @@ export default function CardGuide({
             </li>
             <li>
               A card with a big fee only pays off if you would spend the money
-              on its credits anyway. Tick only the credits you’d really use to
+              on its credits anyway. Check only the credits you’d really use to
               see your true cost.
             </li>
             <li>
@@ -278,7 +278,7 @@ function CardEntry({
                     ? money(net)
                     : `nothing and puts you ${money(-net)} ahead`
                 } before rewards.`
-              : "Tick credits above to see what the card really costs you."}
+              : "Check credits above to see what the card really costs you."}
           </p>
         </fieldset>
       )}
