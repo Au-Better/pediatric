@@ -12,11 +12,11 @@ import type { Source } from "./sickChild";
 /** Outbreak totals shown on the page (text and drawing), as CDC reported them. */
 export const OUTBREAK = {
   /** The day CDC counted them. */
-  asOf: "December 17, 2026",
-  /** Confirmed cases in every country, rounded down ("more than ..."). CDC's total: 13,524. */
-  cases: "13,400",
-  /** Deaths among confirmed cases, rounded down ("more than ..."). CDC's total: 6,771. */
-  deaths: "6,700",
+  asOf: "December 19, 2026",
+  /** Confirmed cases in every country, rounded down ("more than ..."). CDC's total: 13,668. */
+  cases: "13,600",
+  /** Deaths among confirmed cases, rounded down ("more than ..."). CDC's total: 6,847. */
+  deaths: "6,800",
 };
 
 export const SOURCES: Source[] = [
@@ -31,7 +31,7 @@ export const SOURCES: Source[] = [
     id: "cdcSituation",
     cite: "US Centers for Disease Control and Prevention (CDC).",
     title: "Ebola outbreak: current situation",
-    date: "Last updated December 18, 2026",
+    date: "Last updated December 21, 2026",
     url: "https://www.cdc.gov/ebola/situation-summary/index.html",
   },
   {
