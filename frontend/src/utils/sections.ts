@@ -125,7 +125,9 @@ export function pageLabel(page: PageSummary, pages: PageSummary[]): LabelPart[] 
     text: isFamilies ? "For families" : "For clinicians",
     href: page._id === root._id ? undefined : pagePath(root, pages),
   };
-  if (page._id === root._id) return [side];
+  // A half's own main page gets no label when its title already says the same thing
+  // (the clinicians' page is titled "For clinicians"), so the words don't show twice.
+  if (page._id === root._id) return page.title === side.text ? [] : [side];
   if (isFamilies) {
     const group = page.tool ? FAMILY_GROUPS.find((g) => g.tools.includes(page.tool!)) : undefined;
     const heading = group ? group.heading : page.tool ? MORE_TOPICS_HEADING : undefined;
