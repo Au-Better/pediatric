@@ -377,7 +377,7 @@ ${body}
       box(
         ul([
           "Medicaid is **Turquoise Care**, which began July 1, 2024, with four managed care organizations: Blue Cross and Blue Shield of New Mexico, Molina Healthcare of New Mexico, Presbyterian Health Plan and UnitedHealthcare Community Plan of New Mexico.[[nmTurquoise]]",
-          "CHIP is part of Medicaid. Children under 6: Medicaid to 200% of the poverty line (category 400), 200 to 240% (402), CHIP 240 to 300% (420). Ages 6 to 18: Medicaid to 138% (401), 138 to 190% (403), CHIP 190 to 240% (421). Children in the CHIP categories can't have private insurance.[[nmPamphlet]]",
+          "CHIP is part of Medicaid. Children under 6: Medicaid to 200% of the poverty line (category 400), 200 to 240% (402), CHIP 240 to 300% (420). Ages 6 to 18: Medicaid to 138% (401), 138 to 190% (403), CHIP 190 to 240% (421).[[nmPamphlet]] With the standard 5-point income disregard, these limits work out to 305% under 6 and 245% at 6 to 18, as in the state table.[[kffChild]] Children in the CHIP categories can't have private insurance.[[nmPamphlet]]",
           "Pregnancy: Medicaid to 250% of the poverty line (category 301). Newborns of mothers on New Mexico Medicaid at birth are covered for 12 months (category 031).[[nmPamphlet]]",
           "The state's section 1115 waiver was renewed July 25, 2024.[[nmWaiver]] It runs through December 31, 2029, and includes longer continuous enrollment for young children.[[nmCms,ccfWebinar]] CMS's November 2, 2026 letter applies the October 2026 immigrant coverage limits to that expanded continuous eligibility.[[nmCms]]",
           "Families apply at yes.nm.gov or 1-800-283-4465.[[nmTurquoise]]",
