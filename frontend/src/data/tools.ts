@@ -88,7 +88,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-22",
+    contentUpdated: "2026-12-26",
     citations: () =>
       [...DOSING_SOURCES, ...SAFETY_RESEARCH].map((s) => ({ name: s.title, url: s.url })),
   },
@@ -242,7 +242,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     audience: "families",
     category: "HealthApplication",
     medical: true,
-    contentUpdated: "2026-12-22",
+    contentUpdated: "2026-12-26",
     citations: () =>
       BELLY_PAIN_SOURCES.map((s) => ({ name: s.title, url: s.url, publisher: s.cite })),
   },

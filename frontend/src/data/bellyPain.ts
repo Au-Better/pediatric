@@ -100,6 +100,20 @@ export const SOURCES: Source[] = [
     url: "https://doi.org/10.1097/MPG.0000000000001715",
   },
   {
+    id: "schn2026",
+    cite: "The Sydney Children's Hospitals Network.",
+    title: "Abdominal organ injuries factsheet",
+    date: "Updated June 10, 2026",
+    url: "https://www.schn.health.nsw.gov.au/factsheets/abdominal-organ-injuries",
+  },
+  {
+    id: "rcem2024",
+    cite: "Royal College of Emergency Medicine.",
+    title: "Handlebar injuries in children (Safety Flash)",
+    date: "November 2024",
+    url: "https://rcem.ac.uk/wp-content/uploads/2024/11/Handlebar-Injuries-in-Children-Safety-Flash-1.pdf",
+  },
+  {
     id: "mccurdie2024",
     cite: "McCurdie FK, Meshaka R, Leung G, Billington J, Watson TA. Pediatr Radiol.",
     title: "Ultrasound for infantile midgut malrotation: techniques, pearls, and pitfalls",

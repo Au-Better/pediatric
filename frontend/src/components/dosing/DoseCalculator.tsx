@@ -402,8 +402,8 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
 
   const callDoctor = [
     "Looks very sick, is unusually sleepy, or is very fussy",
-    "Has a stiff neck, a bad headache, trouble breathing, a rash you can’t explain, or keeps vomiting",
-    "Has had a seizure",
+    "Has trouble breathing, a rash you can’t explain, or keeps vomiting",
+    "Has had another seizure, in a child who has had seizures before",
     "Has a temperature that keeps going above 104°F (40°C)",
     "Has a fever for more than 24 hours and is under 2 years old, or for more than 3 days and is 2 or older",
     "Seems sick even after the fever comes down, or is getting worse",
@@ -514,7 +514,13 @@ function WeightStep({ heading, product, unit, onUnit, weight, onWeight, onSwitch
                 ))}
               </ul>
             </More>
-            <More summary="When to call the doctor right away">
+            <More summary="When to get help right away">
+              <Warning>
+                <strong>Call 911</strong> if your child is struggling to breathe, won’t wake up, has a
+                seizure that won’t stop, or got hot in an overheated place like a closed car. For a{" "}
+                <strong>first seizure</strong>, call 911 or go to the emergency room.{" "}
+                <strong>Go to the emergency room now</strong> for a stiff neck or a severe headache.
+              </Warning>
               <p>Call your child’s doctor right away if your child has a fever and:</p>
               <ul className="grid list-disc gap-1 pl-5">
                 {callDoctor.map((t) => (
