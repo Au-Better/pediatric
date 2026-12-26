@@ -572,7 +572,7 @@ export const SYMPTOMS: Symptom[] = [
         link: { to: "medicineCabinet", text: "What's in my medicine cabinet" },
       },
       {
-        text: "For a child 6 months to 5 years who is only mildly sick and still drinking, half-strength apple juice (half juice, half water) and their usual drinks did as well as electrolyte drinks in a large trial at one Canadian children's emergency department, with fewer treatment failures (17% vs 25%).",
+        text: "For a child 6 months to 5 years who is only mildly sick and still drinking, half-strength apple juice (half juice, half water) and their usual drinks did as well as electrolyte drinks in a large trial at one Canadian children's emergency room, with fewer treatment failures (17% vs 25%).",
         ages: ["m6to11", "y1to5"],
         ageLabel: "6 months to 5 years",
         src: ["freedman2016"],
@@ -878,7 +878,7 @@ export const OTHER_EMERGENCIES: { id: string; title: string; lines: Line[] }[] =
         src: ["ncpcBattery"],
       },
       {
-        text: "On the way, if your child is 1 or older, can swallow, and swallowed it within the last 12 hours, give 2 teaspoons (10 mL) of honey every 10 minutes, up to 6 times. Honey doesn't replace getting to the ER.",
+        text: "On the way, if your child is 1 or older, can swallow, and swallowed it within the last 12 hours, give 2 teaspoons (10 mL) of honey every 10 minutes, up to 6 times. Honey doesn't replace getting to the emergency room.",
         src: ["ncpcBattery", "anfang2019"],
       },
       {

@@ -27,7 +27,7 @@ export const CABINET_HTML = `
         <div class="part"><span class="label">Why this one</span>
           <ul><li>Store-brand acetaminophen has the same active ingredient, strength, safety and quality as Tylenol, and costs less.</li><li>It has one ingredient. Pediatricians advise against multi-ingredient medicines for children under 6, and combination products make it easy to give a double dose by accident.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
-          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources. The label on 500 mg caplets sets a lower limit, 6 caplets (3,000 mg) in 24 hours, unless a doctor says otherwise.</li><li>For a child under 2, ask your pediatrician or pharmacist for the dose.</li><li>For a baby under 3 months with a temperature of 100.4°F or higher, call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.</li></ul></div>
+          <ul><li>Too much acetaminophen can cause liver damage. This includes taking two products that both contain it.</li><li>Adults should not take more than 4,000 mg a day from all sources. The label on 500 mg caplets sets a lower limit, 6 caplets (3,000 mg) in 24 hours, unless a doctor says otherwise.</li><li>For a child under 2, ask your child's doctor or pharmacist for the dose.</li><li>For a baby under 3 months with a temperature of 100.4°F or higher, call the doctor now, day or night, or go to the emergency room if you can't reach anyone right away.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>
           <ul><li>Any other medicine that contains acetaminophen, prescription or over the counter. If you're not sure whether a medicine has it, ask a pharmacist.</li><li>Warfarin, a blood thinner. Ask a doctor or pharmacist first.</li><li>Alcohol. For adults, 3 or more drinks a day raises the risk of liver damage.</li></ul></div>
         <details><summary>Prices</summary>
@@ -48,14 +48,14 @@ export const CABINET_HTML = `
 
     <article class="card" id="ibuprofen">
       <button class="face" type="button" aria-expanded="false" aria-controls="ibuprofen-back">
-        <span class="title">Ibuprofen</span><span class="also"><span class="brand">Brand names: Advil or Motrin</span> <span class="use">Treats fever and pain, including pain with swelling.</span></span>
+        <span class="title">Ibuprofen</span><span class="also"><span class="brand">Brand names: Motrin, Advil</span> <span class="use">Treats fever and pain, including pain with swelling.</span></span>
         <span class="foot"><span class="stat">From $4.16</span><span class="hint" aria-hidden="true">Tap to open</span></span>
       </button>
       <div class="back" id="ibuprofen-back" hidden>
         <div class="part"><span class="label">What it's for</span>
           <ul><li>Fever and pain, including pain with swelling.</li></ul></div>
         <div class="part"><span class="label">Why this one</span>
-          <ul><li>Store-brand ibuprofen has the same active ingredient, strength, safety and quality as Advil and Motrin, and costs less.</li><li>Like acetaminophen, it is a single-ingredient medicine, so you know exactly what you are giving.</li></ul></div>
+          <ul><li>Store-brand ibuprofen has the same active ingredient, strength, safety and quality as Motrin and Advil, and costs less.</li><li>Like acetaminophen, it is a single-ingredient medicine, so you know exactly what you are giving.</li></ul></div>
         <div class="part"><span class="label">Side effects to look out for</span>
           <ul><li>Don't give it to a baby under 6 months unless your doctor says to.</li><li>It can upset the stomach. Giving it with food or milk helps.</li><li>Other common side effects: constipation, gas, dizziness, nervousness and ringing in the ears.</li><li>Rarely, it can cause ulcers or bleeding in the stomach or intestine.</li><li>The label carries a warning about a higher risk of heart attack and stroke, which may be greater with long-term use.</li></ul></div>
         <div class="part mix"><span class="label">Do not mix with</span>

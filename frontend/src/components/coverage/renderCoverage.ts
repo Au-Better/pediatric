@@ -344,7 +344,7 @@ ${body}
       "What changed, and what's coming",
       `<div class="pc-table-wrap"><table class="pc-table pc-changes"><thead><tr><th scope="col">Date</th><th scope="col">Change</th><th scope="col">Who</th></tr></thead><tbody>${rows
         .map(([d, c, w]) => `<tr><th scope="row">${esc(d)}</th><td>${rich(c)}</td><td>${esc(w)}</td></tr>`)
-        .join("")}</tbody></table></div>`,
+        .join("")}</tbody></table></div>${p("The table scrolls sideways on a small screen.", "pc-note")}`,
     );
   }
 
@@ -365,7 +365,7 @@ ${body}
       "pc-states",
       "table",
       "Income limits in every state",
-      `${intro}<details class="pc-states"><summary>Show all states</summary><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th scope="col">State</th><th scope="col">Medicaid, under 1</th><th scope="col">Medicaid, 1 to 5</th><th scope="col">Medicaid, 6 to 18</th><th scope="col">Separate CHIP</th></tr></thead><tbody>${rows}</tbody></table></div></details>${check}`,
+      `${intro}<details class="pc-states"><summary>Show all states</summary><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th scope="col">State</th><th scope="col">Medicaid, under 1</th><th scope="col">Medicaid, 1 to 5</th><th scope="col">Medicaid, 6 to 18</th><th scope="col">Separate CHIP</th></tr></thead><tbody>${rows}</tbody></table></div>${p("The table scrolls sideways on a small screen.", "pc-note")}</details>${check}`,
     );
   }
 
@@ -541,7 +541,7 @@ ${help()}`;
     ])}
 ${atGlance([
   ["7.2 million", "people in CHIP, August 2026[[snapshot]]"],
-  ["Sept 2029", "federal CHIP funding runs through[[macpacChip,ccf2023]]"],
+  ["Sep 2029", "federal CHIP funding runs through[[macpacChip,ccf2023]]"],
   [`${SEPARATE.length} states`, "run a separate CHIP program[[kffChild]]"],
 ])}
 ${section(

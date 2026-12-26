@@ -37,6 +37,9 @@
 }
 /* Tailwind's reset removes these, so the reviews' own text gets them back. */
 .rr p { margin: 0.8em 0; }
+/* The opening paragraph sits straight under the page header, so it keeps no top margin and the
+   gap under the honey rule matches every other page. */
+.rr > p:first-child { margin-top: 0; }
 .rr h2, .rr h3, .rr summary, .rr figcaption { font-weight: 600; }
 .rr ul { list-style: disc; padding-left: 1.4em; margin: 0.6em 0; }
 .rr ol { list-style: decimal; padding-left: 1.6em; margin: 0.6em 0; }
