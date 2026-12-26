@@ -267,7 +267,7 @@ export default function DoseCalculator({
       <div className="grid grid-cols-[minmax(0,1fr)] au-card gap-6 p-5 sm:p-8">
         <Warning>
           <strong>
-            This calculator is for educational purposes only. Talk to a licensed medical professional
+            This calculator is for educational purposes only. Talk to your child's doctor or pharmacist
             before starting any medication.
           </strong>
         </Warning>

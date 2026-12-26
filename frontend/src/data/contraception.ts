@@ -519,7 +519,7 @@ export const METHODS: Method[] = [
     typical: { value: 17 },
     perfect: { value: 12 },
     rateNote: {
-      text: "It works less well after someone has given birth: about 27 in 100 with typical use, compared with 14 in 100 for those who haven't.",
+      text: "It works less well after someone has given birth: about 27 in 100 in real life, compared with 14 in 100 for those who haven't.",
       src: ["ct22"],
     },
     hormones: "none",
@@ -562,7 +562,7 @@ export const METHODS: Method[] = [
     tagline: "Put in before sex",
     typical: { value: 21 },
     perfect: { value: 16 },
-    rateNote: { text: "Phexxi, a prescription gel, has the same typical-use number (21 in 100).", src: ["ct22"] },
+    rateNote: { text: "Phexxi, a prescription gel, has the same real-life number (21 in 100).", src: ["ct22"] },
     hormones: "none",
     wishes: ["noHormones", "noPrescription", "stopAnytime"],
     howOften: "Every time, no more than 1 hour before sex, left in 6 to 8 hours after",
@@ -593,7 +593,7 @@ export const METHODS: Method[] = [
     serious: [],
     checkFirst: [],
     afterStopping: { text: "Works only when used.", src: ["ct22"] },
-    goodToKnow: [{ text: "Much better than nothing, but about 1 in 5 typical users get pregnant in a year. No STI protection.", src: ["ct22"] }],
+    goodToKnow: [{ text: "Much better than nothing, but about 1 in 5 people who use it get pregnant in a year in real life. No STI protection.", src: ["ct22"] }],
   },
   {
     id: "fam",
@@ -779,11 +779,11 @@ export const TALKING: { title: string; lines: Line[] }[] = [
 /** What the numbers can and can't tell you. */
 export const LIMITS: Line[] = [
   {
-    text: "\"Typical use\" is how people really use a method, missed pills and all. \"Perfect use\" is every time, exactly right. For methods you place once, the two barely differ; for pills, condoms and pulling out, the gap is large.",
+    text: "\"Real life\" is how people really use a method, missed pills and all (doctors call it typical use). \"Used exactly right\" means every time, the right way (perfect use). For methods you place once, the two barely differ; for pills, condoms and pulling out, the gap is large.",
     src: ["ct22"],
   },
   {
-    text: "US typical-use numbers for the pill, shot, condom and pulling out come from a national survey from 2006 to 2010, adjusted because many pregnancies ending in abortion go unreported. That adjustment may overshoot.",
+    text: "US real-life numbers for the pill, shot, condom and pulling out come from a national survey from 2006 to 2010, adjusted because many pregnancies ending in abortion go unreported. That adjustment may overshoot.",
     src: ["ct22", "sundaram2017"],
   },
   {

@@ -109,8 +109,8 @@ export const GET: APIRoute = async ({ url }) => {
     return parts.join("\n");
   };
 
-  const medicalLabel = settings?.medicalButtonLabel || "Medical professional";
-  const familyLabel = settings?.familyButtonLabel || "Parent, family member, or patient";
+  const medicalLabel = settings?.medicalButtonLabel || "For clinicians";
+  const familyLabel = settings?.familyButtonLabel || "Parent, family member or patient";
 
   const text = [
     `# ${SITE_NAME}: full text`,

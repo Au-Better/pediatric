@@ -202,7 +202,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "app",
     fallbackTitle: "Compare birth control",
     description:
-      "Compare 18 birth control methods side by side: how many people get pregnant in a year with real-life and perfect use, what you do and how often, hormones, STI protection, periods, side effects, rare risks and how to get each one, plus emergency contraception and teen privacy, with sources.",
+      "Compare 18 birth control methods side by side: how many people get pregnant in a year in real life and when used exactly right, what you do and how often, hormones, STI protection, periods, side effects, rare risks and how to get each one, plus emergency contraception and teen privacy, with sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,
@@ -238,7 +238,7 @@ export const TOOLS: Record<ToolId, ToolInfo> = {
     kind: "guide",
     fallbackTitle: "Where does it hurt?",
     description:
-      "Common causes of belly pain in children, from infections outside the belly to appendicitis, constipation, urinary infections, hernias and twisted testicles or ovaries, shown on a drawing of the body that follows along as you scroll, with the signs that mean go to the emergency department now and sources.",
+      "Common causes of belly pain in children, from infections outside the belly to appendicitis, constipation, urinary infections, hernias and twisted testicles or ovaries, shown on a drawing of the body that follows along as you scroll, with the signs that mean go to the emergency room now and sources.",
     audience: "families",
     category: "HealthApplication",
     medical: true,

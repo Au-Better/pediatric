@@ -11,7 +11,7 @@ interface Props {
 }
 const { heading } = Astro.props;
 const settings = await getSiteSettings();
-const familyLabel = settings?.familyButtonLabel || "Parent, family member, or patient";
+const familyLabel = settings?.familyButtonLabel || "Parent, family member or patient";
 ---
 
 <nav class="mt-12" aria-labelledby="audience-tiles-heading">

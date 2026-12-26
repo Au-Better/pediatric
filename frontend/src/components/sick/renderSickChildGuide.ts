@@ -164,7 +164,7 @@ export function renderSickChildGuide(content: GuideContent, options: RenderOptio
   ).join("");
 
   const termsLink = pageLink("terms", "our terms of use");
-  const careLink = pageLink("careOptions", "Doctor, urgent care or ER? Where to take your child");
+  const careLink = pageLink("careOptions", "Doctor, urgent care or emergency room? Where to take your child");
 
   return `
 <div class="sk-guide" data-sick-guide>

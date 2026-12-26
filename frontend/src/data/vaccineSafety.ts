@@ -362,7 +362,7 @@ export const WHAT_IT_LOOKS_LIKE: { title: string; paras: Para[] }[] = [
     title: "Severe allergic reaction",
     paras: [
       p(
-        "Signs are hives, swelling of the face or throat, wheezing or trouble breathing, and feeling faint. Hives are not always present. The treatment is an epinephrine shot in the thigh, a call to emergency services, and a trip to the emergency department. Because the reaction can come back as a child starts to recover, CDC advises several hours of monitoring in a medical facility even after symptoms go away.",
+        "Signs are hives, swelling of the face or throat, wheezing or trouble breathing, and feeling faint. Hives are not always present. The treatment is an epinephrine shot in the thigh, a call to emergency services, and a trip to the emergency room. Because the reaction can come back as a child starts to recover, CDC advises several hours of monitoring in a medical facility even after symptoms go away.",
         ["cdcAdverseReactions"],
       ),
       p(

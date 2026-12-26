@@ -1,7 +1,7 @@
 // The credit card guide for the clinician finance section.
 //
 // Lists cards that come up often among doctors, with fees, earn rates and credits read from each
-// issuer's own page (data/finance/cards.ts). A visitor ticks the credits they'd really use to see
+// issuer's own page (data/finance/cards.ts). A visitor checks the credits they'd really use to see
 // what the card costs them after those credits. Au Better earns nothing from any card here.
 
 import { useId, useMemo, useState, type ReactNode } from "react";
@@ -185,7 +185,8 @@ function CardEntry({
       className="ts-card grid gap-4 p-4 sm:p-5"
       aria-labelledby={`${id}-name`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      {/* On a phone the price always sits under the card's name; side by side from 640px. */}
+      <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-start sm:justify-between">
         <div className="grid gap-0.5">
           <h2
             id={`${id}-name`}
@@ -197,7 +198,7 @@ function CardEntry({
             {card.issuer} · {CARD_TYPE_LABEL[card.type]}
           </p>
         </div>
-        <div className="grid justify-items-end gap-0.5 text-right">
+        <div className="grid gap-0.5 sm:justify-items-end sm:text-right">
           <span className="font-display text-2xl font-semibold tabular-nums">
             {card.annualFee === 0
               ? "No annual fee"
@@ -206,8 +207,8 @@ function CardEntry({
           {card.credits.length > 0 && creditsUsed > 0 && (
             <span className="text-[0.95rem] font-bold">
               {net >= 0
-                ? `${money(net)} a year after the credits you ticked`
-                : `${money(-net)} a year ahead after the credits you ticked`}
+                ? `${money(net)} a year after the credits you checked`
+                : `${money(-net)} a year ahead after the credits you checked`}
             </span>
           )}
         </div>
@@ -245,7 +246,7 @@ function CardEntry({
         <fieldset className="grid gap-2 rounded-[1.25rem_1.25rem_1.25rem_0.45rem] bg-cream-light p-3.5">
           <legend className="sr-only">Credits for {card.name}</legend>
           <p className="font-extrabold">
-            Credits: tick the ones you’d really use
+            Credits: check the ones you’d really use
           </p>
           <ul className="grid gap-1">
             {card.credits.map((c) => {

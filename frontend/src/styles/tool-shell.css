@@ -276,8 +276,10 @@
     transition-duration: 0.2s, 0.2s, 0.2s, 0.35s, 0.15s;
     transition-timing-function: var(--ts-ease);
   }
-  .ts-seg > button:hover,
-  .ts-seg > label:hover {
+  /* Only the parts not chosen darken under the pointer, so the chosen part keeps its white words
+     (on iPhone a tap leaves the pointer resting on what was tapped). */
+  .ts-seg > button:not([aria-pressed="true"]):hover,
+  .ts-seg > label:not(:has(input:checked)):hover {
     color: var(--ts-ink);
   }
   .ts-seg > [aria-pressed="true"],
